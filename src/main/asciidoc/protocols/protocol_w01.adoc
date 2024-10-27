@@ -1,0 +1,58 @@
+= Protokoll Gruppe 05
+
+Treffen am 18.10.2024
+
+Ort:      APB +
+Beginn:   14:00 Uhr +
+Ende:     15:00 Uhr
+
+__Schriftführer:__ Christoph Baitis
+
+*Nächstes Treffen:* +
+21.10.20XX, 09:30 Uhr, APB Raum noch offen
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor / Kunde)
+- Cedric Alexander Wilhelm Ankele
+- Julian Dietrich Kriegelstein
+- Gregor Bernd Kriegelstein
+- Gustav Marten Saft
+- Manuel Richter
+- Yiran Zheng
+- Jasper Günther
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- Keine
+
+== Retrospektive des letzten Sprints
+* Keine, da erstes Treffen
+
+== Aktueller Stand
+- Aufgabenstellung liegt im Opal-Ordner ("Kundenbrief-swt24w04.pdf")
+ * Bis zum nächsten Treffen durchlesen und Fragenkatalog zur Klärung vorbereiten
+- Folien der Tutorentreffen sind in Opal
+ * !ACHTUNG! Die wichtigen Punkte müssen trotzdem ins Protokoll übernommen werden. Die Opal Folien sind kein Ersatz zum Protokoll
+- Gustav Protokoll
+- Julian macht Scrum Master
+- Treffen ab jetzt Montag, 2. DS 9:30 - 10:50 Uhr.
+ * Raum mird noch geschickt
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel                             |Beschreibung                                                               |Verantwortlicher |Status
+|x     |GitHub Einrichten                 |GitHub Accout namen schicken und Repos erkunden                             | alle            | offen               
+|x     |Entwicklungsumgebung einrichten   |Guestbook klonen, bauen, ausführen und erweitern                            | alle            | offen               
+|x     |JAVA und Designpatterns           |wiederholen, Spring und Slaespoint Doku anschauen                           | alle            | offen               
+|x     |2er-Gruppen (Peers) finden        |                                                                            | alle            | offen               
+|x     |Vorbereitung Kundengespräch       |Kundenbrief (Festivalmanager) durchlesen und Fragenkatalog erarbeiten       | alle            | offen               
+|x     |Teamorganisation                  |Termin fur Gruppeninterne Treffen finden und abhalten, Kommunikation klären | alle            | offen               
+
+|===

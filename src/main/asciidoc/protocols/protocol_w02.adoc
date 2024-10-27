@@ -1,0 +1,69 @@
+= Protokoll Gruppe 05
+
+Treffen am 21.10.2024
+
+Ort:      APB +
+Beginn:   09:30 +
+Ende:     10:40 Uhr 
+
+__Schriftführer:__ Gustav Marten Saft
+
+*Nächstes Treffen:* + 
+28.10.2024, 09:20 Uhr, APB Raum noch offen 
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher)
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Yiran Zheng
+- Jasper Günther
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- keine
+
+== Retrospektive des letzten Sprints
+- Github einrichten hat scheinbar funktioniert, 2 Mitglieder fehlen noch in der Gruppe.
+- Guestbook Clonen hat funktioniert und die meisten haben ihre Erweiterungen beendet. 
+- 2er Gruppen wurden gebildet.
+- 1. Runde Fragen an den Kunden beantwortet und dokumentiert.
+- Team-Discord ist eigerichtet und vollständig. 
+- 1. Team internes Treffen findet am 25.10.2024 17:00 statt
+- Intellij als IDE gewählt 
+
+
+
+== Aktueller Stand
+- Videoshop Erweiterung bis in 2 Wochen
+* eigenen Branch erstellen & Videoshop kompellieren
+* Jeder hat eine eigene Aufgabe bis zum nächsten Treffen bekommen. Änderungen sind jeweils auf eigenen Branch im Github zu pushen. 
+
+- In 2 Wochen, Abgabe erster Meilenstein: *Pflichtenheft*
+* mindestens beginnen -> siehe Aufgabenstellung & Folien
+- Rekaptiulation von Designpatterns
+- Einarbeitung in Spring und Salespoint
+- Weiterhin:
+* Treffen jeden Montag 09:30 - 10:50 Uhr, Raum weiterhin unklar (voraussichtlich im APB) 
+
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|x     |Github Gruppe    |2 Leute fehlen noch            |letzten 2 Personen die fehlen            |…
+|x      |Videoshop Erweiterung|Clonen und Prototyp bauen|Alle    |offen   
+|x      |Individuele Aufgabe |eigene Aufgabe in Email |Alle |offen
+|x      |letzte Kundenfragen|letzte Kundenfragen sammeln|Alle |offen
+|x      |Pflichtenheft beginnen|konkrete Schritte in Folien|Aufgaben in Gruppe verteilt|offen
+|x      |Rekapitulation von Designpatterns|z.B. nachschlagen in Folien|Jeder nach Bedarf|offen
+|x      |Einarbeitung  in Spring und Salespoint|Doku, Folien und Repo Ressourcen nutzten|Alle|offen
+|x      |Gruppen internes Treffen|Termin finden für weitere Planung und Organisation|Alle|erledigt
