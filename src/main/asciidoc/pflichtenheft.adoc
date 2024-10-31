@@ -1,28 +1,108 @@
-:project_name: Name des Projekts
+:project_name: Festivalmanager
+:company_name: SWTP Gruppe 05
+:doctype: book 
 :toc: left
-:numbered:
+:numbered: 
+
 = Pflichtenheft __{project_name}__
 
 [options="header"]
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.1     | In Arbeit   | 10.10.2021          | Autor       | Initiale Version
+|0.1     | In Arbeit   | 01.11.2024          | Gustav Saft       | Initiale Version
 |===
 
-== Inhaltsverzeichnis
-Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindungsmöglichkeiten.
 
 == Zusammenfassung
-Eine kurze Beschreibung des Dokuments. Wenige Absätze.
+Diese Dokument ist eine Pflichtenheft (oder SRS, "Software Requirement Specification") für den Festivalmanager der FVIV Gmbh.
+In diesem Dokument versuchen wir eine Übersicht des zu bauenden Softwareprodukts und dessen Funktionen zu geben.
+Diese soll als Basis für die Kommunikation zwischen sowohl den Interessengruppen und dem Kunden und dem Entwicklungsteam dienen.
+Gleichzeitg dient dieses Dokument als Basis des Vertrags zwischen Kunde und Entwicklungsdienstleister.
+Deshalb wird das Dokument regelmäßig auf Genauigkeit und Konsistenz  überprüft und ggf. minimal angepasst.
+Es soll präzisiert werden was das fertige System an Funktionen bereitstellt und auch teilweise Details zur Implementation dieser Funktionen geben. +
+
+Insgesamt soll das Pflichtenheft korrekt, vollständig und konsistent sein. 
+Am Ende des Projekts soll es dazu dienen akkurat zu bestimmen ob das versprochene Produkt geliefert wurde.
+Im Laufe des Projekts soll es durchgänging als Referenzpunkt für die Entwichlung des Produkts dienen. 
+Trotzdem soll es einfach anpassbar sein, auch wenn die Veränderungen möglichst minimal sein sollten nachdem der Kunde einwilligt.
+Veränderungen und Anpassungen im Laufe des Projekt sind erwartet und werden entsprechend dokumentiert.
 
 == Aufgabenstellung und Zielsetzung
-Text aus Aufgabenstellung kopieren und ggfs. präzisieren.
-Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
+
+Der Festivalveranstalter, die "FVIV GmbH", sieht sich mit ihrem derzeitigen System den wachsenden Aufgaben
+einer Festivalorganisation und –durchführung nicht mehr gewachsen und benötigt daher zeitnah ein neues IT-
+System, das interne Verwaltungsaufgaben, als auch den Kundenkontakt übernimmt.
+Das System soll unter anderem in der Planungsabteilung eingesetzt werden, in der Festivals angelegt werden.
+Dazu muss ein Termin  festgelegt werden und die passende Location zu diesem Zeitpunkt gebucht werden.
+Doppelbuchungen dieser Locations sind unter allen Umständen zu vermeiden.
+Jede Location bietet Platz für eine maximale Anzahl von Besuchern und Bühnen.
+Außerdem ist jede Location in verschiedene, eindeutig gekennzeichnete Bereiche unterteilt, die wiederum
+einen Teil der maximalen Besucherzahl fassen können und sich außerdem in Camping-, Park-, Catering- und
+Stage-Bereiche einordnen.
+Um dem Planungsteam einen guten Überblick zu verschaffen, ist es zwingend notwendig, dass das Gelände
+und die Bereiche visualisiert werden können.
+Sobald die Location gebucht ist, können für dieses Festival Anpassungen durchgeführt werden, wie die
+Bühnenpositionierung, Toilettenbestückung und Cateringstände.
+Weiterhin muss es möglich sein, bestimmte Bereiche zu sperren.
+Die genannten Gegenstände (Bühnen, usw.) werden von externen Anbietern gemietet.
+In der nächsten Stufe muss das "Line-up" zusammengestellt werden.
+Dazu müssen Angebote bei verschiedenen Künstlern eingeholt werden.
+Anschließend werden aus diesen Angeboten Künstler ausgewählt und es muss ein Spielplan für jede Bühne
+erstellt werden.
+Neben den genannten Künstlern ist weiteres Personal erforderlich, wie Sicherheitspersonal (mindestens einer
+pro 100 Besuchern), Bedienungen an den Cateringständen, Bühnentechniker (Anzahl wird durch die Band
+bestimmt), sowie ein Festivalleiter.
+Hierbei ist zu beachten, dass der Festivalleiter bei der Erstellung des Festivals zugeordnet werden muss und
+Sicherheitskräfte am Eingang, an den Bühnen, sowie allgemein auf dem Festivalgelände vorhanden sein
+müssen.
+Jede Arbeitskraft wird auf Stundenbasis bezahlt.
+Zu jedem Zeitpunkt während der Planung muss sowohl der Planungsabteilung als auch dem Management
+eine automatische Kostenaufstellung zur Verfügung gestellt werden können.
+In der Kostenaufstellung sind die Kosten für Mieten, Gagen, Personal und Sonstigem aufgelistet und werden
+aggregiert.
+Schon während der Planungsphase kann ein Event freigegeben werden, und es kann ein Kartenpreis
+festgelegt werden.
+Es gibt dabei Camping-Tickets, die das ganze Festival über gültig sind und Tageskarten.
+Diese Tickets werden bis 3 Tage vor Veranstaltungsbeginn in den Filialen der „FVIV GmbH“ verkauft.
+Danach sind die Tickets nur noch an der Abendkasse erhältlich.
+Es muss den Verkaufsmitarbeitern möglich sein, bei noch vorhandenen Tickets diese zu verkaufen und
+auszudrucken.
+Auf jedes Ticket wird ein Barcode bzw. eine eindeutige Nummer aufgedruckt, mit dem es dem
+Sicherheitspersonal am Festivaleingang möglich ist, das Ticket auf Gültigkeit hin zu überprüfen und zu
+vermeiden, dass verschiedene Personen das Gelände mit derselben Karte betreten.
+Eine weitere Nutzergruppe ist das Cateringpersonal, das sich an entsprechenden Terminals am Verkaufsstand
+mit gültigem Login anmeldet.
+Dort können Getränke und vorgefertigte Speisen ausgewählt und abgerechnet werden.
+Dabei wird das Gekaufte vom verfügbaren Lagerbestand abgezogen.
+Sollte ein gewisser Mindestbestand unterschritten sein, erfolgt eine Mitteilung an die Festivalleitung.
+Der Festivalleiter besitzt ebenfalls ein persönliches Terminal, an dem es ihm möglich ist, das Lager einzusehen
+und Nachbestellungen zu tätigen.
+Weiterhin sieht er dort aktuelle Besucherzahlen, Nachrichten von anderen Mitarbeitern, sowie Verkaufszahlen
+des Caterings und die aktuelle Bühnenbelegung.
+Überall auf dem Festivalgelände verteilt befinden sich Terminals, die für jeden frei nutzbar sind.
+Dort sieht man neben einem Plan vom Festivalgelände auch den Spielplan für alle Festivaltage.
+Der Manager der „FVIV GmbH“ sorgt für die Verteilung der Logins an die Mitarbeiter.
+Der Manager bekommt hierbei die Aufgabe der Personalverwaltung aufgelegt und alle Funktionen, die dazu
+gehören.
+Weiterhin soll es ihm möglich sein, betriebswirtschaftliche Daten, wie Umsatz, Ausgaben, ... , abzurufen und
+grafisch zu visualisieren.
+Dies soll sowohl für jedes einzelne festival, als auch für die Gesamtbilanz möglich sein.
 
 == Produktnutzung
-In welchem Kontext soll das System später genutzt werden? Welche Rahmenbedingungen gelten?
-Zusätzlich kurze Einleitung für fachfremde Personen
+Dieses System dient der Verwaltung der einzelnen Bereiche, Bühnen und Personal, sowie Tickets Erwerb und Entwertung, eines zu verwaltenden Festivals. 
+Zusätzlich können nicht registrierte Nutzer, z.B. Gäste des Festivals, die Software nutzen um eine Übersicht von Gelände und Lineups zu erhalten. 
+Die Software soll auf eimen Server ausgeführt werden und somit über das Internet 24/7  für Personal und Gäste erreichbar sein. 
+
+Das System wird visuel optimiert und nutzbar über folgende Browser sein:
++
+--
+* Mozilla Firefox, version 132.2+ 
+* Google Chrome, verion 131.0+
+--
+Die primären Nutzer des Systems sind Personal, Manager und Leiter des Festivals die im Rahmen ihres Jobs mit der Software vertraut gemacht werden sollten. Sekundäre Nutzer wie die Gäste des Festivals sollen ohne großen Anspruch an ihre technischen Fähigkeiten das System verwenden können.
+
+Es ist keine technische Instandhaltung für die Software vorgesehen. Alle nötigen Daten werden in Datenbanken gespeichert welche mit der Software allein abgerufen werden können.
 
 == Interessensgruppen (Stakeholders)
 Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
@@ -39,19 +119,27 @@ Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm
 
 === Akteure
 
-Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
-Weitere relevante Spalten können bei Bedarf ergänzt werden.
-
-// See http://asciidoctor.org/docs/user-manual/#tables
-[options="header"]
+[%header,format=csv]
+[options='header']
 [cols="1,4"]
 |===
-|Name |Beschreibung
-|...  |...
+Name, Beschreibung
+Benutzer, "Repräsentant für jeden, die mit dem System interagieren, unabhängig vom Status oder Zustand von jenem"
+"Besucher", "Repräsentant für jeden, der keinen authentifizierten Zugang hat, die gleichen Rechte wie ein Benutzer und Informationen wie die Spiel- und Lagepläne einsehen kann"
+"Registrierte Benutzer", "Repräsentant für jeden, der einen eigenen Account besitzt, authentifiziert ist und mit dem System interagiert. Diesen steht ein Nachrichtenportal zur Verfügung"
+Cateringpersonal, "Registrierte Benutzer mit der Fähigkeit des Auswählens und Abrechnens von Speisen und Getränken"
+Sicherheitspersonal, "Registrierte Benutzer mit der Fähigkeit, Tickets auf Gültigkeit zu Prüfen"
+Planungsteam-Mitglied, "Registrierte Benutzer mit der Fähigkeit Elemente des Festivals zu planen und organisieren"
+Festivalleiter, "Registrierte Benutzer mit der Fähigkeit den Lagerbestand einzusehen, Nachbestellungen zu tätigen und genauere Details über das Festival einzusehen"
+Festivalmanager, "Registrierte Benutzer mit der Fähigkeit die Software und das Personal zu verwalten"
+Verkaufsmitarbeiter, "Registrierte Benutzer mit der Fähigkeit neue Tickets zu generieren und auszudrucken"
 |===
 
+// See http://asciidoctor.org/docs/user-manual/#tables
+
 === Überblick Anwendungsfalldiagramm
-Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
+[[usecase_diagram]]
+image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagram des {project_name}'s", align=center]
 
 === Anwendungsfallbeschreibungen
 Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
