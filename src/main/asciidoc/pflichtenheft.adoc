@@ -180,6 +180,7 @@ Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm
 == Anwendungsfälle
 
 === Akteure
+Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen.
 
 [%header,format=csv]
 [options='header']
@@ -200,13 +201,15 @@ Verkaufsmitarbeiter, "Registrierte Benutzer mit der Fähigkeit neue Tickets zu g
 // See http://asciidoctor.org/docs/user-manual/#tables
 
 === Überblick Anwendungsfalldiagramm
+Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
+
 [[usecase_diagram]]
 image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagram des {project_name}'s", align=center]
 
 
 === Anwendungsfallbeschreibungen
 [cols='1h,3']
-[[UC011]]
+[UC011]
 |===
 |ID|**<<UC011>>**
 |Name|Nachrichten an Benutzergruppen senden
@@ -214,6 +217,38 @@ image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%,
 |Auslöser|Nachricht schreiben und zu erreichende Nutzergruppe auswählen
 |Bedingungen|Ausgangsnutzer ist als Leiter/Manager registriert
 |===
+
+[cols='1h,3']
+[UC012]
+|===
+|ID|**<<UC012>>**
+|Name|Nachrichten an einzelne Benutzer senden
+|Beschreibung| Ein *Manager/Leiter* möchte über das System eine Nachricht an einen *Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
+|Auslöser|Nachricht schreiben und zu erreichenden Benutzer auswählen.
+|Bedingungen|Ausgangsnutzer ist als Leiter/Manager registriert.
+|===
+
+[cols='1h,3']
+[UC013]
+|===
+|ID|**<<UC013>>**
+|Name|Nachrichten empfangen.
+|Beschreibung|Ein *registrierter Benutzer* möchte eine vom System übermittelte Nachricht lesen. Er muss vorher den Login betrieben haben, da diese Nachrichten personenbezogen sind.
+|Auslöser|Registrierter Benutzer öffnet Inbox.
+|Bedingungen|Ausgangsnutzer ist als registriert.
+|===
+
+[cols='1h,3']
+[UC014]
+|===
+|ID|**<<UC014>>**
+|Name|Nachrichten an Festivalleiter senden.
+|Beschreibung|Nachrichten an *Festivalleiter* senden: Ein *registrierter Benutzer* möchte eine Nachricht an den *Festivalleiter* versenden. Dabei schreibt er eine Nachricht an den *Festivalleiter* welcher nach Belieben antworten kann.
+|Auslöser|Nachricht schreiben und Festivalleiter auswählen.
+|Bedingungen|Ausgangsnutzer ist als registriert.
+|===
+
+
 
 [[sequence_diagram01]]
 image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des zum erstellen eines Festivals", align=center]
@@ -236,6 +271,7 @@ image::./images/Sequence_Diagrams/sd-Ticket-generieren.png[context diagram, 100%
 == Funktionale Anforderungen
 
 === Muss-Kriterien
+Kriterien, die das Programm auf jeden Fall erfüllen muss.
 [options="header", cols="2h, 1, 3, 12"]
 |===
 |ID
@@ -423,18 +459,124 @@ a|Der Manager muss über das System eine Gesamtbilanz der betriebswirtschaftlich
 
 |===
 === Kann-Kriterien
-Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
+Kriterien, die das Programm im optimalen Fall erfüllen kann. 
+
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Description
+
+|[[NF0010]]<<NF0010>>
+|v0.1
+|Interaktive Festivalübersicht
+a|
+Das System soll eine interaktive Karte für die Festival-Location anzeigen, über die man auf das Line-up der verschiedenen Bühnen kommt.
+
+|[[NF0020]]<<NF0020>>
+|v0.1
+|Ticket-Ursprung tracken
+a|
+Das System soll den Verkaufsort eines Tickets bestimmen können.
+
+|[[NF0030]]<<NF0030>>
+|v0.1
+|Veränderung des Line-ups während des Festivals
+a|
+Das System soll eine Möglichkeit bieten das Line-up während des Festivals zu verändern.
+
+|[[NF0040]]<<NF0040>>
+|v0.1
+|Regelmäßiges Refreshen des Systems
+a|
+Das System soll sich regelmäßig refreshen, sodass die Besucher aktuelle Informationen über das Festival bekommen, wie z.B. Künstlerausfall oder gesperrte Bereiche.
+
+|[[NF0050]]<<NF0050>>
+|v0.1
+|Meldung bei suboptimaler Personalverteilung
+a|
+Das System soll eine Warnung an den Festivalleiter übermitteln, wenn die Verteilung des Cateringpersonals nicht für die Menge an Ständen im Cateringbereich ausreichend ist.
+
+|===
 
 == Nicht-Funktionale Anforderungen
+Dieser Abschnitt gibt einen Überblick über die nicht-funktionalen (NF) Anforderungen des {project_name}'s. Diese Anforderungen beschreiben, wie das System funktioniert und innerhalb welcher Grenzen es funktionieren soll.
 
 === Qualitätsziele
 
-Dokumentieren Sie in einer Tabelle die Qualitätsziele, welche das System erreichen soll, sowie deren Priorität.
+1 = geringe Priorität ..
+5 = hohe Priorität ..
+[options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
+|===
+|Qualitätsanspruch           | 1 | 2 | 3 | 4 | 5
+|Wartbarkeit         |   |   |   | x |
+|Nutzbarkeit                |   |   |   |   | x
+|Sicherheit                 |   |   |   | x |
+|funktionelle Eignung |   |   |   |   | x
+|Zuverlässigkeit              |   |   |   |   | x
+|Leistung & Effizienz   |   |   | x |   |
+|Kompatibilität            | x |   |   |   |
+|Übertragbarkeit              | x |   |   |   | 
+|===
+==== *Beschreibung:*
+    1. *Funktionelle Eignung* +
+        Prüft, ob die Software alle notwendigen und korrekt funktionierenden Features zur Erfüllung ihrer Aufgaben bietet.
+
+    2. *Zuverlässigkeit* +
+        Bewertet, wie stabil und fehlerfrei die Software funktioniert, ohne dass es zu Ausfällen kommt, und ob sie nach Fehlern wiederhergestellt werden kann.
+
+    3. *Nutzbarkeit* +
+        Bezieht sich auf die einfache Bedienbarkeit und intuitive Nutzung, das optische Design sowie die Zugänglichkeit für alle Nutzer.
+
+    4. *Leistung & Effizienz* +
+        Misst die Geschwindigkeit und den Ressourcenverbrauch der Software, vor allem unter hoher Belastung.
+
+    5. *Kompatitbiltät* +
+        Untersucht, ob die Software problemlos mit anderen Systemen funktioniert und Daten austauschen kann.
+
+    6. *Sicherheit* +
+        Sichert den Schutz der Daten durch Vertraulichkeit, Integrität und Zugriffskontrollen.
+
+    7. *Wartbarkeit* +
+        Bewertet die Struktur der Software, die sie leicht verständlich, erweiterbar und testbar macht.
+
+    8. *Übertragbarkeit* +
+        Prüft, wie gut sich die Software auf andere Systeme übertragen oder in verschiedenen Umgebungen installieren lässt.
+
 
 === Konkrete Nicht-Funktionale Anforderungen
 
 Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
 Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Description
+
+|[[NFK0010]]<<NFK0010>>
+|v0.1
+|Verfügbarkeit
+a|
+Das System soll eine Verfügbarkeit von mindestens 99% sicherstellen.
+
+|[[NFK0020]]<<NFK0020>>
+|v0.1
+|Sicherheit
+a|
+Passwörter von Benutzern müssen nur als Hash-Werte gespeichert werden.
+
+|[[NFK0030]]<<NFK0030>>
+|v0.1
+|Wiederherstellbarkeit
+a|
+Das System soll innerhalb von 10 Minuten nach einem Ausfall wieder funktionsfähig sein.
+
+|===
 
 == GUI Prototyp
 
@@ -478,11 +620,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 :Event: Event
 :Result: erwartetes Ergebnis
 
-
-[[AT0001]]
+[AT0001]
 [cols="1h, 4"]
 |===
-|ID            |**AT0001**
+|ID            |**<<AT0001>>**
 |Use Case      |<<UC011>>
 |{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Festivalmanager haben. Der andere Benutzer muss einer Benutzergruppe angehören.
 |{Event}      a|Der Festivalmanager oder -leiter schickt eine Nachricht an eine Benutzergruppe. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
@@ -491,10 +632,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
 |===
 
-[[AT0002]]
+[AT0002]
 [cols="1h, 4"]
 |===
-|ID            |**AT0002**
+|ID            |**<<AT0002>>**
 |Use Case      |<<UC012>>
 |{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Festivalmanager haben.
 |{Event}      a|Der Festivalmanager oder -leiter schickt eine Nachricht an einen einzelnen Benutzer. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Benutzer  aus und drückt den Button "Senden"
@@ -503,10 +644,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
 |===
 
-[[AT0003]]
+[AT0003]
 [cols="1h, 4"]
 |===
-|ID            |**AT0003**
+|ID            |**<<AT0003>>**
 |Use Case      |<<UC013>>
 |{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben.
 |{Event}      a|Die Nachricht wird vom Controller dem Model hinzugefügt.
@@ -515,10 +656,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
 |===
 
-[[AT0004]]
+[AT0004]
 [cols="1h, 4"]
 |===
-|ID            |**AT0004**
+|ID            |**<<AT0004>>**
 |Use Case      |<<UC014>>
 |{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss der Festivalleiter sein.
 |{Event}      a|Der Benutzer schickt eine Nachricht an den Festivalleiter. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Festivalleiter  aus und drückt den Button "Senden"
@@ -527,10 +668,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Festivalleiter bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
 |===
 
-[[AT0005]]
+[AT0005]
 [cols="1h, 4"]
 |===
-|ID            |**AT0005**
+|ID            |**<<AT0005>>**
 |Use Case      |<<UC021>>
 |{Pre}        a|Es muss eine Instanz Festival geben.
 |{Event}      a|Es erfolgt eine Ausgabe des Festivalplans auf ein Terminal.
@@ -538,10 +679,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Ein beliebiger Benutzer sieht die Karte auf dem Terminal
 |===
 
-[[AT0006]]
+[AT0006]
 [cols="1h, 4"]
 |===
-|ID            |**AT0006**
+|ID            |**<<AT0006>>**
 |Use Case      |<<UC022>>
 |{Pre}        a|Es muss eine Instanz Festival und einen registrierten Benutzer der Rolle Festivalleiter geben.
 |{Event}      a|Der Festivalleiter navigiert zum Reiter Besucherzahlen.
@@ -549,10 +690,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Festivalleiter kann die aktuellen Besucherzahlen einsehen
 |===
 
-[[AT0007]]
+[AT0007]
 [cols="1h, 4"]
 |===
-|ID            |**AT0007**
+|ID            |**<<AT0007>>**
 |Use Case      |<<UC023>>
 |{Pre}        a|Es muss ein registrierter Benutzer der Rolle Planungsteammitglied existieren.
 |{Event}      a|Das Planungsteammitglied navigiert zum Reiter Festival erstellen und gibt den Namen des Festivals und weitere Grunddaten an. Danach betätigt er den Button "Festival erstellen"
@@ -560,10 +701,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Eine neue Instanz von Festival wurde erstellt und das Festival kann jetzt Bearbeitet werden
 |===
 
-[[AT0008]]
+[AT0008]
 [cols="1h, 4"]
 |===
-|ID            |**AT0008**
+|ID            |**<<AT0008>>**
 |Use Case      |<<UC024>>
 |{Pre}        a|Es muss ein Festival in der Planungsphase existieren.
 |{Event}      a|Das Planungsteammitglied navigiert zum Reiter Festival bearbeiten und kann dort Auftritte verwalten und Bühnen hinzufügen, sowie Künstler den Bühnen zu bestimmten Zeiten zuordnen (in einem extra dafür vorgesehenen Reiter) und Mietobjekte verwalten (auch in einem extra Reiter)
@@ -572,10 +713,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 
 
-[[AT0009]]
+[AT0009]
 [cols="1h, 4"]
 |===
-|ID            |**AT0009**
+|ID            |**<<AT0009>>**
 |Use Case      |<<UC024>>
 |{Pre}        a|Es muss ein Festival in der Planungsphase existieren.
 |{Event}      a|Das Planungsteammitglied kann Location und Mietobjekte dem Festival, sowie Künstler den Bühnen zu bestimmten Zeiten zuordnen.
@@ -583,10 +724,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es wurden Ressourcen zu einem Festival hinzugefügt
 |===
 
-[[AT0010]]
+[AT0010]
 [cols="1h, 4"]
 |===
-|ID            |**AT0010**
+|ID            |**<<AT0010>>**
 |Use Case      |<<UC025>>
 |{Pre}        a|Es muss ein Festival in der Planungsphase existieren.
 |{Event}      a|Das Planungsteammitglied navigiert zum Reiter Festival bearbeiten und kann dort Auftritte verwalten und Bühnen hinzufügen, sowie Künstler den Bühnen zu bestimmten Zeiten zuordnen (in einem extra dafür vorgesehenen Reiter) und Mietobjekte verwalten (auch in einem extra Reiter)
@@ -594,10 +735,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es wurden Ressourcen zu einem Festival hinzugefügt / gelöscht / Änderungen vorgenommen
 |===
 
-[[AT0011]]
+[AT0011]
 [cols="1h, 4"]
 |===
-|ID            |**AT0011**
+|ID            |**<<AT0011>>**
 |Use Case      |<<UC026>>
 |{Pre}        a|Es muss ein Festival exisitieren.
 |{Event}      a|Der Festivalleiter kann zum Reiter Bühnenbelegung navigieren und die dazugehörigen Daten einsehen.
@@ -605,10 +746,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Festivalleiter kann sich die Bühnenbelegung anschauen
 |===
 
-[[AT0012]]
+[AT0012]
 [cols="1h, 4"]
 |===
-|ID            |**AT0012**
+|ID            |**<<AT0012>>**
 |Use Case      |<<UC027>>
 |{Pre}        a|Es muss ein Festival exisitieren, sowie ein Benutzer mit der Rolle Festivalmanager oder Planungsteammitglied
 |{Event}      a|Der Festivalmanager oder ein Planungsteammitglied navigiert zum Reiter: "Automatische Kostenaufstellung".
@@ -616,10 +757,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Festivalmanager oder ein Planungsteammitglied kann die Automatische Kostenaufstellung für das Festival sehen
 |===
 
-[[AT0013]]
+[AT0013]
 [cols="1h, 4"]
 |===
-|ID            |**AT0013**
+|ID            |**<<AT0013>>**
 |Use Case      |<<UC028>>
 |{Pre}        a|Es muss ein Festival exisitieren, sowie ein Benutzer mit der Rolle Festivalleiter
 |{Event}      a|Der Festivalleiter navigiert zum Reiter: "Verkaufszahlen". Dort werden die aktuellen Verkaufszahlen grafisch angezeigt.
@@ -627,10 +768,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Festivalleiter kann die Verkaufszahlen für das Festival sehen
 |===
 
-[[AT0014]]
+[AT0014]
 [cols="1h, 4"]
 |===
-|ID            |**AT0014**
+|ID            |**<<AT0014>>**
 |Use Case      |<<UC031>>
 |{Pre}        a|System hat bereits existierende Nutzer
 |{Event}      a|Ein unauthentifizierter Benutzer gibt die Daten eines existierenden Benutzers ein (peter, passwort1) und drückt „Login“
@@ -638,10 +779,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - 
 |===
 
-[[AT0015]]
+[AT0015]
 [cols="1h, 4"]
 |===
-|ID            |**AT0015**
+|ID            |**<<AT0015>>**
 |Use Case      |<<UC032>>
 |{Pre}        a|Ein Benutzer ist authentifiziert im System
 |{Event}      a|Der authentifizierte Benutzer drückt auf „Ausloggen“
@@ -649,10 +790,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - 
 |===
 
-[[AT0016]]
+[AT0016]
 [cols="1h, 4"]
 |===
-|ID            |**AT0016**
+|ID            |**<<AT0016>>**
 |Use Case      |<<UC033>>
 |{Pre}        a|Es existiert ein Festivalmanager
 |{Event}      a|Der Festivalmanager legt einen neuen Benutzer im System an. Hierbei trägt er den Namen der Person ein und legt ein Passwort fest. Danach wird er auf den Reiter "Account bearbeiten" weitergeleitet und kann dem Benutzer noch eine Rolle zuweisen.
@@ -660,10 +801,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Ein Benutzer wurde im System angelegt
 |===
 
-[[AT0017]]
+[AT0017]
 [cols="1h, 4"]
 |===
-|ID            |**AT0017**
+|ID            |**<<AT0017>>**
 |Use Case      |<<UC033>>
 |{Pre}        a|Es existiert ein Festivalmanager
 |{Event}      a|Der Festivalmanager hat einen Reiter, in welchem er sich alle registrierten Benutzer anzeigen lassen kann.
@@ -671,10 +812,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es wurden die Benutzerkonten angezeigt
 |===
 
-[[AT0018]]
+[AT0018]
 [cols="1h, 4"]
 |===
-|ID            |**AT0018**
+|ID            |**<<AT0018>>**
 |Use Case      |<<UC033>>
 |{Pre}        a|Es existiert ein Festivalmanager
 |{Event}      a|Der Festivalmanager hat einen Reiter "Benutzer bearbeiten", in welchem er die Benutzerdaten ändern kann. Er kann den Namen, das Passwort und die Rolle des Benutzers ändern.
@@ -682,10 +823,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es wurde ein Benutzerkonto bearbeitet
 |===
 
-[[AT0019]]
+[AT0019]
 [cols="1h, 4"]
 |===
-|ID            |**AT0019**
+|ID            |**<<AT0019>>**
 |Use Case      |<<UC033>>
 |{Pre}        a|Es existiert ein Festivalmanager
 |{Event}      a|Der Festivalmanager kann Benutzerkonten deaktivieren. Hierfür navigiert er in die Übersicht, wo er alle Benutzer sehen kann, wählt das Benutzerkonto aus, der deaktiviert werden soll und drückt den Button "Deaktivieren"
@@ -693,10 +834,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es wurde ein Benutzerkonto deaktiviert
 |===
 
-[[AT0020]]
+[AT0020]
 [cols="1h, 4"]
 |===
-|ID            |**AT0020**
+|ID            |**<<AT0020>>**
 |Use Case      |<<UC041>>
 |{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
 |{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Gesamtbilanz anzeigen.
@@ -704,10 +845,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Das System zeigt dem Benutzer die Gesamtbilanz aller veranstalteten Festivals an
 |===
 
-[[AT0021]]
+[AT0021]
 [cols="1h, 4"]
 |===
-|ID            |**AT0021**
+|ID            |**<<AT0021>>**
 |Use Case      |<<UC041>>
 |{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
 |{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Bilanz für ein einzelnes Festival ("Festival Boom") anzeigen.
@@ -715,10 +856,43 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Das System zeigt dem Benutzer die Bilanz des "Festival Boom" an
 |===
 
-[[AT0022]]
+[AT0022]
 [cols="1h, 4"]
 |===
-|ID            |**AT0022**
+|ID            |**<<AT0022>>**
+|Use Case      |<<UC042>>
+|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
+|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen hinzufügen", in welchem er die Rolle der Ressource auswählen kann (Künstler, Location, Mietobjekt) und die Daten dafür eingeben kann.
+|{Result}     a|
+- Es werden neue Ressourcen im System hinzugefügt
+|===
+
+[AT0023]
+[cols="1h, 4"]
+|===
+|ID            |**<<AT0023>>**
+|Use Case      |<<UC042>>
+|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
+|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen bearbeiten", in welchem er die Daten der Ressourcen ändern kann.
+|{Result}     a|
+- Es werden Ressourcen verändert
+|===
+
+[AT0024]
+[cols="1h, 4"]
+|===
+|ID            |**<<AT0024>>**
+|Use Case      |<<UC042>>
+|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
+|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen", in welchem er die löschen kann.
+|{Result}     a|
+- Es wird eine Ressource aus dem System gelöscht
+|===
+
+[AT0025]
+[cols="1h, 4"]
+|===
+|ID            |**<<AT0025>>**
 |Use Case      |<<UC052>>
 |{Pre}        a|Es existiert ein Festival.
 |{Event}      a|Der Verkaufsmitarbeiter kann in den Reiter "Tickets überprüfen" navigieren und dort die Ticketnummer eingeben. Es werden die mit dem Ticket verknüpften Daten ausgegeben
@@ -726,10 +900,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es können mit dem Ticket verknpüfte Daten mithilfe der Ticketnummer angezeigt werden
 |===
 
-[[AT0023]]
+[AT0026]
 [cols="1h, 4"]
 |===
-|ID            |**AT0023**
+|ID            |**<<AT0026>>**
 |Use Case      |<<UC053>>
 |{Pre}        a|Es existiert ein Festival.
 |{Event}      a|Der Verkaufsmitarbeiter kann in den Reiter "Tickets" navigieren und dort das Festival auswählen und den Namen des Käufers in eine der Möglichkeiten (Tagesticket, Camping) eintragen und zum "Warenkorb" hinzufügen. Wenn alle Tickets ausgewählt sind, kann er mit dem Button "Ticket generieren" eine PDF erstellen.
@@ -737,10 +911,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es können Tickets für ein bestimmtes Festival generiert werden
 |===
 
-[[AT0024]]
+[AT0027]
 [cols="1h, 4"]
 |===
-|ID            |**AT0024**
+|ID            |**<<AT0027>>**
 |Use Case      |<<UC061>>
 |{Pre}        a|Es existiert ein Cateringmitarbeiter, der ein Anfrage an das Lager stellt. Es exisitert ebenfalls ein Festival, für welches ein Lagerbestand inklusive der Lagerbestandsdaten existiert
 |{Event}      a|Der Cateringmitarbeiter stellt eine Anfrage an das System, ob ein bestimmter Artikel noch zum Verkauf verfügbar ist ("Hotdog-Würstchen"). 
@@ -749,10 +923,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Das System gibt zurück, dass der Lagerbestand nicht ausreicht
 |===
 
-[[AT0025]]
+[AT0028]
 [cols="1h, 4"]
 |===
-|ID            |**AT0025**
+|ID            |**<<AT0028>>**
 |Use Case      |<<UC061>>
 |{Pre}        a|Es existiert ein Cateringmitarbeiter, der ein Anfrage an das Lager stellt. Es exisitert ebenfalls ein Festival, für welches ein Lagerbestand inklusive der Lagerbestandsdaten existiert
 |{Event}      a|Der Cateringmitarbeiter stellt eine Anfrage an das System, ob ein bestimmter Artikel noch zum Verkauf verfügbar ist ("Hotdog-Würstchen"). 
@@ -761,10 +935,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Das System gibt zurück, dass der Lagerbestand ausreicht
 |===
 
-[[AT0026]]
+[AT0029]
 [cols="1h, 4"]
 |===
-|ID            |**AT0026**
+|ID            |**<<AT0029>>**
 |Use Case      |<<UC062>>
 |{Pre}        a|Es existiert ein Festivalleiter und ein Festival, welches einen Lagerbestand im System aufzuweisen hat.
 |{Event}      a|Der Festivalleiter navigiert zu dem Lager-Reiter.
@@ -772,10 +946,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Das System listet den Lagerbestand in einer Liste auf
 |===
 
-[[AT0027]]
+[AT0030]
 [cols="1h, 4"]
 |===
-|ID            |**AT0027**
+|ID            |**<<AT0030>>**
 |Use Case      |<<UC063>>
 |{Pre}        a|Es existiert ein Festivalleiter und ein Festival, welches einen Lagerbestand im System aufzuweisen hat.
 |{Event}      a|Der Festivalleiter navigiert zu dem Lager-Reiter. Dort benutzt er das Formular, um "Hotdog-Würstchen" nach zu bestellen
@@ -784,10 +958,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Lagerbestand der "Hotdog-Würstchen" verändert sich
 |===
 
-[[AT0028]]
+[AT0031]
 [cols="1h, 4"]
 |===
-|ID            |**AT0028**
+|ID            |**<<AT0031>>**
 |Use Case      |<<UC071>>
 |{Pre}        a|Es existiert ein Festival mit einem Cateringstand und mindestens einem Cateringmitarbeiter.
 |{Event}      a|Der Cateringmitarbeiter navigiert zum Reiter "Cateringverkauf", kann dann die vom Kunden gewünschten Produkte zum Einkaufswagen hinzufügen und auf den "Bestätigen" Knopf drücken. Falls das Lager nicht genug, der ausgewählten Produkte hat, wird ein Fehler ausgegeben
@@ -796,12 +970,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 
 
-
 == Glossar
-Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
-Stakeholder essenziell ist, sollten hier aufgeführt werden.
-Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
-Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
+
 
 == Offene Punkte
-Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
+- Interessengruppen Prioritäten undefiniert
