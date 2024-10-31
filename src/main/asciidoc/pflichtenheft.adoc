@@ -39,7 +39,8 @@ Doppelbuchungen dieser Locations sind unter allen Umständen zu vermeiden.
 Jede Location bietet Platz für eine maximale Anzahl von Besuchern und Bühnen.
 Außerdem ist jede Location in verschiedene, eindeutig gekennzeichnete Bereiche unterteilt, die wiederum
 einen Teil der maximalen Besucherzahl fassen können und sich außerdem in Camping-, Park-, Catering- und
-Stage-Bereiche einordnen.
+Stage-Bereiche einordnen. +
+
 Um dem Planungsteam einen guten Überblick zu verschaffen, ist es zwingend notwendig, dass das Gelände
 und die Bereiche visualisiert werden können.
 Sobald die Location gebucht ist, können für dieses Festival Anpassungen durchgeführt werden, wie die
@@ -49,63 +50,124 @@ Die genannten Gegenstände (Bühnen, usw.) werden von externen Anbietern gemiete
 In der nächsten Stufe muss das "Line-up" zusammengestellt werden.
 Dazu müssen Angebote bei verschiedenen Künstlern eingeholt werden.
 Anschließend werden aus diesen Angeboten Künstler ausgewählt und es muss ein Spielplan für jede Bühne
-erstellt werden.
+erstellt werden. +
+
 Neben den genannten Künstlern ist weiteres Personal erforderlich, wie Sicherheitspersonal (mindestens einer
 pro 100 Besuchern), Bedienungen an den Cateringständen, Bühnentechniker (Anzahl wird durch die Band
 bestimmt), sowie ein Festivalleiter.
 Hierbei ist zu beachten, dass der Festivalleiter bei der Erstellung des Festivals zugeordnet werden muss und
 Sicherheitskräfte am Eingang, an den Bühnen, sowie allgemein auf dem Festivalgelände vorhanden sein
-müssen.
+müssen. +
+
 Jede Arbeitskraft wird auf Stundenbasis bezahlt.
 Zu jedem Zeitpunkt während der Planung muss sowohl der Planungsabteilung als auch dem Management
 eine automatische Kostenaufstellung zur Verfügung gestellt werden können.
 In der Kostenaufstellung sind die Kosten für Mieten, Gagen, Personal und Sonstigem aufgelistet und werden
-aggregiert.
+aggregiert. +
+
 Schon während der Planungsphase kann ein Event freigegeben werden, und es kann ein Kartenpreis
 festgelegt werden.
 Es gibt dabei Camping-Tickets, die das ganze Festival über gültig sind und Tageskarten.
 Diese Tickets werden bis 3 Tage vor Veranstaltungsbeginn in den Filialen der „FVIV GmbH“ verkauft.
 Danach sind die Tickets nur noch an der Abendkasse erhältlich.
 Es muss den Verkaufsmitarbeitern möglich sein, bei noch vorhandenen Tickets diese zu verkaufen und
-auszudrucken.
+auszudrucken. +
 Auf jedes Ticket wird ein Barcode bzw. eine eindeutige Nummer aufgedruckt, mit dem es dem
 Sicherheitspersonal am Festivaleingang möglich ist, das Ticket auf Gültigkeit hin zu überprüfen und zu
-vermeiden, dass verschiedene Personen das Gelände mit derselben Karte betreten.
+vermeiden, dass verschiedene Personen das Gelände mit derselben Karte betreten. +
 Eine weitere Nutzergruppe ist das Cateringpersonal, das sich an entsprechenden Terminals am Verkaufsstand
 mit gültigem Login anmeldet.
-Dort können Getränke und vorgefertigte Speisen ausgewählt und abgerechnet werden.
+Dort können Getränke und vorgefertigte Speisen ausgewählt und abgerechnet werden. +
 Dabei wird das Gekaufte vom verfügbaren Lagerbestand abgezogen.
 Sollte ein gewisser Mindestbestand unterschritten sein, erfolgt eine Mitteilung an die Festivalleitung.
 Der Festivalleiter besitzt ebenfalls ein persönliches Terminal, an dem es ihm möglich ist, das Lager einzusehen
-und Nachbestellungen zu tätigen.
+und Nachbestellungen zu tätigen. +
 Weiterhin sieht er dort aktuelle Besucherzahlen, Nachrichten von anderen Mitarbeitern, sowie Verkaufszahlen
-des Caterings und die aktuelle Bühnenbelegung.
+des Caterings und die aktuelle Bühnenbelegung. +
+
 Überall auf dem Festivalgelände verteilt befinden sich Terminals, die für jeden frei nutzbar sind.
 Dort sieht man neben einem Plan vom Festivalgelände auch den Spielplan für alle Festivaltage.
 Der Manager der „FVIV GmbH“ sorgt für die Verteilung der Logins an die Mitarbeiter.
 Der Manager bekommt hierbei die Aufgabe der Personalverwaltung aufgelegt und alle Funktionen, die dazu
-gehören.
+gehören. +
+
 Weiterhin soll es ihm möglich sein, betriebswirtschaftliche Daten, wie Umsatz, Ausgaben, ... , abzurufen und
 grafisch zu visualisieren.
 Dies soll sowohl für jedes einzelne festival, als auch für die Gesamtbilanz möglich sein.
 
 == Produktnutzung
-Dieses System dient der Verwaltung der einzelnen Bereiche, Bühnen und Personal, sowie Tickets Erwerb und Entwertung, eines zu verwaltenden Festivals. 
-Zusätzlich können nicht registrierte Nutzer, z.B. Gäste des Festivals, die Software nutzen um eine Übersicht von Gelände und Lineups zu erhalten. 
+Dieses System dient der Verwaltung der einzelnen Bereiche, Bühnen und Personal, sowie Tickets Erwerb und Entwertung, eines zu verwaltenden Festivals. +
+Zusätzlich können nicht registrierte Nutzer, z.B. Gäste des Festivals, die Software nutzen um eine Übersicht von Gelände und Lineups zu erhalten. +
 Die Software soll auf eimen Server ausgeführt werden und somit über das Internet 24/7  für Personal und Gäste erreichbar sein. 
 
 Das System wird visuel optimiert und nutzbar über folgende Browser sein:
-+
+
 --
 * Mozilla Firefox, version 132.2+ 
 * Google Chrome, verion 131.0+
 --
-Die primären Nutzer des Systems sind Personal, Manager und Leiter des Festivals die im Rahmen ihres Jobs mit der Software vertraut gemacht werden sollten. Sekundäre Nutzer wie die Gäste des Festivals sollen ohne großen Anspruch an ihre technischen Fähigkeiten das System verwenden können.
+Die primären Nutzer des Systems sind Personal, Manager und Leiter des Festivals die im Rahmen ihres Jobs mit der Software vertraut gemacht werden sollten. Sekundäre Nutzer wie die Gäste des Festivals sollen ohne großen Anspruch an ihre technischen Fähigkeiten das System verwenden können. +
 
 Es ist keine technische Instandhaltung für die Software vorgesehen. Alle nötigen Daten werden in Datenbanken gespeichert welche mit der Software allein abgerufen werden können.
 
 == Interessensgruppen (Stakeholders)
-Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+Hier ist jede Gruppe oder Einzelperson (real oder juristisch) aufgeführt, die/der Einfluss auf die Anforderungen des Systems hat. In der folgenden Tabelle werden diese Interessengruppen aufgelistet, ihnen wird eine Priorität zugewiesen (sollten Anforderungen kollidieren, erleichtert dies Entscheidungen) und ihre übergeordneten Ziele werden beschrieben.
+
+Die zugewiesenen Prioritäten reichen von 1 (niedrigste Priorität) bis 5 (höchste Priorität).
+
+[options="header", cols="2, 1, 4, 4"]
+|===
+|Name
+|Priorität (1..5)
+|Beschreibung
+|Ziele
+
+|FVIV GmbH
+|5
+|Der Primäre Kunde dieses Projektes
+a|
+- Prozesse Automatisieren
+
+|Kunden
+|?
+|Besucher von Festivals
+a|
+- Anschauliche Darstellung von Festivalplan und Line-Up
+
+|Personal
+|?
+|Personal der FVIV GmbH, welches die Anwendung bedient
+a|
+- Gute Nutzererfahrung
+- Schnelle Rückmeldungen von Anwendung
+
+|Manager
+|?
+|Der Manager der „FVIV GmbH“
+a|
+- Verwaltung der Registrierten Personal Nutzerkontos
+- Einsicht von Kostenaufstellung
+
+|Festivalleiter
+|?
+|Leiter eines Festivals das von der Anwendung Verwaltet wird
+a|
+- aktuelle informationen zum Fersivalstatus
+- Einsicht von Kostenaufstellung
+
+|Planungspersonal
+|?
+|Personal der FVIV GmbH welches die Festivals Plant und im System erstellt
+a|
+- Einfaches erstellen der Festivals
+|Entwickler
+|?
+|Personen die die Anwendung implementieren oder später warten
+a|
+- einfach zu erweiternde Anwendung
+- wenig Wartungsaufwand
+|=== 
+
 
 == Systemgrenze und Top-Level-Architektur
 
@@ -141,17 +203,225 @@ Verkaufsmitarbeiter, "Registrierte Benutzer mit der Fähigkeit neue Tickets zu g
 [[usecase_diagram]]
 image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagram des {project_name}'s", align=center]
 
+
 === Anwendungsfallbeschreibungen
-Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
-Für komplexere Anwendungsfälle ein UML-Sequenzdiagramm ergänzen.
-Einfache Anwendungsfälle mit einem Absatz beschreiben.
-Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem einzigen zusammengefasst werden.
+[cols='1h,3']
+[[UC011]]
+|===
+|ID|**<<UC011>>**
+|Name|Nachrichten an Benutzergruppen senden
+|Beschreibung|Ein *Manager/Leiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende *Benutzergruppe* aus. Diese erhält die Nachricht und die *Benutzer* können nach Belieben antworten.
+|Auslöser|Nachricht schreiben und zu erreichende Nutzergruppe auswählen
+|Bedingungen|Ausgangsnutzer ist als Leiter/Manager registriert
+|===
+
+[[sequence_diagram01]]
+image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des zum erstellen eines Festivals", align=center]
+
+[[sequence_diagram02]]
+image::./images/Sequence_Diagrams/sd-Nachricht_senden-B.FL.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Benutzer zum Festivalleiter", align=center]
+
+[[sequence_diagram03]]
+image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.B.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Festivalleiter zum einem Benutzer", align=center]
+
+[[sequence_diagram04]]
+image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.BG.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Festivalleiter an eine Gruppe Benutzern", align=center]
+
+[[sequence_diagram05]]
+image::./images/Sequence_Diagrams/sd-Speisen-abrechnen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Abrechnen von Speisen", align=center]
+
+[[sequence_diagram06]]
+image::./images/Sequence_Diagrams/sd-Ticket-generieren.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Generieren eines Tickets", align=center]
 
 == Funktionale Anforderungen
 
 === Muss-Kriterien
-Was das zu erstellende Programm auf alle Fälle leisten muss.
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
 
+|[[F0100]]<<F0100>>
+|v0.1
+|Authentifizierung
+a|
+Das System ist aufgeteilt in öffentlich zugreifbar und bestimmte Funktionen, die eine Authentifizierung benötigen. Dazu muss der Nutzer seine Login-Daten eingeben. Diese bestehene aus:
+    *Nutzername
+    *Passwort
+
+|[[F0200]]<<F0200>>
+|v0.1
+|Nutzer anlegen
+a|Das System soll dem Nutzer mit der Manager-Rolle eine Möglichkeit bieten, neue Nutzer anzulegen und ihnen Rollen zuzuweisen, die dem Nutzer verschiedene Zugriffsrechte geben.
+
+|[[F0201]]<<F0201>>
+|v0.1
+|Nutzer aktualisieren
+a|Das System soll dem Manager eine Möglichkeit bieten, Nutzerkonten aktualisieren zu können.
+
+|[[F0202]]<<F0202>>
+|v0.1
+|Nutzer löschen
+a|Das System soll dem Manager eine Möglichkeit bieten, Nutzerprofile löschen zu können.
+
+|[[F0300]]<<F0300>>
+|v0.1
+|Festival erstellen
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten, ein Festival zu erstellen.
+
+|[[F0301]]<<F0301>>
+|v0.1
+|Festival-Locations eintragen
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten, Locations in das System einzutragen. 
+
+|[[F0302]]<<F0302>>
+|v0.1
+|Location zuordnen
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten, einem erstellten Festival eine Location zuzuordnen.
+
+|[[F0303]]<<F0303>>
+|v0.1
+|Location visualisieren
+a|Das System muss eine Location grafisch darstellen, um der Planungsabteilung einen besseren Überblick für die Bestückung der Location zu geben.
+
+|[[F0304]]<<F0304>>
+|v0.1
+|Location-Karte anschauen
+a|Das System muss jedem Benutzer eine Möglichkeit bieten, eine Übersicht über das Festivalgelände mit Line-up der Bühnen anschauen können.
+
+|[[F0305]]<<F0305>>
+|v0.1
+|Mietobjekte eintragen
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten, Mietobjekte wie z.B. Bühnen, Cateringstände und Toiletten in das System eintragen zu können.
+
+|[[F0306]]<<F0306>>
+|v0.1
+|Location bestücken
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten, die Mietobjekte einer Festivallocation zuzuordnen.
+
+|[[F0307]]<<F0307>>
+|v0.1
+|Location bearbeiten
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten, das Layout der Festival-Location beliebig anzuordnen.
+
+|[[F0308]]<<F0308>>
+|v0.1
+|Location Bereich sperren
+a|Das System soll der Planungsabteilung und dem Festivalleiter eine Möglichkeit bieten, Bereiche der Festival-Location zu sperren.
+
+|[[F0309]]<<F0309>>
+|v0.1
+|Personal zuweisen
+a|Dem Manager und der Planungsabteilung muss es mithilfe des Systems möglich sein Personal zu einem Festival und einem dem Festival zugehörigen Bereich zuzuweisen.
+
+|[[F0310]]<<F0310>>
+|v0.1
+|Festivalleiter zuordnen
+a|Die Planungsabteilung muss über das System einem Festival einen Festivalleiter zuordnen können.
+
+|[[F0311]]<<F0311>>
+|v0.1
+|Künstler zuordnen
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten, Künstler in das System eintragen zu können und diese einem Festival zuordnen können.
+
+|[[F0312]]<<F0312>>
+|v0.1
+|Line-up erstellen
+a|Der Planungsabteilung muss es möglich sein über das System für jede Bühne eines Festivals einen Zeitplan für die Künstler zu erstellen.
+
+|[[F0400]]<<F0400>>
+|v0.1
+|Automatische Kostenaufstellung einsehen
+a|Dem Manager und der Planungsabteilung muss es möglich sein über das System während der Planung eine automatische Kostenaufstellung für jedes Festival einzusehen.
+
+|[[F0500]]<<F0500>>
+|v0.1
+|Festival für den Ticketverkauf freigeben
+a|Das System soll der Planungsabteilung eine Möglichkeit bieten,ein Festival freizugeben, sodass es Besuchern möglich ist Tickets zu kaufen.
+
+|[[F0501]]<<F0501>>
+|v0.1
+|Tickets auf Gültigkeit überprüfen
+a|Das Sicherheitspersonal muss über das System die Tickets der Besucher auf ihre Gültigkeit überprüfen können.
+
+|[[F0502]]<<F0502>>
+|v0.1
+|Ticket generieren
+a|Verkaufsmitarbeiter müssen über das System Tickets generieren und ausdrucken können.
+
+|[[F0600]]<<F0600>>
+|v0.1
+|Nachrichten an Benutzergruppen
+a|Das System soll dem Festivalleiter und dem Manager eine Möglichkeit bieten, Nachrichten an Benutzergruppen senden zu können.
+
+|[[F0601]]<<F0601>>
+|v0.1
+|Nachrichten an einzelne Benutzer
+a|Der Festivalleiter und der Manager müssen über das System Nachrichten an einzelne Benutzer senden können.
+
+|[[F0602]]<<F0602>>
+|v0.1
+|Nachrichten an den Festivalleiter
+a|Benutzer müssen Nachrichten über das System an den Festivalleiter senden können.
+
+|[[F0603]]<<F0603>>
+|v0.1
+|Nachrichten empfangen
+a|Jeder Benutzer muss über das System Nachrichten empfangen können.
+
+|[[F0700]]<<F0700>>
+|v0.1
+|Verkaufszahlen einsehen
+a|Das System soll dem Festivalleiter eine Möglichkeit geben die Verkaufszahlen des Cateringbereichs einsehen zu können.
+
+|[[F0701]]<<F0701>>
+|v0.1
+|Aktuelle Bühnenbelegung einsehen
+a|Der Festivalleiter muss über das System die aktuelle Bühnenbelegung einsehen können.
+
+|[[F0702]]<<F0702>>
+|v0.1
+|Besucherzahlen ansehen
+a|Der Festivalleiter muss über das System die aktuellen Besucherzahlen einsehen können.
+
+|[[F0800]]<<F0800>>
+|v0.1
+|Speisen auswählen
+a|Das System soll dem Cateringpersonal eine Möglichkeit geben Speisen auswählen zu können, die die Besucher kaufen wollen.
+
+|[[F0801]]<<F0801>>
+|v0.1
+|Speisen abrechnen
+a|Das Cateringpersonal muss die ausgewählten Speisen über das System abrechnen können.
+
+|[[F0802]]<<F0802>>
+|v0.1
+|Lagerbestand einsehen
+a|Der Festivalleiter muss über das System den Lagerbestand einsehen können.
+
+|[[F0803]]<<F0803>>
+|v0.1
+|Lagerbestand verwalten
+a|Der Festivalleiter muss den Lagerbestand verwalten können, also Nachbestellungen über das System tätigen können.
+
+|[[F0804]]<<F0804>>
+|v0.1
+|Lagerbestand ausreichend
+a|Das System muss sicherstellen, dass wenn ein Lagerbestand einen bestimmten Wert unterschreitet, der Festivalleiter eine Warnmeldung auf sein Terminal geschickt bekommt.
+
+|[[F0900]]<<F0900>>
+|v0.1
+|Festival-Daten einsehen
+a|Der Manager muss die betriebswirtschaftlichen Daten eines Festivals über das System abrufen können und visualisiert bekommen.
+
+|[[F0901]]<<F0901>>
+|v0.1
+|Gesamtbilanz einsehen
+a|Der Manager muss über das System eine Gesamtbilanz der betriebswirtschaftlichen Daten aller Festivals abrufen können und visuell dargestellt bekommen.
+
+|===
 === Kann-Kriterien
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
 
@@ -187,7 +457,8 @@ Für jeden Dialog:
 == Datenmodell
 
 === Überblick: Klassendiagramm
-UML-Analyseklassendiagramm
+[[class_diagram]]
+image::./images/datenmodell.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des {project_name}'s", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
@@ -200,12 +471,331 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 
 == Akzeptanztestfälle
-Mithilfe von Akzeptanztests wird geprüft, ob die Software die funktionalen Erwartungen und Anforderungen im Gebrauch
-erfüllt.
-Diese sollen und können aus den Anwendungsfallbeschreibungen und den UML-Sequenzdiagrammen abgeleitet werden.
-D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Sequenzdiagramm (, welches ein
-Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
-Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
+Akzeptanztests sollen sicherstellen, dass das gelieferte Softwaresystem den Anforderungen des Kunden im realen Einsatz entspricht. +
+In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am Projektende erfolgreich bestehen muss, um die Kundenzufriedenheit zu gewährleisten und die vertraglich festgelegten Anforderungen zu erfüllen.
+
+:Pre: Bedingungen 
+:Event: Event
+:Result: erwartetes Ergebnis
+
+
+[[AT0001]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0001**
+|Use Case      |<<UC011>>
+|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Festivalmanager haben. Der andere Benutzer muss einer Benutzergruppe angehören.
+|{Event}      a|Der Festivalmanager oder -leiter schickt eine Nachricht an eine Benutzergruppe. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
+|{Result}     a|
+- Alle Benutzer der Benutzergruppe erhalten die Nachricht und können diese im Messenger einsehen
+- Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
+|===
+
+[[AT0002]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0002**
+|Use Case      |<<UC012>>
+|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Festivalmanager haben.
+|{Event}      a|Der Festivalmanager oder -leiter schickt eine Nachricht an einen einzelnen Benutzer. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Benutzer  aus und drückt den Button "Senden"
+|{Result}     a|
+- Der Absender und der Empfänger sehen die Nachricht im Messenger-Chat
+- Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
+|===
+
+[[AT0003]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0003**
+|Use Case      |<<UC013>>
+|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben.
+|{Event}      a|Die Nachricht wird vom Controller dem Model hinzugefügt.
+|{Result}     a|
+- Der Absender und der Empfänger sehen die Nachricht im Messenger-Chat
+- Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
+|===
+
+[[AT0004]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0004**
+|Use Case      |<<UC014>>
+|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss der Festivalleiter sein.
+|{Event}      a|Der Benutzer schickt eine Nachricht an den Festivalleiter. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Festivalleiter  aus und drückt den Button "Senden"
+|{Result}     a|
+- Der Absender und der Empfänger sehen die Nachricht im Messenger-Chat
+- Der Festivalleiter bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
+|===
+
+[[AT0005]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0005**
+|Use Case      |<<UC021>>
+|{Pre}        a|Es muss eine Instanz Festival geben.
+|{Event}      a|Es erfolgt eine Ausgabe des Festivalplans auf ein Terminal.
+|{Result}     a|
+- Ein beliebiger Benutzer sieht die Karte auf dem Terminal
+|===
+
+[[AT0006]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0006**
+|Use Case      |<<UC022>>
+|{Pre}        a|Es muss eine Instanz Festival und einen registrierten Benutzer der Rolle Festivalleiter geben.
+|{Event}      a|Der Festivalleiter navigiert zum Reiter Besucherzahlen.
+|{Result}     a|
+- Der Festivalleiter kann die aktuellen Besucherzahlen einsehen
+|===
+
+[[AT0007]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0007**
+|Use Case      |<<UC023>>
+|{Pre}        a|Es muss ein registrierter Benutzer der Rolle Planungsteammitglied existieren.
+|{Event}      a|Das Planungsteammitglied navigiert zum Reiter Festival erstellen und gibt den Namen des Festivals und weitere Grunddaten an. Danach betätigt er den Button "Festival erstellen"
+|{Result}     a|
+- Eine neue Instanz von Festival wurde erstellt und das Festival kann jetzt Bearbeitet werden
+|===
+
+[[AT0008]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0008**
+|Use Case      |<<UC024>>
+|{Pre}        a|Es muss ein Festival in der Planungsphase existieren.
+|{Event}      a|Das Planungsteammitglied navigiert zum Reiter Festival bearbeiten und kann dort Auftritte verwalten und Bühnen hinzufügen, sowie Künstler den Bühnen zu bestimmten Zeiten zuordnen (in einem extra dafür vorgesehenen Reiter) und Mietobjekte verwalten (auch in einem extra Reiter)
+|{Result}     a|
+- Es wurden Ressourcen zu einem Festival hinzugefügt / gelöscht / Änderungen vorgenommen
+|===
+
+
+[[AT0009]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0009**
+|Use Case      |<<UC024>>
+|{Pre}        a|Es muss ein Festival in der Planungsphase existieren.
+|{Event}      a|Das Planungsteammitglied kann Location und Mietobjekte dem Festival, sowie Künstler den Bühnen zu bestimmten Zeiten zuordnen.
+|{Result}     a|
+- Es wurden Ressourcen zu einem Festival hinzugefügt
+|===
+
+[[AT0010]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0010**
+|Use Case      |<<UC025>>
+|{Pre}        a|Es muss ein Festival in der Planungsphase existieren.
+|{Event}      a|Das Planungsteammitglied navigiert zum Reiter Festival bearbeiten und kann dort Auftritte verwalten und Bühnen hinzufügen, sowie Künstler den Bühnen zu bestimmten Zeiten zuordnen (in einem extra dafür vorgesehenen Reiter) und Mietobjekte verwalten (auch in einem extra Reiter)
+|{Result}     a|
+- Es wurden Ressourcen zu einem Festival hinzugefügt / gelöscht / Änderungen vorgenommen
+|===
+
+[[AT0011]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0011**
+|Use Case      |<<UC026>>
+|{Pre}        a|Es muss ein Festival exisitieren.
+|{Event}      a|Der Festivalleiter kann zum Reiter Bühnenbelegung navigieren und die dazugehörigen Daten einsehen.
+|{Result}     a|
+- Der Festivalleiter kann sich die Bühnenbelegung anschauen
+|===
+
+[[AT0012]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0012**
+|Use Case      |<<UC027>>
+|{Pre}        a|Es muss ein Festival exisitieren, sowie ein Benutzer mit der Rolle Festivalmanager oder Planungsteammitglied
+|{Event}      a|Der Festivalmanager oder ein Planungsteammitglied navigiert zum Reiter: "Automatische Kostenaufstellung".
+|{Result}     a|
+- Der Festivalmanager oder ein Planungsteammitglied kann die Automatische Kostenaufstellung für das Festival sehen
+|===
+
+[[AT0013]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0013**
+|Use Case      |<<UC028>>
+|{Pre}        a|Es muss ein Festival exisitieren, sowie ein Benutzer mit der Rolle Festivalleiter
+|{Event}      a|Der Festivalleiter navigiert zum Reiter: "Verkaufszahlen". Dort werden die aktuellen Verkaufszahlen grafisch angezeigt.
+|{Result}     a|
+- Der Festivalleiter kann die Verkaufszahlen für das Festival sehen
+|===
+
+[[AT0014]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0014**
+|Use Case      |<<UC031>>
+|{Pre}        a|System hat bereits existierende Nutzer
+|{Event}      a|Ein unauthentifizierter Benutzer gibt die Daten eines existierenden Benutzers ein (peter, passwort1) und drückt „Login“
+|{Result}     a|Nutzer ist registriert als „peter“; Nutzer landet auf dem Homescreen; Nutzer hat alle Funktionalitäten, welche durch die Rolle registrierter Benutzer freigeschaltet werden
+- 
+|===
+
+[[AT0015]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0015**
+|Use Case      |<<UC032>>
+|{Pre}        a|Ein Benutzer ist authentifiziert im System
+|{Event}      a|Der authentifizierte Benutzer drückt auf „Ausloggen“
+|{Result}     a|Der Benutzer ist nicht mehr eingeloggt; Er verliert seine Funktionalitäten, die nur eingeloggten Nutzer bereitstehen
+- 
+|===
+
+[[AT0016]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0016**
+|Use Case      |<<UC033>>
+|{Pre}        a|Es existiert ein Festivalmanager
+|{Event}      a|Der Festivalmanager legt einen neuen Benutzer im System an. Hierbei trägt er den Namen der Person ein und legt ein Passwort fest. Danach wird er auf den Reiter "Account bearbeiten" weitergeleitet und kann dem Benutzer noch eine Rolle zuweisen.
+|{Result}     a|
+- Ein Benutzer wurde im System angelegt
+|===
+
+[[AT0017]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0017**
+|Use Case      |<<UC033>>
+|{Pre}        a|Es existiert ein Festivalmanager
+|{Event}      a|Der Festivalmanager hat einen Reiter, in welchem er sich alle registrierten Benutzer anzeigen lassen kann.
+|{Result}     a|
+- Es wurden die Benutzerkonten angezeigt
+|===
+
+[[AT0018]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0018**
+|Use Case      |<<UC033>>
+|{Pre}        a|Es existiert ein Festivalmanager
+|{Event}      a|Der Festivalmanager hat einen Reiter "Benutzer bearbeiten", in welchem er die Benutzerdaten ändern kann. Er kann den Namen, das Passwort und die Rolle des Benutzers ändern.
+|{Result}     a|
+- Es wurde ein Benutzerkonto bearbeitet
+|===
+
+[[AT0019]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0019**
+|Use Case      |<<UC033>>
+|{Pre}        a|Es existiert ein Festivalmanager
+|{Event}      a|Der Festivalmanager kann Benutzerkonten deaktivieren. Hierfür navigiert er in die Übersicht, wo er alle Benutzer sehen kann, wählt das Benutzerkonto aus, der deaktiviert werden soll und drückt den Button "Deaktivieren"
+|{Result}     a|
+- Es wurde ein Benutzerkonto deaktiviert
+|===
+
+[[AT0020]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0020**
+|Use Case      |<<UC041>>
+|{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
+|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Gesamtbilanz anzeigen.
+|{Result}     a|
+- Das System zeigt dem Benutzer die Gesamtbilanz aller veranstalteten Festivals an
+|===
+
+[[AT0021]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0021**
+|Use Case      |<<UC041>>
+|{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
+|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Bilanz für ein einzelnes Festival ("Festival Boom") anzeigen.
+|{Result}     a|
+- Das System zeigt dem Benutzer die Bilanz des "Festival Boom" an
+|===
+
+[[AT0022]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0022**
+|Use Case      |<<UC052>>
+|{Pre}        a|Es existiert ein Festival.
+|{Event}      a|Der Verkaufsmitarbeiter kann in den Reiter "Tickets überprüfen" navigieren und dort die Ticketnummer eingeben. Es werden die mit dem Ticket verknüpften Daten ausgegeben
+|{Result}     a|
+- Es können mit dem Ticket verknpüfte Daten mithilfe der Ticketnummer angezeigt werden
+|===
+
+[[AT0023]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0023**
+|Use Case      |<<UC053>>
+|{Pre}        a|Es existiert ein Festival.
+|{Event}      a|Der Verkaufsmitarbeiter kann in den Reiter "Tickets" navigieren und dort das Festival auswählen und den Namen des Käufers in eine der Möglichkeiten (Tagesticket, Camping) eintragen und zum "Warenkorb" hinzufügen. Wenn alle Tickets ausgewählt sind, kann er mit dem Button "Ticket generieren" eine PDF erstellen.
+|{Result}     a|
+- Es können Tickets für ein bestimmtes Festival generiert werden
+|===
+
+[[AT0024]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0024**
+|Use Case      |<<UC061>>
+|{Pre}        a|Es existiert ein Cateringmitarbeiter, der ein Anfrage an das Lager stellt. Es exisitert ebenfalls ein Festival, für welches ein Lagerbestand inklusive der Lagerbestandsdaten existiert
+|{Event}      a|Der Cateringmitarbeiter stellt eine Anfrage an das System, ob ein bestimmter Artikel noch zum Verkauf verfügbar ist ("Hotdog-Würstchen"). 
+|{Result}     a|
+- Das System benachrichtigt den Cateringmitarbeiter über den Bestand. In diesem Falle sind nicht mehr genug "Hotdog-Würstchen" für den Verkauf vorhanden
+- Das System gibt zurück, dass der Lagerbestand nicht ausreicht
+|===
+
+[[AT0025]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0025**
+|Use Case      |<<UC061>>
+|{Pre}        a|Es existiert ein Cateringmitarbeiter, der ein Anfrage an das Lager stellt. Es exisitert ebenfalls ein Festival, für welches ein Lagerbestand inklusive der Lagerbestandsdaten existiert
+|{Event}      a|Der Cateringmitarbeiter stellt eine Anfrage an das System, ob ein bestimmter Artikel noch zum Verkauf verfügbar ist ("Hotdog-Würstchen"). 
+|{Result}     a|
+- Das System benachrichtigt den Cateringmitarbeiter über den Bestand. In diesem Falle sind genug "Hotdog-Würstchen" für den Verkauf vorhanden
+- Das System gibt zurück, dass der Lagerbestand ausreicht
+|===
+
+[[AT0026]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0026**
+|Use Case      |<<UC062>>
+|{Pre}        a|Es existiert ein Festivalleiter und ein Festival, welches einen Lagerbestand im System aufzuweisen hat.
+|{Event}      a|Der Festivalleiter navigiert zu dem Lager-Reiter.
+|{Result}     a|
+- Das System listet den Lagerbestand in einer Liste auf
+|===
+
+[[AT0027]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0027**
+|Use Case      |<<UC063>>
+|{Pre}        a|Es existiert ein Festivalleiter und ein Festival, welches einen Lagerbestand im System aufzuweisen hat.
+|{Event}      a|Der Festivalleiter navigiert zu dem Lager-Reiter. Dort benutzt er das Formular, um "Hotdog-Würstchen" nach zu bestellen
+|{Result}     a|
+- Der Lagerbestand der "Hotdog-Würstchen" wird geupdatet
+- Der Lagerbestand der "Hotdog-Würstchen" verändert sich
+|===
+
+[[AT0028]]
+[cols="1h, 4"]
+|===
+|ID            |**AT0028**
+|Use Case      |<<UC071>>
+|{Pre}        a|Es existiert ein Festival mit einem Cateringstand und mindestens einem Cateringmitarbeiter.
+|{Event}      a|Der Cateringmitarbeiter navigiert zum Reiter "Cateringverkauf", kann dann die vom Kunden gewünschten Produkte zum Einkaufswagen hinzufügen und auf den "Bestätigen" Knopf drücken. Falls das Lager nicht genug, der ausgewählten Produkte hat, wird ein Fehler ausgegeben
+|{Result}     a|
+- Es werden die gekauften Produkte vom Lagerbestand abgezogen und der Umsatz wird in die Datenbank eingetragen
+|===
+
+
 
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
