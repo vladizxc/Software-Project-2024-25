@@ -203,7 +203,18 @@ Verkaufsmitarbeiter, "Registrierte Benutzer mit der Fähigkeit neue Tickets zu g
 [[usecase_diagram]]
 image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagram des {project_name}'s", align=center]
 
+
 === Anwendungsfallbeschreibungen
+[cols='1h,3']
+[[UC011]]
+|===
+|ID|**<<UC011>>**
+|Name|Nachrichten an Benutzergruppen senden
+|Beschreibung|Ein *Manager/Leiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende *Benutzergruppe* aus. Diese erhält die Nachricht und die *Benutzer* können nach Belieben antworten.
+|Auslöser|Nachricht schreiben und zu erreichende Nutzergruppe auswählen
+|Bedingungen|Ausgangsnutzer ist als Leiter/Manager registriert
+|===
+
 [[sequence_diagram01]]
 image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des zum erstellen eines Festivals", align=center]
 
@@ -405,7 +416,7 @@ a|Das System muss sicherstellen, dass wenn ein Lagerbestand einen bestimmten Wer
 |Festival-Daten einsehen
 a|Der Manager muss die betriebswirtschaftlichen Daten eines Festivals über das System abrufen können und visualisiert bekommen.
 
-[[F0901]]<<F0901>>
+|[[F0901]]<<F0901>>
 |v0.1
 |Gesamtbilanz einsehen
 a|Der Manager muss über das System eine Gesamtbilanz der betriebswirtschaftlichen Daten aller Festivals abrufen können und visuell dargestellt bekommen.
@@ -446,7 +457,8 @@ Für jeden Dialog:
 == Datenmodell
 
 === Überblick: Klassendiagramm
-UML-Analyseklassendiagramm
+[[class_diagram]]
+image::./images/datenmodell.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des {project_name}'s", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
