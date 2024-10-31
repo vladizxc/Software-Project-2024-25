@@ -173,10 +173,12 @@ a|
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
-Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
+[[context_diagram]]
+image::./images/Kontextdiagramm.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Kontextdiagramm des {project_name}'s", align=center]
 
 === Top-Level-Architektur
-Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm.
+[[component_diagram]]
+image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
 
 == Anwendungsfälle
 
@@ -1212,3 +1214,6 @@ Betriebswirtschaftliche Daten: Ein Modul für die finanzielle Überwachung, das 
 |===
 == Offene Punkte
 - Interessengruppen Prioritäten undefiniert
+- Klassenmodel Tabelle
+- Beschreibung Toplvl Arch etc 
+- GUI komplett
