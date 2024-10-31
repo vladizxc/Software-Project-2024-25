@@ -2,6 +2,7 @@
 :company_name: SWTP Gruppe 05
 :doctype: book 
 :toc: left
+:toc-title: Inhaltsverzeichnis
 :numbered: 
 
 = Pflichtenheft __{project_name}__
@@ -208,15 +209,20 @@ image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%,
 
 
 === Anwendungsfallbeschreibungen
+
 [cols='1h,3']
 [UC011]
 |===
 |ID|**<<UC011>>**
 |Name|Nachrichten an Benutzergruppen senden
-|Beschreibung|Ein *Manager/Leiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende *Benutzergruppe* aus. Diese erhält die Nachricht und die *Benutzer* können nach Belieben antworten.
-|Auslöser|Nachricht schreiben und zu erreichende Nutzergruppe auswählen
-|Bedingungen|Ausgangsnutzer ist als Leiter/Manager registriert
+|Beschreibung| Ein *Manager/Leiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende Benutzergruppe aus. Diese erhält die Nachricht, und die Benutzer können nach Belieben antworten.
+|Auslöser|Nachricht verfassen und zu erreichende Benutzergruppe auswählen.
+|Bedingungen|Sender ist als Manager/Leiter registriert.
 |===
+
+[[sequence_diagram04]]
+image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.BG.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Festivalleiter an eine Gruppe Benutzern", align=center]
+
 
 [cols='1h,3']
 [UC012]
@@ -225,48 +231,234 @@ image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%,
 |Name|Nachrichten an einzelne Benutzer senden
 |Beschreibung| Ein *Manager/Leiter* möchte über das System eine Nachricht an einen *Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
 |Auslöser|Nachricht schreiben und zu erreichenden Benutzer auswählen.
-|Bedingungen|Ausgangsnutzer ist als Leiter/Manager registriert.
+|Bedingungen|Sender ist als Manager/Leiter registriert.
 |===
+
+
+[[sequence_diagram03]]
+image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.B.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Festivalleiter zum einem Benutzer", align=center]
 
 [cols='1h,3']
 [UC013]
 |===
 |ID|**<<UC013>>**
-|Name|Nachrichten empfangen.
-|Beschreibung|Ein *registrierter Benutzer* möchte eine vom System übermittelte Nachricht lesen. Er muss vorher den Login betrieben haben, da diese Nachrichten personenbezogen sind.
-|Auslöser|Registrierter Benutzer öffnet Inbox.
-|Bedingungen|Ausgangsnutzer ist als registriert.
+|Name|Nachrichten empfangen
+|Beschreibung| Ein *registrierter Benutzer* möchte eine vom System übermittelte Nachricht lesen. Er muss vorher eingeloggt sein, da diese Nachrichten personenbezogen sind.
+|Auslöser|Benutzer ruft Nachrichtenübersicht im System auf.
+|Bedingungen|Ausgangsnutzer ist registriert.
 |===
 
 [cols='1h,3']
 [UC014]
 |===
 |ID|**<<UC014>>**
-|Name|Nachrichten an Festivalleiter senden.
-|Beschreibung|Nachrichten an *Festivalleiter* senden: Ein *registrierter Benutzer* möchte eine Nachricht an den *Festivalleiter* versenden. Dabei schreibt er eine Nachricht an den *Festivalleiter* welcher nach Belieben antworten kann.
-|Auslöser|Nachricht schreiben und Festivalleiter auswählen.
-|Bedingungen|Ausgangsnutzer ist als registriert.
+|Name|Nachrichten an Festivalleiter senden
+|Beschreibung| Ein *registrierter Benutzer* möchte eine Nachricht an den *Festivalleiter* versenden. Dabei schreibt er eine Nachricht an den Festivalleiter, der nach Belieben antworten kann.
+|Auslöser|Nachricht verfassen und an Festivalleiter senden.
+|Bedingungen|Ausgangsnutzer ist registriert.
 |===
-
-
-
-[[sequence_diagram01]]
-image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des zum erstellen eines Festivals", align=center]
 
 [[sequence_diagram02]]
 image::./images/Sequence_Diagrams/sd-Nachricht_senden-B.FL.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Benutzer zum Festivalleiter", align=center]
 
-[[sequence_diagram03]]
-image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.B.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Festivalleiter zum einem Benutzer", align=center]
+[cols='1h,3']
+[UC021]
+|===
+|ID|**<<UC021>>**
+|Name|Festivalkarte angucken
+|Beschreibung| Der *Benutzer* will sowohl den Festival- als auch den Spielplan einsehen können. Dies geschieht an Terminals ohne Interaktion, die Lage- und Spielplan dauerhaft anzeigen.
+|Auslöser|Benutzer nähert sich einem Anzeigeterminal.
+|Bedingungen|Terminal läuft und zeigt Kartenübersicht an.
+|===
 
-[[sequence_diagram04]]
-image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.BG.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Senden einer Nachricht vom Festivalleiter an eine Gruppe Benutzern", align=center]
+[cols='1h,3']
+[UC022]
+|===
+|ID|**<<UC022>>**
+|Name|Besucherzahlen einsehen
+|Beschreibung| Ein *Planungsteam-Mitglied* oder der *Festivalleiter* können sich während des Festivals die aktuellen Besucherzahlen ansehen.
+|Auslöser|Benutzer ruft Besucherzahlstatistik im System auf.
+|Bedingungen|Ausgangsnutzer ist als Festivalleiter oder Planungsteam-Mitglied registriert.
+|===
+
+[cols='1h,3']
+[UC023]
+|===
+|ID|**<<UC023>>**
+|Name|Festival erstellen
+|Beschreibung| Ein *Planungsteam-Mitglied* soll ein Festival erstellen und alle relevanten Eckdaten festlegen, wie Informationen über Location und Zeitpunkt.
+|Auslöser|Erstellen eines neuen Festivals im System.
+|Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied registriert.
+|===
+[[sequence_diagram01]]
+image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des zum erstellen eines Festivals", align=center]
+
+[cols='1h,3']
+[UC024]
+|===
+|ID|**<<UC024>>**
+|Name|Ressourcen einem Festival zuordnen
+|Beschreibung| Ein *Planungsteam-Mitglied* kann Ressourcen wie Künstler oder Mietobjekte dem Festival zuordnen, die in der Kostenaufstellung automatisch berücksichtigt werden.
+|Auslöser|Zuweisung von Ressourcen im Festivalplanungsbereich.
+|Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied registriert und das Festival und die Ressourcen sind im System erfasst.
+|===
+
+[cols='1h,3']
+[UC025]
+|===
+|ID|**<<UC025>>**
+|Name|Festival bearbeiten
+|Beschreibung| Ein *Planungsteam-Mitglied* kann Änderungen an einem Festival während der Planung oder der Laufzeit vornehmen.
+|Auslöser|Aufruf der Bearbeitungsoption im System.
+|Bedingungen|Festival ist erstellt und Ausgangsnutzer ist als Planungsteam-Mitglied registriert.
+|===
+
+[cols='1h,3']
+[UC026]
+|===
+|ID|**<<UC026>>**
+|Name|Bühnenbelegung einsehen
+|Beschreibung| Der *Festivalleiter* kann während des Festivals die aktuelle Bühnenbelegung einsehen.
+|Auslöser|Festivalleiter ruft Bühnenbelegung im System auf.
+|Bedingungen|Ausgangsnutzer ist als Festivalleiter registriert.
+|===
+
+[cols='1h,3']
+[UC027]
+|===
+|ID|**<<UC027>>**
+|Name|Automatische Kostenaufstellung ansehen
+|Beschreibung| *Manager* und *Planungsteam-Mitglied* können während der Planung eine automatische Kostenaufstellung aller Mieten und Gagen aufrufen.
+|Auslöser|Kostenübersicht im System aufrufen.
+|Bedingungen|Planung in Gang und Ausgangsnutzer als Manager oder Planungsteam-Mitglied registriert.
+|===
+
+[cols='1h,3']
+[UC028]
+|===
+|ID|**<<UC028>>**
+|Name|Verkaufszahlen einsehen
+|Beschreibung| Der *Festivalleiter* kann während des Festivals die aktuellen Verkaufszahlen des Caterings einsehen.
+|Auslöser|Verkaufsübersicht für Catering aufrufen.
+|Bedingungen|Ausgangsnutzer ist als Festivalleiter registriert.
+|===
+
+[cols='1h,3']
+[UC031]
+|===
+|ID|**<<UC031>>**
+|Name|Login
+|Beschreibung| Ein *registrierter Benutzer* möchte die Sonderrechte dieses Status nutzen. Dies erfolgt durch Eintragen der Benutzerdaten im Login-Feld. Der Logout ist die Umkehrfunktion des Logins.
+|Auslöser|Benutzer klickt auf Login und gibt seine Zugangsdaten ein.
+|Bedingungen|Ausgangsnutzer ist im System registriert.
+|===
+
+[cols='1h,3']
+[UC032]
+|===
+|ID|**<<UC032>>**
+|Name|Logout
+|Beschreibung| Ein *registrierter Benutzer* benötigt seine Sonderrechte nicht mehr und gibt sie bis zum nächsten Login temporär ab. Der Login ist die Umkehrfunktion des Logouts.
+|Auslöser|Benutzer klickt auf Logout.
+|Bedingungen|Ausgangsnutzer ist registriert.
+|===
+
+[cols='1h,3']
+[UC033]
+|===
+|ID|**<<UC033>>**
+|Name|Accounts verwalten (CRUD)
+|Beschreibung| Der *Manager* soll Personalaccounts erstellen, verwalten und löschen können.
+|Auslöser|Account-Management aufrufen und gewünschte Aktion auswählen.
+|Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
+|===
+
+[cols='1h,3']
+[UC041]
+|===
+|ID|**<<UC041>>**
+|Name|Einsehen betriebswirtschaftlicher Daten
+|Beschreibung| Der *Manager* soll zu jedem Zeitpunkt betriebswirtschaftliche Daten visualisiert einsehen und abrufen können, entweder für einzelne Festivals oder als Gesamtbilanz.
+|Auslöser|Aufruf der betriebswirtschaftlichen Übersicht.
+|Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
+|===
+
+[cols='1h,3']
+[UC051]
+|===
+|ID|**<<UC051>>**
+|Name|Tickets auf Gültigkeit prüfen
+|Beschreibung| Das *Sicherheitspersonal* überprüft ein Ticket anhand der einzigartigen ID auf Gültigkeit, und das System gibt die zugehörigen Daten aus.
+|Auslöser|Ticket-ID eingeben und Überprüfung starten.
+|Bedingungen|Ausgangsnutzer ist als Sicherheitspersonal registriert.
+|===
+
+[cols='1h,3']
+[UC052]
+|===
+|ID|**<<UC052>>**
+|Name|Ticketdaten einsehen
+|Beschreibung| Das *Sicherheitspersonal* kann mithilfe einer Ticketnummer die dazugehörigen Daten aufrufen und anzeigen lassen.
+|Auslöser|Ticketnummer im System eingeben.
+|Bedingungen|Ausgangsnutzer ist als Sicherheitspersonal registriert.
+|===
+
+[cols='1h,3']
+[UC053]
+|===
+|ID|**<<UC053>>**
+|Name|Tickets generieren
+|Beschreibung| Ein *Verkaufsmitarbeiter* möchte ein Ticket generieren und verkauft es. Er trägt die relevanten Ticketdaten ein und drückt „Ticket generieren“. Ein Dokument mit allen erforderlichen Daten und einer einzigartigen ID wird generiert. Der Umsatz wird in die Datenbank eingetragen.
+|Auslöser|Ticketdaten eintragen und auf „Ticket generieren“ klicken.
+|Bedingungen|Ausgangsnutzer ist als Verkaufsmitarbeiter registriert.
+|===
+[[sequence_diagram06]]
+image::./images/Sequence_Diagrams/sd-Ticket-generieren.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Generieren eines Tickets", align=center]
+
+[cols='1h,3']
+[UC061]
+|===
+|ID|**<<UC061>>**
+|Name|Lagerbestand ausreichend
+|Beschreibung| Dieser Anwendungsfall wird nur getriggert, wenn ein *Cateringmitarbeiter* ein Produkt verkaufen möchte. Er erhält Rückmeldung, ob das Produkt verfügbar ist.
+|Auslöser|Verkauf eines Produkts.
+|Bedingungen|Ausgangsnutzer ist als Cateringmitarbeiter registriert und der Produktbestand ist im System hinterlegt.
+|===
+
+[cols='1h,3']
+[UC062]
+|===
+|ID|**<<UC062>>**
+|Name|Lagerbestand einsehen
+|Beschreibung| Der *Festivalleiter* kann die Lagerbestände einzelner Produkte im System einsehen.
+|Auslöser|Aufruf der Lagerbestandsübersicht.
+|Bedingungen|Ausgangsnutzer ist als Festivalleiter registriert.
+|===
+
+[cols='1h,3']
+[UC063]
+|===
+|ID|**<<UC063>>**
+|Name|Lagerbestand verwalten
+|Beschreibung| Der *Festivalleiter* kann zu jeder Zeit den Lagerbestand verwalten, nachbestellen und fehlerhafte Daten korrigieren.
+|Auslöser|Lagerbestandsverwaltung im System aufrufen.
+|Bedingungen|Ausgangsnutzer ist als Festivalleiter registriert.
+|===
+
+[cols='1h,3']
+[UC071]
+|===
+|ID|**<<UC071>>**
+|Name|Speisen auswählen und abrechnen
+|Beschreibung| Das *Cateringpersonal* kann Speisen, die im Lagerbestand vorhanden sind, auswählen und abrechnen. Der Lagerbestand wird aktualisiert, und der Umsatz wird in die Datenbank eingetragen.
+|Auslöser|Speisenauswahl und Abrechnung starten.
+|Bedingungen|Ausgangsnutzer ist als Cateringpersonal registriert und das Produkt ist im Lagerbestand verfügbar.
+|===
 
 [[sequence_diagram05]]
 image::./images/Sequence_Diagrams/sd-Speisen-abrechnen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Abrechnen von Speisen", align=center]
 
-[[sequence_diagram06]]
-image::./images/Sequence_Diagrams/sd-Ticket-generieren.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagram des Generieren eines Tickets", align=center]
+
 
 == Funktionale Anforderungen
 
@@ -971,7 +1163,52 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 
 
 == Glossar
+[%header,format=dsv]
+|===
+Begriff: Beschreibung
+Verwaltungssoftware: Die Software, die zur Organisation und Verwaltung des Festivals bereitgestellt wird. Sie unterstützt die Personalverwaltung, Kommunikation und Kostenüberwachung.
 
+Festival: Eine Veranstaltung, die von "FVIV GmbH" organisiert wird und mehrere Tage dauern kann.
 
+Location: Der Ort, an dem das Festival stattfindet. Jede Location hat eine maximale Kapazität für Besucher und Bühnen. Jede Location ist in verschiedene, eindeutig gekennzeichnete Bereiche unterteilt.
+
+Cateringbereich: Ein Bereich innerhalb der Location, an dem Getränke und vorgefertigte Speisen vom Cateringpersonal verkauft werden.
+
+Manager: Die Person, die die Personalverwaltung (z.B. Verteilung der Logins an Mitarbeiter) und andere betriebswirtschaftliche Aufgaben übernimmt.
+
+Planungsabteilung: die Abteilung, die für Organisation des Festivals zuständig ist. 
+
+Festivalleiter: Die Person, die Entscheidungen über logistische Anpassungen trifft. Sie hat Zugriff auf aktuelle Besucherzahlen sowie Bühnenbelegung, Verkaufszahlen des Caterings, Nachrichten und Lagerbestand.
+
+Besucher: Personen, die Tickets kaufen und das Festivalgelände betreten dürfen.
+
+Verkaufsmitarbeiter: Personen, die noch vorhandene Tickets verkaufen und ausdrücken.
+
+Sicherheitspersonal:  Personal, das für die Sicherheit der Besucher und Kontrolle der Tickets zuständig ist. Mindestens ein Sicherheitsmitarbeiter ist pro 100 Besucher erforderlich.
+
+Cateringpersonal: Das Personal, das auf dem Cateringbereich Getränke und vorgefertigte Speisen verkauft.
+
+Nachrichten: Ein Mittel, um die Kommunikation zwischen den Mitarbeitern und dem Festivalleiter zu ermöglichen.
+
+Personalverwaltung: Das Modul, das dem Manager ermöglicht, Personalaufgaben zu koordinieren, z.B. Verteilung von Logins und die Übersicht über das Personal.
+
+Lager: Der Lagerbestand für das Catering. Das Gekaufte wird vom Lagerbestand abgezogen. Beim Unterschreiten des Mindestbestandes, erfolgt eine Mitteilung an den Festivalleiter.
+
+Line-Up: Die Liste der Künstler und der Spielplan, wann und wo sie auftreten.
+
+Stagebereich: Ein Bereich innerhalb der Location, in dem die Bühnen aufgestellt werden.
+
+Besucheranzahl: Die aktuelle Anzahl der Festivalbesucher, die der Festivalleiter ansehen kann.
+
+Tickets: Die Eintrittskarten für das Festival, entweder als Camping- oder Tageskarten. Sie sind bis drei Tage vor dem Event in Filialen und danach an der Abendkasse erhältlich.
+
+Ticket-Controller: Ein System, das die Tickets beim Einlass durch Sicherheitspersonal kontrolliert, um sicherzustellen, dass sie gültig sind.
+
+Verkaufsstand: Ein Ort, der sich im Cateringbereich befindet und an dem Cateringartikel verkauft werden.
+
+Festivalübersichtskarte: Eine Karte des Festivalgeländes, die für alle Besucher an öffentlichen Terminals zugänglich ist.  
+
+Betriebswirtschaftliche Daten: Ein Modul für die finanzielle Überwachung, das Daten wie Umsatz und Ausgaben für einzelne Festivals und die Gesamtauswertung visualisiert.
+|===
 == Offene Punkte
 - Interessengruppen Prioritäten undefiniert
