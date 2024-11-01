@@ -173,10 +173,12 @@ a|
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
+Dieses Kontextdiagramm soll den Gesamtüberblick über das System verschaffen, in dem es die Grenzen des Systems definiert sowie beteiligte Akteure identifiziert.
 [[context_diagram]]
 image::./images/Kontextdiagramm.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Kontextdiagramm des {project_name}'s", align=center]
 
 === Top-Level-Architektur
+Die Top-Level-Architektur zeigt die wichtigsten Komponenten des Systems und deren Beziehungen zueinander. Sie soll die grundlegende Funktionsweise und Zusammensetzung erklären.
 [[component_diagram]]
 image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
 
