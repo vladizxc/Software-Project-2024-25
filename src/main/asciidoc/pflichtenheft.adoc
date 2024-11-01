@@ -801,13 +801,36 @@ image::./images/datenmodell.svg[context diagram, 100%, 100%, pdfwidth=100%, titl
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
 
-// See http://asciidoctor.org/docs/user-manual/#tables
-[options="header"]
-|===
-|Klasse/Enumeration |Beschreibung |
-|…                  |…            |
-|===
+[options="header", cols="1h, 4"]
 
+|===
+|Klassen/Enumerationen|Beschreibung
+|Verwaltungssoftware|Zentrale Klasse des Systems, die die Verwaltungssoftware selbst darstellt.
+|Nutzer|Generelle Repräsentation einer echten Person.
+|Registrierter Nutzer|Generelle Repräsentation einer echten Person, welche im System repräsentiert ist. Dies geschieht nur wenn sie von einem Manager registriert  wird.
+|Manager|Ein Nutzer der als Manager des Systems registriert ist. 
+|Sicherheitspersonal|Ein Nutzer der als Sicherheitpersonal registriert ist. 
+|Planungspersonal|Ein Nutzer der als Planungspersonal registriert ist. 
+|Festival Leiter|Ein Nutzer der als Leiter des Festivals registriert ist. 
+|Verkaufsmitarbeiter|Ein Nutzer der als Mitglied des Verkaufsbetriebes registriert ist. 
+|Cateringpersonal|Ein Nutzer der als Teil des Cateringpersonals registriert ist. 
+|Festival|Repräsentation eines einzelnen zu verwaltenden Festivals.
+|Location|Repräsentation des Ortes an dem ein Festival stattfindet.
+|Bereich|Repräsentation eines untergeordneten Teils eines Festivals, nach welchem u.a. Bühnen, Cateringstände und Sicherheitpersonal untergeordnet sind.
+|Terminal|Repräsentiert ein Zugangspunkt ins Verwaltungsystem, mit welchem unregistrierte Nutzer eine Übersicht des Festivals und dessen Zeitplan einsehen können. 
+|Festival Plan|Repräsentation des inneren Aufbaus eines der Festivals.  
+|Bühne|Repräsentation einer einzelnen Bühne des Festivals. 
+|Künstler|Repräsentation eines Künstlers, welcher für Festivals gebucht werden kann. 
+|Line-up|Übersicht der zeitlichen Organisation einer Bühne.
+|Termin|Repräsentiert den Zeitraum und Ort in welchem ein Festival stattfindet. 
+|Ticket|Repräsentation eines Tickets für das Festival, welches von einem Verkaufsmitarbeiter generiert werden kann.
+|Tageskarte|Repräsentation eines Tickets, welches nur für einen Tag spezifischen Tag gültig ist. 
+|Campingticket|Repräsentation eines Tickets, welches für ein gesamtes Festival gültig ist.
+|Lager|Das Lager repräsentiert den Stand des Cateringlagers. 
+|Verkaufstand|Repräsentiert einen einzelnen Cateringstand. 
+|Nachrichtensystem|Repräsentation einer Anwendung, mit welcher der Manager alle registrierten Nutzer benachrichtigen kann. Diese Nutzer sind jeweils auch in der Lage dem Manager Nachrichten zu schreiben.
+|Nachricht|Repräsentation einer Nachricht im Nachrichtensystem.
+|===
 == Akzeptanztestfälle
 Akzeptanztests sollen sicherstellen, dass das gelieferte Softwaresystem den Anforderungen des Kunden im realen Einsatz entspricht. +
 In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am Projektende erfolgreich bestehen muss, um die Kundenzufriedenheit zu gewährleisten und die vertraglich festgelegten Anforderungen zu erfüllen.
