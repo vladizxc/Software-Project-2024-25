@@ -781,17 +781,129 @@ Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wi
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
 === Überblick: Dialoglandkarte
-Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
-//Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
+[[Dialog_Landkarte]]
+image::./images/GUI/Dialog_Landkarte.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialoglandkarte des {project_name}'s", align=center]
 
 === Dialogbeschreibung
-Für jeden Dialog:
+[[log_in]]
+image::./images/GUI/log_in.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Landungsseite des {project_name}'s, mit möglichkeit zur anmeldung und link zu den freigegebenen festivalübersichten", align=center]
 
-1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
-2. Maskenentwürfe (Screenshot, Mockup)
-3. Maskenelemente (Ein/Ausgabefelder, Aktionen wie Buttons, Listen, …)
-4. Evtl. Maskendetails, spezielle Widgets
+[[besucher]]
+image::./images/GUI/besucher.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Übersicht eines festivals für Besucherterminals", align=center]
 
+[[catering_kasse]]
+image::./images/GUI/catering_kasse.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Kasse für benutzung an den catering Ständen", align=center]
+
+[[catering_messages]]
+image::./images/GUI/catering_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(cateringpersonal)", align=center]
+
+[[festivalleiter_lager_hinzufügen]]
+image::./images/GUI/festivalleiter_lager_hinzufügen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Hinzufügen von Objekten zum Lager", align=center]
+
+[[festivalleiter_lager]]
+image::./images/GUI/festivalleiter_lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Übersicht über das lager, Anpassen von daten und Nachbestellung", align=center]
+
+[[festivalleiter_messages]]
+image::./images/GUI/festivalleiter_lager_hinzufügen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(festivalleiter)", align=center]
+
+[[festivalleiter_übersicht]]
+image::./images/GUI/festivalleiter_übersicht.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Überblick über das Festival, mit möglichkeit die Legende zu bearbeiten und Auftritte abzusagen", align=center]
+
+[[festivalleiter_umsatz]]
+image::./images/GUI/festivalleiter_umsatz.png[context diagram, 100%, 100%, pdfwidth=100%, title= "zeigt betriebswirtschaftliche daten für ein Festival an", align=center]
+
+[[manager_festival_erstellen]]
+image::./images/GUI/manager_festival_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 1 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[manager_festival_leiter]]
+image::./images/GUI/manager_festival_leiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 2 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[manager_festival_mitarbeiter]]
+image::./images/GUI/manager_festival_mitarbeiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Personal für ein Festival", align=center]
+
+[[manager_festival_ressourcen]]
+image::./images/GUI/manager_festival_ressourcen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Ressourcen für ein Festival", align=center]
+
+[[manager_festival_spielplan]]
+image::./images/GUI/manager_festival_spielplan.png[context diagram, 100%, 100%, pdfwidth=100%, title= "bearbeitung des line-ups für ein Festival", align=center]
+
+[[manager_festivals]]
+image::./images/GUI/manager_festivals.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung und Freigabe von Festivals", align=center]
+
+[[manager_location_bereiche]]
+image::./images/GUI/manager_location_bereiche.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Einteilung der Bereiche einer Location", align=center]
+
+[[manager_location_erstellen]]
+image::./images/GUI/manager_location_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "erstellen einer neuen Location", align=center]
+
+[[manager_locations]]
+image::./images/GUI/manager_locations.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung von Locations", align=center]
+
+[[manager_messages]]
+image::./images/GUI/manager_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(manager)", align=center]
+
+[[manager_mitarbeiter_hinzufügen]]
+image::./images/GUI/manager_location_bereiche.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Registrieren von neuen Nutzern", align=center]
+
+[[manager_mitarbeiter]]
+image::./images/GUI/manager_mitarbeiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Bearbeiten von Nutzerdaten", align=center]
+
+[[manager_ressourcen_hinzufügen]]
+image::./images/GUI/manager_ressourcen_hinzufügen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Hinzufügen von mietbaren Objekten", align=center]
+
+[[manager_ressourcen]]
+image::./images/GUI/manager_ressourcen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Bearbeiten von mietbaren Objekten", align=center]
+
+[[manager_umsatz_festival]]
+image::./images/GUI/manager_umsatz_festival.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Betriebswirtschaftliche Daten für ein Festival", align=center]
+
+[[manager_umsatz_festivals]]
+image::./images/GUI/manager_umsatz_festivals.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Betriebswirtschaftlicher überblick über die Festivals", align=center]
+
+[[manager_umsatz]]
+image::./images/GUI/manager_umsatz.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Betriebswirtschaftliche Daten für die Firma", align=center]
+
+[[planung_festival_erstellen]]
+image::./images/GUI/planung_festival_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 1 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[planung_festival_leiter]]
+image::./images/GUI/planung_festival_leiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 2 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[planung_festival_mitarbeiter]]
+image::./images/GUI/planung_festival_mitarbeiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Personal für ein Festival", align=center]
+
+[[planung_festival_ressourcen]]
+image::./images/GUI/planung_festival_ressourcen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Ressourcen für ein Festival", align=center]
+
+[[planung_festival_spielplan]]
+image::./images/GUI/planung_festival_spielplan.png[context diagram, 100%, 100%, pdfwidth=100%, title= "bearbeitung des line-ups für ein Festival", align=center]
+
+[[planung_festivals]]
+image::./images/GUI/planung_festivals.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung und Freigabe von Festivals", align=center]
+
+[[planung_location_bereiche]]
+image::./images/GUI/planung_location_bereiche.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Einteilung der Bereiche einer Location", align=center]
+
+[[planung_location_erstellen]]
+image::./images/GUI/planung_location_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "erstellen einer neuen Location", align=center]
+
+[[planung_locations]]
+image::./images/GUI/planung_locations.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung von Locations", align=center]
+
+[[planung_messages]]
+image::./images/GUI/planung_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(planungspersonal)", align=center]
+
+[[security_messages]]
+image::./images/GUI/security_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(Sicherheitspersonal)", align=center]
+
+[[security_tickets]]
+image::./images/GUI/security_tickets.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Abrufen von Ticket daten und Ankunftsbestätigung", align=center]
+
+[[verkauf_kasse]]
+image::./images/GUI/verkauf_kasse.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Kasse für Verkauf von Tickets", align=center]
+
+[[verkauf_messages]]
+image::./images/GUI/verkauf_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(Verkaufspersonal)", align=center]
 == Datenmodell
 
 === Überblick: Klassendiagramm
@@ -1241,4 +1353,3 @@ Betriebswirtschaftliche Daten: Ein Modul für die finanzielle Überwachung, das 
 - Interessengruppen Prioritäten undefiniert
 - Klassenmodel Tabelle
 - Beschreibung Toplvl Arch etc 
-- GUI komplett
