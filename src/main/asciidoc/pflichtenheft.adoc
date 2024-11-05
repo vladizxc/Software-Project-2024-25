@@ -621,7 +621,7 @@ a|Benutzer müssen Nachrichten über das System an den Festivalleiter senden kö
 |[[F0603]]<<F0603>>
 |v0.1
 |Nachrichten empfangen
-a|Jeder Benutzer muss über das System Nachrichten empfangen können.
+a|Jeder Benutzer muss über das System Nachrichten empfangen und anzeigen können.
 
 |[[F0700]]<<F0700>>
 |v0.1
