@@ -1368,6 +1368,8 @@ Verkaufsstand: Ein Ort, der sich im Cateringbereich befindet und an dem Catering
 Festivalübersichtskarte: Eine Karte des Festivalgeländes, die für alle Besucher an öffentlichen Terminals zugänglich ist.  
 
 Betriebswirtschaftliche Daten: Ein Modul für die finanzielle Überwachung, das Daten wie Umsatz und Ausgaben für einzelne Festivals und die Gesamtauswertung visualisiert.
+
+Terminal: Ein Terminal ist eine Hardwarelösung (z.B. ein PC, ein Tablet oder Ähnliches), womit man auf das System zugreifen kann.
 |===
 == Offene Punkte
 - Interessengruppen Prioritäten undefiniert
