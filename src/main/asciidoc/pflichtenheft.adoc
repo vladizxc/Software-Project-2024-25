@@ -192,8 +192,7 @@ Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darau
 [cols="1,4"]
 |===
 Name, Beschreibung
-Benutzer, "Repräsentant für jeden, die mit dem System interagieren, unabhängig vom Status oder Zustand von jenem"
-"Besucher", "Repräsentant für jeden, der keinen authentifizierten Zugang hat, die gleichen Rechte wie ein Benutzer und Informationen wie die Spiel- und Lagepläne einsehen kann"
+nicht registrierter Benutzer, "Repräsentant für jeden, die mit dem System interagieren, unabhängig vom Status oder Zustand von jenem"
 "Registrierte Benutzer", "Repräsentant für jeden, der einen eigenen Account besitzt, authentifiziert ist und mit dem System interagiert. Diesen steht ein Nachrichtenportal zur Verfügung"
 Cateringpersonal, "Registrierte Benutzer mit der Fähigkeit des Auswählens und Abrechnens von Speisen und Getränken"
 Sicherheitspersonal, "Registrierte Benutzer mit der Fähigkeit, Tickets auf Gültigkeit zu Prüfen"
@@ -219,7 +218,7 @@ image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%,
 |===
 |ID|**<<UC011>>**
 |Name|Nachrichten an Benutzergruppen senden
-|Beschreibung| Ein *Manager/Leiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende Benutzergruppe aus. Diese erhält die Nachricht, und die Benutzer können nach Belieben antworten.
+|Beschreibung| Ein *Festivalmanager/Festivalleiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende Benutzergruppe aus. Diese erhält die Nachricht, und die Benutzer können nach Belieben antworten.
 |Auslöser|Nachricht verfassen und zu erreichende Benutzergruppe auswählen.
 |Bedingungen|Sender ist als Manager/Leiter registriert.
 |===
@@ -233,7 +232,7 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.BG.png[context diagram,
 |===
 |ID|**<<UC012>>**
 |Name|Nachrichten an einzelne Benutzer senden
-|Beschreibung| Ein *Manager/Leiter* möchte über das System eine Nachricht an einen *Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
+|Beschreibung| Ein *Festivalmanager/Festivalleiter* möchte über das System eine Nachricht an einen *registrierten Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *registrierten Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
 |Auslöser|Nachricht schreiben und zu erreichenden Benutzer auswählen.
 |Bedingungen|Sender ist als Manager/Leiter registriert.
 |===
@@ -270,7 +269,7 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-B.FL.png[context diagram, 
 |===
 |ID|**<<UC021>>**
 |Name|Festivalkarte angucken
-|Beschreibung| Der *Benutzer* will sowohl den Festival- als auch den Spielplan einsehen können. Dies geschieht an Terminals ohne Interaktion, die Lage- und Spielplan dauerhaft anzeigen.
+|Beschreibung| Der *(nicht registrierte) Benutzer* will sowohl den Festival- als auch den Spielplan einsehen können. Dies geschieht an Terminals ohne Interaktion, die Lage- und Spielplan dauerhaft anzeigen.
 |Auslöser|Benutzer nähert sich einem Anzeigeterminal.
 |Bedingungen|Terminal läuft und zeigt Kartenübersicht an.
 |===
@@ -290,7 +289,7 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-B.FL.png[context diagram, 
 |===
 |ID|**<<UC023>>**
 |Name|Festival erstellen
-|Beschreibung| Ein *Planungsteam-Mitglied* soll ein Festival erstellen und alle relevanten Eckdaten festlegen, wie Informationen über Location und Zeitpunkt.
+|Beschreibung| Ein *Planungsteam-Mitglied* soll ein Festival erstellen und Titel, Datum, Location und Festivalleiter festlegen können.
 |Auslöser|Erstellen eines neuen Festivals im System.
 |Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied registriert.
 |===
@@ -332,7 +331,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC027>>**
 |Name|Automatische Kostenaufstellung ansehen
-|Beschreibung| *Manager* und *Planungsteam-Mitglied* können während der Planung eine automatische Kostenaufstellung aller Mieten und Gagen aufrufen.
+|Beschreibung| *Festivalmanager* und *Planungsteam-Mitglied* können während der Planung eine automatische Kostenaufstellung aller Mieten und Gagen aufrufen.
 |Auslöser|Kostenübersicht im System aufrufen.
 |Bedingungen|Planung in Gang und Ausgangsnutzer als Manager oder Planungsteam-Mitglied registriert.
 |===
@@ -345,6 +344,16 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |Beschreibung| Der *Festivalleiter* kann während des Festivals die aktuellen Verkaufszahlen des Caterings einsehen.
 |Auslöser|Verkaufsübersicht für Catering aufrufen.
 |Bedingungen|Ausgangsnutzer ist als Festivalleiter registriert.
+|===
+
+[cols='1h,3']
+[UC028]
+|===
+|ID|**<<UC029>>**
+|Name|Lineup verwalten
+|Beschreibung| ---
+|Auslöser|---
+|Bedingungen|--- [NOT FINISHED/auch UseCase noch nicht]
 |===
 
 [cols='1h,3']
@@ -372,7 +381,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC033>>**
 |Name|Accounts verwalten (CRUD)
-|Beschreibung| Der *Manager* soll Personalaccounts erstellen, verwalten und löschen können.
+|Beschreibung| Der *Festivalmanager* soll Personalaccounts erstellen, verwalten und löschen können.
 |Auslöser|Account-Management aufrufen und gewünschte Aktion auswählen.
 |Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
 |===
@@ -382,9 +391,19 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC041>>**
 |Name|Einsehen betriebswirtschaftlicher Daten
-|Beschreibung| Der *Manager* soll zu jedem Zeitpunkt betriebswirtschaftliche Daten visualisiert einsehen und abrufen können, entweder für einzelne Festivals oder als Gesamtbilanz.
+|Beschreibung| Der *Festivalmanager* soll zu jedem Zeitpunkt betriebswirtschaftliche Daten grafisch visualisiert einsehen und abrufen können, entweder für einzelne Festivals oder als Gesamtbilanz.
 |Auslöser|Aufruf der betriebswirtschaftlichen Übersicht.
 |Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
+|===
+
+[cols='1h,3']
+[UC042]
+|===
+|ID|**<<UC042>>**
+|Name|Ressourcen verwalten
+|Beschreibung| Ein *Planungsteam-Mitglied* oder der *Festivalmanager* kann Ressourcen wie Künstler oder Mietobjekte verwalten. Mit Verwalten ist das Erstellen, Einsehen, Verändern und Löschen von Ressourcen gemeint (CRUD).
+|Auslöser|Es müssen Änderungen bei den Ressourcen vorgenommen werden.
+|Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied oder Festivalmanager registriert.
 |===
 
 [cols='1h,3']
@@ -412,7 +431,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC053>>**
 |Name|Tickets generieren
-|Beschreibung| Ein *Verkaufsmitarbeiter* möchte ein Ticket generieren und verkauft es. Er trägt die relevanten Ticketdaten ein und drückt „Ticket generieren“. Ein Dokument mit allen erforderlichen Daten und einer einzigartigen ID wird generiert. Der Umsatz wird in die Datenbank eingetragen.
+|Beschreibung| Ein *Verkaufsmitarbeiter* möchte ein Ticket generieren und verkauft es. Er trägt den Namen der Person ein, wählt die Art des Tickets aus, das Festival für welches das Ticket gekauft wird, sowie der Gültigkeitszeitraum des Tickets und drückt „Ticket generieren“. Ein Dokument mit allen erforderlichen Daten und einer einzigartigen ID wird generiert. Der Umsatz wird in die Datenbank eingetragen.
 |Auslöser|Ticketdaten eintragen und auf „Ticket generieren“ klicken.
 |Bedingungen|Ausgangsnutzer ist als Verkaufsmitarbeiter registriert.
 |===
@@ -454,9 +473,10 @@ image::./images/Sequence_Diagrams/sd-Ticket-generieren.png[context diagram, 100%
 |===
 |ID|**<<UC071>>**
 |Name|Speisen auswählen und abrechnen
-|Beschreibung| Das *Cateringpersonal* kann Speisen, die im Lagerbestand vorhanden sind, auswählen und abrechnen. Der Lagerbestand wird aktualisiert, und der Umsatz wird in die Datenbank eingetragen.
+|Beschreibung| Das *Cateringpersonal* kann Speisen, die im Lagerbestand vorhanden sind, auswählen und abrechnen. Der Lagerbestand wird aktualisiert, und der Umsatz wird in die Datenbank eingetragen. Außerdem wird der aktuelle "Warenkorb" der Bestellung, dem Cateringpersonal angezeigt.
 |Auslöser|Speisenauswahl und Abrechnung starten.
 |Bedingungen|Ausgangsnutzer ist als Cateringpersonal registriert und das Produkt ist im Lagerbestand verfügbar.
+[NOT FINISHED/ SD Überarbeiten]
 |===
 
 [[sequence_diagram05]]
@@ -601,7 +621,7 @@ a|Benutzer müssen Nachrichten über das System an den Festivalleiter senden kö
 |[[F0603]]<<F0603>>
 |v0.1
 |Nachrichten empfangen
-a|Jeder Benutzer muss über das System Nachrichten empfangen können.
+a|Jeder Benutzer muss über das System Nachrichten empfangen und anzeigen können.
 
 |[[F0700]]<<F0700>>
 |v0.1
@@ -781,17 +801,129 @@ Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wi
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
 === Überblick: Dialoglandkarte
-Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
-//Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
+[[Dialog_Landkarte]]
+image::./images/GUI/Dialog_Landkarte.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialoglandkarte des {project_name}'s", align=center]
 
 === Dialogbeschreibung
-Für jeden Dialog:
+[[log_in]]
+image::./images/GUI/log_in.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Landungsseite des {project_name}'s, mit möglichkeit zur anmeldung und link zu den freigegebenen festivalübersichten", align=center]
 
-1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
-2. Maskenentwürfe (Screenshot, Mockup)
-3. Maskenelemente (Ein/Ausgabefelder, Aktionen wie Buttons, Listen, …)
-4. Evtl. Maskendetails, spezielle Widgets
+[[besucher]]
+image::./images/GUI/besucher.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Übersicht eines festivals für Besucherterminals", align=center]
 
+[[catering_kasse]]
+image::./images/GUI/catering_kasse.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Kasse für benutzung an den catering Ständen", align=center]
+
+[[catering_messages]]
+image::./images/GUI/catering_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(cateringpersonal)", align=center]
+
+[[festivalleiter_lager_hinzufügen]]
+image::./images/GUI/festivalleiter_lager_hinzufügen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Hinzufügen von Objekten zum Lager", align=center]
+
+[[festivalleiter_lager]]
+image::./images/GUI/festivalleiter_lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Übersicht über das lager, Anpassen von daten und Nachbestellung", align=center]
+
+[[festivalleiter_messages]]
+image::./images/GUI/festivalleiter_lager_hinzufügen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(festivalleiter)", align=center]
+
+[[festivalleiter_übersicht]]
+image::./images/GUI/festivalleiter_übersicht.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Überblick über das Festival, mit möglichkeit die Legende zu bearbeiten und Auftritte abzusagen", align=center]
+
+[[festivalleiter_umsatz]]
+image::./images/GUI/festivalleiter_umsatz.png[context diagram, 100%, 100%, pdfwidth=100%, title= "zeigt betriebswirtschaftliche daten für ein Festival an", align=center]
+
+[[manager_festival_erstellen]]
+image::./images/GUI/manager_festival_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 1 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[manager_festival_leiter]]
+image::./images/GUI/manager_festival_leiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 2 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[manager_festival_mitarbeiter]]
+image::./images/GUI/manager_festival_mitarbeiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Personal für ein Festival", align=center]
+
+[[manager_festival_ressourcen]]
+image::./images/GUI/manager_festival_ressourcen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Ressourcen für ein Festival", align=center]
+
+[[manager_festival_spielplan]]
+image::./images/GUI/manager_festival_spielplan.png[context diagram, 100%, 100%, pdfwidth=100%, title= "bearbeitung des line-ups für ein Festival", align=center]
+
+[[manager_festivals]]
+image::./images/GUI/manager_festivals.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung und Freigabe von Festivals", align=center]
+
+[[manager_location_bereiche]]
+image::./images/GUI/manager_location_bereiche.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Einteilung der Bereiche einer Location", align=center]
+
+[[manager_location_erstellen]]
+image::./images/GUI/manager_location_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "erstellen einer neuen Location", align=center]
+
+[[manager_locations]]
+image::./images/GUI/manager_locations.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung von Locations", align=center]
+
+[[manager_messages]]
+image::./images/GUI/manager_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(manager)", align=center]
+
+[[manager_mitarbeiter_hinzufügen]]
+image::./images/GUI/manager_location_bereiche.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Registrieren von neuen Nutzern", align=center]
+
+[[manager_mitarbeiter]]
+image::./images/GUI/manager_mitarbeiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Bearbeiten von Nutzerdaten", align=center]
+
+[[manager_ressourcen_hinzufügen]]
+image::./images/GUI/manager_ressourcen_hinzufügen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Hinzufügen von mietbaren Objekten", align=center]
+
+[[manager_ressourcen]]
+image::./images/GUI/manager_ressourcen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Bearbeiten von mietbaren Objekten", align=center]
+
+[[manager_umsatz_festival]]
+image::./images/GUI/manager_umsatz_festival.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Betriebswirtschaftliche Daten für ein Festival", align=center]
+
+[[manager_umsatz_festivals]]
+image::./images/GUI/manager_umsatz_festivals.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Betriebswirtschaftlicher überblick über die Festivals", align=center]
+
+[[manager_umsatz]]
+image::./images/GUI/manager_umsatz.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Betriebswirtschaftliche Daten für die Firma", align=center]
+
+[[planung_festival_erstellen]]
+image::./images/GUI/planung_festival_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 1 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[planung_festival_leiter]]
+image::./images/GUI/planung_festival_leiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Schritt 2 von 2 beim erstellen eines neuen Festivals", align=center]
+
+[[planung_festival_mitarbeiter]]
+image::./images/GUI/planung_festival_mitarbeiter.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Personal für ein Festival", align=center]
+
+[[planung_festival_ressourcen]]
+image::./images/GUI/planung_festival_ressourcen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Zuteilung von Ressourcen für ein Festival", align=center]
+
+[[planung_festival_spielplan]]
+image::./images/GUI/planung_festival_spielplan.png[context diagram, 100%, 100%, pdfwidth=100%, title= "bearbeitung des line-ups für ein Festival", align=center]
+
+[[planung_festivals]]
+image::./images/GUI/planung_festivals.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung und Freigabe von Festivals", align=center]
+
+[[planung_location_bereiche]]
+image::./images/GUI/planung_location_bereiche.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Einteilung der Bereiche einer Location", align=center]
+
+[[planung_location_erstellen]]
+image::./images/GUI/planung_location_erstellen.png[context diagram, 100%, 100%, pdfwidth=100%, title= "erstellen einer neuen Location", align=center]
+
+[[planung_locations]]
+image::./images/GUI/planung_locations.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Dialog zur bearbeitung von Locations", align=center]
+
+[[planung_messages]]
+image::./images/GUI/planung_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(planungspersonal)", align=center]
+
+[[security_messages]]
+image::./images/GUI/security_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(Sicherheitspersonal)", align=center]
+
+[[security_tickets]]
+image::./images/GUI/security_tickets.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Abrufen von Ticket daten und Ankunftsbestätigung", align=center]
+
+[[verkauf_kasse]]
+image::./images/GUI/verkauf_kasse.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Kasse für Verkauf von Tickets", align=center]
+
+[[verkauf_messages]]
+image::./images/GUI/verkauf_messages.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Nachrichtenportal(Verkaufspersonal)", align=center]
 == Datenmodell
 
 === Überblick: Klassendiagramm
@@ -1236,9 +1368,8 @@ Verkaufsstand: Ein Ort, der sich im Cateringbereich befindet und an dem Catering
 Festivalübersichtskarte: Eine Karte des Festivalgeländes, die für alle Besucher an öffentlichen Terminals zugänglich ist.  
 
 Betriebswirtschaftliche Daten: Ein Modul für die finanzielle Überwachung, das Daten wie Umsatz und Ausgaben für einzelne Festivals und die Gesamtauswertung visualisiert.
+
+Terminal: Ein Terminal ist eine Hardwarelösung (z.B. ein PC, ein Tablet oder Ähnliches), womit man auf das System zugreifen kann.
 |===
 == Offene Punkte
 - Interessengruppen Prioritäten undefiniert
-- Klassenmodel Tabelle
-- Beschreibung Toplvl Arch etc 
-- GUI komplett
