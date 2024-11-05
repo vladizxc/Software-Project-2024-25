@@ -192,8 +192,7 @@ Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darau
 [cols="1,4"]
 |===
 Name, Beschreibung
-Benutzer, "Repräsentant für jeden, die mit dem System interagieren, unabhängig vom Status oder Zustand von jenem"
-"Besucher", "Repräsentant für jeden, der keinen authentifizierten Zugang hat, die gleichen Rechte wie ein Benutzer und Informationen wie die Spiel- und Lagepläne einsehen kann"
+nicht registrierter Benutzer, "Repräsentant für jeden, die mit dem System interagieren, unabhängig vom Status oder Zustand von jenem"
 "Registrierte Benutzer", "Repräsentant für jeden, der einen eigenen Account besitzt, authentifiziert ist und mit dem System interagiert. Diesen steht ein Nachrichtenportal zur Verfügung"
 Cateringpersonal, "Registrierte Benutzer mit der Fähigkeit des Auswählens und Abrechnens von Speisen und Getränken"
 Sicherheitspersonal, "Registrierte Benutzer mit der Fähigkeit, Tickets auf Gültigkeit zu Prüfen"
@@ -219,7 +218,7 @@ image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%,
 |===
 |ID|**<<UC011>>**
 |Name|Nachrichten an Benutzergruppen senden
-|Beschreibung| Ein *Manager/Leiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende Benutzergruppe aus. Diese erhält die Nachricht, und die Benutzer können nach Belieben antworten.
+|Beschreibung| Ein *Festivalmanager/Festivalleiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende Benutzergruppe aus. Diese erhält die Nachricht, und die Benutzer können nach Belieben antworten.
 |Auslöser|Nachricht verfassen und zu erreichende Benutzergruppe auswählen.
 |Bedingungen|Sender ist als Manager/Leiter registriert.
 |===
@@ -233,7 +232,7 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.BG.png[context diagram,
 |===
 |ID|**<<UC012>>**
 |Name|Nachrichten an einzelne Benutzer senden
-|Beschreibung| Ein *Manager/Leiter* möchte über das System eine Nachricht an einen *Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
+|Beschreibung| Ein *Festivalmanager/Festivalleiter* möchte über das System eine Nachricht an einen *registrierten Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *registrierten Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
 |Auslöser|Nachricht schreiben und zu erreichenden Benutzer auswählen.
 |Bedingungen|Sender ist als Manager/Leiter registriert.
 |===
@@ -270,7 +269,7 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-B.FL.png[context diagram, 
 |===
 |ID|**<<UC021>>**
 |Name|Festivalkarte angucken
-|Beschreibung| Der *Benutzer* will sowohl den Festival- als auch den Spielplan einsehen können. Dies geschieht an Terminals ohne Interaktion, die Lage- und Spielplan dauerhaft anzeigen.
+|Beschreibung| Der *(nicht registrierte) Benutzer* will sowohl den Festival- als auch den Spielplan einsehen können. Dies geschieht an Terminals ohne Interaktion, die Lage- und Spielplan dauerhaft anzeigen.
 |Auslöser|Benutzer nähert sich einem Anzeigeterminal.
 |Bedingungen|Terminal läuft und zeigt Kartenübersicht an.
 |===
@@ -290,7 +289,7 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-B.FL.png[context diagram, 
 |===
 |ID|**<<UC023>>**
 |Name|Festival erstellen
-|Beschreibung| Ein *Planungsteam-Mitglied* soll ein Festival erstellen und alle relevanten Eckdaten festlegen, wie Informationen über Location und Zeitpunkt.
+|Beschreibung| Ein *Planungsteam-Mitglied* soll ein Festival erstellen und Titel, Datum, Location und Festivalleiter festlegen können.
 |Auslöser|Erstellen eines neuen Festivals im System.
 |Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied registriert.
 |===
@@ -332,7 +331,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC027>>**
 |Name|Automatische Kostenaufstellung ansehen
-|Beschreibung| *Manager* und *Planungsteam-Mitglied* können während der Planung eine automatische Kostenaufstellung aller Mieten und Gagen aufrufen.
+|Beschreibung| *Festivalmanager* und *Planungsteam-Mitglied* können während der Planung eine automatische Kostenaufstellung aller Mieten und Gagen aufrufen.
 |Auslöser|Kostenübersicht im System aufrufen.
 |Bedingungen|Planung in Gang und Ausgangsnutzer als Manager oder Planungsteam-Mitglied registriert.
 |===
@@ -345,6 +344,16 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |Beschreibung| Der *Festivalleiter* kann während des Festivals die aktuellen Verkaufszahlen des Caterings einsehen.
 |Auslöser|Verkaufsübersicht für Catering aufrufen.
 |Bedingungen|Ausgangsnutzer ist als Festivalleiter registriert.
+|===
+
+[cols='1h,3']
+[UC028]
+|===
+|ID|**<<UC029>>**
+|Name|Lineup verwalten
+|Beschreibung| ---
+|Auslöser|---
+|Bedingungen|--- [NOT FINISHED/auch UseCase noch nicht]
 |===
 
 [cols='1h,3']
@@ -372,7 +381,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC033>>**
 |Name|Accounts verwalten (CRUD)
-|Beschreibung| Der *Manager* soll Personalaccounts erstellen, verwalten und löschen können.
+|Beschreibung| Der *Festivalmanager* soll Personalaccounts erstellen, verwalten und löschen können.
 |Auslöser|Account-Management aufrufen und gewünschte Aktion auswählen.
 |Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
 |===
@@ -382,9 +391,19 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC041>>**
 |Name|Einsehen betriebswirtschaftlicher Daten
-|Beschreibung| Der *Manager* soll zu jedem Zeitpunkt betriebswirtschaftliche Daten visualisiert einsehen und abrufen können, entweder für einzelne Festivals oder als Gesamtbilanz.
+|Beschreibung| Der *Festivalmanager* soll zu jedem Zeitpunkt betriebswirtschaftliche Daten grafisch visualisiert einsehen und abrufen können, entweder für einzelne Festivals oder als Gesamtbilanz.
 |Auslöser|Aufruf der betriebswirtschaftlichen Übersicht.
 |Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
+|===
+
+[cols='1h,3']
+[UC042]
+|===
+|ID|**<<UC042>>**
+|Name|Ressourcen verwalten
+|Beschreibung| Ein *Planungsteam-Mitglied* oder der *Festivalmanager* kann Ressourcen wie Künstler oder Mietobjekte verwalten. Mit Verwalten ist das Erstellen, Einsehen, Verändern und Löschen von Ressourcen gemeint (CRUD).
+|Auslöser|Es müssen Änderungen bei den Ressourcen vorgenommen werden.
+|Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied oder Festivalmanager registriert.
 |===
 
 [cols='1h,3']
@@ -412,7 +431,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC053>>**
 |Name|Tickets generieren
-|Beschreibung| Ein *Verkaufsmitarbeiter* möchte ein Ticket generieren und verkauft es. Er trägt die relevanten Ticketdaten ein und drückt „Ticket generieren“. Ein Dokument mit allen erforderlichen Daten und einer einzigartigen ID wird generiert. Der Umsatz wird in die Datenbank eingetragen.
+|Beschreibung| Ein *Verkaufsmitarbeiter* möchte ein Ticket generieren und verkauft es. Er trägt den Namen der Person ein, wählt die Art des Tickets aus, das Festival für welches das Ticket gekauft wird, sowie der Gültigkeitszeitraum des Tickets und drückt „Ticket generieren“. Ein Dokument mit allen erforderlichen Daten und einer einzigartigen ID wird generiert. Der Umsatz wird in die Datenbank eingetragen.
 |Auslöser|Ticketdaten eintragen und auf „Ticket generieren“ klicken.
 |Bedingungen|Ausgangsnutzer ist als Verkaufsmitarbeiter registriert.
 |===
@@ -454,9 +473,10 @@ image::./images/Sequence_Diagrams/sd-Ticket-generieren.png[context diagram, 100%
 |===
 |ID|**<<UC071>>**
 |Name|Speisen auswählen und abrechnen
-|Beschreibung| Das *Cateringpersonal* kann Speisen, die im Lagerbestand vorhanden sind, auswählen und abrechnen. Der Lagerbestand wird aktualisiert, und der Umsatz wird in die Datenbank eingetragen.
+|Beschreibung| Das *Cateringpersonal* kann Speisen, die im Lagerbestand vorhanden sind, auswählen und abrechnen. Der Lagerbestand wird aktualisiert, und der Umsatz wird in die Datenbank eingetragen. Außerdem wird der aktuelle "Warenkorb" der Bestellung, dem Cateringpersonal angezeigt.
 |Auslöser|Speisenauswahl und Abrechnung starten.
 |Bedingungen|Ausgangsnutzer ist als Cateringpersonal registriert und das Produkt ist im Lagerbestand verfügbar.
+[NOT FINISHED/ SD Überarbeiten]
 |===
 
 [[sequence_diagram05]]
