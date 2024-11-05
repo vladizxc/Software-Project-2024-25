@@ -1,0 +1,126 @@
+== Protokoll Gruppe 05
+
+Treffen am 28.10.2024
+
+Ort:      JAN/027/H +
+Beginn:   09:30 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft
+
+*Nächstes Treffen:* +
+04.11.2024, 09:30 Uhr, Jante Bau/ Raumnummer: JAN/027/H
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher)
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Yiran Zheng
+- Jasper Günther
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- Einschreibungen in time_record.adoc fehlen noch 
+- Einige erste Branches für den Videoshop fehlen noch 
+
+== Retrospektive des letzten Sprints
+- Videoshop Branches teilweise bearbeitet oder sogar beendet 
+- letzte Kundenfragen gesammlt und beantwortet
+- erstes Gruppeninternes Treffen hat stattgefunden
+    * Arbeit zum Pflichtenheft ist eingeteilt und begonnen 
+
+
+
+== Aktueller Stand
+- 1 Woche bis zur Abgabe des Pflichtenheft 
+- Einige Videoshop Branches noch offen
+- erste Pflichtenheft Modelle und Unterpunkte bearbeitet
+- __Ergebnisse 2te Fragerunde an den Kunden:__
+* *Künstler werden inwiefern im System bennötigt*?
++
+--
+** Künstler werden Festival übergreifend im System vermerkt
+*** werden einzeln zu Festivals zugeordnet
+*** Doppelbuchungen vermeiden
+
+** Kann: Künstler Ansicht für anstehende Auftritte 
+--
+* *Bühnen als bewegliches Element des Bereiches*?
++
+--
+** "Position" der Bühne innerhalb des Bereichs irrelevant
+** Bühnen werden nur eingetragen wobei mindestens Anbieter, Preis und Name vermerkt werden. 
+** Zusätzlich: Bühnen auf Doppelbelegung prüfen (die selbe Bühne kann nur auf einem Festival gleichzeitig sein)
+--
++
+* *Wie interaktiv/dynamisch müssen die Kundenterminals sein*?
++
+--
+** Reaktion auf Seiten Refresh
+*** periodischer Refresh der gesamten Seite sinnvoll
+** Interativität ist frei wählbar, jedoch muss folgende Funktionalität gegeben sein:
+ 
+*** Einsicht der Lineups (Titel, Künstler, Zeit, Bühne)
+*** Zugriff auf eine Geländeübersicht:
+**** minimal die Möglichkeit ein Bild hochzuladen und zu Verändern
+**** ggf. Hightlights für aktuell laufende Konzerte
+--
++
+
+* *Präzisierung Catering*: 
++
+--
+** einzelne Cateringstände arbeiten mit zentralem Lager
+** Sortiment wird für alle Stände gleich gewählt (von Leiter/Planungsabteilung)
+** Wirtschaftliche Daten aller Stände gesammelt reicht 
+*** Kann: wirts. Einzeleinsicht der Stände
+--
+* *Präzisierung Managerterminal/ Personalverwaltung*:
++ 
+--
+** Manager soll können:
+*** Personalprofile anlegen/löschen
+*** Personal Rollen zuweisen 
+*** Personal einzelnen Festivals Zurodnen (ebenfalls von Planungsabteilung möglich)
+**** Rollen bleiben über das Festival hinweg gleich 
+**** Jedes Personalmitglied hat höchstens eine Rolle
+*** Personalübersicht einsehen
+*** Graphische Darstellung der wirtschaftlichen Daten einsehen
+** bezüglich des Nachrichtensystem soll: 
+*** der Manager Nachrichten an sowohl Einzelpersonal als auch gesammte Gruppen (z.B. alle Cateringstände) senden können 
+**** Kann: einzelne Stände benachrichtigen  
+*** Einzelpersonal sollen dem Manager schreiben können 
+--
++
+* *Präzisierung Tickets*: 
++ 
+--
+** Ticketformat ist nicht relevant aber sie müssen druckbar sein 
+** Tagestickets sind Online für bestimmte Tage erhältlich und an der Abendkasse für den restlichen Tag 
+*** Kann: Tracking ob Tickets an Abendkasse oder Online erworben wurden 
+--
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher |Status
+|x      |Pflichtenheft Abgabe             |Pushen einzelner Branches auf Main |jeweils einer im Pair           |offen
+|x      |Videoshop Erweiterung      |Clonen und Prototyp bauen          |Alle    |teilweise offen     
+|x      |Individuele Erweiterung VS        |eigene Aufgabe in Email            |Alle |teilweise erledigt
+|x      |letzte Kundenfragen verabeiten |Antworten ggf. im Pflichtenheft einbringen       |Alle |offen
+|x      |Pairaufgabe Pflichteheft| indiviuellen Teil des Pflichtenhefts beenden|jedes Pair | offen
+|x      |Rekapitulation von Designpatterns|z.B. nachschlagen in Folien  |Jeder nach Bedarf|ggf. noch offen 
+|x      |Einarbeitung  in Spring und Salespoint |Doku, Folien und Repo Ressourcen nutzten|Alle| teilweise erledigt
+|x      |Gruppen internes Treffen  2 |Termin finden für beenden der "Sammlungsteile" des Pflichtenhefts sowie Formatierung und Plan zur Abgabe|Alle|offen
+|===
+
