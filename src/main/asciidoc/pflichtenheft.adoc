@@ -351,9 +351,9 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC029>>**
 |Name|Lineup verwalten
-|Beschreibung| ---
-|Auslöser|---
-|Bedingungen|--- [NOT FINISHED/auch UseCase noch nicht]
+|Beschreibung| Ein *Planungsteam-Mitglied* kann vor Beginn und während der Laufzeit des Festivals das aktuelle Lineup bearbeiten und Änderungen vornehmen. 
+|Auslöser| Der Knopf "Spielplan bearbeiten" unter dem Reiter Festival wird gedrückt.
+|Bedingungen| Ausgangsnutzer ist als Planungsteam-Mitglied registriert.
 |===
 
 [cols='1h,3']
@@ -1123,6 +1123,17 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 [cols="1h, 4"]
 |===
 |ID            |**<<AT0014>>**
+|Use Case      |<<UC029>>
+|{Pre}        a|Es muss ein Festival existieren, dessen Lineup zu bearbeiten ist, genauso wie ein Planungsteam-Mitglied, welches die Änderungen vornimmt.
+|{Event}      a|Das Planungsteam-Mitglied navigiert zum Reiter "Festival" und zum Knopf "Spielplan bearbeiten". Dieser ruft ein Fenster auf, in welchem der Spielplan bearbeitet werden kann.
+|{Result}     a|
+- Das Planungsteam-Mitglied kann den Spielplan verändern und aktuell halten
+|===
+
+[AT0015]
+[cols="1h, 4"]
+|===
+|ID            |**<<AT0015>>**
 |Use Case      |<<UC031>>
 |{Pre}        a|System hat bereits existierende Nutzer
 |{Event}      a|Ein unauthentifizierter Benutzer gibt die Daten eines existierenden Benutzers ein (peter, passwort1) und drückt „Login“
@@ -1130,26 +1141,15 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - 
 |===
 
-[AT0015]
+[AT0016]
 [cols="1h, 4"]
 |===
-|ID            |**<<AT0015>>**
+|ID            |**<<AT0016>>**
 |Use Case      |<<UC032>>
 |{Pre}        a|Ein Benutzer ist authentifiziert im System
 |{Event}      a|Der authentifizierte Benutzer drückt auf „Ausloggen“
 |{Result}     a|Der Benutzer ist nicht mehr eingeloggt; Er verliert seine Funktionalitäten, die nur eingeloggten Nutzer bereitstehen
 - 
-|===
-
-[AT0016]
-[cols="1h, 4"]
-|===
-|ID            |**<<AT0016>>**
-|Use Case      |<<UC033>>
-|{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager legt einen neuen Benutzer im System an. Hierbei trägt er den Namen der Person ein und legt ein Passwort fest. Danach wird er auf den Reiter "Account bearbeiten" weitergeleitet und kann dem Benutzer noch eine Rolle zuweisen.
-|{Result}     a|
-- Ein Benutzer wurde im System angelegt
 |===
 
 [AT0017]
@@ -1158,9 +1158,9 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0017>>**
 |Use Case      |<<UC033>>
 |{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager hat einen Reiter, in welchem er sich alle registrierten Benutzer anzeigen lassen kann.
+|{Event}      a|Der Festivalmanager legt einen neuen Benutzer im System an. Hierbei trägt er den Namen der Person ein und legt ein Passwort fest. Danach wird er auf den Reiter "Account bearbeiten" weitergeleitet und kann dem Benutzer noch eine Rolle zuweisen.
 |{Result}     a|
-- Es wurden die Benutzerkonten angezeigt
+- Ein Benutzer wurde im System angelegt
 |===
 
 [AT0018]
@@ -1169,9 +1169,9 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0018>>**
 |Use Case      |<<UC033>>
 |{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager hat einen Reiter "Benutzer bearbeiten", in welchem er die Benutzerdaten ändern kann. Er kann den Namen, das Passwort und die Rolle des Benutzers ändern.
+|{Event}      a|Der Festivalmanager hat einen Reiter, in welchem er sich alle registrierten Benutzer anzeigen lassen kann.
 |{Result}     a|
-- Es wurde ein Benutzerkonto bearbeitet
+- Es wurden die Benutzerkonten angezeigt
 |===
 
 [AT0019]
@@ -1180,20 +1180,20 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0019>>**
 |Use Case      |<<UC033>>
 |{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager kann Benutzerkonten deaktivieren. Hierfür navigiert er in die Übersicht, wo er alle Benutzer sehen kann, wählt das Benutzerkonto aus, der deaktiviert werden soll und drückt den Button "Deaktivieren"
+|{Event}      a|Der Festivalmanager hat einen Reiter "Benutzer bearbeiten", in welchem er die Benutzerdaten ändern kann. Er kann den Namen, das Passwort und die Rolle des Benutzers ändern.
 |{Result}     a|
-- Es wurde ein Benutzerkonto deaktiviert
+- Es wurde ein Benutzerkonto bearbeitet
 |===
 
 [AT0020]
 [cols="1h, 4"]
 |===
 |ID            |**<<AT0020>>**
-|Use Case      |<<UC041>>
-|{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
-|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Gesamtbilanz anzeigen.
+|Use Case      |<<UC033>>
+|{Pre}        a|Es existiert ein Festivalmanager
+|{Event}      a|Der Festivalmanager kann Benutzerkonten deaktivieren. Hierfür navigiert er in die Übersicht, wo er alle Benutzer sehen kann, wählt das Benutzerkonto aus, der deaktiviert werden soll und drückt den Button "Deaktivieren"
 |{Result}     a|
-- Das System zeigt dem Benutzer die Gesamtbilanz aller veranstalteten Festivals an
+- Es wurde ein Benutzerkonto deaktiviert
 |===
 
 [AT0021]
@@ -1202,20 +1202,20 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0021>>**
 |Use Case      |<<UC041>>
 |{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
-|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Bilanz für ein einzelnes Festival ("Festival Boom") anzeigen.
+|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Gesamtbilanz anzeigen.
 |{Result}     a|
-- Das System zeigt dem Benutzer die Bilanz des "Festival Boom" an
+- Das System zeigt dem Benutzer die Gesamtbilanz aller veranstalteten Festivals an
 |===
 
 [AT0022]
 [cols="1h, 4"]
 |===
 |ID            |**<<AT0022>>**
-|Use Case      |<<UC042>>
-|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
-|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen hinzufügen", in welchem er die Rolle der Ressource auswählen kann (Künstler, Location, Mietobjekt) und die Daten dafür eingeben kann.
+|Use Case      |<<UC041>>
+|{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
+|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Bilanz für ein einzelnes Festival ("Festival Boom") anzeigen.
 |{Result}     a|
-- Es werden neue Ressourcen im System hinzugefügt
+- Das System zeigt dem Benutzer die Bilanz des "Festival Boom" an
 |===
 
 [AT0023]
@@ -1224,9 +1224,9 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0023>>**
 |Use Case      |<<UC042>>
 |{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
-|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen bearbeiten", in welchem er die Daten der Ressourcen ändern kann.
+|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen hinzufügen", in welchem er die Rolle der Ressource auswählen kann (Künstler, Location, Mietobjekt) und die Daten dafür eingeben kann.
 |{Result}     a|
-- Es werden Ressourcen verändert
+- Es werden neue Ressourcen im System hinzugefügt
 |===
 
 [AT0024]
@@ -1235,15 +1235,26 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0024>>**
 |Use Case      |<<UC042>>
 |{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
-|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen", in welchem er die löschen kann.
+|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen bearbeiten", in welchem er die Daten der Ressourcen ändern kann.
 |{Result}     a|
-- Es wird eine Ressource aus dem System gelöscht
+- Es werden Ressourcen verändert
 |===
 
 [AT0025]
 [cols="1h, 4"]
 |===
 |ID            |**<<AT0025>>**
+|Use Case      |<<UC042>>
+|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
+|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen", in welchem er die löschen kann.
+|{Result}     a|
+- Es wird eine Ressource aus dem System gelöscht
+|===
+
+[AT0026]
+[cols="1h, 4"]
+|===
+|ID            |**<<AT0026>>**
 |Use Case      |<<UC052>>
 |{Pre}        a|Es existiert ein Festival.
 |{Event}      a|Der Verkaufsmitarbeiter kann in den Reiter "Tickets überprüfen" navigieren und dort die Ticketnummer eingeben. Es werden die mit dem Ticket verknüpften Daten ausgegeben
@@ -1251,27 +1262,15 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Es können mit dem Ticket verknpüfte Daten mithilfe der Ticketnummer angezeigt werden
 |===
 
-[AT0026]
+[AT0027]
 [cols="1h, 4"]
 |===
-|ID            |**<<AT0026>>**
+|ID            |**<<AT0027>>**
 |Use Case      |<<UC053>>
 |{Pre}        a|Es existiert ein Festival.
 |{Event}      a|Der Verkaufsmitarbeiter kann in den Reiter "Tickets" navigieren und dort das Festival auswählen und den Namen des Käufers in eine der Möglichkeiten (Tagesticket, Camping) eintragen und zum "Warenkorb" hinzufügen. Wenn alle Tickets ausgewählt sind, kann er mit dem Button "Ticket generieren" eine PDF erstellen.
 |{Result}     a|
 - Es können Tickets für ein bestimmtes Festival generiert werden
-|===
-
-[AT0027]
-[cols="1h, 4"]
-|===
-|ID            |**<<AT0027>>**
-|Use Case      |<<UC061>>
-|{Pre}        a|Es existiert ein Cateringmitarbeiter, der ein Anfrage an das Lager stellt. Es exisitert ebenfalls ein Festival, für welches ein Lagerbestand inklusive der Lagerbestandsdaten existiert
-|{Event}      a|Der Cateringmitarbeiter stellt eine Anfrage an das System, ob ein bestimmter Artikel noch zum Verkauf verfügbar ist ("Hotdog-Würstchen"). 
-|{Result}     a|
-- Das System benachrichtigt den Cateringmitarbeiter über den Bestand. In diesem Falle sind nicht mehr genug "Hotdog-Würstchen" für den Verkauf vorhanden
-- Das System gibt zurück, dass der Lagerbestand nicht ausreicht
 |===
 
 [AT0028]
@@ -1282,14 +1281,26 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |{Pre}        a|Es existiert ein Cateringmitarbeiter, der ein Anfrage an das Lager stellt. Es exisitert ebenfalls ein Festival, für welches ein Lagerbestand inklusive der Lagerbestandsdaten existiert
 |{Event}      a|Der Cateringmitarbeiter stellt eine Anfrage an das System, ob ein bestimmter Artikel noch zum Verkauf verfügbar ist ("Hotdog-Würstchen"). 
 |{Result}     a|
-- Das System benachrichtigt den Cateringmitarbeiter über den Bestand. In diesem Falle sind genug "Hotdog-Würstchen" für den Verkauf vorhanden
-- Das System gibt zurück, dass der Lagerbestand ausreicht
+- Das System benachrichtigt den Cateringmitarbeiter über den Bestand. In diesem Falle sind nicht mehr genug "Hotdog-Würstchen" für den Verkauf vorhanden
+- Das System gibt zurück, dass der Lagerbestand nicht ausreicht
 |===
 
 [AT0029]
 [cols="1h, 4"]
 |===
 |ID            |**<<AT0029>>**
+|Use Case      |<<UC061>>
+|{Pre}        a|Es existiert ein Cateringmitarbeiter, der ein Anfrage an das Lager stellt. Es exisitert ebenfalls ein Festival, für welches ein Lagerbestand inklusive der Lagerbestandsdaten existiert
+|{Event}      a|Der Cateringmitarbeiter stellt eine Anfrage an das System, ob ein bestimmter Artikel noch zum Verkauf verfügbar ist ("Hotdog-Würstchen"). 
+|{Result}     a|
+- Das System benachrichtigt den Cateringmitarbeiter über den Bestand. In diesem Falle sind genug "Hotdog-Würstchen" für den Verkauf vorhanden
+- Das System gibt zurück, dass der Lagerbestand ausreicht
+|===
+
+[AT0030]
+[cols="1h, 4"]
+|===
+|ID            |**<<AT0030>>**
 |Use Case      |<<UC062>>
 |{Pre}        a|Es existiert ein Festivalleiter und ein Festival, welches einen Lagerbestand im System aufzuweisen hat.
 |{Event}      a|Der Festivalleiter navigiert zu dem Lager-Reiter.
@@ -1297,10 +1308,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Das System listet den Lagerbestand in einer Liste auf
 |===
 
-[AT0030]
+[AT0031]
 [cols="1h, 4"]
 |===
-|ID            |**<<AT0030>>**
+|ID            |**<<AT0031>>**
 |Use Case      |<<UC063>>
 |{Pre}        a|Es existiert ein Festivalleiter und ein Festival, welches einen Lagerbestand im System aufzuweisen hat.
 |{Event}      a|Der Festivalleiter navigiert zu dem Lager-Reiter. Dort benutzt er das Formular, um "Hotdog-Würstchen" nach zu bestellen
@@ -1309,10 +1320,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 - Der Lagerbestand der "Hotdog-Würstchen" verändert sich
 |===
 
-[AT0031]
+[AT0032]
 [cols="1h, 4"]
 |===
-|ID            |**<<AT0031>>**
+|ID            |**<<AT0032>>**
 |Use Case      |<<UC071>>
 |{Pre}        a|Es existiert ein Festival mit einem Cateringstand und mindestens einem Cateringmitarbeiter.
 |{Event}      a|Der Cateringmitarbeiter navigiert zum Reiter "Cateringverkauf", kann dann die vom Kunden gewünschten Produkte zum Einkaufswagen hinzufügen und auf den "Bestätigen" Knopf drücken. Falls das Lager nicht genug, der ausgewählten Produkte hat, wird ein Fehler ausgegeben
