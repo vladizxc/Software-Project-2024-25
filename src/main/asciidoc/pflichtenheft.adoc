@@ -977,7 +977,7 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0001>>**
 |Use Case      |<<UC011>>
 |{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Manager haben. Der andere Benutzer muss einer Benutzergruppe angehören.
-|{Event}      a|Der Manager oder -leiter schickt eine Nachricht an eine Benutzergruppe. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
+|{Event}      a|Der Manager oder Festivalleiter schickt eine Nachricht an eine Benutzergruppe. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
 |{Result}     a|
 - Alle Benutzer der Benutzergruppe erhalten die Nachricht und können diese im Messenger einsehen
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
@@ -989,7 +989,7 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0002>>**
 |Use Case      |<<UC012>>
 |{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Manager haben.
-|{Event}      a|Der Manager oder -leiter schickt eine Nachricht an einen einzelnen Benutzer. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Benutzer  aus und drückt den Button "Senden"
+|{Event}      a|Der Manager oder Festivalleiter schickt eine Nachricht an einen einzelnen Benutzer. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Benutzer  aus und drückt den Button "Senden"
 |{Result}     a|
 - Der Absender und der Empfänger sehen die Nachricht im Messenger-Chat
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
