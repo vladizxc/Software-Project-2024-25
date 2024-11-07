@@ -192,7 +192,7 @@ Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darau
 [cols="1,4"]
 |===
 Name, Beschreibung
-nicht registrierter Benutzer, "Repräsentant für jeden, die mit dem System interagieren, unabhängig vom Status oder Zustand von jenem"
+Kunde, "Repräsentant für jeden, die mit dem System interagieren, unabhängig vom Status oder Zustand von jenem"
 "Registrierte Benutzer", "Repräsentant für jeden, der einen eigenen Account besitzt, authentifiziert ist und mit dem System interagiert. Diesen steht ein Nachrichtenportal zur Verfügung"
 Cateringpersonal, "Registrierte Benutzer mit der Fähigkeit des Auswählens und Abrechnens von Speisen und Getränken"
 Sicherheitspersonal, "Registrierte Benutzer mit der Fähigkeit, Tickets auf Gültigkeit zu Prüfen"
@@ -218,9 +218,9 @@ image::./images/UseCase_Diagram_Festivalmanager.jpg[context diagram, 100%, 100%,
 |===
 |ID|**<<UC011>>**
 |Name|Nachrichten an Benutzergruppen senden
-|Beschreibung| Ein *Festivalmanager/Festivalleiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende Benutzergruppe aus. Diese erhält die Nachricht, und die Benutzer können nach Belieben antworten.
+|Beschreibung| Ein *Manager/Festivalleiter* möchte über das System eine Nachricht an eine *Benutzergruppe* versenden. Dabei schreibt er eine Nachricht und wählt die zu erreichende Benutzergruppe aus. Diese erhält die Nachricht, und die Benutzer können nach Belieben antworten.
 |Auslöser|Nachricht verfassen und zu erreichende Benutzergruppe auswählen.
-|Bedingungen|Sender ist als Manager/Leiter registriert.
+|Bedingungen|Sender ist als Manager/Festivalleiter registriert.
 |===
 
 [[sequence_diagram04]]
@@ -232,9 +232,9 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-FL.BG.png[context diagram,
 |===
 |ID|**<<UC012>>**
 |Name|Nachrichten an einzelne Benutzer senden
-|Beschreibung| Ein *Festivalmanager/Festivalleiter* möchte über das System eine Nachricht an einen *registrierten Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *registrierten Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
+|Beschreibung| Ein *Manager/Festivalleiter* möchte über das System eine Nachricht an einen *registrierten Benutzer* versenden. Dabei schreibt er eine Nachricht und adressiert den zu erreichenden *registrierten Benutzer*. Dieser erhält die Nachricht und kann nach Belieben antworten.
 |Auslöser|Nachricht schreiben und zu erreichenden Benutzer auswählen.
-|Bedingungen|Sender ist als Manager/Leiter registriert.
+|Bedingungen|Sender ist als Manager/Festivalleiter registriert.
 |===
 
 
@@ -269,7 +269,7 @@ image::./images/Sequence_Diagrams/sd-Nachricht_senden-B.FL.png[context diagram, 
 |===
 |ID|**<<UC021>>**
 |Name|Festivalkarte angucken
-|Beschreibung| Der *(nicht registrierte) Benutzer* will sowohl den Festival- als auch den Spielplan einsehen können. Dies geschieht an Terminals ohne Interaktion, die Lage- und Spielplan dauerhaft anzeigen.
+|Beschreibung| Der *Kunde* will sowohl den Festival- als auch den Spielplan einsehen können. Dies geschieht an Terminals ohne Interaktion, die Lage- und Spielplan dauerhaft anzeigen.
 |Auslöser|Benutzer nähert sich einem Anzeigeterminal.
 |Bedingungen|Terminal läuft und zeigt Kartenübersicht an.
 |===
@@ -331,7 +331,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC027>>**
 |Name|Automatische Kostenaufstellung ansehen
-|Beschreibung| *Festivalmanager* und *Planungsteam-Mitglied* können während der Planung eine automatische Kostenaufstellung aller Mieten und Gagen aufrufen.
+|Beschreibung| *Manager* und *Planungsteam-Mitglied* können während der Planung eine automatische Kostenaufstellung aller Mieten und Gagen aufrufen.
 |Auslöser|Kostenübersicht im System aufrufen.
 |Bedingungen|Planung in Gang und Ausgangsnutzer als Manager oder Planungsteam-Mitglied registriert.
 |===
@@ -347,7 +347,7 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 
 [cols='1h,3']
-[UC028]
+[UC029]
 |===
 |ID|**<<UC029>>**
 |Name|Lineup verwalten
@@ -381,9 +381,9 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC033>>**
 |Name|Accounts verwalten (CRUD)
-|Beschreibung| Der *Festivalmanager* soll Personalaccounts erstellen, verwalten und löschen können.
+|Beschreibung| Der *Manager* soll Personalaccounts erstellen, verwalten und löschen können.
 |Auslöser|Account-Management aufrufen und gewünschte Aktion auswählen.
-|Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
+|Bedingungen|Ausgangsnutzer ist als Manager registriert.
 |===
 
 [cols='1h,3']
@@ -391,9 +391,9 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC041>>**
 |Name|Einsehen betriebswirtschaftlicher Daten
-|Beschreibung| Der *Festivalmanager* soll zu jedem Zeitpunkt betriebswirtschaftliche Daten grafisch visualisiert einsehen und abrufen können, entweder für einzelne Festivals oder als Gesamtbilanz.
+|Beschreibung| Der *Manager* soll zu jedem Zeitpunkt betriebswirtschaftliche Daten grafisch visualisiert einsehen und abrufen können, entweder für einzelne Festivals oder als Gesamtbilanz.
 |Auslöser|Aufruf der betriebswirtschaftlichen Übersicht.
-|Bedingungen|Ausgangsnutzer ist als Festivalmanager registriert.
+|Bedingungen|Ausgangsnutzer ist als Manager registriert.
 |===
 
 [cols='1h,3']
@@ -401,9 +401,9 @@ image::./images/Sequence_Diagrams/sd-Festival-erstellen.png[context diagram, 100
 |===
 |ID|**<<UC042>>**
 |Name|Ressourcen verwalten
-|Beschreibung| Ein *Planungsteam-Mitglied* oder der *Festivalmanager* kann Ressourcen wie Künstler oder Mietobjekte verwalten. Mit Verwalten ist das Erstellen, Einsehen, Verändern und Löschen von Ressourcen gemeint (CRUD).
+|Beschreibung| Ein *Planungsteam-Mitglied* oder der *Manager* kann Ressourcen wie Künstler oder Mietobjekte verwalten. Mit Verwalten ist das Erstellen, Einsehen, Verändern und Löschen von Ressourcen gemeint (CRUD).
 |Auslöser|Es müssen Änderungen bei den Ressourcen vorgenommen werden.
-|Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied oder Festivalmanager registriert.
+|Bedingungen|Ausgangsnutzer ist als Planungsteam-Mitglied oder Manager registriert.
 |===
 
 [cols='1h,3']
@@ -976,8 +976,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0001>>**
 |Use Case      |<<UC011>>
-|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Festivalmanager haben. Der andere Benutzer muss einer Benutzergruppe angehören.
-|{Event}      a|Der Festivalmanager oder -leiter schickt eine Nachricht an eine Benutzergruppe. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
+|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Manager haben. Der andere Benutzer muss einer Benutzergruppe angehören.
+|{Event}      a|Der Manager oder -leiter schickt eine Nachricht an eine Benutzergruppe. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
 |{Result}     a|
 - Alle Benutzer der Benutzergruppe erhalten die Nachricht und können diese im Messenger einsehen
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
@@ -988,8 +988,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0002>>**
 |Use Case      |<<UC012>>
-|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Festivalmanager haben.
-|{Event}      a|Der Festivalmanager oder -leiter schickt eine Nachricht an einen einzelnen Benutzer. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Benutzer  aus und drückt den Button "Senden"
+|{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Manager haben.
+|{Event}      a|Der Manager oder -leiter schickt eine Nachricht an einen einzelnen Benutzer. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt den Benutzer  aus und drückt den Button "Senden"
 |{Result}     a|
 - Der Absender und der Empfänger sehen die Nachricht im Messenger-Chat
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
@@ -1102,10 +1102,10 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0012>>**
 |Use Case      |<<UC027>>
-|{Pre}        a|Es muss ein Festival exisitieren, sowie ein Benutzer mit der Rolle Festivalmanager oder Planungsteammitglied
-|{Event}      a|Der Festivalmanager oder ein Planungsteammitglied navigiert zum Reiter: "Automatische Kostenaufstellung".
+|{Pre}        a|Es muss ein Festival exisitieren, sowie ein Benutzer mit der Rolle Manager oder Planungsteammitglied
+|{Event}      a|Der Manager oder ein Planungsteammitglied navigiert zum Reiter: "Automatische Kostenaufstellung".
 |{Result}     a|
-- Der Festivalmanager oder ein Planungsteammitglied kann die Automatische Kostenaufstellung für das Festival sehen
+- Der Manager oder ein Planungsteammitglied kann die Automatische Kostenaufstellung für das Festival sehen
 |===
 
 [AT0013]
@@ -1157,8 +1157,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0017>>**
 |Use Case      |<<UC033>>
-|{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager legt einen neuen Benutzer im System an. Hierbei trägt er den Namen der Person ein und legt ein Passwort fest. Danach wird er auf den Reiter "Account bearbeiten" weitergeleitet und kann dem Benutzer noch eine Rolle zuweisen.
+|{Pre}        a|Es existiert ein Manager
+|{Event}      a|Der Manager legt einen neuen Benutzer im System an. Hierbei trägt er den Namen der Person ein und legt ein Passwort fest. Danach wird er auf den Reiter "Account bearbeiten" weitergeleitet und kann dem Benutzer noch eine Rolle zuweisen.
 |{Result}     a|
 - Ein Benutzer wurde im System angelegt
 |===
@@ -1168,8 +1168,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0018>>**
 |Use Case      |<<UC033>>
-|{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager hat einen Reiter, in welchem er sich alle registrierten Benutzer anzeigen lassen kann.
+|{Pre}        a|Es existiert ein Manager
+|{Event}      a|Der Manager hat einen Reiter, in welchem er sich alle registrierten Benutzer anzeigen lassen kann.
 |{Result}     a|
 - Es wurden die Benutzerkonten angezeigt
 |===
@@ -1179,8 +1179,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0019>>**
 |Use Case      |<<UC033>>
-|{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager hat einen Reiter "Benutzer bearbeiten", in welchem er die Benutzerdaten ändern kann. Er kann den Namen, das Passwort und die Rolle des Benutzers ändern.
+|{Pre}        a|Es existiert ein Manager
+|{Event}      a|Der Manager hat einen Reiter "Benutzer bearbeiten", in welchem er die Benutzerdaten ändern kann. Er kann den Namen, das Passwort und die Rolle des Benutzers ändern.
 |{Result}     a|
 - Es wurde ein Benutzerkonto bearbeitet
 |===
@@ -1190,8 +1190,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0020>>**
 |Use Case      |<<UC033>>
-|{Pre}        a|Es existiert ein Festivalmanager
-|{Event}      a|Der Festivalmanager kann Benutzerkonten deaktivieren. Hierfür navigiert er in die Übersicht, wo er alle Benutzer sehen kann, wählt das Benutzerkonto aus, der deaktiviert werden soll und drückt den Button "Deaktivieren"
+|{Pre}        a|Es existiert ein Manager
+|{Event}      a|Der Manager kann Benutzerkonten deaktivieren. Hierfür navigiert er in die Übersicht, wo er alle Benutzer sehen kann, wählt das Benutzerkonto aus, der deaktiviert werden soll und drückt den Button "Deaktivieren"
 |{Result}     a|
 - Es wurde ein Benutzerkonto deaktiviert
 |===
@@ -1201,8 +1201,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0021>>**
 |Use Case      |<<UC041>>
-|{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
-|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Gesamtbilanz anzeigen.
+|{Pre}        a|Es existiert ein Manager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
+|{Event}      a|Der Manager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Gesamtbilanz anzeigen.
 |{Result}     a|
 - Das System zeigt dem Benutzer die Gesamtbilanz aller veranstalteten Festivals an
 |===
@@ -1212,8 +1212,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0022>>**
 |Use Case      |<<UC041>>
-|{Pre}        a|Es existiert ein Festivalmanager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
-|{Event}      a|Der Festivalmanager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Bilanz für ein einzelnes Festival ("Festival Boom") anzeigen.
+|{Pre}        a|Es existiert ein Manager. Ebenfalls wurden bereits Events veranstalten, welche Umsatz erwirtschaftet haben
+|{Event}      a|Der Manager navigiert zu einem Reiter "betriebswirtschaftlichen Daten" und lässt das System durch anklicken eines Buttons die Bilanz für ein einzelnes Festival ("Festival Boom") anzeigen.
 |{Result}     a|
 - Das System zeigt dem Benutzer die Bilanz des "Festival Boom" an
 |===
@@ -1223,8 +1223,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0023>>**
 |Use Case      |<<UC042>>
-|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
-|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen hinzufügen", in welchem er die Rolle der Ressource auswählen kann (Künstler, Location, Mietobjekt) und die Daten dafür eingeben kann.
+|{Pre}        a|Es existiert ein Planungsteammitglied oder Manager.
+|{Event}      a|Der Manager oder das Planungsteammitglied hat einen Reiter "Ressourcen hinzufügen", in welchem er die Rolle der Ressource auswählen kann (Künstler, Location, Mietobjekt) und die Daten dafür eingeben kann.
 |{Result}     a|
 - Es werden neue Ressourcen im System hinzugefügt
 |===
@@ -1234,8 +1234,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0024>>**
 |Use Case      |<<UC042>>
-|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
-|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen bearbeiten", in welchem er die Daten der Ressourcen ändern kann.
+|{Pre}        a|Es existiert ein Planungsteammitglied oder Manager.
+|{Event}      a|Der Manager oder das Planungsteammitglied hat einen Reiter "Ressourcen bearbeiten", in welchem er die Daten der Ressourcen ändern kann.
 |{Result}     a|
 - Es werden Ressourcen verändert
 |===
@@ -1245,8 +1245,8 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |===
 |ID            |**<<AT0025>>**
 |Use Case      |<<UC042>>
-|{Pre}        a|Es existiert ein Planungsteammitglied oder Festivalmanager.
-|{Event}      a|Der Festivalmanager oder das Planungsteammitglied hat einen Reiter "Ressourcen", in welchem er die löschen kann.
+|{Pre}        a|Es existiert ein Planungsteammitglied oder Manager.
+|{Event}      a|Der Manager oder das Planungsteammitglied hat einen Reiter "Ressourcen", in welchem er die löschen kann.
 |{Result}     a|
 - Es wird eine Ressource aus dem System gelöscht
 |===
