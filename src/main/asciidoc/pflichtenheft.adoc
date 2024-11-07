@@ -1336,7 +1336,7 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 [%header,format=dsv]
 |===
 Begriff: Beschreibung
-Verwaltungssoftware: Die Software, die zur Organisation und Verwaltung des Festivals bereitgestellt wird. Sie unterstützt die Personalverwaltung, Kommunikation und Kostenüberwachung.
+System: Die Software, die zur Organisation und Verwaltung des Festivals bereitgestellt wird. Sie unterstützt die Personalverwaltung, Kommunikation und Kostenüberwachung.
 
 Festival: Eine Veranstaltung, die von "FVIV GmbH" organisiert wird und mehrere Tage dauern kann.
 
@@ -1350,7 +1350,7 @@ Planungsabteilung: die Abteilung, die für Organisation des Festivals zuständig
 
 Festivalleiter: Die Person, die Entscheidungen über logistische Anpassungen trifft. Sie hat Zugriff auf aktuelle Besucherzahlen sowie Bühnenbelegung, Verkaufszahlen des Caterings, Nachrichten und Lagerbestand.
 
-Besucher: Personen, die Tickets kaufen und das Festivalgelände betreten dürfen.
+Kunden: Personen, die Tickets kaufen und das Festivalgelände betreten dürfen.
 
 Verkaufsmitarbeiter: Personen, die noch vorhandene Tickets verkaufen und ausdrücken.
 
