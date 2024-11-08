@@ -476,7 +476,6 @@ image::./images/Sequence_Diagrams/sd-Ticket-generieren.png[context diagram, 100%
 |Beschreibung| Das *Cateringpersonal* kann Speisen, die im Lagerbestand vorhanden sind, auswählen und abrechnen. Der Lagerbestand wird aktualisiert, und der Umsatz wird in die Datenbank eingetragen. Außerdem wird der aktuelle "Warenkorb" der Bestellung, dem Cateringpersonal angezeigt.
 |Auslöser|Speisenauswahl und Abrechnung starten.
 |Bedingungen|Ausgangsnutzer ist als Cateringpersonal registriert und das Produkt ist im Lagerbestand verfügbar.
-[NOT FINISHED/ SD Überarbeiten]
 |===
 
 [[sequence_diagram05]]
@@ -977,7 +976,7 @@ In der folgenden Tabelle sind die Akzeptanztests aufgeführt, die das System am 
 |ID            |**<<AT0001>>**
 |Use Case      |<<UC011>>
 |{Pre}        a|Es muss mindestens 2 registrierte Benutzer geben. Einer davon muss die Rolle Festivalleiter oder Manager haben. Der andere Benutzer muss einer Benutzergruppe angehören.
-|{Event}      a|Der Manager oder Festivalleiter schickt eine Nachricht an eine Benutzergruppe. Dafür shreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
+|{Event}      a|Der Manager oder Festivalleiter schickt eine Nachricht an eine Benutzergruppe. Dafür schreibt er die Nachricht in das davorgesehene Feld, wählt die Benutzergruppe  aus und drückt den Button "Senden"
 |{Result}     a|
 - Alle Benutzer der Benutzergruppe erhalten die Nachricht und können diese im Messenger einsehen
 - Der Benutzer bekommt ein visuelles Signal, dass er eine Nachricht erhalten hat
@@ -1342,6 +1341,8 @@ Festival: Eine Veranstaltung, die von "FVIV GmbH" organisiert wird und mehrere T
 
 Location: Der Ort, an dem das Festival stattfindet. Jede Location hat eine maximale Kapazität für Besucher und Bühnen. Jede Location ist in verschiedene, eindeutig gekennzeichnete Bereiche unterteilt.
 
+Festivalkarte: Lageplan, welcher die Verteilung der der einzelnen Stände und Bühnen, sowie der Wege auf dem Festival anzeigt.
+
 Cateringbereich: Ein Bereich innerhalb der Location, an dem Getränke und vorgefertigte Speisen vom Cateringpersonal verkauft werden.
 
 Manager: Die Person, die die Personalverwaltung (z.B. Verteilung der Logins an Mitarbeiter) und andere betriebswirtschaftliche Aufgaben übernimmt.
@@ -1362,6 +1363,10 @@ Nachrichten: Ein Mittel, um die Kommunikation zwischen den Mitarbeitern und dem 
 
 Personalverwaltung: Das Modul, das dem Manager ermöglicht, Personalaufgaben zu koordinieren, z.B. Verteilung von Logins und die Übersicht über das Personal.
 
+Benutzergruppen: Zusammenfassung aller Benutzer, die der gleichen Rolle im System angehören.
+
+Ausgangsnutzer: Aktiver Benutzer, der aktuell das System bedient. 
+
 Lager: Der Lagerbestand für das Catering. Das Gekaufte wird vom Lagerbestand abgezogen. Beim Unterschreiten des Mindestbestandes, erfolgt eine Mitteilung an den Festivalleiter.
 
 Line-Up: Die Liste der Künstler und der Spielplan, wann und wo sie auftreten.
@@ -1381,6 +1386,18 @@ Festivalübersichtskarte: Eine Karte des Festivalgeländes, die für alle Besuch
 Betriebswirtschaftliche Daten: Ein Modul für die finanzielle Überwachung, das Daten wie Umsatz und Ausgaben für einzelne Festivals und die Gesamtauswertung visualisiert.
 
 Terminal: Ein Terminal ist eine Hardwarelösung (z.B. ein PC, ein Tablet oder Ähnliches), womit man auf das System zugreifen kann.
+
+Ressourcen: Ressourcen fassen Objekte wie Mietobjekte oder Künstler zusammen.F
+
+Lineup: Überbegriff für die Übersicht aller Künstler, welche auf dem Festival einen Act spielen und der dazugehörigen Reihenfolge, in welcher diese spielen. 
+
+Lagerbestand: Fasst alle Objekte und Ressourcen zusammen, welche sich gesammelt im Lager befinden und dort verwaltet werden können. 
+
+Instanz: Eine Instanz ist ein konkretes, einzelnes Exemplar eines Objektes oder einer Klasse. #
+
+Reiter: Ein Reiter ist ein Untermenüpunkt im System, unter dem meist neue Methoden aufgelistet werden.
+
+Visuelles Signal: Eine Anzeige im System, welche den Benutzer über einen Eingang einer Neuigkeit informiert. Meist ist dies über eine Nachricht im Nachrichtensystem. 
 |===
 == Offene Punkte
 - Interessengruppen Prioritäten undefiniert
