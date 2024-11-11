@@ -32,12 +32,17 @@ public class CateringController {
 	}
 
 	@PostMapping("/cart/add")
-	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @ModelAttribute Cart cart) {
-		Product product = cateringCatalog.findById(productId).orElseThrow();
-		if (product instanceof Food) {
-			Food food = (Food) product;
-			cart.addOrUpdateItem(food, Quantity.of(1));
-		}
+	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart) {
+
+		int amount = number <= 0 || number > 5 ? 0 : number;
+		Food food = cateringCatalog.findById(productId).orElseThrow();
+		cart.addOrUpdateItem(food, Quantity.of(amount));
+		return "redirect:/cart";
+	}
+
+	@PostMapping("/cart/remove")
+	String removeFood(@RequestParam("pid")String productId, @ModelAttribute Cart cart) {
+		cart.removeItem(productId);
 		return "redirect:/cart";
 	}
 }
