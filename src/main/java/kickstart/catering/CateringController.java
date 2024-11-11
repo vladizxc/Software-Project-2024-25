@@ -45,4 +45,25 @@ public class CateringController {
 		cart.removeItem(productId);
 		return "redirect:/cart";
 	}
+
+	@PostMapping("/cart/update")
+	String updateCart(@RequestParam("pid")String productId, int number,@ModelAttribute Cart cart){
+
+		int amount = number <= 0 || number > 5 ? 0 : number;
+
+		cart.getItem(productId).ifPresent(cartItem -> {
+			int amountInCart = cartItem.getQuantity().getAmount().intValue();
+			if(number == 0){
+				cart.removeItem(productId);
+			} else if (amountInCart < number) {
+				cart.addOrUpdateItem(cartItem.getProduct(), Quantity.of(number - amountInCart));
+			} else if (amountInCart > number) {
+				cart.addOrUpdateItem(cartItem.getProduct(), Quantity.of(-(amountInCart - number)));
+			}
+		});
+
+		return "redirect:/cart";
+	}
+
 }
+

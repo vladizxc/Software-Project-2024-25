@@ -55,6 +55,7 @@
                 <tr style="background-color: #f2f2f2;">
                     <th style="padding: 8px; border-bottom: 1px solid #ddd;">Name</th>
                     <th style="padding: 8px; border-bottom: 1px solid #ddd;">Anzahl</th>
+                    <th style="padding: 8px; border-bottom: 1px solid #ddd;">Anzahl verändern</th>
                     <th style="padding: 8px; border-bottom: 1px solid #ddd;">Preis</th>
                     <th style="padding: 8px; border-bottom: 1px solid #ddd;">Entfernen</th>
                 </tr>
@@ -63,6 +64,13 @@
                 <tr th:each="item : ${cart}">
                     <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${item.getProductName()}">Bratwurst</td>
                     <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${item.getQuantity()}">1</td>
+                    <td>
+                        <form th:action="@{/cart/update}" method="post">
+                            <input type="hidden" name="pid" th:value="${item.id}" />
+                            <input type="number" name="number" th:value="${item.quantity.amount}" min="0" max="5" />
+                            <button type="submit" class="ui button">Aktualisieren</button>
+                        </form>
+                    </td>
                     <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${item.getPrice()}">4.99€</td>
                     <td>
                         <form action="#" th:action="@{/cart/remove}" method="post">
