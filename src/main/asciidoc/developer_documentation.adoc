@@ -38,7 +38,8 @@ Die Top-Level-Architektur zeigt die wichtigsten Komponenten des Systems und dere
 image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
 
 === Entwurfsentscheidungen
-* Verwendete Muster
+* Verwendete Muster +
+Für die Benachrichtigung bei Unterschreiten einer Mindestanzahl an Lagerbestand muss dem Festivalleiter eine Benachrichtigung gesendet werden. Dafür eignet sich ein Observer.
 * Persistenz
 * Benutzeroberfläche
 * Verwendung externer Frameworks
