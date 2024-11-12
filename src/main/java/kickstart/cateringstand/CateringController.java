@@ -15,6 +15,9 @@ import org.springframework.ui.Model;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Controller
 @SessionAttributes("cart")
 public class CateringController {
@@ -36,6 +39,16 @@ public class CateringController {
 	@GetMapping("/cart")
 	String catering(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("catalog", cateringCatalog.findAll());
+
+		Map<Product, Quantity> productsQuantities = new HashMap<>();
+		cateringCatalog.findAll().forEach(product -> {
+			inventory.findByProduct(product).ifPresent(item -> {
+				productsQuantities.put(product, item.getQuantity());
+			});
+		});
+
+		model.addAttribute("productsQuantities", productsQuantities);
+
 		return "catering";
 	}
 
