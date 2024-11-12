@@ -1,5 +1,6 @@
-package kickstart.catering;
+package kickstart.lager;
 
+import kickstart.catering.CateringCatalog;
 import org.springframework.util.Assert;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.inventory.UniqueInventory;
@@ -8,12 +9,12 @@ import org.salespointframework.quantity.Quantity;
 import org.springframework.stereotype.Component;
 
 @Component
-class InventoryInitializer implements DataInitializer {
+class LagerInitializer implements DataInitializer {
 
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 	private final CateringCatalog cateringCatalog;
 
-	InventoryInitializer(UniqueInventory<UniqueInventoryItem> inventory, CateringCatalog cateringCatalog) {
+	LagerInitializer(UniqueInventory<UniqueInventoryItem> inventory, CateringCatalog cateringCatalog) {
 		Assert.notNull(inventory, "Inventory cannot be null");
 		Assert.notNull(cateringCatalog, "Catalog cannot be null");
 
