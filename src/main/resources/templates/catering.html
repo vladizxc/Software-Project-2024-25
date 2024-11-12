@@ -82,6 +82,11 @@
                 </tbody>
             </table>
         </div>
+         <div>
+             <form action="#" th:action="@{/cart/removeall}" method="post">
+                 <button type="submit" class="ui button">Leeren</button>
+             </form>
+         </div>
         <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
             <span style="font-size: 1.2em;" th:text="${cart.getPrice()}">5.99€</span>
             <button class="confirm-button" style="padding: 10px; background-color: #ddd; border: none; cursor: pointer;">bestätigen</button></div>
