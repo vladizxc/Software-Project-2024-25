@@ -92,7 +92,7 @@ Der Manager der „FVIV GmbH“ sorgt für die Verteilung der Logins an die Mita
 Der Manager bekommt hierbei die Aufgabe der Personalverwaltung aufgelegt und alle Funktionen, die dazu
 gehören. +
 
-Weiterhin soll es ihm möglich sein, betriebswirtschaftliche Daten, wie Umsatz, Ausgaben, ... , abzurufen und
+Weiterhin soll es ihm möglich sein, betriebswirtschaftliche Daten, wie Umsatz, Ausgaben und Arbeitszeiten abzurufen und
 grafisch zu visualisieren.
 Dies soll sowohl für jedes einzelne festival, als auch für die Gesamtbilanz möglich sein.
 
@@ -130,39 +130,39 @@ a|
 - Prozesse Automatisieren
 
 |Kunden
-|?
+|3
 |Besucher von Festivals
 a|
 - Anschauliche Darstellung von Festivalplan und Line-Up
 
 |Personal
-|?
+|2
 |Personal der FVIV GmbH, welches die Anwendung bedient
 a|
 - Gute Nutzererfahrung
 - Schnelle Rückmeldungen von Anwendung
 
 |Manager
-|?
+|1
 |Der Manager der „FVIV GmbH“
 a|
 - Verwaltung der Registrierten Personal Nutzerkontos
 - Einsicht von Kostenaufstellung
 
 |Festivalleiter
-|?
+|1
 |Leiter eines Festivals das von der Anwendung Verwaltet wird
 a|
 - aktuelle informationen zum Fersivalstatus
 - Einsicht von Kostenaufstellung
 
 |Planungspersonal
-|?
+|2
 |Personal der FVIV GmbH welches die Festivals Plant und im System erstellt
 a|
 - Einfaches erstellen der Festivals
 |Entwickler
-|?
+|1
 |Personen die die Anwendung implementieren oder später warten
 a|
 - einfach zu erweiternde Anwendung
