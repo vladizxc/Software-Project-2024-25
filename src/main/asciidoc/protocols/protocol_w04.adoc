@@ -1,0 +1,109 @@
+== Protokoll Gruppe 05
+
+Treffen am 28.10.2024
+
+Ort:      JAN/027/H +
+Beginn:   09:30 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft
+
+*Nächstes Treffen:* +
+04.11.2024, 09:30 Uhr, Jante Bau/ Raumnummer: JAN/027/H
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher)
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Yiran Zheng
+- Jasper Günther
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- Einschreibungen in time_record.adoc fehlen noch 
+
+
+== Retrospektive des letzten Sprints
+- finale Fragen wurden geklärt und ggf. implementiert 
+- Videoshop Erweiterung bei den meisten fertig 
+- Pflichtenheft offiziell beendet
+
+
+
+== Aktueller Stand
+* Kritik Pflichtenheft:
++
+--
+** *allgemein:*
+*** ... aus Kundenbrief entfernen 
+*** Prioritäten zu den Stakeholdern spezifizieren 
+**** Leiter/Manager > Entwickler > ...
+*** auf einheitliches Benennen von Kunden/Benutzern sowie Festivalleiter und Manager achten 
+
+** *Systemarchitektur:* 
+*** Besucher in Diagram durch Kunde ersetzten 
+*** Manager und Festivalleiter brauchen Zugriff zum "Line-up"
+
+** *Top-levelarchitektur:*
+*** Anmeldungen fehlen
+*** Lager und Catering ggf. mergen 
+*** Festivalkarte in Festival ziehen
+*** Location und Festival Pfeil drehen bzw. zweiten Pfeil hinzufügen 
+*** ungf. 6 Teilpunkte wie aus den Komponenten als Richtline nehmen
+
+** *Anwendungsfälle:*
+*** Festivalleiter Pfeil clipping ändern
+*** Eckdaten spezifizieren 
+*** relevante Ticketdaten spezifizieren 
+*** Line-up als eigenen Punkt implementieren 
+*** Catering Warenkorb hinzufügen 
+*** "visualisieren" mit "graphisch visualisieren ersetzten"
+*** Nachricht and den Manager fehlt im Sequenzdiagram-"Speisen"
+
+** *Funktionalle Anforderungen:*
+*** 0603 "empfangen", "anzeigen" hinzufügen
+
+** *GUI-Prototyp:*
+*** _passt_
+
+** *Klassendiagram:*
+
+*** Pfeil-Orientierung reparieren 
+*** "Nutzerbane" Typo entfernen 
+*** Accounttypen Unterscheidung fixen 
+**** siehe Videoshop als Beispiel
+*** ggf. "Compartments" besser füllen 
+*** mehr Kardinalitäten
+*** SWT Übung 09 nochmal anschauen ("ist wirklich alles vollständig?")
+
+** *Akzeptanzfälle:*
+*** Fälle 22,23 / 41,42 existiert nicht bzw. nicht richtig benannt 
+
+** *Glossar:*
+*** Mehr "simple" Sachen hinzufügen (z.B. "Terminal")
+*** insgesamt zu wenig
+--
+
+== Planung des nächsten Sprints +
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher   |Status
+|x|Pflichtenheft Korrektur|Jede Gruppe korrigiert in ihrem Teil des Pflichtenhefts die gesammelten Feinhiert|Jede Gruppe ihren Bereich|erledigt
+|x|Pflichteheft Korrektur allgemein |Korrigieren der allgemeineren Teile des Pflichtenhefts|Wer auch immer zuerst Zeit dafür hat|erledigt
+|x|Prototype Feature in Prototype beginnen|Jedes Pair wählt sich ein Feature zum Protoypen|Jedes Pair ihren Prototyp|begonnen 
+|x|Entwicklerdokumentation für Prototypen|Development der Prototypen-Implementation dokumentieren|Jedes Pair ihren Prototypen und als Gruppe die allgemeinere Doku|offen
+|x|Github Issues/Project anlegen bzw. Nutzung lernen|Die Nutzung von Github Issues und ggf. Projects für Prototyp Entwicklung lernen|alle |offen
+|x|Doku/Folien lesen |Salespoint Doku/ SWT Folien lesen und mögliche Designpatterns und Anwendungen für die Prototypen finden und anwenden|alle |offen
+|x|Time Recording Tabelle vervollständigen| Die fehlenden Zeiten in timerecording.adoc eintragen|jeder seine Zeiten|offen
+|===
+

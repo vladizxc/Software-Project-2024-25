@@ -1,0 +1,82 @@
+== Protokoll Gruppe 05
+
+Treffen am 11.11.2024
+
+Ort:      JAN/027/H +
+Beginn:   09:30 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft
+
+*Nächstes Treffen:* +
+18.11.2024, 09:30 Uhr, Jante Bau/ Raumnummer: JAN/027/H
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher) //_online_
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Yiran Zheng
+- Jasper Günther
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- Einschreibungen in time_record.adoc fehlen noch 
+- Protokoll Woche 4 fehlt noch
+
+
+== Retrospektive des letzten Sprints
+- Prototypen sind begonnen
+- Einige Einschreibungen in time_recording.adoc fehlen weiterhin
+- Pflichtenheft Kritik wurde umgesetzt und korrigiert
+
+
+== Aktueller Stand
+- keine Fragen zur Aufgabe der Prototypen
+- eine einheitliche Sprache für Commits/Github wählen
+- Für Github Projects, Tipp: KanBan Board
+- jeder sollte bis nächste Woche ein Commit haben und die Time Recordings eingetragen sein 
+- ENDE DER WOCHE:
+** Erste Version der Entwicklerdoku im Prototypen Branch
+*** Grob-Entwurf aus dem Pflichtenheft 
+** Prototypen im Prototypenbranch
+* *Begin Designphase:*
+** Klassen/Entwurf/Kontextdiagramme in eigenen Github Ordner
+** Die Prototypen auf eigenen Github Branches commiten 
+** *Prototyp Festivalplanung:*
+*** Bilder & Karte hochladen können 
+**** Bild im Projekt Ordner des Projekt
+*** Möglichkeit Legende hinzuzufügen
+*** Idealfall: Möglichkeit Festival erstellen und zurordnen zu können 
+** *Ticket-Prototyp:*
+*** Tickets erstellen mit random Int für die ID
+*** Option die Tickets zu Drucken (auch mit document.print)
+*** Option Menge aller Tickets angezeigt zu bekommen
+** *Catering-Prototyp:*
+*** Warenkorb, Mindestbestand für Lager
+*** Produkte hinzufügen, abrechnen, Anzahl ändern
+*** //Hinweis: Observerpattern 
+** *Prototyp-Accountverwaltung:*
+*** Loginseite mit Standartnutzern implementieren 
+*** Managermenu zum Accountsanlegen und Bearbeiten
+
+== Planung des nächsten Sprints +
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher   |Status
+|x|Prototype Feature in Prototype beginnen|Jedes Pair beendet ihr Prototyp Feature|Jedes Pair ihren Prototyp|begonnen 
+|x|Entwicklerdokumentation für Prototypen|Development der Prototypen-Implementation dokumentieren|Jedes Pair ihren Prototypen und als Gruppe die allgemeinere Doku|offen
+|x|Github Issues/Project anlegen bzw. Nutzung lernen|Die Nutzung von Github Issues und ggf. Projects für Prototyp Entwicklung lernen|alle |erledigt
+|x|Doku/Folien lesen |Salespoint Doku/ SWT Folien lesen und mögliche Designpatterns und Anwendungen für die Prototypen finden und anwenden|alle |erledigt
+|x|Time Recording Tabelle vervollständigen| Die fehlenden Zeiten in timerecording.adoc eintragen|jeder seine Zeiten|offen
+|===
+
