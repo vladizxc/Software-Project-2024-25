@@ -1,0 +1,87 @@
+== Protokoll Gruppe 05
+
+Treffen am 18.11.2024
+
+Ort:      JAN/027/H +
+Beginn:   09:30 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft
+
+*Nächstes Treffen:* +
+25.11.2024, 09:30 Uhr, Jante Bau/ Raumnummer: JAN/027/H
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher) 
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Jasper Günther //_online_
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- nächste Woche Zwischenpräsentation Prototypen zur selben Zeit/Ort wie Gruppentreffen *!schon 09:20!*
+- Yiran nicht da 
+
+== Retrospektive des letzten Sprints
+- Prototypen sind mehr oder weniger abgeschlossen
+- Dev-Doku kann übernommen werden und mit neuen Learnings spezifiziert/korrigiert werden
+
+
+
+== Aktueller Stand
+- allgemeine Infos: 
+* *CISCA-continuos intergration static code analysis*
+** erstes kleines Bracket über Projekt
+** Tool für: Automatisiertes Zusammenfügen von Projektteilen und verwandte Aktionen
+** CI Tests im Github -> starten quasi nur die Anwendungen und checken auf Fehlermeldungen 
+** später ggf. ganze Test-Pipeline 
+** Maven-Testoutput einsehbar
+* *Sonar Cube*
+** zweites kleines Bracket über Projekt 
+** statisches Code Analyse Tool 
+** analysiert Quellcode bzgl. Output/Dopplungen/Unsicherem Code/...
+** prüft auf u.a. auf Standardfehler
+** Zugang nur mit VPN/Uninetz
+** analysiert nur "main"-branch
+** *ab jetzt ist der Haken Pflicht für jeden Meilenstein*
+*** keine kritischen Fehler
+*** >60% Test-Coverage
+
+--
+* *Plan bis nächste Woche:*
+** Implementieren der Grundstruktur der Anwendung:
+*** Nutzen über Aussehen
+*** Grundlegede Features und Interaktionen zwischen Bereichen soll implementiert sein (Kernkomponenten + Grundgerüst)
+*** Dev-Doku entsprechend Updaten
+*** mit Tests arbeiten und möglichst hohe Coverage erziehlen 
+*** ebenfalls java-docs anlegen, d.h. mit Kommentaren jede Funktion beschreiben und einem @author versehen 
+** Zwischenpräsentation vorbereiten:
+*** Es muss nicht jeder gleichzeitig Sprechen (8 Leute zuviel) aber min. 1er Pro Pair
+*** präsentiert werden die Prototypen
+
+** _empfohlen_:
+*** Github Issues für Development jetzt schon anlegen, d.h. für jeden Akzeptanzfall, größere Commitschritte ein Issue anlegen und zuweisen
+*** Partner reviewt *vor* Merges den Code 
+*** Lernraum SWTP für technischere Fragen aber ggf. auch grobere Orga Probleme
+--
+== Planung des nächsten Sprints +
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher   |Status
+|x|Kernkomponenten implementieren| Jedes Pair entwickelt zu ihrem Prototyp jetzt die richtige Anwendungen|Pairs| offen
+|x|Grundstruktur implementieren| Alle Pairs entwickeln eine Grundstruktur um die Funktionsweisen und Verwendung der Kernkomponenten zu verbinden|Pairs/ Gruppe|offen 
+|x|Dev-Doku/Java-Doku führen| Jeder dokumentiert im Laufe der Entwicklung sowohl größere Veränderungen/Überarbeitungen/Erweiterungen in der Dev-Doku als auch einzelne Funktionen in Java|alle|offen
+|x|Zwischenpräsentation vorbereiten | Als Gruppe die Zwischenpräsentation der Prototypen vorbereiten + (Wer spricht wann, in welcher Reihenfolge, überwas und warum)|alle|offen
+|x|Neue Tools/Regeln Lernen & Nutzen|Es gilt für alle neue Tools/Regeln bestmöglich und flächendeckend einzusetzen und zu Beachten: Github Issues, Github Projects, Solar Cube, CI-Tests, Java-Docu, Code-Review|alle|offen
+|===
+
