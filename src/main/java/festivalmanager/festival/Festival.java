@@ -1,4 +1,4 @@
-package kickstart.festival;
+package festivalmanager.festival;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

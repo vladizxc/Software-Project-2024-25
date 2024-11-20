@@ -1,4 +1,4 @@
-package kickstart.ticket;
+package festivalmanager.ticket;
 
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;

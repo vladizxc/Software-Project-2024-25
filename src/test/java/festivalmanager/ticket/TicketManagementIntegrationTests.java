@@ -1,5 +1,7 @@
-package kickstart.ticket;
+package festivalmanager.ticket;
 
+import festivalmanager.ticket.Ticket;
+import festivalmanager.ticket.TicketManagement;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +16,8 @@ import java.util.UUID;
 //to create a ticketManagement for each Method
 @Transactional
 public class TicketManagementIntegrationTests {
-	@Autowired TicketManagement ticketManagement;
+	@Autowired
+    TicketManagement ticketManagement;
 
 	@Test
 	public void createsUsersTest() {

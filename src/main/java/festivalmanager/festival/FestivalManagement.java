@@ -1,4 +1,4 @@
-package kickstart.festival;
+package festivalmanager.festival;
 
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
