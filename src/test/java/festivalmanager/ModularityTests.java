@@ -13,9 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package kickstart.welcome;
-
-import kickstart.Application;
+package festivalmanager;
 
 import java.io.IOException;
 
@@ -36,13 +34,11 @@ class ModularityTests {
 	ApplicationModules modules = ApplicationModules.of(Application.class);
 
 	@Test
-	@Disabled
 	void verifyModularity() {
 		modules.verify();
 	}
 
 	@Test
-	@Disabled
 	void generateDocs() throws IOException {
 
 		new Documenter(modules)
