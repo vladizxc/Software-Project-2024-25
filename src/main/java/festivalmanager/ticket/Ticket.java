@@ -36,15 +36,24 @@ public class Ticket {
 		this.festivalId = festivalId;
 	}
 
+	/**
+	 * Type of the ticket, either camping ticket or day ticket
+	 */
 	public enum TicketType {
 		CAMPING_TICKET,
 		DAY_TICKET,
 	}
 
+	/**
+	 * @return the id of the ticket
+	 */
 	public UUID getId() {
 		return id;
 	}
 
+	/**
+	 * @return the id of the Festival the Ticket is registered for
+	 */
 	public Integer getFestivalId() {
 		return festivalId;
 	}
