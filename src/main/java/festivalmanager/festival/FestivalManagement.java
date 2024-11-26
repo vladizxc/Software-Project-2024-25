@@ -24,6 +24,14 @@ public class FestivalManagement {
 		return festivalRepository.findAll();
 	}
 
+	public long count(){
+		return festivalRepository.count();
+	}
+
+	public void save(Festival festival) {
+		festivalRepository.save(festival);
+	}
+
 	public Festival findById(Integer id){
 		return festivalRepository.findById(id).orElse(null);
 	}

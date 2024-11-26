@@ -17,3 +17,40 @@ h1 {
 	line-height: 3.2em;
 	text-align:center;
 }
+
+img {
+    width: 600px;
+    height: 500px;
+    object-fit: cover;
+}
+
+textarea{
+    min-width: 200px;
+    min-height: 500px;
+}
+.container {
+    display: flex; /* Use flexbox */
+    justify-content: flex-start; /* Align items horizontally (start by default) */
+    align-items: center; /* Align items vertically */
+    gap: 10px; /* Space between items */
+}
+
+.vertical-box {
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #666;
+    min-height: 600px;
+}
+
+.horizontal-box {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #666;
+}
+
+.current{
+    color: darkred;
+}

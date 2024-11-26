@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Festival Erstellen</title>
+</head>
+<body>
+<form class="vertical-box" action="/festival/create" method="post" enctype="multipart/form-data">
+    <h1>neues Festival</h1>
+    <br>
+    <label for="date">Zeitraum</label>
+    <input type="date" name="date" id="date">
+    -
+    <input type="date" name ="date2">
+    <br>
+    <label for="name">Name</label>
+    <input id="name" type="text" name="name">
+    <label for="location">Choose an option:</label>
+    <select id="location" name="locations">
+        <option value="1">location 1</option>
+        <option value="2">location 2</option>
+        <option value="3">location 3</option>
+    </select>
+    <label for="Leiter">Festivalleiter</label>
+    <select name="Festivalleiter" id="Leiter">
+        <option value="1">Festivalleiter 1</option>
+    </select>
+    <button type="submit"> Erstellen </button>
+</form>
+</body>
+</html>
