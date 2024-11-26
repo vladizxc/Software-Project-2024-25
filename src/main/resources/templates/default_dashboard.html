@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Default Dashboard</title>
+    <link rel="stylesheet" href="/resources/css/style.css">
+</head>
+<body>
+<h1>Default Dashboard</h1>
+<a th:text="${message}">Hallo</a>
+<form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
+
+</body>
+</html>

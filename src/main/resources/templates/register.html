@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns="http://www.w3.org/1999/html">
+<head>
+    <link rel="stylesheet" href="/resources/css/style.css">
+    <title>Register User</title>
+</head>
+<body>
+
+<form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
+<h1>Neuen Benutzer anlegen</h1>
+<form method="post" th:action="@{/register}" th:object="${registrationForm}">
+
+    <label for="username">Benutzername:</label>
+    <input type="text" id="username" th:field="*{username}" required/><br/>
+
+    <label for="password">Passwort:</label>
+    <input type="text" id="password" th:field="*{password}" required/><br/>
+
+    <label for="role">Rolle:</label>
+    <select id="role" th:field="*{role}">
+        <option th:each="role : ${roles}" th:value="${role.toRole()}" th:text="${role.getRoleName()}"></option>
+    </select>
+
+    <button type="submit">Neuen Benutzer anlegen</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="/resources/css/style.css">
+</head>
+<body>
+<h1>Manager Dashboard</h1>
+<a th:text="${message}">FEHLER</a>
+<form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
+<br>
+<form th:action="@{/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
+<br>
+<a>Manager</a>
+<table style = "width:50%">
+    <tr>
+        <th>Benutzernamen</th>
+        <th>Benutzer bearbeiten</th>
+        <th>Benutzer löschen</th>
+    </tr>
+    <tr th:each="account : ${accounts}" th:if="${account.hasRole('MANAGER')}">
+        <td th:text="${account.getUsername()}">name</td>
+        <td>
+            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+<br>
+<a>Festivalleiter</a>
+<table style = "width:50%">
+    <tr>
+        <th>Benutzernamen</th>
+        <th>Benutzer bearbeiten</th>
+        <th>Benutzer löschen</th>
+    </tr>
+    <tr th:each="account : ${accounts}" th:if="${account.hasRole('FESTIVALLEITER')}">
+        <td th:text="${account.getUsername()}">name</td>
+        <td>
+            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+<br>
+<a>Planungsteam</a>
+<table style = "width:50%">
+    <tr>
+        <th>Benutzernamen</th>
+        <th>Benutzer bearbeiten</th>
+        <th>Benutzer löschen</th>
+    </tr>
+    <tr th:each="account : ${accounts}" th:if="${account.hasRole('PLANUNGSTEAMMITGLIED')}">
+        <td th:text="${account.getUsername()}">name</td>
+        <td>
+            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+<br>
+<a>Sicherheitspersonal</a>
+<table style = "width:50%">
+    <tr>
+        <th>Benutzernamen</th>
+        <th>Benutzer bearbeiten</th>
+        <th>Benutzer löschen</th>
+    </tr>
+    <tr th:each="account : ${accounts}" th:if="${account.hasRole('SICHERHEITSPERSONAL')}">
+        <td th:text="${account.getUsername()}">name</td>
+        <td>
+            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+<br>
+<a>Verkaufsmitarbeiter</a>
+<table style = "width:50%">
+    <tr>
+        <th>Benutzernamen</th>
+        <th>Benutzer bearbeiten</th>
+        <th>Benutzer löschen</th>
+    </tr>
+    <tr th:each="account : ${accounts}" th:if="${account.hasRole('VERKAUFSMITARBEITER')}">
+        <td th:text="${account.getUsername()}">name</td>
+        <td>
+            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+<br>
+<a>Cateringpersonal</a>
+<table style = "width:50%">
+    <tr>
+        <th>Benutzernamen</th>
+        <th>Benutzer bearbeiten</th>
+        <th>Benutzer löschen</th>
+    </tr>
+    <tr th:each="account : ${accounts}" th:if="${account.hasRole('CATERINGPERSONAL')}">
+        <td th:text="${account.getUsername()}">name</td>
+        <td>
+            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
