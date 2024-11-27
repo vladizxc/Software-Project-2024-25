@@ -15,6 +15,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.List;
+
+import static java.util.function.Predicate.not;
 
 @SpringBootTest
 @Transactional
@@ -34,10 +37,16 @@ public class FestivalControllerTest {
 	@Test
 	public void testCreateFestival() throws Exception {
 		Model model = new ExtendedModelMap();
+		List<Integer> before = festivalManagement.findAll().stream().map(Festival::getId).toList();
 		String returnedView = festivalController.createFestival("","2020-02-02","2020-02-05","1","1");
+		List<Festival> after = festivalManagement.findAll().stream().filter(f->!before.contains(f.getId())).toList();
 		festivalController.getFestivalEditor(model,1);
-		Long newid = ((Streamable<Festival>)model.getAttribute("festivals")).stream().count();
-		Assertions.assertEquals("redirect:edit/"+String.valueOf(newid), returnedView);
+		Assertions.assertEquals(1, after.size());
+		Festival festival = after.get(0);
+		Assertions.assertEquals("redirect:edit/"+festival.getId(), returnedView);
+		Assertions.assertEquals("",festival.getName());
+		Assertions.assertEquals("2020-02-02", festival.getStringOfStartDate());
+		Assertions.assertEquals("2020-02-05", festival.getStringOfEndDate());
 	}
 	@Test
 	public void testGetFestivalCreator(){
