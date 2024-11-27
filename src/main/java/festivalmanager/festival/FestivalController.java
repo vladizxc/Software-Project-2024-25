@@ -22,7 +22,7 @@ public class FestivalController {
 
 	private final FestivalManagement festivalManagement;
 	private static final String UPLOAD_DIR = "uploads/";
-	private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MMM-dd");
+	private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
 	@Autowired
 	public FestivalController(FestivalManagement festivalManagement) {
@@ -36,7 +36,7 @@ public class FestivalController {
 
 		model.addAttribute("festival", festival);
 
-		return "festival/plan";
+		return "festival/festival_plan";
 	}
 
 	@GetMapping("/festival/create")

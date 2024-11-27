@@ -7,15 +7,15 @@
 </head>
 <body>
 <div th:each="fest: ${festivals}">
-    <a th:href="@{/festival/edit/{id}(id=${fest.festivalId})}"
-       th:class="${fest.festivalId == festival.festivalId} ? 'current' : 'btn'">
+    <a th:href="@{/festival/edit/{id}(id=${fest.id})}"
+       th:class="${fest.id == festival.id} ? 'current' : 'btn'">
         <span th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</span>
     </a>
 </div>
 <a href="/festival/create" >neues festival erstellen</a>
 <div>
     <h2>Karte</h2>
-    <a th:href="@{/festivalPlan/{id}(id=${festival.festivalId})}">edit</a>
+    <a th:href="@{/festivalPlan/{id}(id=${festival.id})}">edit</a>
     <div class="container">
         <div class="vertical-box">
             <div class="img">
@@ -24,7 +24,7 @@
         </div>
         <div class="vertical-box">
             <label for="legend">Legende</label>
-            <textarea id="legend" th:text="${festival.legend}" wrap="off">legend</textarea>
+            <textarea id="legend">legend</textarea>
         </div>
     </div>
 </div>
@@ -35,7 +35,7 @@
         date</p>
     <p>aktualisieren</p>
     <form th:action="@{/festival/update_date}" method="post">
-        <input type="hidden" name="id" th:value="${festival.festivalId}">
+        <input type="hidden" name="id" th:value="${festival.id}">
         <label for="startDate">from:</label>
         <input type="date" id="startDate" name="start" required/>
         <label for="endDate">to:</label>
