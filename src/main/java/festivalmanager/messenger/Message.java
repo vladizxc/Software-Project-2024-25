@@ -64,9 +64,11 @@ public class Message {
 
 	/**
 	 * marks the message as read
+	 * @return the message
 	 */
-	protected void setAsRead() {
+	protected Message setAsRead() {
 		this.read = true;
+		return this;
 	}
 
 	/**

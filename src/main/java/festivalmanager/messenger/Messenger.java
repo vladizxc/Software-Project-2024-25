@@ -145,10 +145,10 @@ public class Messenger {
 
 	/**
 	 * marks a message as read
-	 * @param messageId id of the message to mark as read
+	 * @param message the message to mark as read
 	 */
-	public void markRead(UUID messageId) {
-		messageRepository.findById(messageId).ifPresent(Message::setAsRead);
+	public void markRead(Message message) {
+		messageRepository.findById(message.getId()).ifPresent(m -> messageRepository.save(m.setAsRead()));
 	}
 
 	public Streamable<UiSender> getUiSenders(UserAccount user) {

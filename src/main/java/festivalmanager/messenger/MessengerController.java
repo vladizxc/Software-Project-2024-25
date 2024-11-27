@@ -41,6 +41,7 @@ public class MessengerController {
 	String systemChat(Model model, @LoggedIn Optional<UserAccount> userAccount, MessageForm messageForm) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
 		model.addAttribute("messages", messenger.findSystemMessagesByUser(userAccount.get()));
+		messenger.findSystemMessagesByUser(userAccount.get()).stream().forEach(messenger::markRead);
 		model.addAttribute("accountId", null);
 		return "chat";
 	}
@@ -57,14 +58,15 @@ public class MessengerController {
 			return "redirect:/messenger";
 		}
 		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), sender));
+		messenger.findMessagesByUserAndSender(userAccount.get(), sender).stream().forEach(messenger::markRead);
 		model.addAttribute("accountId", id);
 		return "chat";
 	}
 
-	@PostMapping("/message")
+	@PostMapping("/chat/user/**")
 	@PreAuthorize("isAuthenticated()")
 	String sendMessage(Model model, @LoggedIn Optional<UserAccount> userAccount, @Valid MessageForm messageForm, Errors results) {
-		if(results.hasErrors()) {
+		if(results.hasFieldErrors("id")) {
 			return "redirect:/messenger";
 		}
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
@@ -75,7 +77,10 @@ public class MessengerController {
 		if(target == null) {
 			return "redirect:/messenger";
 		}
-		messenger.sendUserMessage(messageForm.getContent(), target, userAccount.get());
-		return "redirect:/messenger";
+		if(!results.hasErrors()) messenger.sendUserMessage(messageForm.getContent(), target, userAccount.get());
+		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), target));
+		messenger.findMessagesByUserAndSender(userAccount.get(), target).stream().forEach(messenger::markRead);
+		model.addAttribute("accountId", messageForm.getId());
+		return "chat";
 	}
 }
