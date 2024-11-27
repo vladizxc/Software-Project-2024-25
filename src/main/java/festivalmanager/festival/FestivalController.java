@@ -14,7 +14,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.UUID;
 
 @Controller
@@ -66,12 +65,9 @@ public class FestivalController {
 								 @RequestParam("date2") String endDate,
 								 @RequestParam("locations") String location,
 								 @RequestParam("Festivalleiter") String festivalleiter) {
-		int id = (int) festivalManagement.count() + 1;
 		LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
 		LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
-		Festival festivalPlan = new Festival(id, localDateOfStartDate, localDateOfEndDate, name);
-		festivalManagement.save(festivalPlan);
-		return "redirect:edit/" + id;
+		return "redirect:edit/" + festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, name).getId();
 	}
 
 	@PostMapping("/festivalPlan/deleteMap")
@@ -91,7 +87,7 @@ public class FestivalController {
 			LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
 			festival.setStartDate(localDateOfStartDate);
 			festival.setEndDate(localDateOfEndDate);
-			festivalManagement.save(festival);
+			festivalManagement.updateFestival(festival);
 		}
 		return "redirect:/festival/edit/" + id;
 	}
@@ -120,7 +116,7 @@ public class FestivalController {
 			if (festival != null) {
 				festival.deleteMap();
 				festival.setMapPath("uploads/" + fileName);
-				festivalManagement.save(festival);
+				festivalManagement.updateFestival(festival);
 			}
 
 			redirectAttributes.addFlashAttribute("message", "uploaded: " + fileName);
