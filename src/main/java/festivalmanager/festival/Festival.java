@@ -31,7 +31,9 @@ public class Festival {
 		return mapPath;
 	}
 
-	public void setMapPath(String mapPath) {}
+	public void setMapPath(String mapPath) {
+		this.mapPath = mapPath;
+	}
 
 	public int getId() {
 		return id;

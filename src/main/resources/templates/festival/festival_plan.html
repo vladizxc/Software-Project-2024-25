@@ -14,7 +14,7 @@
         <div class="vertical-box">
             <p th:text="${festival.name}">name des festivals</p>
             <div class="img">
-                <img th:src="@{${festival.mapPath}}" alt="Festival Plan Image"/>
+                <img th:src="@{'/'+${festival.mapPath}}" alt="Festival Plan Image"/>
             </div>
             <div class="forms" sec:authorize="hasRole('FESTIVALLEITER')">
                 <h2>upload photo</h2>
