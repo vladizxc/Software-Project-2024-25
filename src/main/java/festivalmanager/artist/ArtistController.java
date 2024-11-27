@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class ArtistController {
 
-	ArtistManagement artistManagement;
+	private final ArtistManagement artistManagement;
 
 
 	public ArtistController(ArtistManagement artistManagement){
@@ -23,7 +23,7 @@ public class ArtistController {
 	@GetMapping("/artists")
 	public String showArtists(Model model){
 		model.addAttribute("artists", artistManagement.findAll());
-		return "artists/artists";
+		return "artist/artists";
 	}
 
 	@PostMapping("/remove-artist/{id}")
@@ -35,7 +35,7 @@ public class ArtistController {
 	@GetMapping("/create-artist")
 	public String showCreateArtist(Model model, RegistrationForm form){
 		model.addAttribute("registrationForm", form);
-		return "artists/create_artist";
+		return "artist/create_artist";
 	}
 
 	@PostMapping("/create-artist")
@@ -55,7 +55,7 @@ public class ArtistController {
 	public String showEditArtist(@PathVariable("id") Product.ProductIdentifier artistId, Model model, @Valid EditForm form){
 		model.addAttribute("editForm", form);
 		model.addAttribute("artistId", artistId);
-		return "artists/edit_artist";
+		return "artist/edit_artist";
 	}
 
 	@PostMapping("/edit-artist/{id}")

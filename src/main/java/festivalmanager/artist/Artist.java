@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-class Artist extends Product {
+public class Artist extends Product {
 
 	@ElementCollection
 	private List<Interval> bookingPeriods = new ArrayList<>();
@@ -32,7 +32,7 @@ class Artist extends Product {
 	public List<Interval> getBookingPeriods(){ return this.bookingPeriods; }
 
 	//Methode um zu checken, ob in einem Zeitintervall verfügbar ist
-	public boolean isAvailableAbsolute(LocalDateTime start, LocalDateTime end){
+	public boolean isAvailable(LocalDateTime start, LocalDateTime end){
 		Interval interval = Interval.from(start).to(end);
 
 		for (Interval i : bookingPeriods){
@@ -45,6 +45,7 @@ class Artist extends Product {
 
 	}
 
+	/*
 	public boolean isAvailableRelative(LocalDateTime start, TemporalAmount amount){
 		Interval interval = Interval.from(start).withLength(amount);
 
@@ -57,10 +58,13 @@ class Artist extends Product {
 		return true;
 
 	}
+	*/
 
-	public void assignAbsolute(LocalDateTime start, LocalDateTime end){
+	public void assign(LocalDateTime start, LocalDateTime end){
 
-		if(this.isAvailableAbsolute(start, end)){
+		System.out.println("ASSIGN VOM ARTIST + " + this.getName());
+
+		if(!this.isAvailable(start, end)){
 			throw new IllegalArgumentException("Artist is not avaiable during this time Interval!");
 		}
 
@@ -68,6 +72,7 @@ class Artist extends Product {
 		bookingPeriods.add(interval);
 	}
 
+	/*
 	public void assignRelative(LocalDateTime start, TemporalAmount amount){
 
 		if(this.isAvailableRelative(start, amount)){
@@ -77,5 +82,6 @@ class Artist extends Product {
 		Interval interval = Interval.from(start).withLength(amount);
 		bookingPeriods.add(interval);
 	}
+	*/
 
 }

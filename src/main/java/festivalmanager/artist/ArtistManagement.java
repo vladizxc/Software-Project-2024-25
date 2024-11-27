@@ -4,7 +4,6 @@ import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.Optional;
 
 @Service
@@ -24,45 +23,21 @@ public class ArtistManagement {
 
 	public void removeArtist(Product.ProductIdentifier id){
 
-		Optional<Artist> optionalArtist = artistCatalog.findById(id);
-
-		if(optionalArtist.get() == null){
-			//Fehler o.ä. ausgeben [WORK]
-			throw new NullPointerException("No Artist with this ID");
-		}
-		Artist artist = optionalArtist.get();
+		Artist artist = findById(id);
 
 		artistCatalog.delete(artist);
 	}
 
 	public void changeArtistName(Product.ProductIdentifier id, String name){
 
-		Optional<Artist> optionalArtist = artistCatalog.findById(id);
-
-		if(optionalArtist.get() == null){
-			//Fehler o.ä. ausgeben [WORK]
-			throw new NullPointerException("No Artist with this ID");
-		}
-
-		Artist artist = optionalArtist.get();
-
-
+		Artist artist = findById(id);
 		artist.setName(name);
 		artistCatalog.save(artist);
 	}
 
 	public void changeArtistPrice(Product.ProductIdentifier id, Money price){
 
-		Optional<Artist> optionalArtist = artistCatalog.findById(id);
-
-		if(optionalArtist.get() == null){
-			//Fehler o.ä. ausgeben [WORK]
-			throw new NullPointerException("No Artist with this ID");
-		}
-
-		Artist artist = optionalArtist.get();
-
-
+		Artist artist = findById(id);
 		artist.setPrice(price);
 		artistCatalog.save(artist);
 
@@ -70,6 +45,20 @@ public class ArtistManagement {
 
 	public Iterable<Artist> findAll(){
 		return artistCatalog.findAll();
+	}
+
+	public ArtistCatalog getArtistCatalog(){return this.artistCatalog;}
+
+	public Artist findById(Product.ProductIdentifier id){
+		Optional<Artist> optionalArtist = artistCatalog.findById(id);
+
+		if(optionalArtist.get() == null){
+			//Fehler o.ä. ausgeben [WORK]
+			throw new NullPointerException("No Artist with this ID");
+		}
+		Artist artist = optionalArtist.get();
+
+		return artist;
 	}
 
 }
