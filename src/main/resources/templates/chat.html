@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div th:each="message : ${messages}" style="border-style: solid; border-color: black; border-width: 2px">
+    <p>read: <div th:text="${message.read}"></div></p>
+    <p>name: <div th:text="${message.senderName}"></div></p>
+    <p>content: <div th:text="${message.content}"></div></p>
+</div>
+<form method="post" role="form" th:action="@{/message}" th:object="${messageForm}" th:unless="${accountId == null}">
+    <input th:field="*{content}" th:errorclass="fieldError" type="text" required="required"/>
+    <input th:field="*{id}" th:value="${accountId}" type="hidden">
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>

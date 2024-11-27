@@ -1,11 +1,14 @@
 package festivalmanager.messenger;
 
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -14,11 +17,14 @@ import java.util.UUID;
 @Service
 public class Messenger {
 	private final MessageRepository messageRepository;
+	private final UserAccountManagement userAccountManagement;
 
-	Messenger(MessageRepository messageRepository) {
+	Messenger(MessageRepository messageRepository, UserAccountManagement userAccountManagement) {
 		Assert.notNull(messageRepository, "messageRepository must not be null");
+		Assert.notNull(userAccountManagement, "userAccountManagement must not be null");
 
 		this.messageRepository = messageRepository;
+		this.userAccountManagement = userAccountManagement;
 	}
 
 	public enum SendMessageResponse {
@@ -71,6 +77,35 @@ public class Messenger {
 		return messageRepository.findByRecipient(userId.toString(), Sort.by("timeStamp"));
 	}
 
+	public Streamable<Message> findMessagesByUserAndSender(UserAccount user, UserAccount sender) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		UserAccount.UserAccountIdentifier senderId = sender.getId();
+		Assert.notNull(senderId, "user id can't be null");
+		return messageRepository.findByRecipientAndSender(userId.toString(),
+			senderId,
+			Sort.by("timeStamp"));
+	}
+
+	public Streamable<Message> findFullChatMessages(UserAccount user, UserAccount otherUser) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		UserAccount.UserAccountIdentifier otherUserId = otherUser.getId();
+		Assert.notNull(otherUserId, "user id can't be null");
+		return messageRepository.findByRecipientInAndSenderIn(
+			Arrays.asList(userId.toString(), otherUserId.toString()),
+			Arrays.asList(userId, otherUserId),
+			Sort.by("timeStamp"));
+	}
+
+	public Streamable<Message> findSystemMessagesByUser(UserAccount user) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		return messageRepository.findByRecipientAndSender(userId.toString(),
+			null,
+			Sort.by("timeStamp"));
+	}
+
 	/**
 	 * checks if a user has unread messages
 	 * @param user the user
@@ -114,5 +149,13 @@ public class Messenger {
 	 */
 	public void markRead(UUID messageId) {
 		messageRepository.findById(messageId).ifPresent(Message::setAsRead);
+	}
+
+	public Streamable<UiSender> getUiSenders(UserAccount user) {
+		return Streamable.of(
+			List.of(new UiSender("System", hasUnreadSystemMessages(user), null, null)))
+			.and(userAccountManagement.findAll()
+				.map(UiSender::fromUserAccount)
+				.map(uiSender -> uiSender.setUnread(hasUnreadMessagesBySender(user, uiSender.getAccount()))));
 	}
 }
