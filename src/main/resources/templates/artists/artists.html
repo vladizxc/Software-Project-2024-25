@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artists</title>
+    <link rel="stylesheet" href="/resources/css/style.css">
+</head>
+<body>
+<h1>Künstler</h1>
+<form th:action="@{/create-artist}"><button>Künstler anlegen</button></form>
+<table style = "width:50%">
+    <tr>
+        <th>Name</th>
+        <th>Preis</th>
+        <th>Bearbeiten</th>
+        <th>Löschen</th>
+    </tr>
+    <tr th:each="artist : ${artists}">
+        <td th:text="${artist.getName()}">name</td>
+        <td th:text="${artist.getPrice()}">kosten</td>
+        <td>
+            <form th:action="@{edit-artist/{id}(id=${artist.getId()})}"><button>Bearbeiten</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{remove-artist/{id}(id=${artist.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

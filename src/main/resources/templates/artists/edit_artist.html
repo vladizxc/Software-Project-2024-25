@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999/html">
+<head>
+    <link rel="stylesheet" href="/resources/css/style.css">
+    <title>Edit Artist</title>
+</head>
+<body>
+
+<h1>Künstler bearbeiten</h1>
+<form method="post" th:action="@{/edit-artist/{id}(id=${artistId})}" th:object="${editForm}">
+
+    <label for="name">Künstlername:</label>
+    <input type="text" id="name" th:field="*{name}"/><br/>
+
+    <label for="price">Preis:</label>
+    <input type="text" id="price" th:field="*{price}"/><br/>
+
+    <button type="submit">Daten ändern</button>
+
+</form>
+
+
+</body>
+</html>
