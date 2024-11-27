@@ -23,12 +23,23 @@ public class FestivalController {
 	private static final String UPLOAD_DIR = "uploads/";
 	private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
+	/**
+	 * Autowired constructor
+	 * @param festivalManagement
+	 */
 	@Autowired
 	public FestivalController(FestivalManagement festivalManagement) {
 		this.festivalManagement = festivalManagement;
 	}
 
 
+	/**
+	 * gets the festivalPlan to be editted by a FESTIVALLEITER or viewed
+	 * @maps "/festivalPlan/{id}"
+	 * @param id
+	 * @param model
+	 * @return "festival/festival_plan"
+	 */
 	@GetMapping("/festivalPlan/{id}")
 	public String getFestivalPlanById(@PathVariable("id") int id, Model model) {
 		Festival festival = festivalManagement.findById(id);
@@ -38,17 +49,36 @@ public class FestivalController {
 		return "festival/festival_plan";
 	}
 
+	/**
+	 * gets the Festival creation dialogue
+	 * @maps "/festival/create"
+	 * @param model
+	 * @return "festival/festival_create"
+	 */
 	@GetMapping("/festival/create")
 	public String getFestivalCreator(Model model) {
 
 		return "festival/festival_create";
 	}
 
+	/**
+	 * redirects edite dialogue for no id
+	 * @maps "festival/edit"
+	 * @param model
+	 * @return "redirect:/festival/create"
+	 */
 	@GetMapping("festival/edit")
 	public String getFestivalEditor(Model model) {
 		return "redirect:/festival/create";
 	}
 
+	/**
+	 * gets festival edit dialogue
+	 * @maps "festival/edit/{id}"
+	 * @param model
+	 * @param id
+	 * @return "festival/festival_edit"
+	 */
 	@GetMapping("festival/edit/{id}")
 	public String getFestivalEditor(Model model, @PathVariable("id") int id) {
 		Streamable<Festival> festivals = festivalManagement.findAll();
@@ -59,6 +89,16 @@ public class FestivalController {
 	}
 
 
+	/**
+	 * creates a new festival
+	 * @maps "/festival/create"
+	 * @param name
+	 * @param startDate
+	 * @param endDate
+	 * @param location
+	 * @param festivalleiter
+	 * @return "redirect:edit/"+newId
+	 */
 	@PostMapping("/festival/create")
 	public String createFestival(@RequestParam("name") String name,
 								 @RequestParam("date") String startDate,
@@ -70,6 +110,12 @@ public class FestivalController {
 		return "redirect:edit/" + festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, name).getId();
 	}
 
+	/**
+	 * deletes Map of current festival
+	 * @maps "/festivalPlan/deleteMap"
+	 * @param id
+	 * @return "redirect:/festivalPlan/" + id
+	 */
 	@PostMapping("/festivalPlan/deleteMap")
 	public String deleteMap(@RequestParam("id") int id) {
 		Festival festival = festivalManagement.findById(id);
@@ -79,6 +125,14 @@ public class FestivalController {
 		return "redirect:/festivalPlan/" + id;
 	}
 
+	/**
+	 * updates dates of current festival
+	 * @maps "/festival/update_date"
+	 * @param id
+	 * @param startDate
+	 * @param endDate
+	 * @return "redirect:/festival/edit/" + id
+	 */
 	@PostMapping("/festival/update_date")
 	public String updateDate(@RequestParam("id") int id, @RequestParam("start") String startDate, @RequestParam("end") String endDate) {
 		Festival festival = festivalManagement.findById(id);
@@ -93,6 +147,14 @@ public class FestivalController {
 	}
 
 
+	/**
+	 * uploads a new image for the current festival
+	 * @maps "/festivalPlan/upload"
+	 * @param file
+	 * @param id
+	 * @param redirectAttributes
+	 * @return "redirect:/festivalPlan/" + id
+	 */
 	@PostMapping("/festivalPlan/upload")
 	public String uploadFestivalPlanImage(@RequestParam("file") MultipartFile file,
 										  @RequestParam("id") int id,

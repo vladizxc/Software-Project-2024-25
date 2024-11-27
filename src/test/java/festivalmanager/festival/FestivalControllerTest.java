@@ -33,7 +33,9 @@ public class FestivalControllerTest {
 	public void testCreateFestival() throws Exception {
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createFestival("","2020-02-02","2020-02-05","1","1");
-		Assertions.assertEquals("redirect:edit/4", returnedView);
+		festivalController.getFestivalEditor(model,1);
+		Long newid = ((Streamable<Festival>)model.getAttribute("festivals")).stream().count();
+		Assertions.assertEquals("redirect:edit/"+String.valueOf(newid), returnedView);
 	}
 	@Test
 	public void testGetFestivalCreator(){
