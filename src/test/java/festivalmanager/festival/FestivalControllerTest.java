@@ -21,7 +21,8 @@ import java.nio.file.Paths;
 public class FestivalControllerTest {
 	@Autowired
 	FestivalManagement festivalManagement;
-	FestivalController festivalController = new FestivalController(festivalManagement);
+	@Autowired
+	FestivalController festivalController;
 	//some Tests are dependent on data initializer
 	@Test
 	public void testGetFestivalById() throws Exception {
