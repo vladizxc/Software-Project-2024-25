@@ -1,7 +1,6 @@
 package festivalmanager.messenger;
 
 import org.salespointframework.useraccount.UserAccount;
-import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -14,14 +13,11 @@ import java.util.UUID;
  */
 @Service
 public class Messenger {
-	private final UserAccountManagement userAccountManagement;
 	private final MessageRepository messageRepository;
 
-	Messenger(UserAccountManagement userAccountManagement, MessageRepository messageRepository) {
-		Assert.notNull(userAccountManagement, "userAccountManagement must not be null");
+	Messenger(MessageRepository messageRepository) {
 		Assert.notNull(messageRepository, "messageRepository must not be null");
 
-		this.userAccountManagement = userAccountManagement;
 		this.messageRepository = messageRepository;
 	}
 
@@ -38,11 +34,10 @@ public class Messenger {
 	 * @return SUCCESS if message sent successfully or TARGET_NOT_FOUND if receiving user not found
 	 */
 	public SendMessageResponse sendSystemMessage(String content,
-												 UserAccount.UserAccountIdentifier target) {
-		if(getAccount(target) == null) {
-			return SendMessageResponse.TARGET_NOT_FOUND;
-		}
-		messageRepository.save(new Message(content, target, Message.SenderType.SYSTEM, null));
+												 UserAccount target) {
+		UserAccount.UserAccountIdentifier targetId = target.getId();
+		Assert.notNull(targetId, "user id can't be null");
+		messageRepository.save(new Message(content, targetId, Message.SenderType.SYSTEM, null, "System"));
 		return SendMessageResponse.SUCCESS;
 	}
 
@@ -55,34 +50,62 @@ public class Messenger {
 	 * SENDER_NOT_FOUND if sending user not found
 	 */
 	public SendMessageResponse sendUserMessage(String content,
-											   UserAccount.UserAccountIdentifier target,
-											   UserAccount.UserAccountIdentifier sender) {
-		if(getAccount(target) == null) {
-			return SendMessageResponse.TARGET_NOT_FOUND;
-		}
-		if(getAccount(sender) == null) {
-			return SendMessageResponse.SENDER_NOT_FOUND;
-		}
-		messageRepository.save(new Message(content, target, Message.SenderType.USER, sender));
+											   UserAccount target,
+											   UserAccount sender) {
+		UserAccount.UserAccountIdentifier targetId = target.getId();
+		Assert.notNull(targetId, "user id can't be null");
+		UserAccount.UserAccountIdentifier senderId = sender.getId();
+		Assert.notNull(senderId, "user id can't be null");
+		messageRepository.save(new Message(content, targetId, Message.SenderType.USER, senderId, sender.getUsername()));
 		return SendMessageResponse.SUCCESS;
 	}
 
 	/**
 	 * gets all messages sent to a specific user
-	 * @param userId UserAccountIdentifier of the user
+	 * @param user UserAccountIdentifier of the user
 	 * @return Streamable of all messages the user received
 	 */
-	public Streamable<Message> findMessagesByUser(UserAccount.UserAccountIdentifier userId) {
+	public Streamable<Message> findMessagesByUser(UserAccount user) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
 		return messageRepository.findByRecipient(userId.toString(), Sort.by("timeStamp"));
 	}
 
 	/**
 	 * checks if a user has unread messages
-	 * @param userId UserAccountIdentifier of the user
+	 * @param user the user
 	 * @return true if there are unread messages for the user, otherwise false
 	 */
-	public boolean hasUnreadMessages(UserAccount.UserAccountIdentifier userId) {
-		return messageRepository.findByRecipientAndRead(userId.toString(), false).stream().findAny().isPresent();
+	public boolean hasUnreadMessages(UserAccount user) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		return messageRepository.findByRecipientAndRead(userId.toString(), false)
+			.stream().findAny().isPresent();
+	}
+
+	/**
+	 * checks if a user has unread messages by a specific sender
+	 * @param user the user
+	 * @param sender the sender
+	 * @return true if there are unread messages for the user, otherwise false
+	 */
+	public boolean hasUnreadMessagesBySender(UserAccount user, UserAccount sender) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		return messageRepository.findByRecipientAndReadAndSender(userId.toString(), false, sender.getId())
+			.stream().findAny().isPresent();
+	}
+
+	/**
+	 * checks if a user has unread System messages
+	 * @param user the user
+	 * @return true if there are unread System messages for the user, otherwise false
+	 */
+	public boolean hasUnreadSystemMessages(UserAccount user) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		return messageRepository.findByRecipientAndReadAndSender(userId.toString(), false, null)
+			.stream().findAny().isPresent();
 	}
 
 	/**
@@ -92,37 +115,4 @@ public class Messenger {
 	public void markRead(UUID messageId) {
 		messageRepository.findById(messageId).ifPresent(Message::setAsRead);
 	}
-
-	/**
-	 * @param message message of which to find username
-	 * @return either "System" for system messages, "deleted User" for UserIdentifiers that aren't in the System,
-	 * or the Senders Username
-	 */
-	public String getSenderName(Message message) {
-		switch (message.getSenderType()) {
-			case Message.SenderType.SYSTEM -> {return "System";}
-			case Message.SenderType.USER -> {
-				UserAccount account = getAccount(message.getSender());
-				if (account == null) {
-					return "deleted User";
-				}
-				return account.getUsername();
-			}
-			//impossible to reach
-			default -> {return null;}
-		}
-	}
-
-	private UserAccount getAccount(UserAccount.UserAccountIdentifier userAccountIdentifier) {
-		if (userAccountIdentifier == null) {
-			return null;
-		}
-		return userAccountManagement
-			.findAll()
-			.filter(userAccount -> userAccount.getId().equals(userAccountIdentifier))
-			.stream()
-			.findFirst()
-			.orElse(null);
-	}
-
 }

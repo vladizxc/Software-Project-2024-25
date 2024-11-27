@@ -36,18 +36,19 @@ public class MessengerIntegrationTests {
 		Assertions.assertNotNull(user);
 		Assertions.assertNotNull(user.getId());
 
-		Assertions.assertEquals(messenger.findMessagesByUser(user.getId()).stream().count(),0);
+		Assertions.assertEquals(messenger.findMessagesByUser(user).stream().count(),0);
 
-		Messenger.SendMessageResponse response = messenger.sendSystemMessage("content", user.getId());
+		Messenger.SendMessageResponse response = messenger.sendSystemMessage("content", user);
 
 		Assertions.assertEquals(response, Messenger.SendMessageResponse.SUCCESS);
 
-		Assertions.assertEquals(messenger.findMessagesByUser(user.getId()).stream().count(), 1);
-		Message message = messenger.findMessagesByUser(user.getId()).stream().findFirst().orElse(null);
+		Assertions.assertEquals(messenger.findMessagesByUser(user).stream().count(), 1);
+		Message message = messenger.findMessagesByUser(user).stream().findFirst().orElse(null);
 		Assertions.assertNotNull(message);
 		Assertions.assertEquals(message.getRecipient(), user.getId());
 		Assertions.assertEquals(message.getContent(), "content");
-		Assertions.assertEquals(messenger.getSenderName(message), "System");
+		Assertions.assertEquals(message.getSenderName(), "System");
+		Assertions.assertEquals(message.getSenderType(), Message.SenderType.SYSTEM);
 	}
 
 	@Test
@@ -58,14 +59,18 @@ public class MessengerIntegrationTests {
 		Assertions.assertNotNull(user);
 		Assertions.assertNotNull(user.getId());
 
-		Assertions.assertEquals(messenger.findMessagesByUser(user.getId()).stream().count(),0);
-		Assertions.assertFalse(messenger.hasUnreadMessages(user.getId()));
+		Assertions.assertEquals(messenger.findMessagesByUser(user).stream().count(),0);
+		Assertions.assertFalse(messenger.hasUnreadMessages(user));
+		Assertions.assertFalse(messenger.hasUnreadSystemMessages(user));
+		Assertions.assertFalse(messenger.hasUnreadMessagesBySender(user, user));
 
-		messenger.sendSystemMessage("content", user.getId());
+		messenger.sendSystemMessage("content", user);
 
-		Assertions.assertTrue(messenger.hasUnreadMessages(user.getId()));
+		Assertions.assertTrue(messenger.hasUnreadMessages(user));
+		Assertions.assertTrue(messenger.hasUnreadSystemMessages(user));
+		Assertions.assertFalse(messenger.hasUnreadMessagesBySender(user, user));
 
-		Message message = messenger.findMessagesByUser(user.getId()).stream().findFirst().orElse(null);
+		Message message = messenger.findMessagesByUser(user).stream().findFirst().orElse(null);
 		Assertions.assertNotNull(message);
 		Assertions.assertNotNull(message.getId());
 
@@ -73,7 +78,12 @@ public class MessengerIntegrationTests {
 		messenger.markRead(message.getId());
 
 		Assertions.assertTrue(message.getRead());
-		Assertions.assertFalse(messenger.hasUnreadMessages(user.getId()));
+		Assertions.assertFalse(messenger.hasUnreadMessages(user));
+
+		messenger.sendUserMessage("content", user, user);
+
+		Assertions.assertTrue(messenger.hasUnreadMessagesBySender(user, user));
+		Assertions.assertFalse(messenger.hasUnreadSystemMessages(user));
 	}
 
 	@Test
@@ -90,14 +100,14 @@ public class MessengerIntegrationTests {
 		Assertions.assertNotNull(receiverUser);
 		Assertions.assertNotNull(receiverUser.getId());
 
-		Assertions.assertEquals(messenger.findMessagesByUser(receiverUser.getId()).stream().count(),0);
+		Assertions.assertEquals(messenger.findMessagesByUser(receiverUser).stream().count(),0);
 
-		Messenger.SendMessageResponse response = messenger.sendUserMessage("content", receiverUser.getId(), senderUser.getId());
+		Messenger.SendMessageResponse response = messenger.sendUserMessage("content", receiverUser, senderUser);
 
 		Assertions.assertEquals(response, Messenger.SendMessageResponse.SUCCESS);
 
-		Assertions.assertEquals(messenger.findMessagesByUser(receiverUser.getId()).stream().count(), 1);
-		Message message = messenger.findMessagesByUser(receiverUser.getId()).stream().findFirst().orElse(null);
+		Assertions.assertEquals(messenger.findMessagesByUser(receiverUser).stream().count(), 1);
+		Message message = messenger.findMessagesByUser(receiverUser).stream().findFirst().orElse(null);
 		Assertions.assertNotNull(message);
 		Assertions.assertEquals(message.getContent(), "content");
 		Assertions.assertEquals(message.getSender(), senderUser.getId());
@@ -105,7 +115,8 @@ public class MessengerIntegrationTests {
 
 		String senderName = senderUser.getUsername();
 		Assertions.assertNotNull(senderName);
-		Assertions.assertEquals(messenger.getSenderName(message), senderName);
+		Assertions.assertEquals(message.getSenderName(), senderName);
+		Assertions.assertEquals(message.getSenderType(), Message.SenderType.USER);
 	}
 
 	@Test
@@ -116,15 +127,20 @@ public class MessengerIntegrationTests {
 		Assertions.assertNotNull(user);
 		Assertions.assertNotNull(user.getId());
 
-		Assertions.assertEquals(messenger.findMessagesByUser(user.getId()).stream().count(),0);
+		Assertions.assertEquals(messenger.findMessagesByUser(user).stream().count(),0);
+		try {
+			messenger.sendSystemMessage("1", user);
+			Thread.sleep(100);
+			messenger.sendSystemMessage("2", user);
+			Thread.sleep(100);
+			messenger.sendSystemMessage("3", user);
+		} catch (InterruptedException e) {
+			Assertions.fail("test interupted");
+		}
 
-		messenger.sendSystemMessage("1", user.getId());
-		messenger.sendSystemMessage("2", user.getId());
-		messenger.sendSystemMessage("3", user.getId());
+		Assertions.assertEquals(messenger.findMessagesByUser(user).stream().count(),3);
 
-		Assertions.assertEquals(messenger.findMessagesByUser(user.getId()).stream().count(),3);
-
-		List<Message> list = messenger.findMessagesByUser(user.getId()).stream().toList();
+		List<Message> list = messenger.findMessagesByUser(user).stream().toList();
 
 		Assertions.assertEquals(list.get(0).getContent(), "1");
 		Assertions.assertTrue(list.get(0).getTimeStamp().isBefore(list.get(1).getTimeStamp()));

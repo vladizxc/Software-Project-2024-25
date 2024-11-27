@@ -22,18 +22,21 @@ public class Message {
 	private SenderType senderType;
 	//may be null
 	private UserAccount.UserAccountIdentifier sender;
+	private String senderName;
 
 	protected Message() {}
 
 	protected Message(String content,
 					  UserAccount.UserAccountIdentifier recipient,
 					  SenderType senderType,
-					  UserAccount.UserAccountIdentifier sender) {
+					  UserAccount.UserAccountIdentifier sender,
+					  String senderName) {
 		this.id = UUID.randomUUID();
 		this.content = content;
 		this.recipient = recipient.toString();
 		this.senderType = senderType;
 		this.sender = sender;
+		this.senderName = senderName;
 		this.timeStamp = LocalTime.now();
 		this.read = false;
 	}
@@ -98,5 +101,13 @@ public class Message {
 	 */
 	public UserAccount.UserAccountIdentifier getSender() {
 		return sender;
+	}
+
+
+	/**
+	 * @return name of the message sender, can be System
+	 */
+	public String getSenderName() {
+		return senderName;
 	}
 }
