@@ -35,6 +35,14 @@ public class Festival {
 		this.mapPath = mapPath;
 	}
 
+	public void setEndDate(LocalDate endDate) {
+		this.endDate = endDate;
+	}
+
+	public void setStartDate(LocalDate startDate) {
+		this.startDate = startDate;
+	}
+
 	public int getId() {
 		return id;
 	}

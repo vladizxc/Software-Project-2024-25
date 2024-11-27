@@ -83,6 +83,20 @@ public class FestivalController {
 		return "redirect:/festivalPlan/" + id;
 	}
 
+	@PostMapping("/festival/update_date")
+	public String updateDate(@RequestParam("id") int id, @RequestParam("start") String startDate, @RequestParam("end") String endDate) {
+		Festival festival = festivalManagement.findById(id);
+		if (festival != null) {
+			LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
+			LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
+			festival.setStartDate(localDateOfStartDate);
+			festival.setEndDate(localDateOfEndDate);
+			festivalManagement.save(festival);
+		}
+		return "redirect:/festival/edit/" + id;
+	}
+
+
 	@PostMapping("/festivalPlan/upload")
 	public String uploadFestivalPlanImage(@RequestParam("file") MultipartFile file,
 										  @RequestParam("id") int id,
