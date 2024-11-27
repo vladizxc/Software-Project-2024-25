@@ -8,7 +8,7 @@
 <body>
 
 <h1>Künstler bearbeiten</h1>
-<form method="post" th:action="@{/edit-artist/{id}(id=${artistId})}" th:object="${editForm}">
+<form method="post" th:action="@{/artist/{id}/edit(id=${artistId})}" th:object="${editForm}">
 
     <label for="name">Künstlername:</label>
     <input type="text" id="name" th:field="*{name}"/><br/>

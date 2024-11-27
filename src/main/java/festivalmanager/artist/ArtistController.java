@@ -26,19 +26,13 @@ public class ArtistController {
 		return "artist/artists";
 	}
 
-	@PostMapping("/remove-artist/{id}")
-	String removeArtist(@PathVariable("id") Product.ProductIdentifier artistId){
-		artistManagement.removeArtist(artistId);
-		return "redirect:/artists";
-	}
-
-	@GetMapping("/create-artist")
+	@GetMapping("/artist/create")
 	public String showCreateArtist(Model model, RegistrationForm form){
 		model.addAttribute("registrationForm", form);
 		return "artist/create_artist";
 	}
 
-	@PostMapping("/create-artist")
+	@PostMapping("/artist/create")
 	public String handleCreateArtist(@Valid RegistrationForm form, Model model, Errors result){
 		if(result.hasErrors()){
 			return "create_artist";
@@ -51,14 +45,20 @@ public class ArtistController {
 		return "redirect:/artists";
 	}
 
-	@GetMapping("/edit-artist/{id}")
+	@PostMapping("/artist/{id}/remove")
+	String removeArtist(@PathVariable("id") Product.ProductIdentifier artistId){
+		artistManagement.removeArtist(artistId);
+		return "redirect:/artists";
+	}
+
+	@GetMapping("/artist/{id}/edit")
 	public String showEditArtist(@PathVariable("id") Product.ProductIdentifier artistId, Model model, @Valid EditForm form){
 		model.addAttribute("editForm", form);
 		model.addAttribute("artistId", artistId);
 		return "artist/edit_artist";
 	}
 
-	@PostMapping("/edit-artist/{id}")
+	@PostMapping("/artist/{id}/edit")
 	public String handleEditArtist(@Valid EditForm form, @PathVariable("id") Product.ProductIdentifier artistId, Model model, Errors result){
 
 		if(result.hasErrors()){

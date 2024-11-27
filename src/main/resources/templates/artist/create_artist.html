@@ -8,7 +8,7 @@
 <body>
 
 <h1>Neuen Künstler hinzufügen</h1>
-<form method="post" th:action="@{/create-artist}" th:object="${registrationForm}">
+<form method="post" th:action="@{/artist/create}" th:object="${registrationForm}">
 
     <label for="name">Künstlername:</label>
     <input type="text" id="name" th:field="*{name}" required/><br/>
