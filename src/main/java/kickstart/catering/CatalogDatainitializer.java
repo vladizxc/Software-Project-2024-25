@@ -11,7 +11,7 @@ import static org.salespointframework.core.Currencies.EURO;
 public class CatalogDatainitializer implements DataInitializer {
 	private final CateringCatalog cateringCatalog;
 
-	CatalogDatainitializer(CateringCatalog cateringCatalog) {
+	public CatalogDatainitializer(CateringCatalog cateringCatalog) {
 		Assert.notNull(cateringCatalog, "Catering catalog must not be null");
 		this.cateringCatalog = cateringCatalog;
 	}

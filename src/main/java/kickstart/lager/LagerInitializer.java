@@ -9,12 +9,12 @@ import org.salespointframework.quantity.Quantity;
 import org.springframework.stereotype.Component;
 
 @Component
-class LagerInitializer implements DataInitializer {
+public class LagerInitializer implements DataInitializer {
 
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 	private final CateringCatalog cateringCatalog;
 
-	LagerInitializer(UniqueInventory<UniqueInventoryItem> inventory, CateringCatalog cateringCatalog) {
+	public LagerInitializer(UniqueInventory<UniqueInventoryItem> inventory, CateringCatalog cateringCatalog) {
 		Assert.notNull(inventory, "Inventory cannot be null");
 		Assert.notNull(cateringCatalog, "Catalog cannot be null");
 

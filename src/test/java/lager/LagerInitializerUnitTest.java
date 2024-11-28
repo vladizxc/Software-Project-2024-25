@@ -1,0 +1,66 @@
+package lager;
+
+import static org.mockito.Mockito.*;
+import kickstart.catering.CateringCatalog;
+import kickstart.catering.Food;
+import kickstart.lager.LagerInitializer;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.salespointframework.inventory.UniqueInventory;
+import org.salespointframework.inventory.UniqueInventoryItem;
+import org.springframework.data.util.Streamable;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class LagerInitializerUnitTest {
+    @Mock
+    private CateringCatalog mockCatalog;
+
+    @Mock
+    private UniqueInventory<UniqueInventoryItem> mockInventory;
+
+    private LagerInitializer lagerInitializer;
+
+    @BeforeEach
+    public void setup() {
+        MockitoAnnotations.initMocks(this);
+        lagerInitializer = new LagerInitializer(mockInventory, mockCatalog);
+    }
+
+    @Test
+    @DisplayName("Checks if constructor NullPointerException throws if one of the arguments is null")
+    void constructorNullPointerException() {
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, mockCatalog));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(mockInventory, null));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, null));
+    }
+
+    @Test
+    @DisplayName("Checks if method initializes inventory item if it not existing yet")
+    void initializeNewTest() {
+        Food mockFood = mock(Food.class);
+        when(mockCatalog.findAll()).thenReturn(Streamable.of(mockFood));
+        when(mockInventory.findByProduct(mockFood)).thenReturn(Optional.empty());
+
+        lagerInitializer.initialize();
+
+        verify(mockInventory, times(1)).save(any(UniqueInventoryItem.class));
+    }
+
+    @Test
+    @DisplayName("Checks if method doesnt initialize item if it already existing")
+    void initializeExistedTest() {
+        Food mockFood = mock(Food.class);
+        when(mockCatalog.findAll()).thenReturn(Streamable.of(mockFood));
+        when(mockInventory.findByProduct(mockFood)).thenReturn(Optional.of(mock(UniqueInventoryItem.class)));
+
+        lagerInitializer.initialize();
+
+        verify(mockInventory, never()).save(any(UniqueInventoryItem.class));
+    }
+}
