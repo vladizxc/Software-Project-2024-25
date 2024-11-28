@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
+
 /**
  * Proxy for FestivalRepository
  */
@@ -12,6 +13,7 @@ import java.time.LocalDate;
 public class FestivalManagement {
 	private final FestivalRepository festivalRepository;
 	private Integer nextId;
+
 	protected void resetId(){
 		nextId = 0;
 	}
