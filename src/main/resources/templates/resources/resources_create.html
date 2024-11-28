@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Ressource Erstellen</title>
+</head>
+<body>
+<form class="vertical-box" action="/resources/create" method="post" enctype="multipart/form-data">
+    <h1>neues Festival</h1>
+    <br>
+    <label for="name">Name</label>
+    <input type="name" name="name" id="name">
+    <label for="category">Typ wählen</label>
+    <select id="category" name="category">
+        <option value="stage">Bühne</option>
+        <option value="toilet">Toilette</option>
+        <option value="catering">Catering Stand</option>
+    </select>
+    <label for="price">Preis</label>
+    <input type="number" name="price" id="price" step="0.01" />
+    <span id="currency-symbol">€</span>
+    <button type="submit"> Erstellen </button>
+</form>
+</body>
+</html>
