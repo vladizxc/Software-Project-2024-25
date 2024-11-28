@@ -7,12 +7,6 @@ import javax.money.MonetaryAmount;
 
 @Entity
 public class Resource extends Product {
-	private long quantity;
-
-	public void setQuantity(long quantity) {
-		this.quantity = quantity;
-	}
-
 	public Resource(String name, MonetaryAmount price) {
 		super(name, price);
 	}

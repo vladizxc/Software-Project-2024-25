@@ -55,6 +55,20 @@
 |... |...
 |===
 
+==== Resourcen
+[[class_diagram]]
+image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
+|Resource                   |Klasse die eine Ressource darstellt
+|ResourceController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|ResourceCatalog            |In dieser Klasse werden alle im System angelegten Ressourcen gespeichert
+|ResourceManagement         |gibt access zum ResourceCatalog und Speichert die verfügbaren Mengen
+|===
+
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
 
