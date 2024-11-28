@@ -32,6 +32,7 @@ public class ResourceManagement {
 		return resource;
 	}
 	public void deleteResource(Resource resource){
+		inventory.delete(inventory.findByProductIdentifier(resource.getId()).orElse(null));
 		resourceCatalog.delete(resource);
 	}
 
@@ -44,6 +45,8 @@ public class ResourceManagement {
 		resource.setPrice(price);
 		resource.removeCategory(resource.getCategory());
 		resource.addCategory(category);
+
+		inventory.delete(inventory.findByProductIdentifier(resource.getId()).orElse(null));
 		inventory.save(new UniqueInventoryItem(resourceCatalog.save(resource), quantity));
 		return resource;
 	}
