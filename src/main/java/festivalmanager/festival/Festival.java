@@ -36,7 +36,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-	protected Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
