@@ -13,9 +13,6 @@ public class Resource extends Product {
 		this.quantity = quantity;
 	}
 
-	public long getQuantity(){
-		return quantity;
-	}
 	public Resource(String name, MonetaryAmount price) {
 		super(name, price);
 	}
@@ -26,7 +23,7 @@ public class Resource extends Product {
 		return this.getCategories().stream().findFirst().orElse(null);
 	}
 	public String getStringOfPrice(){
-		return this.getPrice().toString();
+		return this.getPrice().getNumber().toString();
 	}
 
 

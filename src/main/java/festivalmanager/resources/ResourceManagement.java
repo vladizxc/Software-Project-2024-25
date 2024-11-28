@@ -2,6 +2,7 @@ package festivalmanager.resources;
 
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
+import org.salespointframework.quantity.Quantity;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,10 +28,23 @@ public class ResourceManagement {
 
 		Resource resource = new Resource(name, price);
 		resource.addCategory(category);
-		return resourceCatalog.save(resource);
-
+		inventory.save(new UniqueInventoryItem(resourceCatalog.save(resource), Quantity.of(0)));
+		return resource;
 	}
 	public void deleteResource(Resource resource){
 		resourceCatalog.delete(resource);
+	}
+
+	public Quantity getQuantity(Resource.ProductIdentifier id){
+		return inventory.findByProductIdentifier(id).orElse(null).getQuantity();
+	}
+
+	public Resource editResource(Resource resource, String name, String category, MonetaryAmount price, Quantity quantity){
+		resource.setName(name);
+		resource.setPrice(price);
+		resource.removeCategory(resource.getCategory());
+		resource.addCategory(category);
+		inventory.save(new UniqueInventoryItem(resourceCatalog.save(resource), quantity));
+		return resource;
 	}
 }
