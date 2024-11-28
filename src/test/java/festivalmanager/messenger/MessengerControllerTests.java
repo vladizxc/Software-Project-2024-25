@@ -7,16 +7,12 @@ import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
-import org.springframework.security.test.context.support.WithAnonymousUser;
 import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.security.test.context.support.WithUserDetails;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
-import org.springframework.validation.AbstractBindingResult;
 import org.springframework.validation.DirectFieldBindingResult;
 import org.springframework.validation.Errors;
-import org.springframework.validation.MapBindingResult;
 
 import java.util.List;
 import java.util.Optional;
@@ -70,7 +66,7 @@ public class MessengerControllerTests {
 
 		Model model = new ExtendedModelMap();
 
-		String returnedView = messengerController.systemChat(model, Optional.of(user), new MessageForm(null , null));
+		String returnedView = messengerController.systemChat(model, Optional.of(user), new MessengerController.MessageForm(null , null));
 
 		Streamable<Message> returnedModel = (Streamable<Message>) model.getAttribute("messages");
 
@@ -98,7 +94,7 @@ public class MessengerControllerTests {
 		String returnedView = messengerController.userChat(model,
 			Optional.of(receiverUser),
 			senderUser.getId().toString(),
-			new MessageForm(null, null));
+			new MessengerController.MessageForm(null, null));
 
 		Streamable<Message> returnedModel = (Streamable<Message>) model.getAttribute("messages");
 
@@ -122,7 +118,7 @@ public class MessengerControllerTests {
 		Assertions.assertEquals(0, messenger.findMessagesByUserAndSender(receiverUser, senderUser).stream().count());
 
 		Model model = new ExtendedModelMap();
-		MessageForm form = new MessageForm("content", receiverUser.getId().toString());
+		MessengerController.MessageForm form = new MessengerController.MessageForm("content", receiverUser.getId().toString());
 		Errors result = new DirectFieldBindingResult(form, "messageForm");
 
 		String returnedView = messengerController.sendMessage(model, Optional.of(senderUser), form,  result);

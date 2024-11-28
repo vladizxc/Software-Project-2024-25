@@ -9,7 +9,6 @@ import org.springframework.util.Assert;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * Service to send and receive messages
@@ -36,7 +35,7 @@ public class Messenger {
 	/**
 	 * sends System message to user
 	 * @param content content of the message
-	 * @param target UserAccountIdentifier of receiving User
+	 * @param target receiving user
 	 * @return SUCCESS if message sent successfully or TARGET_NOT_FOUND if receiving user not found
 	 */
 	public SendMessageResponse sendSystemMessage(String content,
@@ -50,8 +49,8 @@ public class Messenger {
 	/**
 	 * sends message from one user to another
 	 * @param content content of the message
-	 * @param target UserAccountIdentifier of receiving User
-	 * @param sender UserAccountIdentifier of sending User
+	 * @param target receiving user
+	 * @param sender sending user
 	 * @return SUCCESS if message sent successfully or TARGET_NOT_FOUND if receiving user not found or
 	 * SENDER_NOT_FOUND if sending user not found
 	 */
@@ -68,7 +67,7 @@ public class Messenger {
 
 	/**
 	 * gets all messages sent to a specific user
-	 * @param user UserAccountIdentifier of the user
+	 * @param user the user
 	 * @return Streamable of all messages the user received
 	 */
 	public Streamable<Message> findMessagesByUser(UserAccount user) {
@@ -77,6 +76,12 @@ public class Messenger {
 		return messageRepository.findByRecipient(userId.toString(), Sort.by("timeStamp"));
 	}
 
+	/**
+	 * gets all messages sent to a specific user by another specific user
+	 * @param user receiving user
+	 * @param sender sending user
+	 * @return Streamable of all messages the user received
+	 */
 	public Streamable<Message> findMessagesByUserAndSender(UserAccount user, UserAccount sender) {
 		UserAccount.UserAccountIdentifier userId = user.getId();
 		Assert.notNull(userId, "user id can't be null");
@@ -87,6 +92,12 @@ public class Messenger {
 			Sort.by("timeStamp"));
 	}
 
+	/**
+	 * gets all messages sent between two users
+	 * @param user one of the users
+	 * @param otherUser one of the users
+	 * @return Streamable of all messages sent between the users, sorted by timestamp in ascending order
+	 */
 	public Streamable<Message> findFullChatMessages(UserAccount user, UserAccount otherUser) {
 		UserAccount.UserAccountIdentifier userId = user.getId();
 		Assert.notNull(userId, "user id can't be null");
@@ -100,6 +111,11 @@ public class Messenger {
 				.filter(message -> !message.getSender().equals(message.getRecipient()));
 	}
 
+	/**
+	 * gets all System messages sent to a user
+	 * @param user the user
+	 * @return Streamable of all System messages received by the User, sorted by timestamp in ascending order
+	 */
 	public Streamable<Message> findSystemMessagesByUser(UserAccount user) {
 		UserAccount.UserAccountIdentifier userId = user.getId();
 		Assert.notNull(userId, "user id can't be null");
@@ -153,6 +169,12 @@ public class Messenger {
 		messageRepository.findById(message.getId()).ifPresent(m -> messageRepository.save(m.setAsRead()));
 	}
 
+	/**
+	 * gets the accounts that a user can receive messages from and converts them to a more useful class
+	 * for the frontend including unread message status
+	 * @param user the user
+	 * @return Streamable of UiSenders of all accounts the user can receive messages from
+	 */
 	public Streamable<UiSender> getUiSenders(UserAccount user) {
 		return Streamable.of(
 			List.of(new UiSender("System", hasUnreadSystemMessages(user), null, null)))
