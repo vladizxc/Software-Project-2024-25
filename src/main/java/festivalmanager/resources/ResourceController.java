@@ -17,22 +17,45 @@ import java.math.BigDecimal;
 public class ResourceController {
 	private final ResourceManagement resourceManagement;
 
+	/**
+	 * autowired constructor
+	 * @param resourceManagement
+	 */
 	@Autowired
 	public ResourceController(ResourceManagement resourceManagement) {
 		this.resourceManagement = resourceManagement;
 	}
 
+	/**
+	 * redirects to edit
+	 * @maps "/resources"
+	 * @param model
+	 * @return "redirect:/resources/edit"
+	 */
 	@GetMapping("/resources")
 	public String resources(Model model) {
 		return "redirect:/resources/edit";
 	}
 
+	/**
+	 * gets the list of resources to edit
+	 * @maps "/resources/edit"
+	 * @param model
+	 * @return "resources/resources_edit"
+	 */
 	@GetMapping("/resources/edit")
 	public String edit(Model model) {
 		model.addAttribute("resources",resourceManagement.findAll());
 		return "resources/resources_edit";
 	}
 
+	/**
+	 * gets the edit dialouge for a resource
+	 * @maps "/resources/edit/{id}"
+	 * @param model
+	 * @param id
+	 * @return "redirect:/resources/edit"
+	 */
 	@GetMapping("/resources/edit/{id}")
 	public String edit(Model model, @PathVariable Resource.ProductIdentifier id) {
 		if (resourceManagement.findById(id) == null) {
@@ -44,11 +67,26 @@ public class ResourceController {
 		return "resources/resources_edit";
 	}
 
+	/**
+	 * gets create resource dialogue
+	 * @maps "/resources/create"
+	 * @param model
+	 * @return "resources/resources_create"
+	 */
 	@GetMapping("/resources/create")
 	public String create(Model model) {
 		return "resources/resources_create";
 	}
 
+	/**
+	 * creates a new ressource
+	 * @maps "/resources/create"
+	 * @param name
+	 * @param doubleOfPrice
+	 * @param category
+	 * @param model
+	 * @return "redirect:/resources/edit/"+id of new ressource
+	 */
 	@PostMapping("/resources/create")
 	public String create(@RequestParam("name") String name,
 						 @RequestParam("price") Double doubleOfPrice,
@@ -60,6 +98,17 @@ public class ResourceController {
 		return "redirect:/resources/edit/"+resourceManagement.newResource(name, category, price).getId();
 	}
 
+	/**
+	 * edits a resource
+	 * @maps "/resources/edit"
+	 * @param model
+	 * @param resource
+	 * @param name
+	 * @param doubleOfPrice
+	 * @param category
+	 * @param quantity
+	 * @return "redirect:/resources/edit/"+id
+	 */
 	@PostMapping("/resources/edit")
 	public String edit(Model model, @ModelAttribute("resource") Resource resource,
 					   @RequestParam("name") String name,
@@ -74,6 +123,13 @@ public class ResourceController {
 		return "redirect:/resources/edit/"+resource.getId();
 	}
 
+	/**
+	 * deletes a ressource
+	 * @maps "/resources/delete"
+	 * @param model
+	 * @param resource
+	 * @return "redirect:/resources/edit/"
+	 */
 	@PostMapping("/resources/delete")
 	public String delete(Model model, @ModelAttribute("resource") Resource resource) {
 		resourceManagement.deleteResource(resource);
