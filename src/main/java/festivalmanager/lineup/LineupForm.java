@@ -1,24 +1,25 @@
 package festivalmanager.lineup;
 
-import festivalmanager.artist.Artist;
-import org.salespointframework.catalog.Product;
+import jakarta.validation.constraints.NotEmpty;
+import org.springframework.cglib.core.Local;
 
-import java.time.LocalTime;
+import java.time.LocalDate;
 
 public class LineupForm {
 
-	private final LocalTime start, end;
+	private final LocalDate date;
+	private  final String name;
 
-	private final Product.ProductIdentifier artistId;
-
-	public LineupForm(Product.ProductIdentifier artistId, LocalTime start, LocalTime end){
-		this.artistId = artistId;
-		this.start = start;
-		this.end = end;
+	public LineupForm(@NotEmpty LocalDate date,@NotEmpty String name){
+		this.date = date;
+		this.name = name;
 	}
 
-	public LocalTime getStart(){return this.start;}
-	public LocalTime getEnd(){return this.end;}
-	public Product.ProductIdentifier getArtistId(){return this.artistId;}
+	public String getName() {
+		return name;
+	}
 
+	public LocalDate getDate() {
+		return date;
+	}
 }

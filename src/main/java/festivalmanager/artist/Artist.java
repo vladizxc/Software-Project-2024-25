@@ -1,15 +1,11 @@
 package festivalmanager.artist;
 
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.time.Interval;
 
 import java.time.LocalDateTime;
-import java.time.temporal.TemporalAmount;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,8 +57,6 @@ public class Artist extends Product {
 	*/
 
 	public void assign(LocalDateTime start, LocalDateTime end){
-
-		System.out.println("ASSIGN VOM ARTIST + " + this.getName());
 
 		if(!this.isAvailable(start, end)){
 			throw new IllegalArgumentException("Artist is not avaiable during this time Interval!");

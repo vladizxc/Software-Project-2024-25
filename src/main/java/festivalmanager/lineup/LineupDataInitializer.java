@@ -1,7 +1,5 @@
 package festivalmanager.lineup;
 
-import festivalmanager.artist.ArtistCatalog;
-import festivalmanager.artist.ArtistManagement;
 import org.salespointframework.core.DataInitializer;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -26,7 +24,8 @@ public class LineupDataInitializer implements DataInitializer {
 		LocalDate date1 = LocalDate.of(2024, 12, 06);
 		LocalDate date2 = LocalDate.of(2025, 10, 05);
 		Lineup lineup1 = lineupManagement.createLineup(date1, "Lineup1");
-		Lineup lineup2 = lineupManagement.createLineup(date2, "Lineup2");
+		Lineup lineup2 = lineupManagement.createLineup(date1, "Lineup2");
+		Lineup lineup3 = lineupManagement.createLineup(date2, "Lineup3");
 
 	}
 

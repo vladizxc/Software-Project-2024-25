@@ -6,6 +6,7 @@ import org.salespointframework.time.Interval;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,8 +22,13 @@ public class Lineup {
 	private String name; //Vielleicht der einfachheit halber -> int -> nummer des lineups
 	private LocalDate date;
 
+	/*
 	@ElementCollection
 	private Map<Artist, Interval> artistLineup = new HashMap<>();
+	*/
+
+	@OneToMany(mappedBy = "lineup", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<LineupEntry> lineupEntries = new ArrayList<>();
 
 	protected Lineup(){}
 
@@ -37,13 +43,15 @@ public class Lineup {
 
 	public LocalDate getDate(){return this.date;}
 
-	public Map<Artist, Interval> getArtistLineup(){return this.artistLineup;}
+	//public Map<Artist, Interval> getArtistLineup(){return this.artistLineup;}
+
+	public List<LineupEntry> getLineupEntries(){return this.lineupEntries;}
 
 	//Artist und Zeit Interval hinzufügen, wenn Artist zeit hat und Interval vom Lineup frei ist und am selben Tag ist
 	public void addArtist(Artist artist, LocalDateTime start, LocalDateTime end){
 		Interval interval = Interval.from(start).to(end);
 
-		//wenn artist keine zeit hat -> Fehler (doppelt an sich siehe klasse artist)
+		//wenn artist keine zeit hat -> Fehler (doppelt an sich - siehe klasse artist)
 		if(!artist.isAvailable(start, end)){throw new IllegalArgumentException("Artist not available during this period.");}
 
 		//wenn es nicht am selben Tag ist -> Fehler
@@ -54,12 +62,13 @@ public class Lineup {
 
 		//zu der zeit assignen
 		artist.assign(start, end);
-		System.out.println("Artist bookings: " + artist.getBookingPeriods());
-		//zu Map hinzufügen
-		artistLineup.put(artist, interval);
 
-		System.out.println("LINEUP MTI DER ID: " + this.getId());
-		System.out.println("Artistlineup: " + this.getArtistLineup());
+		//zu Map hinzufügen
+		//artistLineup.put(artist, interval);
+
+		//zu Liste hinzufügen
+		LineupEntry lineupEntry = new LineupEntry(this, artist, interval);
+		lineupEntries.add(lineupEntry);
 	}
 
 	public boolean isSameDay(Interval interval){
@@ -71,6 +80,7 @@ public class Lineup {
 
 	public boolean isAlreadyTaken(Interval interval){
 
+		/*
 		for(Map.Entry<Artist, Interval> entry : artistLineup.entrySet()){
 			Interval value = entry.getValue();
 
@@ -80,5 +90,22 @@ public class Lineup {
 		}
 
 		return false;
+
+		 */
+
+		for(LineupEntry lineupEntry : lineupEntries){
+			Interval value = lineupEntry.getInterval();
+
+			if(value.overlaps(interval)){
+				return true;
+			}
+
+		}
+
+		return false;
+	}
+
+	public void setName(String name){
+		this.name = name;
 	}
 }

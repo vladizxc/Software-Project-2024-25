@@ -8,7 +8,7 @@
 <body>
 
 <h1>Neuen Act zum Lineup hinzufügen</h1>
-<form method="post" th:action="@{/lineup/{id}/add(id=${lineup.getId()})}" th:object="${lineupForm}">
+<form method="post" th:action="@{/lineup/{id}/add(id=${lineup.getId()})}" th:object="${lineupEntryForm}">
 
     <label for="name">Künstler:</label>
     <select id="name" th:field="*{artistId}">

@@ -10,6 +10,7 @@
 <h1 th:text="${name}">Lineup Name</h1>
 <h1 th:text="${date}">Lineup Datum</h1>
 <h1 th:text="${lineupid}">ID</h1>
+<form th:action="@{/lineup/{id}/change-name(id=${lineup.getId()})}"><button>Lineup Name ändern</button></form>
 <table style = "width:50%">
     <tr>
         <th>Name</th>
@@ -20,13 +21,13 @@
         <th>Löschen</th>
     </tr>
     <tr th:each="entry : ${artistLineup}">
-        <td th:text="${entry.getKey().getName()}">name</td>
-        <td th:text ="${entry.getValue().getStart()}">start</td>
-        <td th:text ="${entry.getValue().getEnd()}">ende</td>
-        <td th:text ="${entry.getValue().getDuration()}">dauer</td>
-        <td th:text ="${entry.getKey().getPrice()}">preis</td>
+        <td th:text="${entry.getArtist().getName()}">name</td>
+        <td th:text ="${entry.getInterval().getStart()}">start</td>
+        <td th:text ="${entry.getInterval().getEnd()}">ende</td>
+        <td th:text ="${entry.getInterval().getDuration()}">dauer</td>
+        <td th:text ="${entry.getArtist().getPrice()}">preis</td>
         <td>
-            <form method="post" th:action="@{lineup/{id}/remove-artist(id=${lineup.getId()})}"><button>Löschen</button></form>
+            <form method="post" th:action="@{/lineup/{lineupId}/remove/{lineupEntryId}(lineupId=${lineup.getId()}, lineupEntryId=${entry.getId()})}"><button>Löschen</button></form>
         </td>
     </tr>
 </table>
