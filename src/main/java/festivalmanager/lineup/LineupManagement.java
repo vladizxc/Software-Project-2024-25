@@ -1,6 +1,7 @@
 package festivalmanager.lineup;
 
 import festivalmanager.artist.Artist;
+import festivalmanager.festival.Festival;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,8 +18,8 @@ public class LineupManagement {
 		this.lineupRepository = lineupRepository;
 	}
 
-	public Lineup createLineup(LocalDate date, String name){
-		Lineup lineup = new Lineup(date, name);
+	public Lineup createLineup(Festival festival, LocalDate date, String name){
+		Lineup lineup = new Lineup(festival, date, name);
 		return lineupRepository.save(lineup);
 	}
 

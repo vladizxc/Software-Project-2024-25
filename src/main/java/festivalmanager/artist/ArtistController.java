@@ -46,7 +46,7 @@ public class ArtistController {
 	}
 
 	@PostMapping("/artist/{id}/remove")
-	String removeArtist(@PathVariable("id") Product.ProductIdentifier artistId){
+	public String removeArtist(@PathVariable("id") Product.ProductIdentifier artistId){
 		artistManagement.removeArtist(artistId);
 		return "redirect:/artists";
 	}

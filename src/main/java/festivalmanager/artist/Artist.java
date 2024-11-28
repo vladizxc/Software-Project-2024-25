@@ -12,9 +12,9 @@ import java.util.List;
 @Entity
 public class Artist extends Product {
 
+
 	@ElementCollection
 	private List<Interval> bookingPeriods = new ArrayList<>();
-
 
 	protected Artist(){
 		super("no-arg", Money.of(0, "EUR"));
@@ -23,7 +23,6 @@ public class Artist extends Product {
 	public Artist(String name, Money price){
 		super(name, price);
 	}
-
 
 	public List<Interval> getBookingPeriods(){ return this.bookingPeriods; }
 

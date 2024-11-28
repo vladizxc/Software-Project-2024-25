@@ -1,16 +1,14 @@
 package festivalmanager.lineup;
 
 import festivalmanager.artist.Artist;
+import festivalmanager.festival.Festival;
 import jakarta.persistence.*;
 import org.salespointframework.time.Interval;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-
 
 @Entity
 public class Lineup {
@@ -30,11 +28,17 @@ public class Lineup {
 	@OneToMany(mappedBy = "lineup", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<LineupEntry> lineupEntries = new ArrayList<>();
 
+	@ManyToOne
+	@JoinColumn(name = "festival_id", nullable = false)
+	private Festival festival;
+
+
 	protected Lineup(){}
 
-	public Lineup(LocalDate date, String name){
+	public Lineup(Festival festival, LocalDate date, String name){
 		this.date = date;
 		this.name = name;
+		this.festival = festival;
 	}
 
 	public Long getId(){return this.id;}

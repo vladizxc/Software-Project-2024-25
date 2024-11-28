@@ -1,5 +1,7 @@
 package festivalmanager.lineup;
 
+import festivalmanager.festival.Festival;
+import festivalmanager.festival.FestivalManagement;
 import org.salespointframework.core.DataInitializer;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -11,21 +13,30 @@ import java.time.LocalDate;
 public class LineupDataInitializer implements DataInitializer {
 
 	private final LineupManagement lineupManagement;
+	FestivalManagement festivalManagement;
 
-	public LineupDataInitializer(LineupManagement lineupManagement){
+	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement){
 		this.lineupManagement = lineupManagement;
+		this.festivalManagement = festivalManagement;
 	}
 
 	@Override
 	@Transactional
 	public void initialize(){
 
-
+		LocalDate dateEnd = LocalDate.of(2024, 12, 12);
 		LocalDate date1 = LocalDate.of(2024, 12, 06);
 		LocalDate date2 = LocalDate.of(2025, 10, 05);
-		Lineup lineup1 = lineupManagement.createLineup(date1, "Lineup1");
-		Lineup lineup2 = lineupManagement.createLineup(date1, "Lineup2");
-		Lineup lineup3 = lineupManagement.createLineup(date2, "Lineup3");
+
+		Festival testfestival = festivalManagement.newFestival(date1, dateEnd, "test");
+		Festival testfestival2 = festivalManagement.newFestival(date1, dateEnd, "test2");
+
+
+		Lineup lineup1 = lineupManagement.createLineup(testfestival, date1, "Lineup1");
+		Lineup lineup2 = lineupManagement.createLineup(testfestival, date1, "Lineup2");
+		Lineup lineup3 = lineupManagement.createLineup(testfestival, date2, "Lineup3");
+		Lineup lineup4 = lineupManagement.createLineup(testfestival2, date2, "Lineup4");
+		Lineup lineup5 = lineupManagement.createLineup(testfestival2, date2, "Lineup5");
 
 	}
 
