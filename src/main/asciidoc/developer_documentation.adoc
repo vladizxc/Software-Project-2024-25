@@ -49,10 +49,26 @@
 * Package-Diagramm
 * Entwurfsklassendiagramme der einzelnen Packages
 
+
 [options="header"]
 |=== 
 |Klasse/Enumeration |Description
 |... |...
+|===
+
+==== Festivalplan
+[[class_diagram]]
+image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
+|Festival                   |Klasse die ein festival darstellt
+|FestivalController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|FestivalRepository         |In dieser Klasse werden alle im System angelegten festivals gespeichert
+|FestivalDataInitializer    |Legt beim starten der Application neue festivals an
+|FestivalManagement         |Proxy für FestivalRepository
 |===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
