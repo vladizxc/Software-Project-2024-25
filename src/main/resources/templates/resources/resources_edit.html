@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Festivals</title>
+</head>
+<body>
+<div th:each="resour: ${resources}">
+    <a th:href="@{/resources/edit/{id}(id=${resour.id})}"
+       th:class="${resour.id == resource.id} ? 'current' : 'btn'">
+        <span th:text="${resour.name != '' ? resour.name : 'empty name'}">empty name</span>
+    </a>
+</div>
+<a href="/resources/create" >neue Resource erstellen</a>
+<div th:if="${resource != null}">
+    <form method="POST" action="/resources/delete" oncanplaythrough="">
+        <input type="hidden" name="id" th:value="${resource.id}">
+        <button type="submit">delete</button>
+    </form>
+    <form class="vertical-box" method="POST" action="/resouces/edit" enctype="multipart/form-data">
+        <label for="name">Name</label>
+        <input type="name" th:text="${resource.category}" id="name">
+        <label for="category">Typ wählen</label>
+        <select id="category" name="category">
+            <option value="stage">Bühne</option>
+            <option value="toilet">Toilette</option>
+            <option value="catering">Catering Stand</option>
+        </select>
+        <span id="current-price">Aktueller Preis:</span>
+        <span th:text="${resource.stringOfPrice}">error</span>
+        <label for="price">Preis</label>
+        <input type="number" id="price" step="0.01" />
+        <span id="currency-symbol">€</span>
+        <label for="quantity">verfügbare Menge</label>
+        <input type="number" id="quantity" th:text="${resource.quantity}" step="1">
+        <button type="submit"> Bearbeiten </button>
+    </form>
+</div>
+</body>
+
+</html>
