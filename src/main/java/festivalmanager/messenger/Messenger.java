@@ -92,10 +92,12 @@ public class Messenger {
 		Assert.notNull(userId, "user id can't be null");
 		UserAccount.UserAccountIdentifier otherUserId = otherUser.getId();
 		Assert.notNull(otherUserId, "user id can't be null");
+		if(user.equals(otherUser)) return findMessagesByUserAndSender(user, otherUser);
 		return messageRepository.findByRecipientInAndSenderIn(
 			Arrays.asList(userId.toString(), otherUserId.toString()),
 			Arrays.asList(userId, otherUserId),
-			Sort.by("timeStamp"));
+			Sort.by("timeStamp"))
+				.filter(message -> !message.getSender().equals(message.getRecipient()));
 	}
 
 	public Streamable<Message> findSystemMessagesByUser(UserAccount user) {
@@ -155,7 +157,8 @@ public class Messenger {
 		return Streamable.of(
 			List.of(new UiSender("System", hasUnreadSystemMessages(user), null, null)))
 			.and(userAccountManagement.findAll()
-				.map(UiSender::fromUserAccount)
-				.map(uiSender -> uiSender.setUnread(hasUnreadMessagesBySender(user, uiSender.getAccount()))));
+					.filter(account -> !account.equals(user))
+					.map(UiSender::fromUserAccount)
+					.map(uiSender -> uiSender.setUnread(hasUnreadMessagesBySender(user, uiSender.getAccount()))));
 	}
 }

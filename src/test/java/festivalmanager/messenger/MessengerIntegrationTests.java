@@ -20,18 +20,15 @@ public class MessengerIntegrationTests {
 	@Autowired
 	Messenger messenger;
 
-	/**
-	 * tests if there are accounts to send messages to, so the issue is easier to identify
-	 * @param n minimum number of users to check for
-	 */
-	private void usersExist(Integer n) {
-		Assertions.assertTrue(userAccountManagement.findAll().stream().count() >= n);
+	@Test
+	public void contextLoads() {
+		Assertions.assertNotNull(userAccountManagement);
+		Assertions.assertNotNull(messenger);
+		Assertions.assertTrue(userAccountManagement.findAll().stream().count() > 1);
 	}
 
 	@Test
 	public void sendSystemMessage() {
-		usersExist(1);
-
 		UserAccount user = userAccountManagement.findAll().stream().findFirst().orElse(null);
 		Assertions.assertNotNull(user);
 		Assertions.assertNotNull(user.getId());
@@ -54,8 +51,6 @@ public class MessengerIntegrationTests {
 
 	@Test
 	public void unreadTracking() {
-		usersExist(1);
-
 		UserAccount user = userAccountManagement.findAll().stream().findFirst().orElse(null);
 		Assertions.assertNotNull(user);
 		Assertions.assertNotNull(user.getId());
@@ -93,8 +88,6 @@ public class MessengerIntegrationTests {
 
 	@Test
 	public void sendUserMessage() {
-		usersExist(2);
-
 		List<UserAccount> list = userAccountManagement.findAll().stream().toList();
 
 		UserAccount senderUser = list.get(0);
@@ -136,8 +129,6 @@ public class MessengerIntegrationTests {
 
 	@Test
 	public void ascendingTimeStamps() {
-		usersExist(1);
-
 		UserAccount user = userAccountManagement.findAll().stream().findFirst().orElse(null);
 		Assertions.assertNotNull(user);
 		Assertions.assertNotNull(user.getId());
@@ -166,8 +157,6 @@ public class MessengerIntegrationTests {
 
 	@Test
 	public void uiSenderTest() {
-		usersExist(2);
-
 		long userCount = userAccountManagement.findAll().stream().count();
 
 		List<UserAccount> list = userAccountManagement.findAll().stream().toList();
@@ -180,13 +169,13 @@ public class MessengerIntegrationTests {
 		Assertions.assertNotNull(receiverUser);
 		Assertions.assertNotNull(receiverUser.getId());
 
-		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), 1 + userCount);
+		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), userCount);
 		Assertions.assertEquals(messenger.getUiSenders(receiverUser).filter(UiSender::getUnread).stream().count(), 0);
 
 		messenger.sendSystemMessage("content", receiverUser);
 		messenger.sendUserMessage("content", receiverUser, senderUser);
 
-		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), 1 + userCount);
+		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), userCount);
 		Assertions.assertEquals(messenger.getUiSenders(receiverUser).filter(UiSender::getUnread).stream().count(), 2);
 
 		Assertions.assertTrue(messenger.getUiSenders(receiverUser)
