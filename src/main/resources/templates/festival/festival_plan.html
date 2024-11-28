@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Festival Plan</title>
+</head>
+<body>
+
+<div th:if="${festival != null}">
+    <p><strong>ID:</strong> <span th:text="${festival.id}"></span></p>
+    <p><strong>Map Path:</strong> <span th:text="${festival.mapPath}"></span></p>
+    <div class="container" >
+        <div class="vertical-box">
+            <p th:text="${festival.name}">name des festivals</p>
+            <div class="img">
+                <img th:src="@{'/'+${festival.mapPath}}" alt="Festival Plan Image"/>
+            </div>
+            <div class="forms" sec:authorize="hasRole('FESTIVALLEITER')">
+                <h2>upload photo</h2>
+                <form action="/festivalPlan/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <button type="submit">upload</button>
+                </form>
+                <form method="POST" action="/festivalPlan/deleteMap" oncanplaythrough="">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <button type="submit">delete</button>
+                </form>
+            </div>
+        </div>
+        <div class="vertical-box">
+            <form action="/festivalPlan/upload_legend" method="post" enctype="multipart/form-data">
+                <label for="legend">Legende</label>
+                <br>
+                <textarea id="legend"  name="legend"  class="form-control" > legend</textarea>
+                <input type="hidden" name="id" th:value="${festival.id}"></p>
+                <button type="submit" sec:authorize="hasRole('FESTIVALLEITER')">upload</button>
+            </form>
+        </div>
+    </div>
+
+    <p th:if="${message}" th:text="${message}"></p>
+</div>
+
+<div th:if="${festival == null}">
+    <p>Festival plan not found.</p>
+</div>
+</body>
+</html>

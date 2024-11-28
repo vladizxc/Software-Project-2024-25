@@ -1,0 +1,58 @@
+package festivalmanager.messenger;
+
+import org.salespointframework.useraccount.UserAccount;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.util.Streamable;
+
+import java.util.Collection;
+import java.util.UUID;
+
+/**
+ * repository to store messages
+ */
+public interface MessageRepository extends JpaRepository<Message, UUID> {
+	/**
+	 * find all messages sent to a specific user
+	 * @param recipient String of the UserAccountIdentifier of the user
+	 * @param sort Sort to order the messages by timestamp
+	 * @return Streamable of the found messages
+	 */
+	Streamable<Message> findByRecipient(String recipient, Sort sort);
+
+	/**
+	 * find all messages sent to a specific user by another specified user
+	 * @param recipient String of the UserAccountIdentifier of the receiving user
+	 * @param sender UserAccountIdentifier of the sending user
+	 * @param sort Sort to order the messages by timestamp
+	 * @return Streamable of the found messages
+	 */
+	Streamable<Message> findByRecipientAndSender(String recipient, UserAccount.UserAccountIdentifier sender, Sort sort);
+
+	/**
+	 * find all messages that were sent between 2 users
+	 * @param recipient Collection of Strings of the UserAccountIdentifiers of both users
+	 * @param sender Collection of the UserAccountIdentifiers of both users
+	 * @param sort Sort to order the messages by timestamp
+	 * @return Streamable of the found messages
+	 */
+	Streamable<Message> findByRecipientInAndSenderIn(Collection<String> recipient, Collection<UserAccount.UserAccountIdentifier> sender, Sort sort);
+
+	/**
+	 * find all messages to a specific user with a specific read status
+	 * will be used to notify users of new messages when not in the messenger
+	 * @param recipient String of the UserAccountIdentifier of the user
+	 * @param read read status
+	 * @return Streamable of the found messages
+	 */
+	Streamable<Message> findByRecipientAndRead(String recipient, Boolean read);
+
+	/**
+	 * find all messages sent to a specific user by another specified user with a specific read status
+	 * @param recipient String of the UserAccountIdentifier of the receiving user
+	 * @param read read status
+	 * @param sender UserAccountIdentifier of the sending user
+	 * @return Streamable of the found messages
+	 */
+	Streamable<Message> findByRecipientAndReadAndSender(String recipient, Boolean read, UserAccount.UserAccountIdentifier sender);
+}

@@ -49,24 +49,35 @@
 * Package-Diagramm
 * Entwurfsklassendiagramme der einzelnen Packages
 
+
 [options="header"]
 |=== 
 |Klasse/Enumeration |Description
 |... |...
 |===
 
-==== Resourcen
-[[class_diagram]]
-image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
 
 [options="header"]
 [cols='1h,4']
 |===
 |Klasse/Enumeration         |Beschreibung
+
+==== Resourcen
+[[class_diagram]]
+image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
 |Resource                   |Klasse die eine Ressource darstellt
 |ResourceController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
 |ResourceCatalog            |In dieser Klasse werden alle im System angelegten Ressourcen gespeichert
 |ResourceManagement         |gibt access zum ResourceCatalog und Speichert die verfügbaren Mengen
+
+==== Festivalplan
+[[class_diagram]]
+image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+|Festival                   |Klasse die ein festival darstellt
+|FestivalController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|FestivalRepository         |In dieser Klasse werden alle im System angelegten festivals gespeichert
+|FestivalDataInitializer    |Legt beim starten der Application neue festivals an
+|FestivalManagement         |Proxy für FestivalRepository
 |===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell

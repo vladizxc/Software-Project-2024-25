@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div th:each="chat : ${chats}" style="border-style: solid; border-color: black; border-width: 2px">
+    <a  th:href="@{${'/chat/' + chat.getLink()}}">
+        <p>unread: <div th:text="${chat.unread}"></div></p>
+        <p>name: <div th:text="${chat.name}"></div></p>
+        <p>link: <div th:text="${chat.getLink()}"></div></p>
+    </a>
+</div>
+</body>
+</html>

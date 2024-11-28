@@ -3,6 +3,10 @@ package festivalmanager.festival;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 
 @Entity
@@ -12,25 +16,108 @@ public class Festival {
 	private LocalDate startDate;
 	private LocalDate endDate;
 	private String name;
+	private String mapPath;
 
+	/**
+	 * no arg constructor for entity
+	 */
 	protected Festival() {}
+
+	/**
+	 * constructor for use in FestivalManagement
+	 * @param id
+	 * @param startDate
+	 * @param endDate
+	 * @param name
+	 */
 	protected Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.name = name;
+		this.mapPath = "";
 	}
+
+	/**
+	 * @return path of the map image
+	 */
+	public String getMapPath() {
+		return mapPath;
+	}
+
+	/**
+	 * @param mapPath
+	 */
+	public void setMapPath(String mapPath) {
+		this.mapPath = mapPath;
+	}
+
+	/**
+	 * @param endDate
+	 */
+	public void setEndDate(LocalDate endDate) {
+		this.endDate = endDate;
+	}
+
+	/**
+	 * @param startDate
+	 */
+	public void setStartDate(LocalDate startDate) {
+		this.startDate = startDate;
+	}
+
+	/**
+	 * @return id of the festival in the repository
+	 */
 	public int getId() {
 		return id;
 	}
+
+	/**
+	 * @return startDate of festival
+	 */
 	public LocalDate getStartDate() {
 		return startDate;
 	}
+
+	/**
+	 * @return endDate of festival
+	 */
 	public LocalDate getEndDate() {
 		return endDate;
 	}
+
+	/**
+	 * @return startDate of festival as string
+	 */
+	public String getStringOfStartDate() {
+		return startDate.toString();
+	}
+
+	/**
+	 * @return endDate of festival as string
+	 */
+	public String getStringOfEndDate() {
+		return endDate.toString();
+	}
+
+	/**
+	 * @return name of festival
+	 */
 	public String getName() {
 		return name;
+	}
+
+	/**
+	 * deletes the file at the mapPath
+	 */
+	public void deleteMap() {
+		try {
+			Path path = Paths.get(mapPath);
+			if (Files.exists(path)) {
+				Files.delete(path);
+			}
+		} catch (IOException e) {}
 	}
 }
 
