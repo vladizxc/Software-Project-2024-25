@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
+
 /**
  * Proxy for FestivalRepository
  */
@@ -40,6 +41,7 @@ public class FestivalManagement {
 	/**
 	 * @return Streamable off al Festivals
 	 */
+
 	public Streamable<Festival> findAll() {
 		return festivalRepository.findAll();
 	}
