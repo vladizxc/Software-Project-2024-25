@@ -24,32 +24,49 @@ public class AccountController {
 	private final AccountManagement accountManagement;
 	private UserAccount.UserAccountIdentifier currentIdentifier;
 
-
+	/**
+	 * inititates the controller to manage accounts
+	 * @param userAccountManagement
+	 * @param accountManagement
+	 */
 	public AccountController(UserAccountManagement userAccountManagement, AccountManagement accountManagement) {
 		this.userAccountManagement = userAccountManagement;
 		this.accountManagement = accountManagement;
 	}
 
+	/**
+	 * checks which permissions the user has
+	 * @return "redirect:/cart" if the user is a caterer, "redirect:/default-dashboard" if
+	 * the user is logged in, "redirect:/login" if the user isn't logged in
+	 */
+
 	@GetMapping("/")
 	public String index() {
 
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication(); //holt die aktuelle Authentifizierungsinstanz
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication(); //gets current authentificationinstance
 
-		if (auth != null && auth.isAuthenticated()	//Überprüft, ob Nutzer authentifiziert ist
+		if (auth != null && auth.isAuthenticated()	//checks if user is authenticated
 			&& !auth.getAuthorities().stream()
-			.anyMatch(authentication -> authentication.getAuthority().equals("ROLE_ANONYMOUS"))) {		//Überprüft, dass Nutzer nicht anonym ist
+			.anyMatch(authentication -> authentication.getAuthority().equals("ROLE_ANONYMOUS"))) {		//checks if user is anonymous
 
 			if (auth.getAuthorities().stream().anyMatch(role -> role.getAuthority().equals("ROLE_CATERINGPERSONAL"))) {
 				return "redirect:/cart";
 			}
 
-			// Benutzer ist eingeloggt
+			// user is logged in
 			return "redirect:/default-dashboard";
 		} else {
-			// Benutzer ist nicht eingeloggt
+			// user is not logged in
 			return "redirect:/login";
 		}
 	}
+
+	/**
+	 * redirects the user to his dashboard, depending on permissions and roles
+	 * @param authentication
+	 * @param model
+	 * @return "redirect:/manager-dashboard" if the user is a manager, "default_dashboard" if the user is not a manager
+	 */
 
 	@GetMapping("/default-dashboard")
 	@PreAuthorize("isAuthenticated()")
@@ -65,6 +82,12 @@ public class AccountController {
 		return "default_dashboard";
 	}
 
+	/**
+	 * initiates the manager-dashboard
+	 * @param authentication
+	 * @param model
+	 * @return "manager_dashboard"
+	 */
 
 	@GetMapping("/manager-dashboard")
 	@PreAuthorize("hasRole('MANAGER')")
@@ -78,6 +101,12 @@ public class AccountController {
 
 		return "manager_dashboard";
 	}
+
+	/**
+	 * removes user-account
+	 * @param userId
+	 * @return "redirect:/manager-dashboard
+	 */
 
 	@PostMapping("/remove/{id}")
 	@PreAuthorize("hasRole('MANAGER')")
@@ -102,6 +131,13 @@ public class AccountController {
 		return "redirect:/manager-dashboard";
 	}
 
+	/**
+	 * shows the registrationform and adds the models
+	 * @param model
+	 * @param form
+	 * @return "register"
+	 */
+
 	@GetMapping("/register")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showRegistrationForm(Model model, RegistrationForm form){
@@ -109,6 +145,13 @@ public class AccountController {
 		model.addAttribute("registrationForm", form);
 		return "register";
 	}
+
+	/**
+	 * handles the process of creating a user with given parameters
+	 * @param form
+	 * @param result
+	 * @return "register" if errors occure, "redirect:/" if the account was created
+	 */
 
 	@PostMapping("/register")
 	@PreAuthorize("hasRole('MANAGER')")
@@ -122,6 +165,14 @@ public class AccountController {
 		return "redirect:/";
 	}
 
+	/**
+	 * shows editform and adds the models
+	 * @param model
+	 * @param form
+	 * @param userId
+	 * @return "edit_user"
+	 */
+
 	@GetMapping("/edit/{id}")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showEditForm(Model model, EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId){
@@ -129,8 +180,14 @@ public class AccountController {
 		System.out.println(userId + "userId");
 		currentIdentifier = userId;
 		return "edit_user";
-
 	}
+
+	/**
+	 * edits the user with the given parameters, can be just one value or both
+	 * @param form
+	 * @param userId
+	 * @return "redirect:/manager-dashboard"
+	 */
 
 	@PostMapping("/edit/{id}")
 	@PreAuthorize("hasRole('MANAGER')")

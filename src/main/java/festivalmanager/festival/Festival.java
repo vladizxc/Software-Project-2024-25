@@ -1,13 +1,16 @@
 package festivalmanager.festival;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import festivalmanager.festival.lineup.Lineup;
+import jakarta.persistence.*;
+
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Festival {
@@ -17,6 +20,9 @@ public class Festival {
 	private LocalDate endDate;
 	private String name;
 	private String mapPath;
+
+	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Lineup> lineups = new ArrayList<>();
 
 	/**
 	 * no arg constructor for entity
@@ -30,7 +36,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-	protected Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
@@ -118,6 +124,16 @@ public class Festival {
 				Files.delete(path);
 			}
 		} catch (IOException e) {}
+	}
+
+	public void addLineup(Lineup lineup){
+		lineups.add(lineup);
+	}
+
+	public List<Lineup> getLineups(){return this.lineups;}
+
+	public void removeLineup(Lineup lineup){
+		lineups.remove(lineup);
 	}
 }
 

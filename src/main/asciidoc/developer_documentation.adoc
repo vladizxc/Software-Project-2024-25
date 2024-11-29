@@ -200,6 +200,10 @@ image::./images/PackageDiagram_Festivalmanager.jpg[context diagram, 100%, 100%, 
 image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Cateringstands", align=center]
 
 [options="header"]
+=== Package-Diagramm
+[[class_diagram]]
+image::./images/packageDiagram.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Packagediagramm des Festivalmanagers", align=center]
+
 [cols='1h,4']
 |===
 |Klasse/Enumeration     |Beschreibung
@@ -248,6 +252,8 @@ image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%,
 |ResourceManagement         |gibt access zum ResourceCatalog und Speichert die verfügbaren Mengen
 |===
 
+
+=== Entwurfsklassendiagramme der einzelnen Packages
 ==== Festivalplan
 [[class_diagram]]
 image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
@@ -263,11 +269,9 @@ image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%,
 |FestivalManagement         |Proxy für FestivalRepository
 |===
 
-
 ==== Accounts
 [[class_diagram]]
 image::./images/ClassDiagram_account-verwaltung-prototype.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Accountsystem", align=center]
-
 
 [options="header"]
 [cols='1h,4']
@@ -282,6 +286,43 @@ image::./images/ClassDiagram_account-verwaltung-prototype.jpg[context diagram, 1
 |AccountRepository      |In dieser Klasse werden alle im System angelegten Benutzer gespeichert
 |===
 
+
+
+==== Artist
+[[class_diagram]]
+image::./images/CD_Artist.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Artist", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
+|Artist                   |Klasse die ein Artist darstellt
+|ArtistController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|ArtistCatalog         |In dieser Klasse werden alle im System angelegten Artists gespeichert
+|ArtistDataInitializer    |Legt beim starten der Application neue Artists an
+|ArtistManagement         |Ist für das Erstellen, Speichern, Löschen und Bearbeiten einzelner Artists verantwortlich
+|ArtistForm    | Ist Grundlage für RegistrationForm und EditForm, welche den Nutzen haben, die Daten aus input Feldern richtig an andere Klassen zu übergeben
+|EditForm    | Implementiert ArtistForm
+|RegistrationForm    | Implementiert ArtistForm mit der Regel, dass Name und Preis nicht leer sein dürfen
+|===
+
+==== Lineup
+[[class_diagram]]
+image::./images/CD_Lineup.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
+|Lineup                   | Implementiert Lineup Klasse und relevante Funktionen
+|LineupEntry              | Implementiert LineupEntry Klasse (ein Eintrag in einem Lineup) und relevante Funktionen
+|LineupDataInitializer    | Legt beim Starten der Application Initial neue Lineups an.
+|LineupRepository         | In dieser Klasse werden alle im System angelegten Lineups gespeichert
+|LineupManagement         | Ist für das Erstellen, Ausgeben, Löschen und Bearbeiten einzelner Lineups verantwortlich
+|LineupController         | Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|LineupForm               | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von Lineups)
+|LineupEntryForm          | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von LineupEntries)
+|EditForm                 | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum bearbeiten von Lineups)
 
 ==== Ticket
 [[class_diagram]]
@@ -304,11 +345,9 @@ image::./images/Ticket.png[context diagram, 100%, 100%, pdfwidth=100%, title= "E
 [[class_diagram]]
 image::./images/Location.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Ticketsystem", align=center]
 
-
 [options="header"]
 [cols='1h,4']
 |===
-|Klasse/Enumeration         |Beschreibung
 |Location                   |Klasse die eine Location darstellt
 |LocationRepository         |In dieser Klasse werden alle im System angelegten Locations gespeichert
 |===
