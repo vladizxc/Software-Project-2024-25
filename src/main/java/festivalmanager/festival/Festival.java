@@ -5,6 +5,9 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import java.util.stream.Collectors;
+import festivalmanager.festival.lineup.Lineup;
+import jakarta.persistence.*;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -26,6 +29,9 @@ public class Festival {
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Area> areaDesignation = new ArrayList<>();
 
+	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Lineup> lineups = new ArrayList<>();
+
 	/**
 	 * no arg constructor for entity
 	 */
@@ -40,7 +46,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-	protected Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
@@ -145,7 +151,6 @@ public class Festival {
 			}
 		} catch (IOException e) {}
 	}
-
 	public Area findAreaById(UUID id){
 		return areaDesignation
 			.stream()
@@ -154,5 +159,23 @@ public class Festival {
 			.orElse(null);
 	}
 
+	/**
+	 * get the date range of the Festival including start and end Date
+	 * @return ArrayList of the Dates
+	 */
+	public ArrayList<LocalDate> getDates() {
+		ArrayList<LocalDate> dates = startDate.datesUntil(endDate).collect(Collectors.toCollection(ArrayList::new));
+		dates.add(endDate);
+		return dates;
+  }
+	public void addLineup(Lineup lineup){
+		lineups.add(lineup);
+	}
+
+	public List<Lineup> getLineups(){return this.lineups;}
+
+	public void removeLineup(Lineup lineup){
+		lineups.remove(lineup);
+	}
 }
 

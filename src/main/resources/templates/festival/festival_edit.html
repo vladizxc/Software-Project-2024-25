@@ -14,6 +14,7 @@
     </a>
 </div>
 <a href="/festival/create" >neues festival erstellen</a>
+<form th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}"><button>Lineups ansehen</button></form>
 <div>
     <h2>Karte</h2>
     <a th:href="@{/festival/edit/areas/{id}(id=${festival.id})}">edit</a>

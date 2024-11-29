@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="post" role="form" class="ui form" th:action="@{/select_festival}" th:object="${festivalSubmitForm}">
+    <select th:field="*{festivalId}" required="required">
+        <option th:each = " festival : ${festivalList}" th:text = '${festival.name}' th:value = '${festival.id}'></option>
+    </select>
+    <button type="submit">Submit</button>
+</form>
+<form method="post" role="form" class="ui form" th:action="@{/ticket}" th:object="${ticketForm}" th:unless = '${festival == null}'>
+    <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/>
+    <!-- TODO: add actual dates of the festival -->
+    <select id="date" name="date" th:field="*{date}" required="required">
+        <option value="camping">Camping Ticket</option>
+        <option th:each = ' date : ${festival.getDates()} ' th:value = '${date}' th:text = '${date}'></option>
+    </select>
+    <input th:field = '*{festivalId}' type="hidden" required="required" th:value = '${festival.id}'/>
+    <button type="submit">Submit</button>
+    <a class="item" th:href="@{/tickets}"
+    >Ticket-List</a>
+    <a class="item" th:href="@{/ticket-verification}"
+    >Ticket Einlesen</a>
+</form>
+</body>
+</html>

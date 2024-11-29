@@ -11,10 +11,18 @@ class AccountDataInitializer implements DataInitializer {
 
 	private final AccountManagement accountManagement;
 
+	/**
+	 * constructor for the accountdatainitializer
+	 * @param accountManagement
+	 */
+
 	public AccountDataInitializer(AccountManagement accountManagement){
 		this.accountManagement = accountManagement;
 	}
 
+	/**
+	 * adds one user for each category to the repository
+	 */
 	@Override
 	@Transactional
 	public void initialize() {
