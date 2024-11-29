@@ -53,43 +53,68 @@ Für die Benachrichtigung bei Unterschreiten einer Mindestanzahl an Lagerbestand
 == Bausteinsicht
 * Package-Diagramm
 * Entwurfsklassendiagramme der einzelnen Packages +
-5.1 Cateringstand
+
+==== Cateringstand
 [[class_diagram]]
 image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Cateringstands", align=center]
 
-5.2 CateringCatalog
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration     |Beschreibung
+|CateringController     |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|===
+
+==== CateringCatalog
 [[class_diagram]]
 image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des CateringCatalogs", align=center]
 
-5.3 Lager
+[cols='1h,4']
+|===
+|Klasse/Enumeration     |Beschreibung
+|Food                   |Implementiert Klasse, deren Objekte Produkte im System repräsentieren
+|CateringCatalog        |Implementiert Interface Catalog, in dem Objekte der Klasse Food als Produkte vorliegen
+|CateringDatainitializer|Initialisiert Objekte der Klasse Food und speichert sie im Catalog
+|===
+
+==== Lager
 [[context_diagram]]
 image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Lagers", align=center]
 
 
 
 [options="header"]
-|=== 
-|Klasse/Enumeration |Description
-|... |...
+[cols='1h,4']
+|===
+|Klasse/Enumeration     |Beschreibung
+|LagerInitializer       |Initialisiert einLager, wo die Anzahl von Objekten der Klasse Food gespeichert ist
+|Lager                  |Eine Klasse, die Logik des Lagers beinhaltet
+|LagerController        |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+
 |===
 
+==== Resourcen
+[[class_diagram]]
+image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
 
 [options="header"]
 [cols='1h,4']
 |===
 |Klasse/Enumeration         |Beschreibung
-
-==== Resourcen
-[[class_diagram]]
-image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
 |Resource                   |Klasse die eine Ressource darstellt
 |ResourceController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
 |ResourceCatalog            |In dieser Klasse werden alle im System angelegten Ressourcen gespeichert
 |ResourceManagement         |gibt access zum ResourceCatalog und Speichert die verfügbaren Mengen
+|===
 
 ==== Festivalplan
 [[class_diagram]]
 image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
 |Festival                   |Klasse die ein festival darstellt
 |FestivalController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
 |FestivalRepository         |In dieser Klasse werden alle im System angelegten festivals gespeichert
