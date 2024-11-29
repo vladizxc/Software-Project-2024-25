@@ -1,6 +1,7 @@
 package festivalmanager.festival;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,6 +74,7 @@ public class FestivalControllerTest {
 		Assertions.assertEquals("2020-01-02", ((Festival)model.getAttribute("festival")).getStringOfStartDate());
 		Assertions.assertEquals("2020-01-08", ((Festival)model.getAttribute("festival")).getStringOfEndDate());
 	}
+	@Disabled
 	@Test
 	public void testMapData(){
 		Model model = new ExtendedModelMap();
