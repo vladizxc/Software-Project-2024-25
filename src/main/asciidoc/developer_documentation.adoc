@@ -71,6 +71,43 @@ image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%,
 |FestivalManagement         |Proxy für FestivalRepository
 |===
 
+==== Artist
+[[class_diagram]]
+image::./images/CD_Artist.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
+|Artist                   |Klasse die ein Artist darstellt
+|ArtistController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|ArtistCatalog         |In dieser Klasse werden alle im System angelegten Artists gespeichert
+|ArtistDataInitializer    |Legt beim starten der Application neue Artists an
+|ArtistManagement         |Ist für das Erstellen, Speichern, Löschen und Bearbeiten einzelner Artists verantwortlich
+|ArtistForm    | Ist Grundlage für RegistrationForm und EditForm, welche den Nutzen haben, die Daten aus input Feldern richtig an andere Klassen zu übergeben
+|EditForm    | Implementiert ArtistForm
+|RegistrationForm    | Implementiert ArtistForm mit der Regel, dass Name und Preis nicht leer sein dürfen
+|===
+
+==== Lineup
+[[class_diagram]]
+image::./images/CD_Lineup.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
+|Lineup                   | Implementiert Lineup Klasse und relevante Funktionen
+|LineupEntry              | Implementiert LineupEntry Klasse (ein Eintrag in einem Lineup) und relevante Funktionen
+|LineupDataInitializer    | Legt beim Starten der Application Initial neue Lineups an.
+|LineupRepository         | In dieser Klasse werden alle im System angelegten Lineups gespeichert
+|LineupManagement         | Ist für das Erstellen, Ausgeben, Löschen und Bearbeiten einzelner Lineups verantwortlich
+|LineupController         | Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|LineupForm               | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von Lineups)
+|LineupEntryForm          | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von LineupEntries)
+|EditForm                 | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum bearbeiten von Lineups)
+|===
+
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
 
