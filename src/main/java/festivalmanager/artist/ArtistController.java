@@ -1,0 +1,123 @@
+package festivalmanager.artist;
+
+import jakarta.validation.Valid;
+import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
+public class 	ArtistController {
+
+	private final ArtistManagement artistManagement;
+
+	/**
+	 * constructor for the artistcontroller
+	 * @param artistManagement
+	 */
+	public ArtistController(ArtistManagement artistManagement){
+		this.artistManagement = artistManagement;
+	}
+
+	/**
+	 * getmapping for the showing of the artist
+	 * @param model
+	 * @return "artist/artists"
+	 */
+	@GetMapping("/artists")
+	public String showArtists(Model model){
+		model.addAttribute("artists", artistManagement.findAll());
+		return "artist/artists";
+	}
+
+	/**
+	 * getmapping for the creation of an artist
+	 * @param model
+	 * @param form
+	 * @return "artist/create_artist"
+	 */
+
+	@GetMapping("/artist/create")
+	public String showCreateArtist(Model model, RegistrationForm form){
+		model.addAttribute("registrationForm", form);
+		return "artist/create_artist";
+	}
+
+	/**
+	 * postmapping for the creation of an artist
+	 * @param form
+	 * @param model
+	 * @param result
+	 * @return "create_artist" if it throws any errors, "redirect:/artists" if its successful
+	 */
+	@PostMapping("/artist/create")
+	public String handleCreateArtist(@Valid RegistrationForm form, Model model, Errors result){
+		if(result.hasErrors()){
+			return "create_artist";
+		}
+
+		Money price = Money.of(form.getPrice(), "EUR");
+
+		artistManagement.createArtist(form.getName(), price);
+
+		return "redirect:/artists";
+	}
+
+	/**
+	 * postmapping for the removing of an artist
+	 * @param artistId
+	 * @return "redirect:/artists"
+	 */
+
+	@PostMapping("/artist/{id}/remove")
+	public String removeArtist(@PathVariable("id") Product.ProductIdentifier artistId){
+		artistManagement.removeArtist(artistId);
+		return "redirect:/artists";
+	}
+
+	/**
+	 * getmapping for the edit of an artist
+	 * @param artistId
+	 * @param model
+	 * @param form
+	 * @return "artist/edit_artist"
+	 */
+	@GetMapping("/artist/{id}/edit")
+	public String showEditArtist(@PathVariable("id") Product.ProductIdentifier artistId, Model model, @Valid EditForm form){
+		model.addAttribute("editForm", form);
+		model.addAttribute("artistId", artistId);
+		return "artist/edit_artist";
+	}
+
+	/**
+	 * postmapping for the edit of an artist
+	 * @param form
+	 * @param artistId
+	 * @param model
+	 * @param result
+	 * @return "edit_artist" if it throws any errors, "redirect:/artists" if it was successful
+	 */
+	@PostMapping("/artist/{id}/edit")
+	public String handleEditArtist(@Valid EditForm form, @PathVariable("id") Product.ProductIdentifier artistId, Model model, Errors result){
+
+		if(result.hasErrors()){
+			return "edit_artist";
+		}
+
+		if(!form.getName().isEmpty()){
+			artistManagement.changeArtistName(artistId, form.getName());
+		}
+
+		if(form.getPrice() != null){
+			Money price = Money.of(form.getPrice(), "EUR");
+			artistManagement.changeArtistPrice(artistId, price);
+		}
+
+		return "redirect:/artists";
+	}
+
+}

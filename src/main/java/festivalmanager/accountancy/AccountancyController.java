@@ -14,12 +14,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class AccountancyController {
 	private final OrderManagement<Order> orderManagement;
 	private final Accountancy accountancy;
-	private final AccountancyOrderEventListener accountancyOrderEventListener;
 
-	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy, AccountancyOrderEventListener accountancyOrderEventListener) {
+	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy) {
 		this.orderManagement = orderManagement;
 		this.accountancy = accountancy;
-		this.accountancyOrderEventListener = accountancyOrderEventListener;
 	}
 
 	@GetMapping("/accountancy")
@@ -44,5 +42,4 @@ public class AccountancyController {
 
 		return "accountancy";
 	}
-
 }

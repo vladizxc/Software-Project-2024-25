@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lineups</title>
+    <link rel="stylesheet" href="/resources/css/style.css">
+</head>
+<body>
+<h1>Lineups</h1>
+<form th:action="@{/lineup/create}"><button>Lineup erstellen</button></form>
+<table style = "width:50%">
+    <tr>
+        <th>Name</th>
+        <th>Anzeigen</th>
+    </tr>
+    <tr th:each="lineup : ${lineups}">
+        <td th:text="${lineup.getName()}">name</td>
+        <td>
+            <form th:action="@{lineup/{id}(id=${lineup.getId()})}"><button>Anzeigen</button></form>
+        </td>
+        <td>
+            <form method="post" th:action="@{lineup/{id}/remove(id=${lineup.getId()})}"><button>Löschen</button></form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
