@@ -74,7 +74,6 @@ public class FestivalControllerTest {
 		Assertions.assertEquals("2020-01-02", ((Festival)model.getAttribute("festival")).getStringOfStartDate());
 		Assertions.assertEquals("2020-01-08", ((Festival)model.getAttribute("festival")).getStringOfEndDate());
 	}
-	@Disabled
 	@Test
 	public void testMapData(){
 		Model model = new ExtendedModelMap();
