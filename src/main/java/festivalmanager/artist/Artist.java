@@ -12,7 +12,6 @@ import java.util.List;
 @Entity
 public class Artist extends Product {
 
-
 	@ElementCollection
 	private List<Interval> bookingPeriods = new ArrayList<>();
 

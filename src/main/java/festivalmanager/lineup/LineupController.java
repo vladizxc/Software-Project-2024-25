@@ -19,13 +19,11 @@ public class LineupController {
 
 	private final LineupManagement lineupManagement;
 	private final ArtistManagement artistManagement;
-	private final LineupRepository lineupRepository;
 	private final FestivalManagement festivalManagement;
 
-	public LineupController(LineupManagement lineupManagement, ArtistManagement artistManagement, LineupRepository lineupRepository, FestivalManagement festivalManagement){
+	public LineupController(LineupManagement lineupManagement, ArtistManagement artistManagement, FestivalManagement festivalManagement){
 		this.lineupManagement = lineupManagement;
 		this.artistManagement = artistManagement;
-		this.lineupRepository = lineupRepository;
 		this.festivalManagement = festivalManagement;
 	}
 
@@ -57,7 +55,6 @@ public class LineupController {
 		return "lineup/festival/show_lineup";
 	}
 
-
 	@GetMapping("/festival/edit/{festivalId}/lineup/create")
 	public String showCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Model model){
 		model.addAttribute("festivalId", festivalId);
@@ -69,7 +66,7 @@ public class LineupController {
 		model.addAttribute("festivalId", festivalId);
 		Festival festival = festivalManagement.findById(festivalId);
 		Lineup lineup = new Lineup(festival, form.getDate(), form.getName());
-		lineupRepository.save(lineup);
+		lineupManagement.save(lineup);
 
 		return "redirect:/festival/edit/" + festivalId + "/lineups";
 	}
@@ -82,7 +79,6 @@ public class LineupController {
 		festival.removeLineup(lineup);
 		return "redirect:/festival/edit/" + festivalId + "/lineups";
 	}
-
 
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/add")
 	public String showLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form){
@@ -112,7 +108,6 @@ public class LineupController {
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}
 
-
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
 	public String showLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid EditForm form){
 		model.addAttribute("editForm", form);
@@ -127,7 +122,7 @@ public class LineupController {
 	public String handleLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid EditForm form){
 		Lineup lineup = lineupManagement.findById(lineupId);
 		lineup.setName(form.getName());
-		lineupRepository.save(lineup);
+		lineupManagement.save(lineup);
 
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}
@@ -152,8 +147,7 @@ public class LineupController {
 		if(lineupEntryToRemove == null){throw new IllegalArgumentException("LineupEntry not found.");}
 
 		lineup.getLineupEntries().remove(lineupEntryToRemove);
-
-		lineupRepository.save(lineup);
+		lineupManagement.save(lineup);
 
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}

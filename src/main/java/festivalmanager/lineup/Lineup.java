@@ -17,7 +17,7 @@ public class Lineup {
 	@GeneratedValue
 	private Long id;
 
-	private String name; //Vielleicht der einfachheit halber -> int -> nummer des lineups
+	private String name;
 	private LocalDate date;
 
 	/*
@@ -52,6 +52,7 @@ public class Lineup {
 	public List<LineupEntry> getLineupEntries(){return this.lineupEntries;}
 
 	//Artist und Zeit Interval hinzufügen, wenn Artist zeit hat und Interval vom Lineup frei ist und am selben Tag ist
+
 	public void addArtist(Artist artist, LocalDateTime start, LocalDateTime end){
 		Interval interval = Interval.from(start).to(end);
 

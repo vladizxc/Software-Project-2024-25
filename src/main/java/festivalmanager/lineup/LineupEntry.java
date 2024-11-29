@@ -1,9 +1,7 @@
 package festivalmanager.lineup;
 
 import festivalmanager.artist.Artist;
-import festivalmanager.artist.ArtistManagement;
 import jakarta.persistence.*;
-import org.salespointframework.catalog.Product;
 import org.salespointframework.time.Interval;
 
 @Entity

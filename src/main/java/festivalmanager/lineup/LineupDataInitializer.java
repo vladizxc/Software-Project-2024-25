@@ -13,7 +13,7 @@ import java.time.LocalDate;
 public class LineupDataInitializer implements DataInitializer {
 
 	private final LineupManagement lineupManagement;
-	FestivalManagement festivalManagement;
+	private final FestivalManagement festivalManagement;
 
 	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement){
 		this.lineupManagement = lineupManagement;

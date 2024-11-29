@@ -1,7 +1,6 @@
 package festivalmanager.lineup;
 
 import jakarta.validation.constraints.NotEmpty;
-import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
 

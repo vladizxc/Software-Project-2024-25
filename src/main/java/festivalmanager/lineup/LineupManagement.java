@@ -1,6 +1,5 @@
 package festivalmanager.lineup;
 
-import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
