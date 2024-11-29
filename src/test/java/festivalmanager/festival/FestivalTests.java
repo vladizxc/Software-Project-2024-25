@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 @SpringBootTest
 @Transactional
@@ -42,5 +43,14 @@ public class FestivalTests {
 		Assertions.assertFalse(Files.exists(Paths.get(festival.getMapPath())));
 
 	}
-
+	@Test
+	public void dateRangeTest() {
+		LocalDate startDate = LocalDate.parse("2024-01-01");
+		LocalDate endDate = LocalDate.parse("2024-01-31");
+		festival = new Festival(0, startDate, endDate, "name");
+		ArrayList<LocalDate> returnedDates = festival.getDates();
+		Assertions.assertEquals(31, returnedDates.size());
+		Assertions.assertTrue(returnedDates.contains(startDate));
+		Assertions.assertTrue(returnedDates.contains(endDate));
+	}
 }
