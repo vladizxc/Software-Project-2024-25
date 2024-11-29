@@ -81,9 +81,9 @@ public class CateringController {
 	}
 
 	@PostMapping("/cart/update")
-	String updateCart(@RequestParam("pid")String productId, int number,@ModelAttribute Cart cart){
+	String updateCart(@RequestParam("pid")String productId, long number,@ModelAttribute Cart cart){
 
-		int amount = number < 0 || number > 5 ? 1 : number;
+		long amount = number < 0 || number > 5 ? 1 : number;
 
 		cart.getItem(productId).ifPresent(cartItem -> {
 			int amountInCart = cartItem.getQuantity().getAmount().intValue();
