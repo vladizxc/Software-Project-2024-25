@@ -2,9 +2,11 @@ package festivalmanager.artist;
 
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
+import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 @Service
 @Transactional
@@ -71,7 +73,7 @@ public class ArtistManagement {
 	 * searches the whole catalog for all elements
 	 * @return an Iterable with every artist in the catalog
 	 */
-	public Iterable<Artist> findAll(){
+	public Streamable<Artist> findAll(){
 		return artistCatalog.findAll();
 	}
 
