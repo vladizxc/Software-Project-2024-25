@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 
+/**
+ * A class for objekts that represents products at catering.
+ **/
 @Entity
 public class Food extends Product {
 

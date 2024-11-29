@@ -2,12 +2,16 @@ package festivalmanager.lager;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
+import static org.salespointframework.core.Currencies.EURO;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
 import festivalmanager.cateringstand.CateringController;
+import org.javamoney.moneta.Money;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -16,13 +20,19 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
+import org.salespointframework.quantity.Quantity;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
+import java.util.Optional;
 
 import static org.mockito.Mockito.when;
 
@@ -76,6 +86,25 @@ public class LagerControllerIntegrationsTest {
 
 		verify(mockInventory, times(1)).findAll();
 		verify(mockCatalog, times(1)).findAll();
+	}
+
+
+
+
+	@Test
+	void backToLagerFromAddTest() throws Exception {
+		mockMvc.perform(post("/add/back"))
+			.andExpect(status().is3xxRedirection()).
+			andExpect(view().name("redirect:/stock"));
+	}
+
+	@Test
+	void backToLagerFromEditTest() throws Exception {
+		Food food = new Food("Dummy", Money.of(10, EURO));
+		when(mockCatalog.findAll()).thenReturn(Streamable.of(food));
+		var id = mockCatalog.findAll().stream().findFirst().orElseThrow().getId();
+		mockMvc.perform(post("/edit/"+ id + "/back"))
+			.andExpect(status().is3xxRedirection()).andExpect(view().name("redirect:/stock"));
 	}
 
 }
