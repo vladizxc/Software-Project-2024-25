@@ -1,6 +1,5 @@
 package festivalmanager.artist;
 
-import org.hibernate.annotations.NaturalId;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
