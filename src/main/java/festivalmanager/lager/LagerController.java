@@ -7,6 +7,7 @@ import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import static org.salespointframework.core.Currencies.EURO;
 
 @Controller
+@PreAuthorize("hasRole('FESTIVALLEITER')")
 public class LagerController {
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 	private final Lager lager;
@@ -42,7 +44,7 @@ public class LagerController {
 	}
 
 	@GetMapping("/edit/{product}")
-	String bearbeiten(@PathVariable("product") Product selectedProduct, Model model) {
+	String change(@PathVariable("product") Product selectedProduct, Model model) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		model.addAttribute("selectedproduct", selectedProduct);
 		model.addAttribute("stock", lager);
