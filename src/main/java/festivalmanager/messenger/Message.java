@@ -1,0 +1,115 @@
+package festivalmanager.messenger;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import org.salespointframework.useraccount.UserAccount;
+
+import java.time.LocalTime;
+import java.util.UUID;
+
+/**
+ * class representing a single message to a User, can be a duplicate if message was send to a user group
+ */
+@Entity
+public class Message {
+	@Id
+	private UUID id;
+	private String content;
+	//UserAccountId as String for column duplication reasons
+	private String recipient;
+	private LocalTime timeStamp;
+	private Boolean read;
+	private SenderType senderType;
+	//may be null
+	private UserAccount.UserAccountIdentifier sender;
+	private String senderName;
+
+	protected Message() {}
+
+	protected Message(String content,
+					  UserAccount.UserAccountIdentifier recipient,
+					  SenderType senderType,
+					  UserAccount.UserAccountIdentifier sender,
+					  String senderName) {
+		this.id = UUID.randomUUID();
+		this.content = content;
+		this.recipient = recipient.toString();
+		this.senderType = senderType;
+		this.sender = sender;
+		this.senderName = senderName;
+		this.timeStamp = LocalTime.now();
+		this.read = false;
+	}
+
+	/**
+	 * @return content of the message
+	 */
+	public String getContent() {
+		return content;
+	}
+
+	/**
+	 * @return unique identifier of the message
+	 */
+	public UUID getId() {
+		return id;
+	}
+
+	/**
+	 * @return UserAccountIdentifier of user that received the message
+	 */
+	public UserAccount.UserAccountIdentifier getRecipient() {
+		return UserAccount.UserAccountIdentifier.of(recipient);
+	}
+
+	/**
+	 * marks the message as read
+	 * @return the message
+	 */
+	protected Message setAsRead() {
+		this.read = true;
+		return this;
+	}
+
+	/**
+	 * @return if the message has been read yet
+	 */
+	public Boolean getRead() {
+		return read;
+	}
+
+
+	/**
+	 * @return the Time the message was created in the System
+	 */
+	public LocalTime getTimeStamp() {
+		return timeStamp;
+	}
+
+	public enum SenderType {
+		SYSTEM,
+		USER,
+	}
+
+	/**
+	 * @return the Type of message, either System or User
+	 */
+	public SenderType getSenderType() {
+		return senderType;
+	}
+
+	/**
+	 * @return UserAccountIdentifier of sender, or null if System message
+	 */
+	public UserAccount.UserAccountIdentifier getSender() {
+		return sender;
+	}
+
+
+	/**
+	 * @return name of the message sender, can be System
+	 */
+	public String getSenderName() {
+		return senderName;
+	}
+}

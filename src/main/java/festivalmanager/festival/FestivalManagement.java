@@ -42,6 +42,7 @@ public class FestivalManagement {
 	/**
 	 * @return Streamable off al Festivals
 	 */
+
 	public Streamable<Festival> findAll() {
 		return festivalRepository.findAll();
 	}
