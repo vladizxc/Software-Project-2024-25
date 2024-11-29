@@ -1,4 +1,4 @@
-package lager;
+package festivalmanager.lager;
 
 import static org.mockito.Mockito.*;
 import festivalmanager.catering.CateringCatalog;

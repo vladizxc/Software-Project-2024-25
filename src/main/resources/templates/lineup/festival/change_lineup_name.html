@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999/html">
+<head>
+    <link rel="stylesheet" href="/resources/css/style.css">
+    <title>Change Lineup Name</title>
+</head>
+<body>
+
+<h1>Lineup Name ändern</h1>
+<form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/change-name(festivalId=${festivalId}, lineupId=${lineupId})}" th:object="${editForm}">
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" th:field="*{name}"/><br/>
+
+    <button type="submit">Name ändern</button>
+
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns="http://www.w3.org/1999/html">
+<head>
+    <link rel="stylesheet" href="/resources/css/style.css">
+    <title>Add Act to Lineup</title>
+</head>
+<body>
+
+<h1>Neuen Act zum Lineup hinzufügen</h1>
+<form method="post" th:action="@{/lineup/{id}/add(id=${lineup.getId()})}" th:object="${lineupEntryForm}">
+
+    <label for="name">Künstler:</label>
+    <select id="name" th:field="*{artistId}">
+        <option th:each="artist : ${artists}" th:value="${artist.getId()}" th:text="${artist.getName()}"></option>
+    </select>
+
+    <label for="start">Startzeit:</label>
+    <input type="time" id="start" th:field="*{start}" required>
+
+    <label for="end">Endzeit:</label>
+    <input type="time" id="end" th:field="*{end}" required>
+
+    <button type="submit">Neuen Act hinzufügen</button>
+</form>
+
+</body>
+</html>
