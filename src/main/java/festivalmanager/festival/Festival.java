@@ -1,7 +1,10 @@
 package festivalmanager.festival;
 
 import festivalmanager.festival.area.Area;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 import java.io.IOException;
 import java.nio.file.Files;

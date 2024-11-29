@@ -6,6 +6,7 @@
     <title>Festivals</title>
 </head>
 <body>
+<a href="/default-dashboard" >zurück zum dashboard</a>
 <div th:each="fest: ${festivals}">
     <a th:href="@{/festival/edit/{id}(id=${fest.id})}"
        th:class="${fest.id == festival.id} ? 'current' : 'btn'">

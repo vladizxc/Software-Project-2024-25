@@ -2,7 +2,12 @@ package festivalmanager.festival.area;
 
 import festivalmanager.festival.Festival;
 import festivalmanager.resources.Resource;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
