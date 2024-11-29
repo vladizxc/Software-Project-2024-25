@@ -133,6 +133,8 @@ public class CateringController {
 			order.addOrderLine(product, amountToBuy);
 		}
 		orderManagement.save(order);
+		orderManagement.payOrder(order);
+		orderManagement.completeOrder(order);
 		cart.clear();
 		redirectAttributes.addFlashAttribute("success", "Erfolgreich abgerechnet");
 		return "redirect:/cart";
