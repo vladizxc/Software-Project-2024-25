@@ -1,4 +1,4 @@
-package festivalmanager.lineup;
+package festivalmanager.festival.lineup;
 
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
@@ -37,14 +37,20 @@ public class Lineup {
 
 	/**
 	 * constructor for the lineup with the given parameters
-	 * @param festival
 	 * @param date
 	 * @param name
 	 */
-	public Lineup(Festival festival, LocalDate date, String name){
+	public Lineup(LocalDate date, String name){
 		this.date = date;
 		this.name = name;
+	}
+
+	public void setFestival(Festival festival) {
 		this.festival = festival;
+	}
+
+	public Festival getFestival() {
+		return festival;
 	}
 
 	/**

@@ -2,6 +2,7 @@ package festivalmanager.lineup;
 
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
+import festivalmanager.festival.lineup.Lineup;
 import org.salespointframework.time.Interval;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
@@ -25,7 +26,8 @@ public class TestLineUp {
 	public void testLineUp() {
 		LocalDate date = LocalDate.of(2024, 12, 25);
 		festival = new Festival(0, LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1");
-		lineup = new Lineup(festival, date, "lineup1");
+		lineup = new Lineup(date, "lineup1");
+		lineup.setFestival(festival);
 		Assertions.assertEquals(lineup.getId(), lineup.getId());
 		Assertions.assertEquals("lineup1", lineup.getName());
 		Assertions.assertEquals(LocalDate.of(2024, 12, 25), lineup.getDate());

@@ -1,6 +1,6 @@
 package festivalmanager.festival;
 
-import festivalmanager.lineup.Lineup;
+import festivalmanager.festival.lineup.Lineup;
 import jakarta.persistence.*;
 
 

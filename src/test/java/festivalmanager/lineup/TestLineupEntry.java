@@ -2,6 +2,8 @@ package festivalmanager.lineup;
 
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
+import festivalmanager.festival.lineup.Lineup;
+import festivalmanager.festival.lineup.LineupEntry;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -30,7 +32,8 @@ public class TestLineupEntry {
 		LocalTime timeend = LocalTime.of(16,30);
 		artist = new Artist("ArtistA", Money.of(5000, "USD"));
 		festival = new Festival(0, LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1");
-		lineup = new Lineup(festival, date, "lineup1");
+		lineup = new Lineup(date, "lineup1");
+		lineup.setFestival(festival);
 		Interval interval = Interval.from(LocalDateTime.of(datestart, timestart)).to(LocalDateTime.of(dateend, timeend));
 		LineupEntry lineupentry = new LineupEntry(lineup, artist, interval);
 		Assertions.assertEquals(artist, lineupentry.getArtist());

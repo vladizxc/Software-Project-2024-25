@@ -1,4 +1,4 @@
-package festivalmanager.lineup;
+package festivalmanager.festival.lineup;
 
 import festivalmanager.artist.ArtistManagement;
 import festivalmanager.festival.Festival;
@@ -97,7 +97,8 @@ public class LineupController {
 	public String handleCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Model model){
 		model.addAttribute("festivalId", festivalId);
 		Festival festival = festivalManagement.findById(festivalId);
-		Lineup lineup = new Lineup(festival, form.getDate(), form.getName());
+		Lineup lineup = new Lineup(form.getDate(), form.getName());
+		lineup.setFestival(festival);
 		lineupManagement.save(lineup);
 
 		return "redirect:/festival/edit/" + festivalId + "/lineups";

@@ -1,4 +1,4 @@
-package festivalmanager.lineup;
+package festivalmanager.festival.lineup;
 
 import festivalmanager.festival.Festival;
 import org.springframework.stereotype.Service;
@@ -29,7 +29,8 @@ public class LineupManagement {
 	 * @return the status of the saving of the lineup
 	 */
 	public Lineup createLineup(Festival festival, LocalDate date, String name){
-		Lineup lineup = new Lineup(festival, date, name);
+		Lineup lineup = new Lineup(date, name);
+		lineup.setFestival(festival);
 		return lineupRepository.save(lineup);
 	}
 
@@ -53,7 +54,7 @@ public class LineupManagement {
 	/**
 	 * find a lineup by its id
 	 * @param id
-	 * @return lineup if there are no errors, throws NullPointerException if it doesnt find a lineup
+	 * @return lineup if there are no errors, throws NullPointerException if it doesn't find a lineup
 	 */
 	public Lineup findById(Long id){
 
