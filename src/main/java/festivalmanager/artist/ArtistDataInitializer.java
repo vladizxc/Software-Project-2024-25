@@ -12,10 +12,17 @@ public class ArtistDataInitializer implements DataInitializer {
 
 	private final ArtistManagement artistManagement;
 
+	/**
+	 * constructor for the datainitializer
+	 * @param artistManagement
+	 */
 	public ArtistDataInitializer(ArtistManagement artistManagement){
 		this.artistManagement = artistManagement;
 	}
 
+	/**
+	 * initiates all of the artists, given in the management
+	 */
 	@Override
 	@Transactional
 	public void initialize(){

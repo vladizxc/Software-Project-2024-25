@@ -23,15 +23,34 @@ public class LineupEntry {
 
 	protected LineupEntry(){}
 
+	/**
+	 * constructor for the lineupentry
+	 * @param lineup
+	 * @param artist
+	 * @param interval
+	 */
 	public LineupEntry(Lineup lineup, Artist artist, Interval interval){
 		this.artist = artist;
 		this.interval = interval;
 		this.lineup = lineup;
 	}
 
+	/**
+	 * getter for the artist
+	 * @return the artist in the lineupentry
+	 */
 	public Artist getArtist(){return this.artist;}
+
+	/**
+	 * getter for the interval in the lineupentry
+	 * @return the interval of the lineupentry
+	 */
 	public Interval getInterval(){return this.interval;}
 
+	/**
+	 * getter for the id
+	 * @return the id of the lineupentry
+	 */
 	public Long getId(){return this.id;}
 
 }

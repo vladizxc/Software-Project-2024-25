@@ -35,47 +35,78 @@ public class Lineup {
 
 	protected Lineup(){}
 
+	/**
+	 * constructor for the lineup with the given parameters
+	 * @param festival
+	 * @param date
+	 * @param name
+	 */
 	public Lineup(Festival festival, LocalDate date, String name){
 		this.date = date;
 		this.name = name;
 		this.festival = festival;
 	}
 
+	/**
+	 * getter for the id of a lineup
+	 * @return the id
+	 */
 	public Long getId(){return this.id;}
 
+	/**
+	 * getter for the name of a lineup
+	 * @return the name
+	 */
 	public String getName(){return this.name;}
 
+	/**
+	 * getter for the date of the lineup
+	 * @return the date
+	 */
 	public LocalDate getDate(){return this.date;}
 
 	//public Map<Artist, Interval> getArtistLineup(){return this.artistLineup;}
 
+	/**
+	 * getter for all the entries in the specific lineup
+	 * @return a List with all entries for a single lineup
+	 */
 	public List<LineupEntry> getLineupEntries(){return this.lineupEntries;}
 
-	//Artist und Zeit Interval hinzufügen, wenn Artist zeit hat und Interval vom Lineup frei ist und am selben Tag ist
-
+	/**
+	 * add an artist to a lineup if he is free in the specific time
+	 * @param artist
+	 * @param start
+	 * @param end
+	 */
 	public void addArtist(Artist artist, LocalDateTime start, LocalDateTime end){
 		Interval interval = Interval.from(start).to(end);
 
-		//wenn artist keine zeit hat -> Fehler (doppelt an sich - siehe klasse artist)
+		//if artist doesnt have time -> Error
 		if(!artist.isAvailable(start, end)){throw new IllegalArgumentException("Artist not available during this period.");}
 
-		//wenn es nicht am selben Tag ist -> Fehler
+		//if its not the same day -> Error
 		if(!isSameDay(interval)){throw new IllegalArgumentException("Time Interval excceeds the Lineup Date.");}
 
-		//Wenn intervall schon im Lineup belegt -> Fehler
+		//if interval is already taken in the lineup -> Error
 		if(isAlreadyTaken(interval)){throw new IllegalArgumentException("Time Interval already Taken in Lineup.");}
 
-		//zu der zeit assignen
+		//assign him to the given time
 		artist.assign(start, end);
 
-		//zu Map hinzufügen
+		//add him to the map
 		//artistLineup.put(artist, interval);
 
-		//zu Liste hinzufügen
+		//add him to the list
 		LineupEntry lineupEntry = new LineupEntry(this, artist, interval);
 		lineupEntries.add(lineupEntry);
 	}
 
+	/**
+	 * check if its the same day
+	 * @param interval
+	 * @return the status, if the two days are the same day
+	 */
 	public boolean isSameDay(Interval interval){
 		LocalDate startDate = interval.getStart().toLocalDate();
 		LocalDate endDate = interval.getEnd().toLocalDate();
@@ -83,6 +114,11 @@ public class Lineup {
 		return startDate.equals(endDate);
 	}
 
+	/**
+	 * check, if an interval is already taken
+	 * @param interval
+	 * @return true if the interval is already taken in the lineup, false if not
+	 */
 	public boolean isAlreadyTaken(Interval interval){
 
 		/*
@@ -110,6 +146,10 @@ public class Lineup {
 		return false;
 	}
 
+	/**
+	 * setter for the name of the lineup
+	 * @param name
+	 */
 	public void setName(String name){
 		this.name = name;
 	}

@@ -15,10 +15,19 @@ public class LineupDataInitializer implements DataInitializer {
 	private final LineupManagement lineupManagement;
 	private final FestivalManagement festivalManagement;
 
+	/**
+	 * constructor for the lineupdatainitializer
+	 * @param lineupManagement
+	 * @param festivalManagement
+	 */
 	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement){
 		this.lineupManagement = lineupManagement;
 		this.festivalManagement = festivalManagement;
 	}
+
+	/**
+	 * initialize all lineups into the festivals
+	 */
 
 	@Override
 	@Transactional

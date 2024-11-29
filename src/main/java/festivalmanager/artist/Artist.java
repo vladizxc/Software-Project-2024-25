@@ -15,17 +15,32 @@ public class Artist extends Product {
 	@ElementCollection
 	private List<Interval> bookingPeriods = new ArrayList<>();
 
+
 	protected Artist(){
 		super("no-arg", Money.of(0, "EUR"));
 	}
 
+	/**
+	 * constructor for the Artist, which uses the constructor of Product
+	 * @param name
+	 * @param price
+	 */
 	public Artist(String name, Money price){
 		super(name, price);
 	}
 
+	/**
+	 * getter for the bookingperiods
+	 * @return List of all Bookings of the Artist
+	 */
 	public List<Interval> getBookingPeriods(){ return this.bookingPeriods; }
 
-	//Methode um zu checken, ob in einem Zeitintervall verfügbar ist
+	/**
+	 * checks if the artist is available in the given interval
+	 * @param start
+	 * @param end
+	 * @return false if he isnt available, true if he is
+	 */
 	public boolean isAvailable(LocalDateTime start, LocalDateTime end){
 		Interval interval = Interval.from(start).to(end);
 
@@ -54,6 +69,11 @@ public class Artist extends Product {
 	}
 	*/
 
+	/**
+	 * assign an interval to an artist in which he is booked
+	 * @param start
+	 * @param end
+	 */
 	public void assign(LocalDateTime start, LocalDateTime end){
 
 		if(!this.isAvailable(start, end)){

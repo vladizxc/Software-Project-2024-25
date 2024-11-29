@@ -13,24 +13,48 @@ public class LineupManagement {
 
 	private final LineupRepository lineupRepository;
 
+	/**
+	 * constructor for the lineupmanagement
+	 * @param lineupRepository
+	 */
 	public LineupManagement(LineupRepository lineupRepository){
 		this.lineupRepository = lineupRepository;
 	}
 
+	/**
+	 * creates a lineup and saves it in the repository
+	 * @param festival
+	 * @param date
+	 * @param name
+	 * @return the status of the saving of the lineup
+	 */
 	public Lineup createLineup(Festival festival, LocalDate date, String name){
 		Lineup lineup = new Lineup(festival, date, name);
 		return lineupRepository.save(lineup);
 	}
 
+	/**
+	 * removing the lineup given by the id
+	 * @param id
+	 */
 	public void removeLineup(Long id){
 		Lineup lineup = findById(id);
 		lineupRepository.delete(lineup);
 	}
 
+	/**
+	 * finds all entries in the repo for all lineups
+	 * @return an Iterable with every lineup in the repo
+	 */
 	public Iterable<Lineup> findAll(){
 		return lineupRepository.findAll();
 	}
 
+	/**
+	 * find a lineup by its id
+	 * @param id
+	 * @return lineup if there are no errors, throws NullPointerException if it doesnt find a lineup
+	 */
 	public Lineup findById(Long id){
 
 		Optional<Lineup> optionalLineup = lineupRepository.findById(id);
@@ -44,6 +68,10 @@ public class LineupManagement {
 		return lineup;
 	}
 
+	/**
+	 * saves a lineup in the repository
+	 * @param lineup
+	 */
 	public void save (Lineup lineup){
 		lineupRepository.save(lineup);
 	}

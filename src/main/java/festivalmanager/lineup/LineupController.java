@@ -21,6 +21,12 @@ public class LineupController {
 	private final ArtistManagement artistManagement;
 	private final FestivalManagement festivalManagement;
 
+	/**
+	 * constructor fot the lineupcontroller
+	 * @param lineupManagement
+	 * @param artistManagement
+	 * @param festivalManagement
+	 */
 	public LineupController(LineupManagement lineupManagement, ArtistManagement artistManagement, FestivalManagement festivalManagement){
 		this.lineupManagement = lineupManagement;
 		this.artistManagement = artistManagement;
@@ -28,7 +34,12 @@ public class LineupController {
 	}
 
 
-	//festival
+	/**
+	 * getmapping for the lineups of the festival and adds the attributes
+	 * @param id
+	 * @param model
+	 * @return "lineup/festival/lineups_festival"
+	 */
 	@GetMapping("/festival/edit/{id}/lineups")
 	public String showLineupsOfFestival(@PathVariable int id, Model model){
 
@@ -41,6 +52,13 @@ public class LineupController {
 
 	}
 
+	/**
+	 * getmapping for the given lineup in a festival and add the attributes
+	 * @param festivalId
+	 * @param lineupId
+	 * @param model
+	 * @return "lineup/festival/show_lineup
+	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}")
 	public String showLineupOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") Long lineupId, Model model){
 		//Festival festival = festivalManagement.findById(festivalId);
@@ -55,12 +73,26 @@ public class LineupController {
 		return "lineup/festival/show_lineup";
 	}
 
+	/**
+	 * getmapping for the creation of a lineup of a festival and adding the attributes
+	 * @param festivalId
+	 * @param form
+	 * @param model
+	 * @return "lineup/festival/create_lineup"
+	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/create")
 	public String showCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Model model){
 		model.addAttribute("festivalId", festivalId);
 		return "lineup/festival/create_lineup";
 	}
 
+	/**
+	 * postmapping for the creation of a lineup for a festival and adding an attribute
+	 * @param festivalId
+	 * @param form
+	 * @param model
+	 * @return "redirect:/festival/edit/" + festivalId + "/lineups"
+	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/create")
 	public String handleCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Model model){
 		model.addAttribute("festivalId", festivalId);
@@ -71,6 +103,13 @@ public class LineupController {
 		return "redirect:/festival/edit/" + festivalId + "/lineups";
 	}
 
+	/**
+	 * postmapping for removing a lineup from a festival
+	 * @param festivalId
+	 * @param lineupId
+	 * @param model
+	 * @return "redirect:/festival/edit/" + festivalId + "/lineups"
+	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/remove")
 	public String removeLineupOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") Long lineupId, Model model){
 		Lineup lineup = lineupManagement.findById(lineupId);
@@ -80,6 +119,14 @@ public class LineupController {
 		return "redirect:/festival/edit/" + festivalId + "/lineups";
 	}
 
+	/**
+	 * getmapping for adding a lineup of a festival and adding attributes
+	 * @param festivalId
+	 * @param lineupId
+	 * @param model
+	 * @param form
+	 * @return "/lineup/festival/add_artist"
+	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/add")
 	public String showLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form){
 		model.addAttribute("lineupEntryForm", form);
@@ -91,6 +138,14 @@ public class LineupController {
 		return "/lineup/festival/add_artist";
 	}
 
+	/**
+	 * postmapping for adding a lineup to a festival and adding attributes
+	 * @param festivalId
+	 * @param lineupId
+	 * @param model
+	 * @param form
+	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
+	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/add")
 	public String handleLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form){
 		model.addAttribute("lineupEntryForm", form);
@@ -108,6 +163,14 @@ public class LineupController {
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}
 
+	/**
+	 * getmapping for changing the name of a lineup adding attributes
+	 * @param festivalId
+	 * @param lineupId
+	 * @param model
+	 * @param form
+	 * @return "lineup/festival/change_lineup_name"
+	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
 	public String showLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid EditForm form){
 		model.addAttribute("editForm", form);
@@ -118,6 +181,14 @@ public class LineupController {
 		return "lineup/festival/change_lineup_name";
 	}
 
+	/**
+	 * postmapping for changing the name of a lineup in the festival
+	 * @param festivalId
+	 * @param lineupId
+	 * @param model
+	 * @param form
+	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
+	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
 	public String handleLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid EditForm form){
 		Lineup lineup = lineupManagement.findById(lineupId);
@@ -127,6 +198,14 @@ public class LineupController {
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}
 
+	/**
+	 * postmapping for the removing of a lineup and adding attributes
+	 * @param festivalId
+	 * @param lineupId
+	 * @param lineupEntryId
+	 * @param model
+	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
+	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/remove/{lineupEntryId}")
 	public String removeLineupEntryOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable Long lineupId, @PathVariable Long lineupEntryId, Model model){
 
