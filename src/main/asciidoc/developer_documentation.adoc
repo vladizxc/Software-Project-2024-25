@@ -1,5 +1,5 @@
 = Entwicklerdokumentation
-:project_name: name-des-projekts
+:project_name: Festivalmanager
 :toc: left
 :numbered:
 
@@ -7,7 +7,7 @@
 [cols="1, 3, 3"]
 |===
 |Version | Bearbeitungsdatum   | Autor 
-|...	| ... | ...
+|	| |
 |===
 
 
@@ -20,7 +20,9 @@
 * Vorgaben zum Betrieb der Software
 
 == Kontextabgrenzung
-* Kontextdiagramm
+Dieses Kontextdiagramm soll den Gesamtüberblick über das System verschaffen, in dem es die Grenzen des Systems definiert sowie beteiligte Akteure identifiziert.
+[[context_diagram]]
+image::./images/Kontextdiagramm.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Kontextdiagramm des {project_name}'s", align=center]
 
 == Lösungsstrategie
 === Erfüllung der Qualitätsziele
@@ -31,10 +33,13 @@
 |===
 
 === Softwarearchitektur
-* Beschreibung der Architektur anhand der Top-Level-Architektur oder eines Client-Server-Diagramms
+Die Top-Level-Architektur zeigt die wichtigsten Komponenten des Systems und deren Beziehungen zueinander. Sie soll die grundlegende Funktionsweise und Zusammensetzung erklären.
+[[component_diagram]]
+image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
 
 === Entwurfsentscheidungen
-* Verwendete Muster
+* Verwendete Muster +
+Für die Benachrichtigung bei Unterschreiten einer Mindestanzahl an Lagerbestand muss dem Festivalleiter eine Benachrichtigung gesendet werden. Dafür eignet sich ein Observer.
 * Persistenz
 * Benutzeroberfläche
 * Verwendung externer Frameworks
@@ -47,7 +52,19 @@
 
 == Bausteinsicht
 * Package-Diagramm
-* Entwurfsklassendiagramme der einzelnen Packages
+* Entwurfsklassendiagramme der einzelnen Packages +
+5.1 Cateringstand
+[[class_diagram]]
+image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Cateringstands", align=center]
+
+5.2 CateringCatalog
+[[class_diagram]]
+image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des CateringCatalogs", align=center]
+
+5.3 Lager
+[[context_diagram]]
+image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Lagers", align=center]
+
 
 
 [options="header"]
