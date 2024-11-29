@@ -3,6 +3,7 @@ package lager;
 import static org.mockito.Mockito.*;
 import kickstart.catering.CateringCatalog;
 import kickstart.catering.Food;
+import kickstart.lager.Lager;
 import kickstart.lager.LagerInitializer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -11,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
+import org.salespointframework.quantity.Quantity;
 import org.springframework.data.util.Streamable;
 
 import java.util.Optional;
@@ -24,20 +26,23 @@ public class LagerInitializerUnitTest {
     @Mock
     private UniqueInventory<UniqueInventoryItem> mockInventory;
 
+    @Mock
+    private Lager lager;
+
     private LagerInitializer lagerInitializer;
 
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        lagerInitializer = new LagerInitializer(mockInventory, mockCatalog);
+        lagerInitializer = new LagerInitializer(mockInventory, mockCatalog, lager);
     }
 
     @Test
     @DisplayName("Checks if constructor NullPointerException throws if one of the arguments is null")
     void constructorNullPointerException() {
-        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, mockCatalog));
-        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(mockInventory, null));
-        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, null));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, mockCatalog, null));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(mockInventory, null, null));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, null, lager));
     }
 
     @Test
@@ -50,6 +55,7 @@ public class LagerInitializerUnitTest {
         lagerInitializer.initialize();
 
         verify(mockInventory, times(1)).save(any(UniqueInventoryItem.class));
+        verify(lager, times(1)).setMinQuantity(mockFood, Quantity.of(3));
     }
 
     @Test

@@ -3,6 +3,7 @@ package kickstart.cateringstand;
 
 import kickstart.catering.CateringCatalog;
 import kickstart.catering.Food;
+import kickstart.lager.Lager;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
@@ -32,18 +33,21 @@ public class CateringController {
 
 	private final CateringCatalog cateringCatalog;
 	private final UniqueInventory<UniqueInventoryItem> inventory;
+	private final Lager lager;
 	private final OrderManagement<Order> orderManagement;
 	private final UserAccountManagement userAccountManagement;
 
-	public CateringController(CateringCatalog cateringCatalog, UniqueInventory<UniqueInventoryItem> inventory, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement) {
+	public CateringController(CateringCatalog cateringCatalog, UniqueInventory<UniqueInventoryItem> inventory, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement, Lager lager) {
 		Assert.notNull(cateringCatalog, "CateringCatalog must not be null!");
 		Assert.notNull(inventory, "UniqueInventory must not be null!");
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
+		Assert.notNull(lager, "Lager must not be null!");
 		this.cateringCatalog = cateringCatalog;
 		this.inventory = inventory;
 		this.orderManagement = orderManagement;
 		this.userAccountManagement = userAccountManagement;
+		this.lager = lager;
 	}
 
 	@ModelAttribute("cart")
@@ -52,22 +56,13 @@ public class CateringController {
 	@GetMapping("/cart")
 	String catering(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("catalog", cateringCatalog.findAll());
-
-		Map<Product, Quantity> productsQuantities = new HashMap<>();
-		cateringCatalog.findAll().forEach(product -> {
-			inventory.findByProduct(product).ifPresent(item -> {
-				productsQuantities.put(product, item.getQuantity());
-			});
-		});
-
+		Map<Product, Quantity> productsQuantities = lager.getProductQuantityMap();
 		model.addAttribute("productsQuantities", productsQuantities);
-
 		return "catering";
 	}
 
 	@PostMapping("/cart/add")
 	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart) {
-
 		int amount = number <= 0 || number > 5 ? 1 : number;
 		Food food = cateringCatalog.findById(productId).orElseThrow();
 		cart.addOrUpdateItem(food, Quantity.of(amount));
