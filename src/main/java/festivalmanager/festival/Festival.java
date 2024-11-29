@@ -1,8 +1,8 @@
 package festivalmanager.festival;
 
+import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
 import jakarta.persistence.*;
-
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -125,7 +125,11 @@ public class Festival {
 			}
 		} catch (IOException e) {}
 	}
-
+	public ArrayList<LocalDate> getDates() {
+		ArrayList<LocalDate> dates = startDate.datesUntil(endDate).collect(Collectors.toCollection(ArrayList::new));
+		dates.add(endDate);
+		return dates;
+  }
 	public void addLineup(Lineup lineup){
 		lineups.add(lineup);
 	}

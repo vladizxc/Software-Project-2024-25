@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <a class="item" th:href="@{/ticket}"
+    >Ticket</a>
+<table class="ui celled table">
+    <thead>
+    <tr>
+        <th>UID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Date</th>
+    </tr>
+    </thead>
+
+    <tbody th:remove="all-but-first">
+    <tr th:each=" ticket : ${ticketList}">
+        <td th:text="${ticket.id}"></td>
+        <td th:text="${ticket.name}"></td>
+        <td th:text="${ticket.ticketType}"></td>
+        <td th:text="${ticket.date}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
