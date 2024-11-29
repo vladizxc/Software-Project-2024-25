@@ -1,9 +1,9 @@
-package kickstart.cateringstand;
+package festivalmanager.cateringstand;
 
 
-import kickstart.catering.CateringCatalog;
-import kickstart.catering.Food;
-import kickstart.lager.Lager;
+import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
+import festivalmanager.lager.Lager;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
@@ -23,7 +23,6 @@ import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 

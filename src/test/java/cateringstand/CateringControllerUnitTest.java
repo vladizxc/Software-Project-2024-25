@@ -10,10 +10,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 
-import kickstart.catering.CateringCatalog;
-import kickstart.catering.Food;
-import kickstart.cateringstand.CateringController;
-import kickstart.lager.Lager;
+import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
+import festivalmanager.cateringstand.CateringController;
+import festivalmanager.lager.Lager;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -35,7 +35,6 @@ import org.springframework.data.util.Streamable;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import java.util.Map;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)

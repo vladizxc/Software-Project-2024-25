@@ -1,15 +1,12 @@
-package kickstart.lager;
+package festivalmanager.lager;
 
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.Positive;
-import kickstart.catering.CateringCatalog;
-import kickstart.catering.Food;
+import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;

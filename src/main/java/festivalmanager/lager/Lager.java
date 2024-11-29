@@ -1,7 +1,7 @@
-package kickstart.lager;
+package festivalmanager.lager;
 
-import kickstart.catering.CateringCatalog;
-import kickstart.catering.Food;
+import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;

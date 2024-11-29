@@ -1,8 +1,8 @@
 package catering;
 
-import kickstart.catering.CatalogDatainitializer;
-import kickstart.catering.CateringCatalog;
-import kickstart.catering.Food;
+import festivalmanager.catering.CatalogDatainitializer;
+import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

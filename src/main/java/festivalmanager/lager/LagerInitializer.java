@@ -1,18 +1,13 @@
-package kickstart.lager;
+package festivalmanager.lager;
 
-import kickstart.catering.CateringCatalog;
-import kotlin.jvm.internal.MagicApiIntrinsics;
+import festivalmanager.catering.CateringCatalog;
 import org.javamoney.moneta.Money;
-import org.salespointframework.catalog.Product;
 import org.springframework.util.Assert;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.stereotype.Component;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import static org.salespointframework.core.Currencies.EURO;
 

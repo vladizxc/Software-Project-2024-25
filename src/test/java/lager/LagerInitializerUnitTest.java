@@ -1,10 +1,10 @@
 package lager;
 
 import static org.mockito.Mockito.*;
-import kickstart.catering.CateringCatalog;
-import kickstart.catering.Food;
-import kickstart.lager.Lager;
-import kickstart.lager.LagerInitializer;
+import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
+import festivalmanager.lager.Lager;
+import festivalmanager.lager.LagerInitializer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

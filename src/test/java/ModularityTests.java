@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import kickstart.Application;
+import festivalmanager.Application;
 
 import java.io.IOException;
 
