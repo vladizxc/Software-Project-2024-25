@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Bearbeiten</title>
+</head>
+<body>
+<div class="header" style="padding: 20px; background-color: gray">
+    <div>Lager - Bearbeiten</div>
+</div>
+<div class="container" style="padding: 20px;">
+    <div class="details" style="border: 1px solid #000; padding: 20px; width: 96%; margin-left: 20px;">
+        <h4 style="margin-top: 0;" th:text="${selectedproduct.getName()}">Bratwurst</h4>
+        <div class="form-section" style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Preis: <span th:text="${stock.getPrice(selectedproduct)}">0.30€</span></label>
+            <label style="margin-right: 10px;">neuer Preis:</label>
+            <form class="ui-form" th:action="@{/edit/{productId}/changeprice(productId=${product.id})}" method="post">
+                <input type="number" name="price" placeholder="€" step="0.01" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
+            </form>
+        </div>
+        <div class="form-section" style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Minimum: <span th:text="${stock.getMinQuantity(selectedproduct)}">3</span></label>
+            <label style="margin-right: 10px;">neues Minimum:</label>
+            <form class="ui-form" th:action="@{/edit/{productId}/changemin(productId=${product.id})}" method="post">
+                <input type="number" name="number" placeholder="" step="1" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
+            </form>
+        </div>
+        <div class="form-section" style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Nachbestellen Anzahl:</label>
+            <form class="ui-form" th:action="@{/edit/{productId}/changequantity(productId=${product.id})}" method="post">
+                <input type="number" name="number" placeholder="" step="1" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
+            </form>
+        </div>
+        <div class="form-section" style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Verkaufspreis: <span th:text="${selectedproduct.getPrice()}">4.99€</span></label>
+            <label style="margin-right: 10px;">neuer Preis:</label>
+            <form class="ui-form" th:action="@{/edit/{productId}/changesellprice(productId=${product.id})}" method="post">
+                <input type="number" name="price" placeholder="" step="0.01" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
+            </form>
+        </div>
+        <form class="ui-form" th:action="@{/edit/{productId}/delete(productId=${product.id})}" method="post">
+            <button style="padding: 5px 10px; cursor: pointer;">löschen</button>
+        </form>
+        <form class="ui-form" th:action="@{/edit/{productId}/back(productId=${product.id})}" method="post">
+            <button style="padding: 5px 10px; cursor: pointer;">zum Lager</button>
+        </form>
+    </div>
+</div>
+</html>

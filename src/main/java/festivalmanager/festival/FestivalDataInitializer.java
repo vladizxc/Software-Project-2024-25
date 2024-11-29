@@ -17,6 +17,7 @@ class FestivalDataInitializer implements DataInitializer {
 		this.festivalManagement = festivalManagement;
 	}
 
+
 	/**
 	 * adds test festivals to the repository
 	 */
