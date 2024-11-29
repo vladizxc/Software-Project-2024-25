@@ -1,6 +1,7 @@
 package festivalmanager.festival.lineup;
 
 import festivalmanager.festival.Festival;
+import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,7 +48,7 @@ public class LineupManagement {
 	 * finds all entries in the repo for all lineups
 	 * @return an Iterable with every lineup in the repo
 	 */
-	public Iterable<Lineup> findAll(){
+	public Streamable<Lineup> findAll(){
 		return lineupRepository.findAll();
 	}
 

@@ -4,6 +4,7 @@ import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
@@ -87,7 +88,7 @@ public class AccountManagement {
 	 * @return a Iterable of all UserAccounts in the Repo
 	 */
 
-	public Iterable<UserAccount> findAllUsers() {
+	public Streamable<UserAccount> findAllUsers() {
 		return accountRepository.findAll();
 	}
 
