@@ -1,13 +1,16 @@
 package festivalmanager.festival;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import festivalmanager.festival.area.Area;
+import jakarta.persistence.*;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 @Entity
 public class Festival {
@@ -17,11 +20,15 @@ public class Festival {
 	private LocalDate endDate;
 	private String name;
 	private String mapPath;
+	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Area> areaDesignation = new ArrayList<>();
 
 	/**
 	 * no arg constructor for entity
 	 */
-	protected Festival() {}
+	protected Festival() {
+	}
+
 
 	/**
 	 * constructor for use in FestivalManagement
@@ -43,6 +50,22 @@ public class Festival {
 	 */
 	public String getMapPath() {
 		return mapPath;
+	}
+
+	public void addArea(Area area) {
+		this.areaDesignation.add(area);
+	}
+
+	public void removeArea(Area area) {
+		this.areaDesignation.remove(area);
+	}
+
+	public List<Area> getAreas(){
+		return this.areaDesignation;
+	}
+
+	public void updateArea(Area newArea) {
+
 	}
 
 	/**
@@ -119,5 +142,14 @@ public class Festival {
 			}
 		} catch (IOException e) {}
 	}
+
+	public Area findAreaById(UUID id){
+		return areaDesignation
+			.stream()
+			.filter(area -> area.getId().equals(id))
+			.findFirst()
+			.orElse(null);
+	}
+
 }
 

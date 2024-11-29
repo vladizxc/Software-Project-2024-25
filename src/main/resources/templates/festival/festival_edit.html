@@ -15,7 +15,7 @@
 <a href="/festival/create" >neues festival erstellen</a>
 <div>
     <h2>Karte</h2>
-    <a th:href="@{/festivalPlan/{id}(id=${festival.id})}">edit</a>
+    <a th:href="@{/festival/edit/areas/{id}(id=${festival.id})}">edit</a>
     <div class="container">
         <div class="vertical-box">
             <div class="img">
@@ -23,8 +23,11 @@
             </div>
         </div>
         <div class="vertical-box">
-            <label for="legend">Legende</label>
-            <textarea id="legend">legend</textarea>
+            <h3>Legende</h3>
+            <div th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
+                <h4 th:text="${area.name}"></h4>
+                <pre th:text="${area.legend}"></pre>
+            </div>
         </div>
     </div>
 </div>
