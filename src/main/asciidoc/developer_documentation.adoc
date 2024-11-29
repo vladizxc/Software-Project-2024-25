@@ -12,12 +12,103 @@
 
 
 == Einführung
-* Aufgabenstellung
+=== Aufgabenstellung: +
+
+Der Festivalveranstalter, die "FVIV GmbH", sieht sich mit ihrem derzeitigen System den wachsenden Aufgaben
+einer Festivalorganisation und –durchführung nicht mehr gewachsen und benötigt daher zeitnah ein neues IT-
+System, das interne Verwaltungsaufgaben, als auch den Kundenkontakt übernimmt.
+Das System soll unter anderem in der Planungsabteilung eingesetzt werden, in der Festivals angelegt werden.
+Dazu muss ein Termin  festgelegt werden und die passende Location zu diesem Zeitpunkt gebucht werden.
+Doppelbuchungen dieser Locations sind unter allen Umständen zu vermeiden.
+Jede Location bietet Platz für eine maximale Anzahl von Besuchern und Bühnen.
+Außerdem ist jede Location in verschiedene, eindeutig gekennzeichnete Bereiche unterteilt, die wiederum
+einen Teil der maximalen Besucherzahl fassen können und sich außerdem in Camping-, Park-, Catering- und
+Stage-Bereiche einordnen. +
+
+Um dem Planungsteam einen guten Überblick zu verschaffen, ist es zwingend notwendig, dass das Gelände
+und die Bereiche visualisiert werden können.
+Sobald die Location gebucht ist, können für dieses Festival Anpassungen durchgeführt werden, wie die
+Bühnenpositionierung, Toilettenbestückung und Cateringstände.
+Weiterhin muss es möglich sein, bestimmte Bereiche zu sperren.
+Die genannten Gegenstände (Bühnen, usw.) werden von externen Anbietern gemietet.
+In der nächsten Stufe muss das "Line-up" zusammengestellt werden.
+Dazu müssen Angebote bei verschiedenen Künstlern eingeholt werden.
+Anschließend werden aus diesen Angeboten Künstler ausgewählt und es muss ein Spielplan für jede Bühne
+erstellt werden. +
+
+Neben den genannten Künstlern ist weiteres Personal erforderlich, wie Sicherheitspersonal (mindestens einer
+pro 100 Besuchern), Bedienungen an den Cateringständen, Bühnentechniker (Anzahl wird durch die Band
+bestimmt), sowie ein Festivalleiter.
+Hierbei ist zu beachten, dass der Festivalleiter bei der Erstellung des Festivals zugeordnet werden muss und
+Sicherheitskräfte am Eingang, an den Bühnen, sowie allgemein auf dem Festivalgelände vorhanden sein
+müssen. +
+
+Jede Arbeitskraft wird auf Stundenbasis bezahlt.
+Zu jedem Zeitpunkt während der Planung muss sowohl der Planungsabteilung als auch dem Management
+eine automatische Kostenaufstellung zur Verfügung gestellt werden können.
+In der Kostenaufstellung sind die Kosten für Mieten, Gagen, Personal und Sonstigem aufgelistet und werden
+aggregiert. +
+
+Schon während der Planungsphase kann ein Event freigegeben werden, und es kann ein Kartenpreis
+festgelegt werden.
+Es gibt dabei Camping-Tickets, die das ganze Festival über gültig sind und Tageskarten.
+Diese Tickets werden bis 3 Tage vor Veranstaltungsbeginn in den Filialen der „FVIV GmbH“ verkauft.
+Danach sind die Tickets nur noch an der Abendkasse erhältlich.
+Es muss den Verkaufsmitarbeitern möglich sein, bei noch vorhandenen Tickets diese zu verkaufen und
+auszudrucken. +
+Auf jedes Ticket wird ein Barcode bzw. eine eindeutige Nummer aufgedruckt, mit dem es dem
+Sicherheitspersonal am Festivaleingang möglich ist, das Ticket auf Gültigkeit hin zu überprüfen und zu
+vermeiden, dass verschiedene Personen das Gelände mit derselben Karte betreten. +
+Eine weitere Nutzergruppe ist das Cateringpersonal, das sich an entsprechenden Terminals am Verkaufsstand
+mit gültigem Login anmeldet.
+Dort können Getränke und vorgefertigte Speisen ausgewählt und abgerechnet werden. +
+Dabei wird das Gekaufte vom verfügbaren Lagerbestand abgezogen.
+Sollte ein gewisser Mindestbestand unterschritten sein, erfolgt eine Mitteilung an die Festivalleitung.
+Der Festivalleiter besitzt ebenfalls ein persönliches Terminal, an dem es ihm möglich ist, das Lager einzusehen
+und Nachbestellungen zu tätigen. +
+Weiterhin sieht er dort aktuelle Besucherzahlen, Nachrichten von anderen Mitarbeitern, sowie Verkaufszahlen
+des Caterings und die aktuelle Bühnenbelegung. +
+
+Überall auf dem Festivalgelände verteilt befinden sich Terminals, die für jeden frei nutzbar sind.
+Dort sieht man neben einem Plan vom Festivalgelände auch den Spielplan für alle Festivaltage.
+Der Manager der „FVIV GmbH“ sorgt für die Verteilung der Logins an die Mitarbeiter.
+Der Manager bekommt hierbei die Aufgabe der Personalverwaltung aufgelegt und alle Funktionen, die dazu
+gehören. +
+
+Weiterhin soll es ihm möglich sein, betriebswirtschaftliche Daten, wie Umsatz, Ausgaben und Arbeitzeiten abzurufen und
+grafisch zu visualisieren.
+Dies soll sowohl für jedes einzelne festival, als auch für die Gesamtbilanz möglich sein.
 
 == Randbedingungen
-* Hardware-Vorgaben
-* Software-Vorgaben
-* Vorgaben zum Betrieb der Software
+=== Hardware-Vorgaben
+* Computer  (End-Nutzer)
+* Tastatur (End-Nutzer)
+* Monitor empfohlen (End-Nutzer)
+* Maus empfohlen (End-Nutzer)
+* Drucker (End-Nutzer)
+
+
+=== Software-Vorgaben
+
+--
+* Einer der folgenden Browserversionen (oder neuer) werden für die Anwendung benötigt (End-Nutzer):
+** Mozilla Firefox, version 132.2+
+** Google Chrome, version 131.0+
+* Eine der folgenden Java Versionen wird benötigt um die Anwendung auszuführen (Server):
+** Java 21
+--
+
+
+
+=== Produktnutzung
+Dieses System dient der Verwaltung der einzelnen Bereiche, Bühnen und Personal, sowie Tickets Erwerb und Entwertung, eines zu verwaltenden Festivals. +
+Zusätzlich können nicht registrierte Nutzer, z.B. Gäste des Festivals, die Software nutzen um eine Übersicht von Gelände und Lineups zu erhalten. +
+Die Software soll auf eimen Server ausgeführt werden und somit über das Internet 24/7 für Personal und Gäste erreichbar sein.
+
+Die primären Nutzer des Systems sind Personal, Manager und Leiter des Festivals die im Rahmen ihres Jobs mit der Software vertraut gemacht werden sollten. Sekundäre Nutzer wie die Gäste des Festivals sollen ohne großen Anspruch an ihre technischen Fähigkeiten das System verwenden können.
+
+Es ist keine technische Instandhaltung für die Software vorgesehen. Alle nötigen Daten werden in Datenbanken gespeichert welche mit der Software allein abgerufen werden können.
+
 
 == Kontextabgrenzung
 Dieses Kontextdiagramm soll den Gesamtüberblick über das System verschaffen, in dem es die Grenzen des Systems definiert sowie beteiligte Akteure identifiziert.
@@ -27,9 +118,43 @@ image::./images/Kontextdiagramm.png[context diagram, 100%, 100%, pdfwidth=100%, 
 == Lösungsstrategie
 === Erfüllung der Qualitätsziele
 [options="header"]
-|=== 
+[cols="1h,4"]
+|===
 |Qualitätsziel |Lösungsansatz
-|... |...
+|Warbarkeit a|
+
+* *Modularität:* +
+Die Anwendung ist aus mehreren, bestmöglich getrennten, Elementen gebaut. Dadurch hat das ausfallen eines einzelnen Elements einen geringeren Einfluss auf die gesamte anwendung
+* *Wiederverwendbarkeit:* +
+Die Anwendung ist in sinnvollen Blöcken unterteilt um Anwendungsintern die Möglichkeit zu bieten, dass verschiedene Elemente die gleichen Blöcke nutzen können.
+
+|Nutzbarkeit a|
+* *Intuitivität:* +
+Die einzelnen Funktionen der Anwendung sind intuitiv benannt und Nutzereingaben sind entsprechend beschriftet.
+* *Fehlerschutz:* +
+Die Anwendung wurde weitgehend so konfiguriert das Nutzerfehler abgefangen und bearbeitet werden.
+|Sicherheit a|
+* *Vertraulichkeit:* +
+Es wird sicher gestellt, dass im System nur Nutzer mit den entsprechenden Berechtigungen, Zugang auf bestimmte Funktionen haben.
+* *Integrität:* +
+Unerwünschete Änderungen von Daten werden durch entsprechend vergebene Berechtigungen verhindert.
+|funktionelle Eignung a|
+* _nein, da Prototyp_
+|Zuverlässigkeit a|
+* *Errorhandling:* +
+Wichtige Prozesse haben Errorhandling um auf Fehler und falsche Eingaben des Nutzers zu reagieren
+|Leistungs & Effizienz a|
+* _Prototyp_ +
+** Anwendung wird auf einzelnem Rechner gehostet, dadurch nie hohe Belastung
+** Java als Sprache ist Ressourcen arm
+|Kompatibilität a|
+* *Webanwendung:* +
+Anwendung läuft im Browser
+
+|Übertragbarkeit a|
+* *Webanwendung:* +
+Anwendung läuft im Browser
+
 |===
 
 === Softwarearchitektur
@@ -40,19 +165,35 @@ image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=
 === Entwurfsentscheidungen
 * Verwendete Muster +
 Für die Benachrichtigung bei Unterschreiten einer Mindestanzahl an Lagerbestand muss dem Festivalleiter eine Benachrichtigung gesendet werden. Dafür eignet sich ein Observer.
-* Persistenz
-* Benutzeroberfläche
-* Verwendung externer Frameworks
+
+==== Verwendete Muster +
+* Spring MVC +
+* Proxy Pattern +
+
+==== Persistenz
+==== Benutzeroberfläche
+[[dialogue_map]]
+image::./images/dialogue_map.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
+
+==== Verwendung externer Frameworks
 
 [options="header", cols="1,2,3"]
 |===
 |Externes Package |Verwendet von |Warum
-|... |... |...
+|Spring Boot |allgemeine Verwendung |...
+|Spring Data JPA |Persistenz |...
+|Spring Security |Authentifizierung |z.B. Authentifizierung von Manager-Login
+|Salespoint Framework|allgemeine Verwendungen|z.B. Accountmanagment Anwendungen
+|JavaMoney | CateringCatalog | Preise für Produkte beim Catering
 |===
 
 == Bausteinsicht
-* Package-Diagramm
-* Entwurfsklassendiagramme der einzelnen Packages +
+
+=== Package-Diagramm
+[[component_diagram]]
+image::./images/PackageDiagram_Festivalmanager.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
+
+=== Entwurfsklassendiagramme der einzelnen Packages +
 
 ==== Cateringstand
 [[class_diagram]]
@@ -122,14 +263,80 @@ image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%,
 |FestivalManagement         |Proxy für FestivalRepository
 |===
 
+
+==== Accounts
+[[class_diagram]]
+image::./images/ClassDiagram_account-verwaltung-prototype.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Accountsystem", align=center]
+
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration     |Beschreibung
+|UserForm               |Ist Grundlage für RegistrationForm und EditForm, welche den Nutzen haben, die Daten aus input Feldern richtig an andere Klassen zu übergeben
+|EditForm               |Implementiert UserForm
+|RegistrationForm       |Implementiert UserForm mit der Regel, dass Benutzername und Passwort nicht leer sein dürfen
+|AccountController      |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|AccountManagement      |Ist für das Erstellen, Löschen und Bearbeiten einzelner Benutzer verantwortlich, sowie das Anzeigen aller gerade angelegten Nutzer
+|AccountDataInitializer |Legt beim Starten der Application Initial neue Benutzer an.
+|AccountRepository      |In dieser Klasse werden alle im System angelegten Benutzer gespeichert
+|===
+
+
+==== Ticket
+[[class_diagram]]
+image::./images/Ticket.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Ticketsystem", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration     |Beschreibung
+|Ticketcontroller       |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|Ticketmanagement       |Proxy für Ticketrepository
+|Ticketrepository       |Speichert alle Tickets im System
+|TicketForm             |Implementiert Klasse als Basis für Tickets
+|Ticket                 |Implementiert Ticket Klasse und relevante Funktionen
+|TicketType             |Enum, der zwischen Camping und Tageskarte unterscheidet
+|VerficationForm        |Implementiert Klasse zum Überprüfen der Gültigkeit von Ticketdaten
+|===
+
+==== Location
+[[class_diagram]]
+image::./images/Location.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Ticketsystem", align=center]
+
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration         |Beschreibung
+|Location                   |Klasse die eine Location darstellt
+|LocationRepository         |In dieser Klasse werden alle im System angelegten Locations gespeichert
+|===
+
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
 
 [options="header"]
 |===
 |Klasse/Enumeration (Analysemodell) |Klasse/Enumeration (Entwurfsmodell)
-|... |...
-|===
+|Manager a|
+* salespointframework.Role
+* salespointframework.UserAccount
+|Ticket a|
+* festivalmanager.Ticket.ticket
+|Camping/Tages-Ticket a|
+* festivalmanager.ticket.Ticket.TicketType
+|Festival a|
+* festivalmanager.festivalPlan.Festival
+|Festivalplan a|
+* festivalmanager.festivalPlan.Festival.legend
+* festivalmanager.festivalPlan.Festival.mapPath
+|Registrierter Nutzer a|
+* salespointframework.UserAccount
+|Lager a|
+* festivalmanager.lager.Lagerinitializer
+|Verkaufstand a|
+* festivalmanager.catering.CatalogDatainitializer
 
 == Laufzeitsicht
 * Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
