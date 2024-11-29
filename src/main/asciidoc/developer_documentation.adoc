@@ -73,7 +73,7 @@ image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%,
 
 ==== Artist
 [[class_diagram]]
-image::./images/CD_Artist.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+image::./images/CD_Artist.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Artist", align=center]
 
 [options="header"]
 [cols='1h,4']
@@ -91,7 +91,7 @@ image::./images/CD_Artist.jpg[context diagram, 100%, 100%, pdfwidth=100%, title=
 
 ==== Lineup
 [[class_diagram]]
-image::./images/CD_Lineup.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+image::./images/CD_Lineup.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
 
 [options="header"]
 [cols='1h,4']
