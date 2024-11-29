@@ -14,6 +14,7 @@ public class ArtistManagementTest {
 	ArtistManagement artistManagement;
 	@Test
 	public void testcreateArtist() {
+		artistManagement.createArtist("ArtistA", Money.of(5000, "USD"));
 		long previousCount = artistCatalog.findAll().stream().count();
 		artistManagement.createArtist("ArtistA", Money.of(5000, "USD"));
 		artistManagement.createArtist("ArtistB", Money.of(5000, "USD"));
