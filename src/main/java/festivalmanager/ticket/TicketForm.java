@@ -4,6 +4,12 @@ import jakarta.validation.constraints.NotEmpty;
 
 public class TicketForm {
 	private final @NotEmpty String name, date, festivalId;
+
+	/** initializes a Ticketform
+	 * @param name
+	 * @param date
+	 * @param festivalId
+	 */
 	public TicketForm(String name, String date, String festivalId) {
 		this.name = name;
 		this.date = date;
