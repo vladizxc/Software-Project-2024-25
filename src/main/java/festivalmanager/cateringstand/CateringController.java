@@ -122,7 +122,6 @@ public class CateringController {
 				redirectAttributes.addFlashAttribute("error", "Es ist nicht genügend " + product.getName() + " auf Lager.");
 				return "redirect:/cart";
 			}
-			inventoryItem.decreaseQuantity(amountToBuy);
 			order.addOrderLine(product, amountToBuy);
 		}
 		orderManagement.save(order);
