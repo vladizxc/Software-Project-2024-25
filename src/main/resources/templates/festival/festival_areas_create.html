@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Bereich Erstellen</title>
+</head>
+<body>
+<form class="vertical-box" action="/festival/areas/create" method="post" enctype="multipart/form-data">
+    <h1>neuer Bereich</h1>
+    <input type="hidden" name="id" th:value="${festival.id}">
+    <br>
+    <label for="capacity">Kapazität</label>
+    <input type="number" name="capacity" id="capacity" step="1">
+    <br>
+    <label for="name">Name</label>
+    <input id="name" type="text" name="name">
+    <label for="type">Choose an option:</label>
+    <select id="type" name="type">
+
+        <option value="CAMPING">camping Bereich</option>
+        <option value="STAGE">stage Bereich</option>
+        <option value="CATERING">catering Bereich</option>
+    </select>
+    <button type="submit"> Erstellen </button>
+</form>
+</body>
+</html>

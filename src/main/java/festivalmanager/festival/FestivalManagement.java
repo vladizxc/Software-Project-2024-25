@@ -2,6 +2,7 @@ package festivalmanager.festival;
 
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -51,8 +52,8 @@ public class FestivalManagement {
 	 * updates a Festival in the repository
 	 * @param festival
 	 */
-	public void updateFestival(Festival festival) {
-		festivalRepository.save(festival);
+	public Festival updateFestival(Festival festival) {
+		return festivalRepository.save(festival);
 	}
 
 	/**
