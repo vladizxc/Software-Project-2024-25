@@ -51,11 +51,11 @@
 
 
 [options="header"]
-|=== 
-|Klasse/Enumeration |Description
-|... |...
-|===
+=== Package-Diagramm
+[[class_diagram]]
+image::./images/packageDiagram.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Packagediagramm des Festivalmanagers", align=center]
 
+=== Entwurfsklassendiagramme der einzelnen Packages
 ==== Festivalplan
 [[class_diagram]]
 image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
