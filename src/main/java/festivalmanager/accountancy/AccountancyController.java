@@ -2,7 +2,6 @@ package festivalmanager.accountancy;
 
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
-import org.salespointframework.accountancy.AccountancyOrderEventListener;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.springframework.security.access.prepost.PreAuthorize;
