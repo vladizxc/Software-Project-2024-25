@@ -55,19 +55,28 @@ public class TicketController {
 
 		Ticket ticket;
 		int festivalID;
+		Festival festival;
 
 		try {
-			festivalID =Integer.parseInt(ticketForm.getFestivalId());
-		} catch (NumberFormatException e) {
+			festivalID = Integer.parseInt(ticketForm.getFestivalId());
+			festival = festivalManagement.findById(festivalID);
+		} catch (Exception e) {
 			result.rejectValue("festivalId", "NotAId");
 			return "ticket";
 		}
-//TODO: add FestivalID
+		if(festival == null) {
+			result.rejectValue("festivalId", "FestivalNotFound");
+			return "ticket";
+		}
 		if(ticketForm.getDate().equals("camping")) {
 			ticket = ticketManagement.createCampingTicket(ticketForm.getName(),festivalID);
 		} else {
 			try {
 				LocalDate date = LocalDate.parse(ticketForm.getDate());
+				if(!festival.getDates().contains(date)) {
+					result.rejectValue("date", "NotInDateRange");
+					return "ticket";
+				}
 				ticket = ticketManagement.createDayTicket(ticketForm.getName(),festivalID, date);
 			} catch (DateTimeParseException e) {
 				result.rejectValue("date", "NotADate");
@@ -107,7 +116,7 @@ public class TicketController {
 			return "ticket-verification";
 		}
 
-		if(id != null){
+		if(id != null) {
 			Ticket ticket = ticketManagement.findById(id);
 			if(ticket != null){
 				model.addAttribute("ticket", ticket);
@@ -119,7 +128,7 @@ public class TicketController {
 		return "ticket-verification";
 	}
 	@PostMapping("/select_festival")
-	public String selectFestival(Model model,@Valid FestivalSubmitForm festivalSubmitForm, TicketForm ticketForm, Errors result) {
+	public String selectFestival(Model model, @Valid FestivalSubmitForm festivalSubmitForm, TicketForm ticketForm, Errors result) {
 		model.addAttribute("festivalList", festivalManagement.findAll());
 		if (result.hasErrors()) {
 			return "ticket";
@@ -127,7 +136,7 @@ public class TicketController {
 		int festivalID;
 
 		try {
-			festivalID =Integer.parseInt(festivalSubmitForm.festivalId());
+			festivalID = Integer.parseInt(festivalSubmitForm.festivalId());
 		} catch (NumberFormatException e) {
 			result.rejectValue("festivalId", "NotAId");
 			return "ticket";

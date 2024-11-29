@@ -125,6 +125,11 @@ public class Festival {
 			}
 		} catch (IOException e) {}
 	}
+
+	/**
+	 * get the date range of the Festival including start and end Date
+	 * @return ArrayList of the Dates
+	 */
 	public ArrayList<LocalDate> getDates() {
 		ArrayList<LocalDate> dates = startDate.datesUntil(endDate).collect(Collectors.toCollection(ArrayList::new));
 		dates.add(endDate);
