@@ -1,6 +1,7 @@
 package festivalmanager.festival.lineup;
 
 import festivalmanager.artist.ArtistManagement;
+import festivalmanager.artist.EditForm;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import jakarta.validation.Valid;
@@ -173,7 +174,7 @@ public class LineupController {
 	 * @return "lineup/festival/change_lineup_name"
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
-	public String showLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid EditForm form){
+	public String showLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, festivalmanager.artist.EditForm form){
 		model.addAttribute("editForm", form);
 		model.addAttribute("festivalId", festivalId);
 		Lineup lineup = lineupManagement.findById(lineupId);
@@ -191,7 +192,7 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
-	public String handleLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid EditForm form){
+	public String handleLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, EditForm form){
 		Lineup lineup = lineupManagement.findById(lineupId);
 		lineup.setName(form.getName());
 		lineupManagement.save(lineup);
