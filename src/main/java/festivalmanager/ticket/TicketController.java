@@ -98,11 +98,24 @@ public class TicketController {
 		model.addAttribute("ticketList", ticketManagement.findAll());
 		return "tickets";
 	}
+
+	/** display page to view and verify existing tickets by id
+	 * @param model
+	 * @param verificationForm
+	 * @return /ticket-verification
+	 */
 	@GetMapping("/ticket-verification")
 	String ticketVerification(Model model, VerificationForm  verificationForm) {
 		return "ticket-verification";
 
 	}
+
+	/** displays tickets after search by id
+	 * @param verificationForm
+	 * @param result
+	 * @param model
+	 * @return /
+	 */
 	@PostMapping("/ticket-verification")
 	public String validateTicket(@Valid VerificationForm verificationForm, Errors result, Model model){
 		if (result.hasErrors()) {
@@ -127,6 +140,14 @@ public class TicketController {
 		result.rejectValue("id", "NotFound");
 		return "ticket-verification";
 	}
+
+	/** adds the selection of a festival before ticket creation
+	 * @param model
+	 * @param festivalSubmitForm
+	 * @param ticketForm
+	 * @param result
+	 * @return /ticket
+	 */
 	@PostMapping("/select_festival")
 	public String selectFestival(Model model, @Valid FestivalSubmitForm festivalSubmitForm, TicketForm ticketForm, Errors result) {
 		model.addAttribute("festivalList", festivalManagement.findAll());
