@@ -2,7 +2,8 @@ package festivalmanager.festival;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-
+import java.util.ArrayList;
+import java.util.stream.Collectors;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -118,6 +119,11 @@ public class Festival {
 				Files.delete(path);
 			}
 		} catch (IOException e) {}
+	}
+	public ArrayList<LocalDate> getDates() {
+		ArrayList<LocalDate> dates = startDate.datesUntil(endDate).collect(Collectors.toCollection(ArrayList::new));
+		dates.add(endDate);
+		return dates;
 	}
 }
 

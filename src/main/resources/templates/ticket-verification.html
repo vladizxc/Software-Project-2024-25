@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="post" role="form" class="ui form" id="form" th:action="@{/ticket-verification}" th:object="${verificationForm}">
+    <input id="id" name="id" th:field="*{id}" th:errorclass = "fieldError" type="text" required="required"/>
+    <button type="submit">Submit</button>
+    <a class="item" th:href="@{/ticket}"
+    >Ticket</a>
+</form>
+</body>
+</html>
