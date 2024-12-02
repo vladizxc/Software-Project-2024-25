@@ -7,13 +7,10 @@
     <title>Kasse</title>
 </head>
 <body>
-<nav th:insert="~{navigation :: navigation}"></nav>
 <div class="header" style="padding: 20px; background-color: gray">
     <div>Kasse</div>
-    <div>
-        <form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
-    </div>
 </div>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <div class="container" style="display: flex; margin: 20px">
     <div class="left" style="border: 1px solid #000; padding: 10px; margin: 5px; flex:1">
         <h3>Verfügbare Festivals</h3>
