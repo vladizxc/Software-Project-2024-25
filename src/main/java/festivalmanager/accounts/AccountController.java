@@ -108,7 +108,7 @@ public class AccountController {
 	 * @return "redirect:/manager-dashboard
 	 */
 
-	@PostMapping("/remove/{id}")
+	@PostMapping("/account/{id}/remove")
 	@PreAuthorize("hasRole('MANAGER')")
 	String removeAccount(@PathVariable("id") UserAccount.UserAccountIdentifier userId) {
 
@@ -138,12 +138,12 @@ public class AccountController {
 	 * @return "register"
 	 */
 
-	@GetMapping("/register")
+	@GetMapping("/account/register")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showRegistrationForm(Model model, RegistrationForm form){
 		model.addAttribute("roles", AccountManagement.UserRole.values());
 		model.addAttribute("registrationForm", form);
-		return "register";
+		return "accounts/register";
 	}
 
 	/**
@@ -153,16 +153,16 @@ public class AccountController {
 	 * @return "register" if errors occure, "redirect:/" if the account was created
 	 */
 
-	@PostMapping("/register")
+	@PostMapping("/account/register")
 	@PreAuthorize("hasRole('MANAGER')")
 	String handleRegistration(@Valid RegistrationForm form, Errors result){
 		if(result.hasErrors()){
-			return "register";
+			return "accounts/register";
 		}
 
 		accountManagement.createUserAccount(form.getUsername(), form.getPassword(), form.getRole());
 
-		return "redirect:/";
+		return "redirect:/manager-dashboard";
 	}
 
 	/**
@@ -173,13 +173,13 @@ public class AccountController {
 	 * @return "edit_user"
 	 */
 
-	@GetMapping("/edit/{id}")
+	@GetMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showEditForm(Model model, EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId){
 		model.addAttribute("editForm", form);
 		System.out.println(userId + "userId");
 		currentIdentifier = userId;
-		return "edit_user";
+		return "accounts/edit_user";
 	}
 
 	/**
@@ -189,7 +189,7 @@ public class AccountController {
 	 * @return "redirect:/manager-dashboard"
 	 */
 
-	@PostMapping("/edit/{id}")
+	@PostMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
 	String editUser (@Valid EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId) {
 		Optional<UserAccount> optAccount = userAccountManagement.get(currentIdentifier);

@@ -9,7 +9,7 @@
 
 <form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
 <h1>Neuen Benutzer anlegen</h1>
-<form method="post" th:action="@{/register}" th:object="${registrationForm}">
+<form method="post" th:action="@{/account/register}" th:object="${registrationForm}">
 
     <label for="username">Benutzername:</label>
     <input type="text" id="username" th:field="*{username}" required/><br/>

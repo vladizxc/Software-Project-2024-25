@@ -12,7 +12,7 @@
 <a th:text="${message}">FEHLER</a>
 <form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
 <br>
-<form th:action="@{/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
+<form th:action="@{/account/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
 <br>
 <a>Manager</a>
 <table style = "width:50%">
@@ -24,10 +24,10 @@
     <tr th:each="account : ${accounts}" th:if="${account.hasRole('MANAGER')}">
         <td th:text="${account.getUsername()}">name</td>
         <td>
-            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
         <td>
-            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
         </td>
     </tr>
 </table>
@@ -42,10 +42,10 @@
     <tr th:each="account : ${accounts}" th:if="${account.hasRole('FESTIVALLEITER')}">
         <td th:text="${account.getUsername()}">name</td>
         <td>
-            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
         <td>
-            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
         </td>
     </tr>
 </table>
@@ -60,10 +60,10 @@
     <tr th:each="account : ${accounts}" th:if="${account.hasRole('PLANUNGSTEAMMITGLIED')}">
         <td th:text="${account.getUsername()}">name</td>
         <td>
-            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
         <td>
-            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
         </td>
     </tr>
 </table>
@@ -78,10 +78,10 @@
     <tr th:each="account : ${accounts}" th:if="${account.hasRole('SICHERHEITSPERSONAL')}">
         <td th:text="${account.getUsername()}">name</td>
         <td>
-            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
         <td>
-            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
         </td>
     </tr>
 </table>
@@ -96,10 +96,10 @@
     <tr th:each="account : ${accounts}" th:if="${account.hasRole('VERKAUFSMITARBEITER')}">
         <td th:text="${account.getUsername()}">name</td>
         <td>
-            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
         <td>
-            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
         </td>
     </tr>
 </table>
@@ -114,10 +114,10 @@
     <tr th:each="account : ${accounts}" th:if="${account.hasRole('CATERINGPERSONAL')}">
         <td th:text="${account.getUsername()}">name</td>
         <td>
-            <form th:action="@{edit/{id}(id=${account.getId()})}"><button>Bearbeiten</button></form>
+            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
         <td>
-            <form method="post" th:action="@{remove/{id}(id=${account.getId()})}"><button>Löschen</button></form>
+            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
         </td>
     </tr>
 </table>
