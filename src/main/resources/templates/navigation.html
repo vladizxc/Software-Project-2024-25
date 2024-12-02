@@ -7,8 +7,8 @@
 <nav th:fragment="navigation">
     <div class="ui menu">
         <a class="item" href="register.html" th:href="@{/register}"
-           sec:authorize="!hasAnyRole('MANAGER','CUSTOMER')"
-           th:text="#{nav.register}">Registrierung</a>
+           sec:authorize="hasRole('MANAGER')"
+           th:text="#{nav.register}">Neuen Nutzer anlegen</a>
 
         <a class="item" href="orders.html" th:href="@{/orders}" sec:authorize="hasRole('MANAGER')">Bestellungen</a>
 
