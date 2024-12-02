@@ -6,31 +6,31 @@
 <body>
 <nav th:fragment="navigation">
     <div class="ui menu">
-        <a class="item" href="register.html" th:href="@{/register}"
-           sec:authorize="hasRole('MANAGER')"
-           th:text="#{nav.register}">Neuen Nutzer anlegen</a>
+        <button class="ui-button" onclick="window.location.href='/register'"
+                sec:authorize="hasRole('MANAGER')"
+                th:text="#{nav.register}">Nutzer anlegen</button>
 
-        <a class="item" href="orders.html" th:href="@{/orders}" sec:authorize="hasRole('MANAGER')">Bestellungen</a>
+        <a class="item" th:href="@{/messenger}">Nachrichten</a>
 
         <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
            th:text="#{nav.stock}">Lager</a>
 
-        <a class="item" href="customers.html" th:href="@{/customers}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
+        <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.accountancy}">Umsatz</a>
 
-        <a class="item" href="catering.html" th:href="@{/cart}" th:text="#{nav.catering}">Catering</a>
+        <a class="item" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>
 
         <a class="item" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
            th:style="${hasUnreadMessages ? 'border-style: solid; border-color: red; border-width: 2px' : ''}">Messenger</a>
 
-        <div class="right menu">
-            <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()" th:text="#{nav.login}">Login</a>
-            <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
-                <button type="submit" class="ui button" th:text="#{nav.logout}">Logout</button>
-            </form>
-        </div>
+        <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}" method="post">
+            <button type="submit" class="ui-button" th:text="#{nav.login}">Login</button>
+        </form>
+
+        <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+            <button type="submit" class="ui-button" th:text="#{nav.logout}">Logout</button>
+        </form>
     </div>
-    <br/>
 </nav>
 </body>
 </html>
