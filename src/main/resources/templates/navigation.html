@@ -10,8 +10,6 @@
                 sec:authorize="hasRole('MANAGER')"
                 th:text="#{nav.register}">Nutzer anlegen</button>
 
-        <a class="item" th:href="@{/messenger}">Nachrichten</a>
-
         <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
            th:text="#{nav.stock}">Lager</a>
 
