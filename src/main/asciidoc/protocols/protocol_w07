@@ -1,0 +1,82 @@
+== Protokoll Gruppe 05
+
+Treffen am 25.11.2024
+
+Ort:      JAN/027/H +
+Beginn:   09:20 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft
+
+*Nächstes Treffen:* +
+02.12.2024, 09:30 Uhr, Jante Bau/ Raumnummer: JAN/027/H
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher) 
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Jasper Günther
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- Zwischenpräsentation Vortrag
+
+== Retrospektive des letzten Sprints
+- Zwischenpräsentation is beendet 
+- Meilenstein Grundfunktionalität bis nächste Woche Freitag
+
+
+== Aktueller Stand
+--
+* *Auswertung Zwischenpräsentation:*
+** Toplevel Architektur Diagram hätte sehr geholfen 
+** Klassen/Package Übersicht ist nicht nötig
+** weniger Text in den Slides und stattdessen einfach erklären 
+** getter und setter aus Diagrammen raus lassen
+** Formulare vorher fertig machen, Plugins usw für eine bessere Demo 
+** Fehlerfälle in Demo mit darstellen 
+** "Rollenspiel" effizient halten
+*** keine richtiges Rollenspiel
+*** auch zwischendurch ein wenig erklären was passiert wenn nötig 
+** Zeit genau treffen (Teil 1 war zu lang, Teil 2 minimal zu kurz)
+** *VOR DER LETZTEN PRÄSENTATION NOCHMAL MIT PFLICHTENHEFT VERGLEICHEN*
+*** Änderunben/ Umsetzung im Pflichtenheft ändern bzw. anpassen der Umsetzung
+** Rollen von Accounts sollten änderbar sein 
+** nicht zugeben das irgendwas nervig oder ineffizient ist ,_,
+--
+--
+* *weiterhin Plan bis nächste Woche:*
+** Implementieren der Grundstruktur der Anwendung:
+*** Nutzen über Aussehen
+*** Grundlegede Features und Interaktionen zwischen Bereichen soll implementiert sein (Kernkomponenten + Grundgerüst)
+*** Dev-Doku entsprechend Updaten
+*** mit Tests arbeiten und möglichst hohe Coverage erziehlen 
+*** ebenfalls java-docs anlegen, d.h. mit Kommentaren jede Funktion beschreiben und einem @author versehen 
+*** konkret noch fehlend: Statitiken, Messenger, UI Navigation, Tests, DevDocu aus Prototyp
+
+** _empfohlen_:
+*** SonarCube rechtzeitig beraten 
+*** Github Issues für Development jetzt schon anlegen, d.h. für jeden Akzeptanzfall, größere Commitschritte ein Issue anlegen und zuweisen
+*** Partner reviewt *vor* Merges den Code 
+*** Lernraum SWTP für technischere Fragen aber ggf. auch grobere Orga Probleme
+--
+== Planung des nächsten Sprints +
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher   |Status
+|x|Kernkomponenten implementieren| Jedes Pair entwickelt zu ihrem Prototyp jetzt die richtige Anwendungen|Pairs| offen
+|x|Grundstruktur implementieren| Alle Pairs entwickeln eine Grundstruktur um die Funktionsweisen und Verwendung der Kernkomponenten zu verbinden|Pairs/ Gruppe|offen 
+|x|Dev-Doku/Java-Doku führen| Jeder dokumentiert im Laufe der Entwicklung sowohl größere Veränderungen/Überarbeitungen/Erweiterungen in der Dev-Doku als auch einzelne Funktionen in Java|alle|offen
+|x|Neue Tools/Regeln Lernen & Nutzen|Es gilt für alle neue Tools/Regeln bestmöglich und flächendeckend einzusetzen und zu Beachten: Github Issues, Github Projects, Solar Cube, CI-Tests, Java-Docu, Code-Review|alle|offen
+|===
+
