@@ -7,15 +7,15 @@
 <nav th:fragment="navigation">
     <div class="ui menu">
         <a class="item" href="register.html" th:href="@{/register}"
-           sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
+           sec:authorize="!hasAnyRole('MANAGER','CUSTOMER')"
            th:text="#{nav.register}">Registrierung</a>
 
-        <a class="item" href="orders.html" th:href="@{/orders}" sec:authorize="hasRole('BOSS')">Bestellungen</a>
+        <a class="item" href="orders.html" th:href="@{/orders}" sec:authorize="hasRole('MANAGER')">Bestellungen</a>
 
         <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
            th:text="#{nav.stock}">Lager</a>
 
-        <a class="item" href="customers.html" th:href="@{/customers}" sec:authorize="hasAnyRole('BOSS', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
+        <a class="item" href="customers.html" th:href="@{/customers}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.accountancy}">Umsatz</a>
 
         <a class="item" href="catering.html" th:href="@{/cart}" th:text="#{nav.catering}">Catering</a>
