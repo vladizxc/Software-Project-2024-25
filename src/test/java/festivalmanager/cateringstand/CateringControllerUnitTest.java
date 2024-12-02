@@ -200,7 +200,7 @@ public class CateringControllerUnitTest {
 	void removeAllFoodTest() throws Exception {
 		Cart cart = new Cart();
 
-		mockMvc.perform(post("/cart/removeall").
+		mockMvc.perform(post("/cart/remove-all").
 				sessionAttr("cart", cart)).
 			andExpect(status().is3xxRedirection()).
 			andExpect(redirectedUrl("/cart"));

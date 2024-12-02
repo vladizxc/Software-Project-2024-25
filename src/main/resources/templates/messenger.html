@@ -5,8 +5,7 @@
     <title>Title</title>
 </head>
 <body>
-<a class="item" th:href="@{/default_dashboard}"
->Home</a>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <div th:each="chat : ${chats}" style="border-style: solid; border-color: black; border-width: 2px">
     <a  th:href="@{${'/chat/' + chat.getLink()}}">
         <p>unread: <div th:text="${chat.unread}"></div></p>
