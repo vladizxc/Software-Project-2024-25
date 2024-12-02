@@ -10,8 +10,7 @@
            sec:authorize="!hasAnyRole('BOSS','CUSTOMER')"
            th:text="#{nav.register}">Registrierung</a>
 
-        <a class="item" href="orders.html" th:href="@{/orders}" sec:authorize="hasRole('BOSS')"
-           th:text="#{nav.orders}">Bestellungen</a>
+        <a class="item" href="orders.html" th:href="@{/orders}" sec:authorize="hasRole('BOSS')">Bestellungen</a>
 
         <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
            th:text="#{nav.stock}">Lager</a>
@@ -20,8 +19,6 @@
            th:text="#{nav.accountancy}">Umsatz</a>
 
         <a class="item" href="catering.html" th:href="@{/cart}" th:text="#{nav.catering}">Catering</a>
-
-        <a class="item" href="cart.html" th:href="@{/cart}" th:text="${session.cart} == null or ${session.cart.isEmpty()} ? #{nav.cart} : #{nav.cart} + ' (' + ${session.cart.toList().size()} + ')'">Warenkorb</a>
 
         <div class="right menu">
             <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()" th:text="#{nav.login}">Login</a>
