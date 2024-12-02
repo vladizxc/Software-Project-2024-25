@@ -1,8 +1,13 @@
 package festivalmanager.festival;
 
+import festivalmanager.festival.area.Area;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
 import jakarta.persistence.*;
-
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -11,6 +16,7 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
 public class Festival {
@@ -20,6 +26,8 @@ public class Festival {
 	private LocalDate endDate;
 	private String name;
 	private String mapPath;
+	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Area> areaDesignation = new ArrayList<>();
 
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Lineup> lineups = new ArrayList<>();
@@ -27,7 +35,9 @@ public class Festival {
 	/**
 	 * no arg constructor for entity
 	 */
-	protected Festival() {}
+	protected Festival() {
+	}
+
 
 	/**
 	 * constructor for use in FestivalManagement
@@ -49,6 +59,22 @@ public class Festival {
 	 */
 	public String getMapPath() {
 		return mapPath;
+	}
+
+	public void addArea(Area area) {
+		this.areaDesignation.add(area);
+	}
+
+	public void removeArea(Area area) {
+		this.areaDesignation.remove(area);
+	}
+
+	public List<Area> getAreas(){
+		return this.areaDesignation;
+	}
+
+	public void updateArea(Area newArea) {
+
 	}
 
 	/**
@@ -125,7 +151,23 @@ public class Festival {
 			}
 		} catch (IOException e) {}
 	}
+	public Area findAreaById(UUID id){
+		return areaDesignation
+			.stream()
+			.filter(area -> area.getId().equals(id))
+			.findFirst()
+			.orElse(null);
+	}
 
+	/**
+	 * get the date range of the Festival including start and end Date
+	 * @return ArrayList of the Dates
+	 */
+	public ArrayList<LocalDate> getDates() {
+		ArrayList<LocalDate> dates = startDate.datesUntil(endDate).collect(Collectors.toCollection(ArrayList::new));
+		dates.add(endDate);
+		return dates;
+  }
 	public void addLineup(Lineup lineup){
 		lineups.add(lineup);
 	}

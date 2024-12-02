@@ -1,4 +1,4 @@
-package cateringstand;
+package festivalmanager.cateringstand;
 
 import static org.hamcrest.Matchers.hasItems;
 import static org.junit.jupiter.api.Assertions.*;
@@ -96,7 +96,7 @@ public class CateringControllerUnitTest {
 
 		mockMvc.perform(get("/cart")).
 				andExpect(status().isOk()).
-				andExpect(view().name("catering")).
+				andExpect(view().name("festivalmanager/catering")).
 				andExpect(model().attributeExists("catalog")).
 				andExpect(model().attributeExists("productsQuantities")).
 				andExpect(model().attribute("catalog", hasItems(bratwurst, crepe)));

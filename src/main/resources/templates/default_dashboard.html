@@ -8,9 +8,22 @@
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
-<h1>Default Dashboard</h1>
-<a th:text="${message}">Hallo</a>
-<form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
-
-</body>
+    <h1>Default Dashboard</h1>
+    <nav>
+        <a class="item" th:href="@{/cart}"
+           sec:authorize="hasAnyRole('CATERINGPERSONAL')"
+           >Catering</a>
+        <a class="item" th:href="@{/festival/create}"
+           sec:authorize="hasAnyRole('PLANUNGSTEAMMITGLIED')"
+        >Festivals</a>
+        <a class="item" th:href="@{/messenger}"
+           sec:authorize="isAuthenticated()"
+        >Nachrichten</a>
+        <a class="item" th:href="@{/accountancy}"
+           sec:authorize="hasAnyRole('MANAGER','FESTIVALLEITER')"
+        >Statistiken</a>
+        <a class="item" th:href="@{/ticket}"
+       sec:authorize="hasAnyRole('VERKAUFSMITARBEITER')"
+        >Ticket</a>
+    </nav>
 </html>

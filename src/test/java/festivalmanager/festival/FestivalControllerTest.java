@@ -1,8 +1,14 @@
 package festivalmanager.festival;
 
+import festivalmanager.festival.area.Area;
+import festivalmanager.resources.Resource;
+import festivalmanager.resources.ResourceManagement;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
@@ -16,12 +22,17 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.UUID;
 
 import static java.util.function.Predicate.not;
 
 @SpringBootTest
 @Transactional
 public class FestivalControllerTest {
+	@Autowired
+	UserAccountManagement userAccountManagement;
+	@Autowired
+	ResourceManagement resourceManagement;
 	@Autowired
 	FestivalManagement festivalManagement;
 	@Autowired
@@ -91,4 +102,61 @@ public class FestivalControllerTest {
 		Assertions.assertFalse(Files.exists(Paths.get(festival.getMapPath())));
 
 	}
+	@Test
+	public void testGetFestivalAreas(){
+		Model model = new ExtendedModelMap();
+		String returnedView = festivalController.getFestivalAreas(model, 1);
+		Assertions.assertEquals("festival/festival_areas", returnedView);
+		Assertions.assertEquals("Festival1",((Festival)model.getAttribute("festival")).getName());
+	}
+
+	@Test
+	public void testGetAreaCreator(){
+		Model model = new ExtendedModelMap();
+		String returnedView = festivalController.getAreaCreator(model, 1);
+		Assertions.assertEquals("festival/festival_areas_create", returnedView);
+	}
+
+	@Test
+	public void testGetFestivalArea(){
+		Model model = new ExtendedModelMap();
+		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
+		UUID id = festivalManagement.findById(1).getAreas().stream().findFirst().get().getId();
+		returnedView = festivalController.editArea(model,1, id);
+		Assertions.assertEquals("festival/festival_areas", returnedView);
+		Assertions.assertEquals(festivalManagement.findById(1), ((Festival)model.getAttribute("festival")));
+		Assertions.assertEquals(festivalManagement.findById(1).findAreaById(id),((Area)model.getAttribute("area")));
+		Assertions.assertEquals(resourceManagement.findAll().stream().toList(),
+			((Streamable<Resource>)model.getAttribute("resources")).stream().toList());
+		Assertions.assertEquals(userAccountManagement.findAll().stream().toList(),
+			((Streamable<UserAccount>) model.getAttribute("users")).stream().toList());
+	}
+
+	@Test
+	public void testEditArea(){
+		Model model = new ExtendedModelMap();
+		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
+		UUID id = festivalManagement.findById(1).getAreas().stream().findFirst().get().getId();
+		returnedView = festivalController.editArea(1,model, id, "newName", "CATERING", 23);
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
+		festivalController.editArea(model, 1, id);
+		Assertions.assertEquals("newName", ((Area)model.getAttribute("area")).getName());
+		Assertions.assertEquals("CATERING", ((Area)model.getAttribute("area")).getType().getTypeName());
+		Assertions.assertEquals(23, ((Area)model.getAttribute("area")).getCapacity());
+	}
+
+	@Test
+	public void testDeleteArea(){
+		Model model = new ExtendedModelMap();
+		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
+		UUID id = festivalManagement.findById(1).getAreas().stream().findFirst().get().getId();
+		long before = festivalManagement.findById(1).getAreas().stream().count();
+		returnedView = festivalController.deleteArea(model, 1, id);
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
+		Assertions.assertEquals(before -1, festivalManagement.findById(1).getAreas().stream().count());
+	}
+
 }

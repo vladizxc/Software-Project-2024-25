@@ -1,0 +1,138 @@
+package festivalmanager.festival.area;
+
+import festivalmanager.festival.Festival;
+import festivalmanager.resources.Resource;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotNull;
+import org.salespointframework.useraccount.Role;
+import org.salespointframework.useraccount.UserAccount;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+public class Area {
+	public enum AreaType {
+		CATERING("CATERING"),
+		STAGE("STAGE"),
+		CAMPING("CAMPING"),
+		;
+
+		private final String typeName;
+
+		AreaType(String typeName){
+			this.typeName = typeName;
+		}
+
+		public String getTypeName(){
+			return typeName;
+		}
+
+	}
+	String name;
+	@NotNull
+	AreaType type;
+	Integer capacity;
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	List<AssignedResourceAmount> resources = new ArrayList<>();
+	@OneToMany(cascade = CascadeType.ALL)
+	List<UserAccount> assignedUsers = new ArrayList<>();
+	String legend;
+	@ManyToOne
+	@JoinColumn(name = "festival_id", nullable = false)
+	private Festival festival;
+	private Boolean closed;
+	@Id
+	UUID id;
+
+	public Area() {
+	}
+	public Area(String name, AreaType type, Integer capacity, Festival festival) {
+		this.name = name;
+		this.type = type;
+		this.capacity = capacity;
+		this.legend = "";
+		this.id = UUID.randomUUID();
+		this.festival = festival;
+		this.closed = false;
+	}
+	public String getLegend() {
+		return legend;
+	}
+
+	public void assignUser(UserAccount user) {
+		assignedUsers.add(user);
+	}
+	public void unassignUser(UserAccount.UserAccountIdentifier identifier ) {
+		var remove = assignedUsers.stream().filter(user->user.getId().equals(identifier)).toList();
+		assignedUsers.removeAll(remove);
+	}
+
+	public long countSecurity(){
+		return assignedUsers
+			.stream()
+			.filter(user->user.hasRole(Role.of("SICHERHEITSPERSONAL")))
+			.count();
+	}
+
+	public List<UserAccount> getAssignedUsers(){
+		return assignedUsers;
+	}
+
+
+	public Boolean getClosed() {
+		return closed;
+	}
+	public void open() {
+		closed = false;
+	}
+	public void close() {
+		closed = true;
+	}
+
+	public void setLegend(String legend) {
+		this.legend = legend;
+	}
+	public UUID getId() {
+		return id;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public AreaType getType() {
+		return type;
+	}
+	public void setType(AreaType type) {
+		this.type = type;
+	}
+	public Integer getCapacity() {
+		return capacity;
+	}
+	public void setCapacity(Integer capacity) {
+		this.capacity = capacity;
+	}
+	public List<AssignedResourceAmount> getResources() {
+		return resources;
+	}
+	public void addResource(Resource resource) {
+		resources.add(new AssignedResourceAmount(resource));
+	}
+	public void changeResourceAmount(UUID id, Integer amount) {
+		resources.stream().filter(aRA->aRA.getId().equals(id)).forEach(aRA->aRA.setAmount(amount));
+	}
+	public void removeResource(UUID id) {
+		var remove = resources.stream().filter(aRA->aRA.getId().equals(id)).toList();
+		resources.removeAll(remove);
+	}
+
+
+}

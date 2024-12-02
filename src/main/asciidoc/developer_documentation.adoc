@@ -190,8 +190,9 @@ image::./images/dialogue_map.png[context diagram, 100%, 100%, pdfwidth=100%, tit
 == Bausteinsicht
 
 === Package-Diagramm
+[options="header"]
 [[component_diagram]]
-image::./images/PackageDiagram_Festivalmanager.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
+image::./images/packageDiagram.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
 
 === Entwurfsklassendiagramme der einzelnen Packages +
 
@@ -199,10 +200,6 @@ image::./images/PackageDiagram_Festivalmanager.jpg[context diagram, 100%, 100%, 
 [[class_diagram]]
 image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Cateringstands", align=center]
 
-[options="header"]
-=== Package-Diagramm
-[[class_diagram]]
-image::./images/packageDiagram.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Packagediagramm des Festivalmanagers", align=center]
 
 [cols='1h,4']
 |===
@@ -252,8 +249,6 @@ image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%,
 |ResourceManagement         |gibt access zum ResourceCatalog und Speichert die verfügbaren Mengen
 |===
 
-
-=== Entwurfsklassendiagramme der einzelnen Packages
 ==== Festivalplan
 [[class_diagram]]
 image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
@@ -271,7 +266,7 @@ image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%,
 
 ==== Accounts
 [[class_diagram]]
-image::./images/ClassDiagram_account-verwaltung-prototype.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Accountsystem", align=center]
+image::./images/CD_Accounts.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Accountsystem", align=center]
 
 [options="header"]
 [cols='1h,4']
@@ -323,6 +318,7 @@ image::./images/CD_Lineup.jpg[context diagram, 100%, 100%, pdfwidth=100%, title=
 |LineupForm               | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von Lineups)
 |LineupEntryForm          | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von LineupEntries)
 |EditForm                 | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum bearbeiten von Lineups)
+|===
 
 ==== Ticket
 [[class_diagram]]
@@ -348,6 +344,7 @@ image::./images/Location.png[context diagram, 100%, 100%, pdfwidth=100%, title= 
 [options="header"]
 [cols='1h,4']
 |===
+|Klasse/Enumeration     |Beschreibung
 |Location                   |Klasse die eine Location darstellt
 |LocationRepository         |In dieser Klasse werden alle im System angelegten Locations gespeichert
 |===
@@ -376,7 +373,9 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 * festivalmanager.lager.Lagerinitializer
 |Verkaufstand a|
 * festivalmanager.catering.CatalogDatainitializer
+|===
 
+|===
 == Laufzeitsicht
 * Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
 

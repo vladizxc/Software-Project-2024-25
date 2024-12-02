@@ -1,4 +1,4 @@
-package catering;
+package festivalmanager.catering;
 
 import festivalmanager.catering.CatalogDatainitializer;
 import festivalmanager.catering.CateringCatalog;

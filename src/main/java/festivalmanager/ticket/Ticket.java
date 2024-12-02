@@ -50,11 +50,20 @@ public class Ticket {
 	public UUID getId() {
 		return id;
 	}
-
 	/**
 	 * @return the id of the Festival the Ticket is registered for
 	 */
 	public Integer getFestivalId() {
 		return festivalId;
 	}
+	public String getName() {
+		return name;
+	}
+	public TicketType getTicketType() {
+		return ticketType;
+	}
+	public LocalDate getDate() {
+		return date;
+	}
+
 }

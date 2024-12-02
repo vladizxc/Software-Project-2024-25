@@ -1,10 +1,20 @@
 package festivalmanager.festival;
 
+import festivalmanager.festival.area.Area;
+import festivalmanager.festival.area.AssignedResourceAmount;
+import festivalmanager.resources.ResourceManagement;
+import jakarta.validation.Valid;
+import org.salespointframework.catalog.Product;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -22,14 +32,18 @@ public class FestivalController {
 	private final FestivalManagement festivalManagement;
 	private static final String UPLOAD_DIR = "uploads/";
 	private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	private final UserAccountManagement userAccountManagement;
+	private final ResourceManagement resourceManagement;
 
 	/**
 	 * Autowired constructor
 	 * @param festivalManagement
 	 */
 	@Autowired
-	public FestivalController(FestivalManagement festivalManagement) {
+	public FestivalController(FestivalManagement festivalManagement, UserAccountManagement userAccountManagement, ResourceManagement resourceManagement) {
 		this.festivalManagement = festivalManagement;
+		this.userAccountManagement = userAccountManagement;
+		this.resourceManagement = resourceManagement;
 	}
 
 
@@ -45,6 +59,7 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 
 		model.addAttribute("festival", festival);
+		model.addAttribute("areas", festival.getAreas());
 
 		return "festival/festival_plan";
 	}
@@ -85,6 +100,7 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 		model.addAttribute("festival", festival);
 		model.addAttribute("festivals", festivals);
+		model.addAttribute("areas", festival.getAreas());
 		return "festival/festival_edit";
 	}
 
@@ -190,4 +206,145 @@ public class FestivalController {
 
 		return "redirect:/festivalPlan/" + id;
 	}
+	@GetMapping("festival/edit/areas/{id}")
+	public String getFestivalAreas(Model model, @PathVariable("id") int id) {
+		Festival festival = festivalManagement.findById(id);
+		model.addAttribute("festival", festival);
+		return "festival/festival_areas";
+	}
+	@GetMapping("festival/edit/areas/{id}/{areaId}")
+	public String editArea(Model model, @PathVariable("id") int id, @PathVariable("areaId") UUID areaId){
+		Festival festival = festivalManagement.findById(id);
+		model.addAttribute("users", userAccountManagement.findAll());
+		model.addAttribute("resources", resourceManagement.findAll());
+		model.addAttribute("festival", festival);
+		model.addAttribute("area", festival.findAreaById(areaId));
+		return "festival/festival_areas";
+	}
+	@GetMapping("festival/areas/create/{id}")
+	public String getAreaCreator(Model model,@PathVariable("id") int id) {
+		Festival festival = festivalManagement.findById(id);
+		model.addAttribute("festival", festival);
+		return "festival/festival_areas_create";
+	}
+	@PostMapping("festival/areas/create")
+	public String createArea(@RequestParam("name") String name, Model model,
+							 @RequestParam("capacity") Integer capacity,
+							 @RequestParam("type") String type,
+							 @RequestParam("id") int id) {
+		Festival festival = festivalManagement.findById(id);
+		model.addAttribute("festival", festival);
+		@Valid
+		Area area = new Area(name, Area.AreaType.valueOf(type), capacity,festival);
+		festival.addArea(area);
+		festivalManagement.updateFestival(festival);
+
+		return "redirect:/festival/edit/areas/" + festival.getId();
+	}
+	@PostMapping("festival/areas/delete")
+	public String deleteArea(Model model, @RequestParam("id") int id, @RequestParam("areaId") UUID areaId){
+		Festival festival = festivalManagement.findById(id);
+		festival.removeArea(festival.findAreaById(areaId));
+		return "redirect:/festival/edit/areas/" + festival.getId();
+	}
+	@PostMapping("festival/areas/edit")
+	public String editArea(@RequestParam("id") int id, Model model,
+						   @RequestParam("areaId") UUID areaId,
+						   @RequestParam("name") String name,
+						   @RequestParam("type") String type,
+						   @RequestParam("capacity") Integer capacity) {
+		Festival festival = festivalManagement.findById(id);
+		@Valid
+		Area area = festival.findAreaById(areaId);
+		area.setName(name);
+		area.setCapacity(capacity);
+		area.setType(Area.AreaType.valueOf(type));
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/areas/" + festival.getId();
+	}
+	@PostMapping("festival/areas/unassign")
+	public String unassignUser(@RequestParam("id") int id, Model model,
+							   @RequestParam("areaId") UUID areaId,
+							   @RequestParam("accountId")UserAccount.UserAccountIdentifier accountId) {
+		Festival festival = festivalManagement.findById(id);
+		@Valid
+		Area area = festival.findAreaById(areaId);
+		area.unassignUser(accountId);
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/areas/" + festival.getId();
+	}
+	@PostMapping("festival/areas/assign")
+	public String assignUser(@RequestParam("id") int id, Model model,
+							 @RequestParam("areaId") UUID areaId,
+							 @RequestParam("user")UserAccount.UserAccountIdentifier user) {
+		Festival festival = festivalManagement.findById(id);
+		@Valid
+		Area area = festival.findAreaById(areaId);
+		area.assignUser(userAccountManagement.get(user).orElse(null));
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/areas/" + festival.getId();
+	}
+	@PostMapping("festival/areas/add_resource")
+	public String addResource(@RequestParam("id") int id, Model model,
+							  @RequestParam("areaId") UUID areaId,
+							  @RequestParam("resourceId") Product.ProductIdentifier resourceId) {
+		Festival festival = festivalManagement.findById(id);
+		@Valid
+		Area area = festival.findAreaById(areaId);
+		area.addResource(resourceManagement.findById(resourceId));
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/areas/" + festival.getId();
+	}
+	@PostMapping("festival/areas/edit_quantity")
+	public String editQuantity(@RequestParam("id") int id, Model model,
+							   @RequestParam("areaId") UUID areaId,
+							   @RequestParam("resourceId") UUID resourceId,
+							   @RequestParam("quantity") Integer quantity) {
+	Festival festival = festivalManagement.findById(id);
+	Area area = festival.findAreaById(areaId);
+	if(quantity>0) {
+		area.changeResourceAmount(resourceId, quantity);
+	}else{
+		area.removeResource(resourceId);
+	}
+	festival.updateArea(area);
+	festivalManagement.updateFestival(festival);
+	return "redirect:/festival/edit/areas/" + festival.getId();
+	}
+	@PostMapping("festival/areas/close")
+	public String close(@RequestParam("id") int id, Model model,
+						@RequestParam("areaId") UUID areaId){
+		Festival festival = festivalManagement.findById(id);
+		Area area = festival.findAreaById(areaId);
+		area.close();
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/areas/"+ festival.getId();
+	}
+	@PostMapping("festival/areas/open")
+	public String open(@RequestParam("id") int id, Model model,
+						@RequestParam("areaId") UUID areaId){
+		Festival festival = festivalManagement.findById(id);
+		Area area = festival.findAreaById(areaId);
+		area.open();
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/areas/"+ festival.getId();
+	}
+	@PostMapping("festival/areas/upload_legend")
+	public String uploadLegend(@RequestParam("id") int id, Model model,
+							   @RequestParam("areaId") UUID areaId,
+								@RequestParam("legend") String legend){
+		Festival festival = festivalManagement.findById(id);
+		Area area = festival.findAreaById(areaId);
+		area.setLegend(legend);
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/areas/"+ festival.getId();
+	}
+
 }
