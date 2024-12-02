@@ -93,7 +93,7 @@ public class LagerControllerIntegrationsTest {
 
 	@Test
 	void backToLagerFromAddTest() throws Exception {
-		mockMvc.perform(post("/add/back"))
+		mockMvc.perform(post("/stock/add/back"))
 			.andExpect(status().is3xxRedirection()).
 			andExpect(view().name("redirect:/stock"));
 	}
@@ -103,7 +103,7 @@ public class LagerControllerIntegrationsTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		when(mockCatalog.findAll()).thenReturn(Streamable.of(food));
 		var id = mockCatalog.findAll().stream().findFirst().orElseThrow().getId();
-		mockMvc.perform(post("/edit/"+ id + "/back"))
+		mockMvc.perform(post("/stock/edit/"+ id + "/back"))
 			.andExpect(status().is3xxRedirection()).andExpect(view().name("redirect:/stock"));
 	}
 

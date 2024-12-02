@@ -5,6 +5,7 @@
     <title>Title</title>
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <div th:each="message : ${messages}" style="border-style: solid; border-color: black; border-width: 2px">
     <p>read: <div th:text="${message.read}"></div></p>
     <p>name: <div th:text="${message.senderName}"></div></p>

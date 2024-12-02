@@ -20,6 +20,9 @@
 
         <a class="item" href="catering.html" th:href="@{/cart}" th:text="#{nav.catering}">Catering</a>
 
+        <a class="item" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
+           th:style="${hasUnreadMessages ? 'border-style: solid; border-color: red; border-width: 2px' : ''}">Messenger</a>
+
         <div class="right menu">
             <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()" th:text="#{nav.login}">Login</a>
             <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
