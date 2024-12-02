@@ -74,7 +74,7 @@ public class CateringController {
 		return "redirect:/cart";
 	}
 
-	@PostMapping("/cart/removeall")
+	@PostMapping("/cart/remove-all")
 	String removeAllFood(@ModelAttribute Cart cart) {
 		cart.clear();
 		return "redirect:/cart";
