@@ -9,6 +9,8 @@
 <nav th:insert="~{navigation :: navigation}"></nav>
 <form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}(festivalId=${festivalId}, lineupId=${lineupId})}"><button>Zurück</button></form>
 <h1>Lineup Name ändern</h1>
+<h2 th:text="${festivalName}">Festivalname</h2>
+<br>
 <form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/change-name(festivalId=${festivalId}, lineupId=${lineupId})}" th:object="${editForm}">
 
     <label for="name">Name:</label>

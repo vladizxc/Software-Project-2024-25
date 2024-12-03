@@ -47,6 +47,7 @@ public class LineupController {
 		Festival festival = festivalManagement.findById(id);
 
 		model.addAttribute("festival", festival);
+		model.addAttribute("festivalName", "Festival: " + festival.getName());
 		model.addAttribute("lineups", festival.getLineups());
 
 		return "lineup/festival/lineups_festival";
@@ -65,11 +66,13 @@ public class LineupController {
 		//Festival festival = festivalManagement.findById(festivalId);
 		Lineup lineup = lineupManagement.findById(lineupId);
 		//model.addAttribute("artistLineup", lineup.getArtistLineup());
+		Festival festival = festivalManagement.findById(festivalId);
 		model.addAttribute("artistLineup", lineup.getLineupEntries());
 		model.addAttribute("name", "Lineup-Name: " + lineup.getName());
 		model.addAttribute("date", "Datum: " + lineup.getDate());
 		model.addAttribute("lineupid", "ID: " + lineup.getId());
 		model.addAttribute("lineup", lineup);
+		model.addAttribute("festivalName", "Festival: " + festival.getName());
 
 		return "lineup/festival/show_lineup";
 	}
@@ -83,7 +86,9 @@ public class LineupController {
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/create")
 	public String showCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Model model){
+		Festival festival = festivalManagement.findById(festivalId);
 		model.addAttribute("festivalId", festivalId);
+		model.addAttribute("festivalName", "Festival: " + festival.getName());
 		return "lineup/festival/create_lineup";
 	}
 
@@ -131,8 +136,10 @@ public class LineupController {
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/add")
 	public String showLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form){
+		Festival festival = festivalManagement.findById(festivalId);
 		model.addAttribute("lineupEntryForm", form);
 		model.addAttribute("festivalId", festivalId);
+		model.addAttribute("festivalName", "Festival: " + festival.getName());
 		Lineup lineup = lineupManagement.findById(lineupId);
 		model.addAttribute("artists", artistManagement.findAll());
 		model.addAttribute("lineup", lineup);
@@ -175,10 +182,12 @@ public class LineupController {
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
 	public String showLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, festivalmanager.artist.EditForm form){
+		Festival festival = festivalManagement.findById(festivalId);
 		model.addAttribute("editForm", form);
 		model.addAttribute("festivalId", festivalId);
 		Lineup lineup = lineupManagement.findById(lineupId);
 		model.addAttribute("lineupId", lineup.getId());
+		model.addAttribute("festivalName", "Festival: " + festival.getName());
 
 		return "lineup/festival/change_lineup_name";
 	}
