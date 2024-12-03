@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+</head>
+<body>
+<nav th:fragment="navigation">
+    <div class="ui menu">
+        <button class="ui-button" onclick="window.location.href='/register'"
+                sec:authorize="hasRole('MANAGER')"
+                th:text="#{nav.register}">Nutzer anlegen</button>
+
+        <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
+           th:text="#{nav.stock}">Lager</a>
+
+        <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
+           th:text="#{nav.accountancy}">Umsatz</a>
+
+        <a class="item" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>
+
+        <a class="item" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
+           th:style="${hasUnreadMessages ? 'border-style: solid; border-color: red; border-width: 2px' : ''}">Messenger</a>
+
+        <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
+           th:text="#{nav.locations}">Lager</a>
+
+        <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}" method="post">
+            <button type="submit" class="ui-button" th:text="#{nav.login}">Login</button>
+        </form>
+
+        <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+            <button type="submit" class="ui-button" th:text="#{nav.logout}">Logout</button>
+        </form>
+    </div>
+</nav>
+</body>
+</html>

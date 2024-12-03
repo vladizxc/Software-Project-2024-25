@@ -10,8 +10,9 @@
 <div class="header" style="padding: 20px; background-color: gray">
     <div>Lager</div>
 </div>
-<body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <div class="container" style="display: flex; padding: 20px;">
+
     <div class="inventory-table" style="border: 1px solid #000; padding: 10px; width: 96%;">
         <table style="width: 100%; border-collapse: collapse;">
             <thead>
@@ -32,7 +33,7 @@
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${stock.getPrice(product)}">0.30€</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getPrice()}">4.99€</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;">
-                    <a th:href="@{/edit/{productId}(productId=${product.id})}">
+                    <a th:href="@{/stock/edit/{productId}(productId=${product.id})}">
                         <input type="hidden" name="pid" th:value="${product.getId()}"/>
                         <button class="button" style="padding: 5px 10px; cursor: pointer;">Bearbeiten</button>
                     </a>
@@ -40,7 +41,7 @@
             </tr>
             </tbody>
         </table>
-        <form class="ui-form" th:action="@{/add}" method="post">
+        <form class="ui-form" th:action="@{/stock/add}" method="post">
             <button style="padding: 5px 10px; cursor: pointer;">Hinzufügen</button>
         </form>
     </div>

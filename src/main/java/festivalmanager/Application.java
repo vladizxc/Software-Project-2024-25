@@ -15,13 +15,20 @@
  */
 package festivalmanager;
 
+import festivalmanager.messenger.Messenger;
+import festivalmanager.messenger.UnreadNotificationInterceptor;
 import org.salespointframework.EnableSalespoint;
+import org.salespointframework.useraccount.AuthenticationManagement;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.util.Assert;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * The main application class.
@@ -50,6 +57,25 @@ public class Application {
 					.formLogin(login -> login.loginProcessingUrl("/login"))
 					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 					.build();
+		}
+	}
+
+	@Configuration
+	static class MessengerInterceptorConfiguration implements WebMvcConfigurer {
+		private final Messenger messenger;
+		private final AuthenticationManagement authenticationManagement;
+
+		public MessengerInterceptorConfiguration(Messenger messenger, AuthenticationManagement authenticationManagement) {
+			Assert.notNull(messenger, "messenger must not be null");
+			Assert.notNull(authenticationManagement, "authentication management must not be null");
+
+			this.messenger = messenger;
+			this.authenticationManagement = authenticationManagement;
+		}
+
+		@Override
+		public void addInterceptors(InterceptorRegistry registry) {
+			registry.addInterceptor(new UnreadNotificationInterceptor(messenger, authenticationManagement));
 		}
 	}
 }

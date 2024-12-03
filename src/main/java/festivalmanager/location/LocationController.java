@@ -1,0 +1,89 @@
+package festivalmanager.location;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.util.Assert;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.security.SecureRandom;
+
+@Controller
+@PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
+public class LocationController {
+
+	private final LocationRepository locationRepository;
+
+	public LocationController(LocationRepository locationRepository) {
+		Assert.notNull(locationRepository, "LocationRepository must not be null");
+		this.locationRepository = locationRepository;
+	}
+
+	@GetMapping("/locations")
+	String locations(Model model) {
+		model.addAttribute("locations", locationRepository.findAll());
+		if (locationRepository.count() == 0) {
+			model.addAttribute("message", "Noch keine Locations vorhanden");
+		}
+		return "location";
+	}
+
+	@PostMapping("/locations/add")
+	String addLocation() {
+		return "add-location";
+	}
+
+	@PostMapping("/locations/add/new")
+	String addNewLocation(@RequestParam("name") String name, @ModelAttribute("address") String address) {
+		Assert.notNull(name, "Name must not be null");
+		Assert.notNull(address, "Address must not be null");
+		SecureRandom secureRandom = new SecureRandom();
+		int secureRandomId = secureRandom.nextInt(1_000_000);
+		Location location = new Location(secureRandomId, name, address);
+		locationRepository.save(location);
+		return "redirect:/locations";
+	}
+
+	@PostMapping("/locations/add/back")
+	String backToLocationFromAdd(){
+		return "redirect:/locations";
+	}
+
+	@GetMapping("/locations/edit/{location}")
+	String edit(@PathVariable("location") Location selectedLocation, Model model) {
+		Assert.notNull(selectedLocation, "Location must not be null");
+		model.addAttribute("selectedLocation", selectedLocation);
+		return "edit-location";
+	}
+
+	@PostMapping("/locations/edit/{location}/change-name")
+	String changeName(@PathVariable("location") Location selectedLocation, @RequestParam("name") String name) {
+		Assert.notNull(selectedLocation, "Location must not be null");
+		Assert.notNull(name, "Name must not be null");
+		selectedLocation.setName(name);
+		locationRepository.save(selectedLocation);
+		return "redirect:/locations/edit/" + selectedLocation.getId();
+	}
+
+	@PostMapping("locations/edit/{location}/change-address")
+	String changeAddress(@PathVariable("location") Location selectedLocation, @RequestParam("address") String address) {
+		Assert.notNull(selectedLocation, "Location must not be null");
+		Assert.notNull(address, "Address must not be null");
+		selectedLocation.setAddress(address);
+		locationRepository.save(selectedLocation);
+		return "redirect:/locations/edit/" + selectedLocation.getId();
+	}
+
+	@PostMapping("locations/edit/{location}/delete")
+	String delete(@PathVariable("location") Location selectedLocation) {
+		Assert.notNull(selectedLocation, "Location must not be null");
+		locationRepository.delete(selectedLocation);
+		return "redirect:/locations";
+	}
+
+	@PostMapping("locations/edit/{location}/back")
+	String backToLocationFromEdit() {
+		return "redirect:/locations";
+	}
+}

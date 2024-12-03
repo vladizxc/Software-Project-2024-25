@@ -43,35 +43,35 @@ public class LagerController {
 		return "lager";
 	}
 
-	@GetMapping("/edit/{product}")
+	@GetMapping("/stock/edit/{product}")
 	String change(@PathVariable("product") Product selectedProduct, Model model) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		model.addAttribute("selectedproduct", selectedProduct);
 		model.addAttribute("stock", lager);
-		return "editlager";
+		return "edit-lager";
 	}
 
-	@PostMapping("/edit/{product}/changeprice")
+	@PostMapping("/stock/edit/{product}/change-price")
 	String changePrice(@PathVariable("product") Product selectedProduct, @RequestParam("price") double price) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(price <= 0) {
 			throw new IllegalArgumentException("Price must be greater than zero");
 		}
 		lager.setPrice(selectedProduct, Money.of(price, EURO));
-		return "redirect:/edit/" + selectedProduct.getId();
+		return "redirect:/stock/edit/" + selectedProduct.getId();
 	}
 
-	@PostMapping("/edit/{product}/changemin")
+	@PostMapping("/stock/edit/{product}/change-min")
 	String changeMinimum(@PathVariable("product") Product selectedProduct, @RequestParam("number") int number){
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(number <= 0) {
 			throw new IllegalArgumentException("Number must be greater than zero");
 		}
 		lager.setMinQuantity(selectedProduct, Quantity.of(number));
-		return "redirect:/edit/" + selectedProduct.getId();
+		return "redirect:/stock/edit/" + selectedProduct.getId();
 	}
 
-	@PostMapping("/edit/{product}/changequantity")
+	@PostMapping("/stock/edit/{product}/change-quantity")
 	String updateQuantity(@PathVariable("product") Product selectedProduct, @RequestParam("number") int number) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(number <= 0) {
@@ -81,10 +81,10 @@ public class LagerController {
 			inventoryItem.increaseQuantity(Quantity.of(number));
 			inventory.save(inventoryItem);});
 
-		return "redirect:/edit/" + selectedProduct.getId();
+		return "redirect:/stock/edit/" + selectedProduct.getId();
 	}
 
-	@PostMapping("/edit/{product}/changesellprice")
+	@PostMapping("/stock/edit/{product}/change-sellprice")
 	String changeSellPrice(@PathVariable("product") Food selectedProduct, @RequestParam("price") double price) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(price <= 0) {
@@ -92,10 +92,10 @@ public class LagerController {
 		}
 		selectedProduct.setPrice(Money.of(price, EURO));
 		catalog.save(selectedProduct);
-		return "redirect:/edit/" + selectedProduct.getId();
+		return "redirect:/stock/edit/" + selectedProduct.getId();
 	}
 
-	@PostMapping("/edit/{product}/delete")
+	@PostMapping("/stock/edit/{product}/delete")
 	String deleteProduct(@PathVariable("product") Food selectedProduct) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		inventory.findByProduct(selectedProduct).ifPresent(inventoryItem -> inventory.delete(inventoryItem));
@@ -103,28 +103,28 @@ public class LagerController {
 		return "redirect:/stock";
 	}
 
-	@PostMapping("/edit/{product}/back")
+	@PostMapping("/stock/edit/{product}/back")
 	String backToLagerFromEdit(Model model) {
 		return "redirect:/stock";
 	}
 
-	@PostMapping("/add")
+	@PostMapping("/stock/add")
 	String addInterface(){
-		return "addproduct";
+		return "add-product";
 	}
 
-	@PostMapping("/add/new")
+	@PostMapping("/stock/add/new")
 	String addNewProduct(Model model, @RequestParam("name") String name, @RequestParam("price") double price, @RequestParam("min") int min, @RequestParam("quantity") int quantity, @RequestParam("sellprice") double sellPrice) {
 		Assert.notNull(name, "Name must not be null");
 		if (price <= 0 || min <= 0 || quantity <= 0 || sellPrice <= 0) {
 			model.addAttribute("error", "Alle Werte müssen gültig sein.");
-			return "addproduct";
+			return "add-product";
 		}
 		lager.addNewProduct(name, price, min, quantity, sellPrice);
 		return "redirect:/stock";
 	}
 
-	@PostMapping("/add/back")
+	@PostMapping("/stock/add/back")
 	String backToLagerFromAdd(Model model) {
 		return "redirect:/stock";
 	}

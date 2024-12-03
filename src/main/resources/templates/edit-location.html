@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Location-Bearbeiten</title>
+</head>
+<body>
+<div class="header" style="padding: 20px; background-color: gray">
+    <div>Location - Bearbeiten</div>
+</div>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<div class="container" style="padding: 20px;">
+    <div class="details" style="border: 1px solid #000; padding: 20px; width: 96%; margin-left: 20px;">
+        <h4 style="margin-top: 0;" th:text="${selectedLocation.getName()}">Location1</h4>
+        <div class="form-section" style="margin-bottom: 20px;">
+            <label style="margin-right: 10px;">neuer Name:</label>
+            <form class="ui-form" th:action="@{/locations/edit/{locationId}/change-name(locationId=${location.id})}" method="post">
+                <input type="text" name="name" placeholder="" style="padding: 5px; margin-right: 10px;" required>
+                <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
+            </form>
+        </div>
+        <div class="form-section" style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Adresse: <span th:text="${location.getAddress()}">3</span></label>
+            <label style="margin-right: 10px;">neue Addresse:</label>
+            <form class="ui-form" th:action="@{/locations/edit/{locationId}/change-address(locationId=${location.id})}" method="post">
+                <input type="text" name="address" placeholder="" style="padding: 5px; margin-right: 10px;" required>
+                <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
+            </form>
+        </div>
+        <form class="ui-form" th:action="@{/locations/edit/{locationId}/delete(locationId=${location.id})}" method="post">
+            <button style="padding: 5px 10px; cursor: pointer;">löschen</button>
+        </form>
+        <form class="ui-form" th:action="@{/locations/edit/{locationId}/back(locationId=${location.id})}" method="post">
+            <button style="padding: 5px 10px; cursor: pointer;">Zurück</button>
+        </form>
+    </div>
+</div>
+</html>
