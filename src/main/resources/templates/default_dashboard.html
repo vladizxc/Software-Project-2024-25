@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
+    <nav th:insert="~{navigation :: navigation}"></nav>
     <h1>Default Dashboard</h1>
+    <!--
     <nav>
         <a class="item" th:href="@{/cart}"
            sec:authorize="hasAnyRole('CATERINGPERSONAL')"
@@ -26,4 +28,6 @@
        sec:authorize="hasAnyRole('VERKAUFSMITARBEITER')"
         >Ticket</a>
     </nav>
+    -->
+
 </html>

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <h1>Künstler</h1>
 <form th:action="@{/artist/create}"><button>Künstler anlegen</button></form>
 <table style = "width:50%">

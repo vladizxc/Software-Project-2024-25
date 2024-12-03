@@ -6,6 +6,7 @@
     <title>Edit Artist</title>
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <form th:action="@{/artists}"><button>Zurück</button></form>
 <h1>Künstler bearbeiten</h1>
 <form method="post" th:action="@{/artist/{id}/edit(id=${artistId})}" th:object="${editForm}">

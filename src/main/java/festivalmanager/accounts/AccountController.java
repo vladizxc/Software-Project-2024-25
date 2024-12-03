@@ -43,6 +43,7 @@ public class AccountController {
 	@GetMapping("/")
 	public String index() {
 
+		/*
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication(); //gets current authentificationinstance
 
 		if (auth != null && auth.isAuthenticated()	//checks if user is authenticated
@@ -59,26 +60,21 @@ public class AccountController {
 			// user is not logged in
 			return "redirect:/login";
 		}
+		 */
+		return "redirect:/default-dashboard";
 	}
+
+	@GetMapping("/login")
+	public String getLoginPage(Model model){return "redirect:/login";}
 
 	/**
 	 * redirects the user to his dashboard, depending on permissions and roles
-	 * @param authentication
 	 * @param model
 	 * @return "redirect:/manager-dashboard" if the user is a manager, "default_dashboard" if the user is not a manager
 	 */
 
 	@GetMapping("/default-dashboard")
-	@PreAuthorize("isAuthenticated()")
-	public String homePage(Authentication authentication, Model model) {
-		String username = authentication.getName();
-		UserAccount userAccount = userAccountManagement.findByUsername(username).orElse(null);
-
-		if (userAccount != null && userAccount.hasRole(Role.of("MANAGER"))) {
-			return "redirect:/manager-dashboard";
-		}
-
-		model.addAttribute("message", "Hallo " + username);
+	public String homePage(Model model) {
 		return "default_dashboard";
 	}
 
@@ -89,7 +85,7 @@ public class AccountController {
 	 * @return "manager_dashboard"
 	 */
 
-	@GetMapping("/manager-dashboard")
+	@GetMapping("/accounts")
 	@PreAuthorize("hasRole('MANAGER')")
 	public String managerDashboard(Authentication authentication, Model model) {
 
@@ -99,7 +95,7 @@ public class AccountController {
 		model.addAttribute("accounts", userAccountManagement.findAll());
 		UserAccount manager = userAccountManagement.findByUsername("manager").orElse(null);
 
-		return "manager_dashboard";
+		return "accounts";
 	}
 
 	/**
@@ -116,19 +112,19 @@ public class AccountController {
 
 		if(optAccount.get() == null){
 			//Fehler o.ä. ausgeben [WORK]
-			return "redirect:/manager-dashboard";
+			return "redirect:/accounts";
 		}
 
 		UserAccount account = optAccount.get();
 
 		if(account.hasRole(Role.of("MANAGER"))){
 			//Fehler ausgeben [WORK]
-			return "redirect:/manager-dashboard";
+			return "redirect:/accounts";
 		}
 
 		userAccountManagement.delete(account);
 
-		return "redirect:/manager-dashboard";
+		return "redirect:/accounts";
 	}
 
 	/**
@@ -162,7 +158,7 @@ public class AccountController {
 
 		accountManagement.createUserAccount(form.getUsername(), form.getPassword(), form.getRole());
 
-		return "redirect:/manager-dashboard";
+		return "redirect:/accounts";
 	}
 
 	/**
@@ -194,9 +190,8 @@ public class AccountController {
 	String editUser (@Valid EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId) {
 		Optional<UserAccount> optAccount = userAccountManagement.get(currentIdentifier);
 
-		System.out.println(form.getPassword() + ", " + form.getUsername() + " - Jasper" + currentIdentifier);
 		if(optAccount.get() == null){
-			return "redirect:/";
+			return "redirect:/accounts";
 		}
 		UserAccount cAccount = optAccount.get();
 
@@ -208,7 +203,7 @@ public class AccountController {
 			userAccountManagement.changePassword(cAccount, Password.UnencryptedPassword.of(form.getPassword()));
 		}
 		currentIdentifier = null;
-		return "redirect:/manager-dashboard";
+		return "redirect:/accounts";
 	}
 
 }

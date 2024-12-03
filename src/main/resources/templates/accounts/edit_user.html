@@ -6,9 +6,8 @@
     <title>Edit User</title>
 </head>
 <body>
-
-<form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
-<form th:action="@{/manager-dashboard}"><button>Zurück</button></form>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<form th:action="@{/accounts}"><button>Zurück</button></form>
 <h1>Benutzer bearbeiten</h1>
 <form method="post" th:action="@{/account/{id}/edit}" th:object="${editForm}">
 
