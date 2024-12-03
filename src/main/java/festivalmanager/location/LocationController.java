@@ -10,7 +10,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.SecureRandom;
 
 @Controller
-@PreAuthorize("hasRole('MANAGER')")
+@PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
 public class LocationController {
 
 	private final LocationRepository locationRepository;

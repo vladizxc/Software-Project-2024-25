@@ -21,7 +21,7 @@
         <a class="item" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
            th:style="${hasUnreadMessages ? 'border-style: solid; border-color: red; border-width: 2px' : ''}">Messenger</a>
 
-        <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasRole('MANAGER')"
+        <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.locations}">Lager</a>
 
         <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}" method="post">
