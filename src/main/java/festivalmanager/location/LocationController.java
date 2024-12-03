@@ -24,7 +24,7 @@ public class LocationController {
 	String locations(Model model) {
 		model.addAttribute("locations", locationRepository.findAll());
 		if (locationRepository.count() == 0) {
-			model.addAttribute("message", "No locations found");
+			model.addAttribute("message", "Noch keine Locations vorhanden");
 		}
 		return "location";
 	}
