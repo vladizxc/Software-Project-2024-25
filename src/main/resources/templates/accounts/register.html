@@ -8,6 +8,7 @@
 <body>
 
 <form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
+<form th:action="@{/manager-dashboard}"><button>Zurück</button></form>
 <h1>Neuen Benutzer anlegen</h1>
 <form method="post" th:action="@{/account/register}" th:object="${registrationForm}">
 

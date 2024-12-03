@@ -6,7 +6,7 @@
     <title>Add Act to Lineup</title>
 </head>
 <body>
-
+<form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}(festivalId=${festivalId}, lineupId=${lineupId})}"><button>Zurück</button></form>
 <h1>Neuen Act zum Lineup hinzufügen</h1>
 <form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/add(festivalId=${festivalId}, lineupId=${lineup.getId()})}" th:object="${lineupEntryForm}">
 
