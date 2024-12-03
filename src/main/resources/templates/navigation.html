@@ -6,9 +6,10 @@
 <body>
 <nav th:fragment="navigation">
     <div class="ui menu">
-        <button class="ui-button" onclick="window.location.href='/register'"
-                sec:authorize="hasRole('MANAGER')"
-                th:text="#{nav.register}">Nutzer anlegen</button>
+
+        <a class="item" th:href="@{/default-dashboard}" sec:authorize="isAuthenticated()">Dashboard</a>
+
+        <a class="item" th:href="@{/accounts}" sec:authorize="hasRole('MANAGER')">Accounts</a>
 
         <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
            th:text="#{nav.stock}">Lager</a>
@@ -24,8 +25,8 @@
         <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.locations}">Lager</a>
 
-        <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}" method="post">
-            <button type="submit" class="ui-button" th:text="#{nav.login}">Login</button>
+        <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}">
+            <button class="ui-button" th:text="#{nav.login}">Login</button>
         </form>
 
         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">

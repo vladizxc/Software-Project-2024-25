@@ -8,12 +8,9 @@
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
-<h1>Manager Dashboard</h1>
+<h1>Accounts</h1>
 <nav th:insert="~{navigation :: navigation}"></nav>
 <a th:text="${message}">FEHLER</a>
-
-<form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
-<br>
 <form th:action="@{/account/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
 <br>
 <a>Manager</a>
