@@ -8,8 +8,9 @@
 <body>
 
 <form th:action="@{/logout}"><button class="logout-button" sec:authorize="isAuthenticated()">Logout</button></form>
+<form th:action="@{/manager-dashboard}"><button>Zurück</button></form>
 <h1>Benutzer bearbeiten</h1>
-<form method="post" th:action="@{/edit/{id}}" th:object="${editForm}">
+<form method="post" th:action="@{/account/{id}/edit}" th:object="${editForm}">
 
     <label for="username">Benutzername:</label>
     <input type="text" id="username" th:field="*{username}"/><br/>
