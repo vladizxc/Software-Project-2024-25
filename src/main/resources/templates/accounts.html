@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manager Dashboard</title>
+    <title>Accounts</title>
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
-<h1>Accounts</h1>
 <nav th:insert="~{navigation :: navigation}"></nav>
+<h1>Accounts</h1>
 <a th:text="${message}">FEHLER</a>
 <form th:action="@{/account/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
 <br>

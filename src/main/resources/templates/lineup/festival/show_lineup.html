@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <form th:action="@{/festival/edit/{id}/lineups(id=${festivalId})}"><button>Zurück</button></form>
 <h1 th:text="${name}">Lineup Name</h1>
 <h1 th:text="${date}">Lineup Datum</h1>

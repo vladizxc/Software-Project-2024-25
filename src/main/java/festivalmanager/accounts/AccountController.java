@@ -112,19 +112,19 @@ public class AccountController {
 
 		if(optAccount.get() == null){
 			//Fehler o.ä. ausgeben [WORK]
-			return "redirect:/manager-dashboard";
+			return "redirect:/accounts";
 		}
 
 		UserAccount account = optAccount.get();
 
 		if(account.hasRole(Role.of("MANAGER"))){
 			//Fehler ausgeben [WORK]
-			return "redirect:/manager-dashboard";
+			return "redirect:/accounts";
 		}
 
 		userAccountManagement.delete(account);
 
-		return "redirect:/manager-dashboard";
+		return "redirect:/accounts";
 	}
 
 	/**
@@ -158,7 +158,7 @@ public class AccountController {
 
 		accountManagement.createUserAccount(form.getUsername(), form.getPassword(), form.getRole());
 
-		return "redirect:/manager-dashboard";
+		return "redirect:/accounts";
 	}
 
 	/**
@@ -190,9 +190,8 @@ public class AccountController {
 	String editUser (@Valid EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId) {
 		Optional<UserAccount> optAccount = userAccountManagement.get(currentIdentifier);
 
-		System.out.println(form.getPassword() + ", " + form.getUsername() + " - Jasper" + currentIdentifier);
 		if(optAccount.get() == null){
-			return "redirect:/";
+			return "redirect:/accounts";
 		}
 		UserAccount cAccount = optAccount.get();
 
@@ -204,7 +203,7 @@ public class AccountController {
 			userAccountManagement.changePassword(cAccount, Password.UnencryptedPassword.of(form.getPassword()));
 		}
 		currentIdentifier = null;
-		return "redirect:/manager-dashboard";
+		return "redirect:/accounts";
 	}
 
 }

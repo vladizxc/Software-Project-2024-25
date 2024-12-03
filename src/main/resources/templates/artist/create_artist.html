@@ -6,6 +6,7 @@
     <title>Create Artist</title>
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <form th:action="@{/artists}"><button>Zurück</button></form>
 <h1>Neuen Künstler hinzufügen</h1>
 <form method="post" th:action="@{/artist/create}" th:object="${registrationForm}">
