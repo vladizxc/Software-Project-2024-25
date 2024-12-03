@@ -26,8 +26,16 @@ public class Location {
 		return name;
 	}
 
+	public void setName(String newName) {
+		name = newName;
+	}
+
 	public String getAddress() {
 		return address;
+	}
+
+	public void setAddress(String newAddress) {
+		address = newAddress;
 	}
 
 	public void setId(Integer id) {
