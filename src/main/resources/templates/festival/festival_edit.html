@@ -6,18 +6,18 @@
     <title>Festivals</title>
 </head>
 <body>
-<a href="/default-dashboard" >zurück zum dashboard</a>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <div th:each="fest: ${festivals}">
     <a th:href="@{/festival/edit/{id}(id=${fest.id})}"
-       th:class="${fest.id == festival.id} ? 'current' : 'btn'">
+       th:class="${festival != null &&fest.id == festival.id} ? 'current' : 'btn'">
         <span th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</span>
     </a>
 </div>
 <a href="/festival/create" >neues festival erstellen</a>
-<form th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
+<form th:if="${festival != null}" th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
     <button>Lineups ansehen</button>
 </form>
-<div>
+<div th:if="${festival != null}">
     <h2>Karte</h2>
     <a th:href="@{/festival/edit/areas/{id}(id=${festival.id})}">edit</a>
     <div class="container">
@@ -48,7 +48,7 @@
     </div>
 </div>
 
-<div>
+<div th:if="${festival != null}">
     <h2>Zeitraum</h2>
     <p th:text="|${festival.stringOfStartDate} - ${festival.stringOfEndDate}|">
         date</p>

@@ -101,7 +101,9 @@ public class FestivalController {
 	 */
 	@GetMapping("festival/edit")
 	public String getFestivalEditor(Model model) {
-		return "redirect:/festival/create";
+		Streamable<Festival> festivals = festivalManagement.findAll();
+		model.addAttribute("festivals", festivals);
+		return "festival/festival_edit";
 	}
 
 	/**

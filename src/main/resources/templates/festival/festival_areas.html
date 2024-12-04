@@ -5,7 +5,9 @@
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Festivals</title>
 </head>
-<body class="container">
+<body>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<div class="container">
 <div class="vertical-box">
     <a th:href="@{/festival/edit/{id}(id=${festival.id})}">
         <button>back to festival</button>
@@ -127,7 +129,7 @@
         <button type="submit">upload</button>
     </form>
 </div>
-
+</div>
 </body>
 
 </html>

@@ -7,7 +7,7 @@
 <nav th:fragment="navigation">
     <div class="ui menu">
 
-        <a class="item" th:href="@{/default-dashboard}" sec:authorize="isAuthenticated()">Dashboard</a>
+        <a class="item" th:href="@{/default-dashboard}">Dashboard</a>
 
         <a class="item" th:href="@{/artists}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')">Artists</a>
 
@@ -18,6 +18,10 @@
 
         <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.accountancy}">Umsatz</a>
+
+        <a class="item" href="/festival/edit" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Festivals</a>
+
+        <a class="item" href="/resources" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Mietobjekte</a>
 
         <a class="item" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>
 
