@@ -9,6 +9,7 @@
 <nav th:insert="~{navigation :: navigation}"></nav>
 <div class="container">
 <div class="vertical-box">
+    <span th:text="${festival.name}">name</span>
     <a th:href="@{/festival/edit/{id}(id=${festival.id})}">
         <button>back to festival</button>
     </a>
