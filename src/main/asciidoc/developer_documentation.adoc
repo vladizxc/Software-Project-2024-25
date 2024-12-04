@@ -345,7 +345,7 @@ image::./images/Location.png[context diagram, 100%, 100%, pdfwidth=100%, title= 
 [cols='1h,4']
 |===
 |Klasse/Enumeration         |Beschreibung
-|Ticketcontroller           |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|LocationController         |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
 |Location                   |Klasse die eine Location darstellt
 |LocationRepository         |In dieser Klasse werden alle im System angelegten Locations gespeichert
 |===
