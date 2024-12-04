@@ -234,6 +234,20 @@ image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "En
 
 |===
 
+==== Accountancy
+[[context_diagram]]
+image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Lagers", align=center]
+
+
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration           |Beschreibung
+|AccountancyController        |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+
+|===
+
 ==== Resourcen
 [[class_diagram]]
 image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
