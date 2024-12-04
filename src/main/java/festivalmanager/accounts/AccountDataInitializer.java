@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
-@Order(10)
+@Order(9)
 class AccountDataInitializer implements DataInitializer {
 
 	private final AccountManagement accountManagement;

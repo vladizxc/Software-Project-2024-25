@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,7 +50,7 @@ public class FestivalControllerTest {
 	public void testCreateFestival() throws Exception {
 		Model model = new ExtendedModelMap();
 		List<Integer> before = festivalManagement.findAll().stream().map(Festival::getId).toList();
-		String returnedView = festivalController.createFestival("","2020-02-02","2020-02-05","1","1");
+		String returnedView = festivalController.createFestival("","2020-02-02","2020-02-05",1, null);
 		List<Festival> after = festivalManagement.findAll().stream().filter(f->!before.contains(f.getId())).toList();
 		festivalController.getFestivalEditor(model,1);
 		Assertions.assertEquals(1, after.size());

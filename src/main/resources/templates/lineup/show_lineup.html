@@ -10,6 +10,9 @@
 <h1 th:text="${name}">Lineup Name</h1>
 <h1 th:text="${date}">Lineup Datum</h1>
 <h1 th:text="${lineupid}">ID</h1>
+<form th:action="@{/festival/edit/{id}/lineups(id=${lineup.getFestival().getId()})}">
+    <button>Lineups ansehen</button>
+</form>
 <form th:action="@{/lineup/{id}/change-name(id=${lineup.getId()})}"><button>Lineup Name ändern</button></form>
 <table style = "width:50%">
     <tr>

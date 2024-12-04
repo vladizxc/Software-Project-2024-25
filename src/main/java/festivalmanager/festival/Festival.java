@@ -8,6 +8,7 @@ import jakarta.persistence.OneToMany;
 import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
 import jakarta.persistence.*;
+import org.salespointframework.useraccount.UserAccount;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -26,6 +27,8 @@ public class Festival {
 	private LocalDate endDate;
 	private String name;
 	private String mapPath;
+	private Integer locationId;
+	private UserAccount.UserAccountIdentifier leiterId;
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Area> areaDesignation = new ArrayList<>();
 
@@ -46,12 +49,14 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-    public Festival(int id, LocalDate startDate, LocalDate endDate, String name) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, UserAccount.UserAccountIdentifier leiterId) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.name = name;
 		this.mapPath = "";
+		this.locationId = locationId;
+		this.leiterId = leiterId;
 	}
 
 	/**
@@ -75,6 +80,14 @@ public class Festival {
 
 	public void updateArea(Area newArea) {
 
+	}
+
+	public Integer getLocationId() {
+		return locationId;
+	}
+
+	public UserAccount.UserAccountIdentifier getLeiterId() {
+		return leiterId;
 	}
 
 	/**
