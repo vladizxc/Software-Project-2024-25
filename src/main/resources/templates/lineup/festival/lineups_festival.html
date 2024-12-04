@@ -10,6 +10,8 @@
 <nav th:insert="~{navigation :: navigation}"></nav>
 <form th:action="@{/festival/edit/{id}(id=${festival.getId()})}"><button>Zurück</button></form>
 <h1>Lineups</h1>
+<h2 th:text="${festivalName}">Festivalname</h2>
+<br>
 <form th:action="@{/festival/edit/{id}/lineup/create(id=${festival.getId()})}"><button>Lineup erstellen</button></form>
 <table style = "width:50%">
     <tr>
