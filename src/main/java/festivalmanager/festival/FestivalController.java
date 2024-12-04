@@ -396,7 +396,7 @@ public class FestivalController {
 		return "redirect:/festival/edit/areas/"+ festival.getId();
 	}
 	@PostMapping("festivalPlan/areas/close")
-	public String Planclose(@RequestParam("id") int id, Model model,
+	public String planClose(@RequestParam("id") int id, Model model,
 						@RequestParam("areaId") UUID areaId){
 		Festival festival = festivalManagement.findById(id);
 		Area area = festival.findAreaById(areaId);
@@ -406,7 +406,7 @@ public class FestivalController {
 		return "redirect:/festivalPlan/"+ festival.getId();
 	}
 	@PostMapping("festivalPlan/areas/open")
-	public String Planopen(@RequestParam("id") int id, Model model,
+	public String planOpen(@RequestParam("id") int id, Model model,
 					   @RequestParam("areaId") UUID areaId) {
 		Festival festival = festivalManagement.findById(id);
 		Area area = festival.findAreaById(areaId);
