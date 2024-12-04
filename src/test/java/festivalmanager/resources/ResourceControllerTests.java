@@ -89,7 +89,7 @@ public class ResourceControllerTests {
 				.setNumber(43)
 				.create());
 		String returnedView = resourceController.edit(model,
-			resource,
+			resource.getId(),
 			"newname",
 			23.0,
 			"toilet",
@@ -119,7 +119,7 @@ public class ResourceControllerTests {
 				.setNumber(43)
 				.create());
 		List<Resource> before = resourceManagement.findAll().stream().toList();
-		String returnedView = resourceController.delete(model, resource);
+		String returnedView = resourceController.delete(model, resource.getId());
 		List<Resource> after = resourceManagement.findAll().stream().toList();
 		Assertions.assertEquals(1, before.stream().filter(f->!after.contains(f)).count());
 		Assertions.assertEquals("redirect:/resources/edit/", returnedView);
