@@ -188,7 +188,7 @@ public class AccountController {
 
 	@PostMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
-	String editUser (@Valid EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId) {
+	String editUser(@Valid EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId) {
 		Optional<UserAccount> optAccount = userAccountManagement.get(currentIdentifier);
 
 		if(optAccount.get() == null){

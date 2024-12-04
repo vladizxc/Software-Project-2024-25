@@ -16,19 +16,15 @@ public class LineupDataInitializer implements DataInitializer {
 
 	private final LineupManagement lineupManagement;
 	private final FestivalManagement festivalManagement;
-	private final LocationRepository locationRepository;
-	private final AccountManagement accountManagement;
 
 	/**
 	 * constructor for the lineupdatainitializer
 	 * @param lineupManagement
 	 * @param festivalManagement
 	 */
-	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement, LocationRepository locationRepository, AccountManagement accountManagement){
+	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement){
 		this.lineupManagement = lineupManagement;
 		this.festivalManagement = festivalManagement;
-		this.locationRepository = locationRepository;
-		this.accountManagement = accountManagement;
 	}
 
 	/**
