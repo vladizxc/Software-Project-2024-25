@@ -8,11 +8,8 @@
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <h1>Umsatz</h1>
-<a class="item" th:href="@{/Messenger}"
->Nachrichten</a>
-<a class="item" th:href="@{/default-dashboard}"
->Home</a>
 <th:block>
     <table style="border: solid 1px black; border-collapse: collapse;">
         <thead>

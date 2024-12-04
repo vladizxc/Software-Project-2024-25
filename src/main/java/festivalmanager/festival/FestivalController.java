@@ -2,9 +2,11 @@ package festivalmanager.festival;
 
 import festivalmanager.festival.area.Area;
 import festivalmanager.festival.area.AssignedResourceAmount;
+import festivalmanager.location.LocationRepository;
 import festivalmanager.resources.ResourceManagement;
 import jakarta.validation.Valid;
 import org.salespointframework.catalog.Product;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,16 +36,18 @@ public class FestivalController {
 	private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 	private final UserAccountManagement userAccountManagement;
 	private final ResourceManagement resourceManagement;
+	private final LocationRepository locationRepository;
 
 	/**
 	 * Autowired constructor
 	 * @param festivalManagement
 	 */
 	@Autowired
-	public FestivalController(FestivalManagement festivalManagement, UserAccountManagement userAccountManagement, ResourceManagement resourceManagement) {
+	public FestivalController(FestivalManagement festivalManagement, UserAccountManagement userAccountManagement, ResourceManagement resourceManagement, LocationRepository locationRepository) {
 		this.festivalManagement = festivalManagement;
 		this.userAccountManagement = userAccountManagement;
 		this.resourceManagement = resourceManagement;
+		this.locationRepository = locationRepository;
 	}
 
 
@@ -63,6 +67,12 @@ public class FestivalController {
 
 		return "festival/festival_plan";
 	}
+	@GetMapping("/festivalPlan")
+	public String getFestivalPlanById(Model model) {
+		model.addAttribute("festivals", festivalManagement.findAll());
+
+		return "festival/festival_plan";
+	}
 
 	/**
 	 * gets the Festival creation dialogue
@@ -72,7 +82,14 @@ public class FestivalController {
 	 */
 	@GetMapping("/festival/create")
 	public String getFestivalCreator(Model model) {
-
+		model.addAttribute("leiter",
+			userAccountManagement
+				.findAll()
+				.stream()
+				.filter(account -> account.getRoles().toList().contains(Role.of("FESTIVALLEITER")))
+				.toList());
+		System.out.println(model.getAttribute("leiter"));
+		model.addAttribute("locations", locationRepository.findAll());
 		return "festival/festival_create";
 	}
 
@@ -119,11 +136,11 @@ public class FestivalController {
 	public String createFestival(@RequestParam("name") String name,
 								 @RequestParam("date") String startDate,
 								 @RequestParam("date2") String endDate,
-								 @RequestParam("locations") String location,
-								 @RequestParam("Festivalleiter") String festivalleiter) {
+								 @RequestParam("locations") Integer location,
+								 @RequestParam("Festivalleiter") UserAccount.UserAccountIdentifier festivalleiter) {
 		LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
 		LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
-		return "redirect:edit/" + festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, name).getId();
+		return "redirect:edit/" + festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, name, location, festivalleiter).getId();
 	}
 
 	/**
@@ -139,6 +156,14 @@ public class FestivalController {
 			festival.deleteMap();
 		}
 		return "redirect:/festivalPlan/" + id;
+	}
+	@PostMapping("/festival/edit/deleteMap")
+	public String editDeleteMap(@RequestParam("id") int id) {
+		Festival festival = festivalManagement.findById(id);
+		if (festival != null) {
+			festival.deleteMap();
+		}
+		return "redirect:/festival/edit/" + id;
 	}
 
 	/**
@@ -205,6 +230,41 @@ public class FestivalController {
 		}
 
 		return "redirect:/festivalPlan/" + id;
+	}
+	@PostMapping("/festival/edit/upload")
+	public String editUploadFestivalPlanImage(@RequestParam("file") MultipartFile file,
+										  @RequestParam("id") int id,
+										  RedirectAttributes redirectAttributes) {
+		if (file.isEmpty()) {
+			redirectAttributes.addFlashAttribute("message", "upload a photo");
+			return "redirect:/festivalPlan/" + id;
+		}
+
+		try {
+			String fileName = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
+			Path path = Paths.get(UPLOAD_DIR + fileName);
+
+
+			// make sure dir exists
+			Files.createDirectories(path.getParent());
+
+			Files.write(path, file.getBytes());
+
+			Festival festival = festivalManagement.findById(id);
+			if (festival != null) {
+				festival.deleteMap();
+				festival.setMapPath("uploads/" + fileName);
+				festivalManagement.updateFestival(festival);
+			}
+
+			redirectAttributes.addFlashAttribute("message", "uploaded: " + fileName);
+
+		} catch (IOException e) {
+			e.printStackTrace();
+			redirectAttributes.addFlashAttribute("message", "failed: " + e.getMessage());
+		}
+
+		return "redirect:/festival/edit/" + id;
 	}
 	@GetMapping("festival/edit/areas/{id}")
 	public String getFestivalAreas(Model model, @PathVariable("id") int id) {
@@ -334,6 +394,26 @@ public class FestivalController {
 		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/"+ festival.getId();
+	}
+	@PostMapping("festivalPlan/areas/close")
+	public String planClose(@RequestParam("id") int id, Model model,
+						@RequestParam("areaId") UUID areaId){
+		Festival festival = festivalManagement.findById(id);
+		Area area = festival.findAreaById(areaId);
+		area.close();
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festivalPlan/"+ festival.getId();
+	}
+	@PostMapping("festivalPlan/areas/open")
+	public String planOpen(@RequestParam("id") int id, Model model,
+					   @RequestParam("areaId") UUID areaId) {
+		Festival festival = festivalManagement.findById(id);
+		Area area = festival.findAreaById(areaId);
+		area.open();
+		festival.updateArea(area);
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festivalPlan/" + festival.getId();
 	}
 	@PostMapping("festival/areas/upload_legend")
 	public String uploadLegend(@RequestParam("id") int id, Model model,

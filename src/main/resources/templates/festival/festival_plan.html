@@ -6,6 +6,7 @@
     <title>Festival Plan</title>
 </head>
 <body>
+<a href="/default-dashboard" >zurück zum dashboard</a>
 <div th:if="${festival != null}">
     <p><strong>ID:</strong> <span th:text="${festival.id}"></span></p>
     <p><strong>Map Path:</strong> <span th:text="${festival.mapPath}"></span></p>
@@ -29,21 +30,52 @@
             </div>
         </div>
         <div class="vertical-box">
-            <form action="/festivalPlan/upload_legend" method="post" enctype="multipart/form-data">
-                <label for="legend">Legende</label>
-                <br>
-                <textarea id="legend"  name="legend"  class="form-control" > legend</textarea>
-                <input type="hidden" name="id" th:value="${festival.id}"></p>
-                <button type="submit" sec:authorize="hasRole('FESTIVALLEITER')">upload</button>
-            </form>
+            <h3>Legende</h3>
+            <div th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
+                <h4 th:text="${area.name}"></h4>
+                <form action="/festivalPlan/areas/close" sec:authorize="hasRole('FESTIVALLEITER')" method="post" enctype="multipart/form-data"
+                      th:if="${area.closed == false}">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <input type="hidden" name="areaId" th:value="${area.id}">
+                    <button type="submit">close</button>
+                </form>
+                <form action="/festivalPlan/areas/open" sec:authorize="hasRole('FESTIVALLEITER')" method="post" enctype="multipart/form-data"
+                      th:if="${area.closed == true}">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <input type="hidden" name="areaId" th:value="${area.id}">
+                    <button type="submit">open</button>
+                </form>
+                <pre th:text="${area.legend}"></pre>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="vertical-box" th:each="lineup: ${festival.lineups}">
+            <h3 th:text="${lineup.name}"></h3>
+            <table style = "width:50%">
+                <tr>
+                    <th>Name</th>
+                    <th>Von</th>
+                    <th>Bis</th>
+                </tr>
+                <tr th:each="entry : ${lineup.getLineupEntries()}">
+                    <td th:text="${entry.getArtist().getName()}">name</td>
+                    <td th:text ="${entry.getInterval().getStart()}">start</td>
+                    <td th:text ="${entry.getInterval().getEnd()}">ende</td>
+                </tr>
+            </table>
         </div>
     </div>
 
     <p th:if="${message}" th:text="${message}"></p>
 </div>
 
-<div th:if="${festival == null}">
-    <p>Festival plan not found.</p>
+<div th:if="${festivals != null}">
+    <div th:each="fest: ${festivals}">
+        <a th:href="@{/festivalPlan/{id}(id=${fest.id})}">
+            <button th:text="${fest.name}">empty name</button>
+        </a>
+    </div>
 </div>
 </body>
 </html>

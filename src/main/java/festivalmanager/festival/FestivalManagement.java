@@ -1,5 +1,6 @@
 package festivalmanager.festival;
 
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,9 +35,9 @@ public class FestivalManagement {
 	 * @param name
 	 * @return new Festival
 	 */
-	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name) {
+	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, UserAccount.UserAccountIdentifier leiterId) {
 		nextId++;
-		return festivalRepository.save(new Festival(nextId, startDate, endDate, name));
+		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId));
 
 	}
 

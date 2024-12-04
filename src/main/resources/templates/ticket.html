@@ -5,6 +5,7 @@
     <title>Title</title>
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <form method="post" role="form" class="ui form" th:action="@{/select_festival}" th:object="${festivalSubmitForm}">
     <select th:field="*{festivalId}" required="required">
         <option th:each = " festival : ${festivalList}" th:text = '${festival.name}' th:value = '${festival.id}'></option>

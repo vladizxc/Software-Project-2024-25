@@ -1,8 +1,13 @@
 package festivalmanager.festival.lineup;
 
+import festivalmanager.accounts.AccountManagement;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
+import festivalmanager.location.Location;
+import festivalmanager.location.LocationRepository;
 import org.salespointframework.core.DataInitializer;
+import org.salespointframework.useraccount.Role;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,15 +19,19 @@ public class LineupDataInitializer implements DataInitializer {
 
 	private final LineupManagement lineupManagement;
 	private final FestivalManagement festivalManagement;
+	private final LocationRepository locationRepository;
+	private final AccountManagement accountManagement;
 
 	/**
 	 * constructor for the lineupdatainitializer
 	 * @param lineupManagement
 	 * @param festivalManagement
 	 */
-	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement){
+	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement, LocationRepository locationRepository, AccountManagement accountManagement){
 		this.lineupManagement = lineupManagement;
 		this.festivalManagement = festivalManagement;
+		this.locationRepository = locationRepository;
+		this.accountManagement = accountManagement;
 	}
 
 	/**
@@ -37,8 +46,8 @@ public class LineupDataInitializer implements DataInitializer {
 		LocalDate date1 = LocalDate.of(2024, 12, 06);
 		LocalDate date2 = LocalDate.of(2025, 10, 05);
 
-		Festival testfestival = festivalManagement.newFestival(date1, dateEnd, "test");
-		Festival testfestival2 = festivalManagement.newFestival(date1, dateEnd, "test2");
+		Festival testfestival = festivalManagement.newFestival(date1, dateEnd, "test", 1, null);
+		Festival testfestival2 = festivalManagement.newFestival(date1, dateEnd, "test2", 1, null);
 
 
 		Lineup lineup1 = lineupManagement.createLineup(testfestival, date1, "Lineup1");

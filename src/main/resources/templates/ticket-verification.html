@@ -5,6 +5,7 @@
     <title>Title</title>
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <form method="post" role="form" class="ui form" id="form" th:action="@{/ticket-verification}" th:object="${verificationForm}">
     <input id="id" name="id" th:field="*{id}" th:errorclass = "fieldError" type="text" required="required"/>
     <button type="submit">Submit</button>
