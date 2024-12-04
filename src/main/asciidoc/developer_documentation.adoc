@@ -139,14 +139,13 @@ Es wird sicher gestellt, dass im System nur Nutzer mit den entsprechenden Berech
 * *Integrität:* +
 Unerwünschete Änderungen von Daten werden durch entsprechend vergebene Berechtigungen verhindert.
 |funktionelle Eignung a|
-* _nein, da Prototyp_
+* Basisfunktionalität ist implementiert
 |Zuverlässigkeit a|
 * *Errorhandling:* +
 Wichtige Prozesse haben Errorhandling um auf Fehler und falsche Eingaben des Nutzers zu reagieren
 |Leistungs & Effizienz a|
-* _Prototyp_ +
-** Anwendung wird auf einzelnem Rechner gehostet, dadurch nie hohe Belastung
-** Java als Sprache ist Ressourcen arm
+* Anwendung wird auf einzelnem Rechner gehostet, dadurch nie hohe Belastung
+* Java als Sprache ist Ressourcen arm
 |Kompatibilität a|
 * *Webanwendung:* +
 Anwendung läuft im Browser
