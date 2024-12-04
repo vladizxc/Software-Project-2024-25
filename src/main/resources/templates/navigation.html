@@ -7,7 +7,7 @@
 <nav th:fragment="navigation">
     <div class="ui menu">
 
-        <a class="item" th:href="@{/default-dashboard}" sec:authorize="isAuthenticated()">Dashboard</a>
+        <a class="item" th:href="@{/default-dashboard}">Dashboard</a>
 
         <a class="item" th:href="@{/accounts}" sec:authorize="hasRole('MANAGER')">Accounts</a>
 

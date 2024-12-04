@@ -7,9 +7,7 @@
     <title>Festival Erstellen</title>
 </head>
 <body>
-<a class="item" th:href="@{/messenger}"
->Nachrichten</a>
-
+<nav th:insert="~{navigation :: navigation}"></nav>
 <form class="vertical-box" action="/festival/create" method="post" enctype="multipart/form-data">
     <h1>neues Festival</h1>
     <br>

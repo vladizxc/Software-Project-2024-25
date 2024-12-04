@@ -6,7 +6,7 @@
     <title>Festivals</title>
 </head>
 <body>
-<a href="/default-dashboard" >zurück zum dashboard</a>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <div th:each="resour: ${resources}" th:if="${resources != null}">
     <a th:href="@{/resources/edit/{id}(id=${resour.id})}">
         <span th:text="${resour.name != '' ? resour.name : 'empty name'}">empty name</span>

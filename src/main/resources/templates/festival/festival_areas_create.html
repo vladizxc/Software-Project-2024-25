@@ -6,6 +6,7 @@
     <title>Bereich Erstellen</title>
 </head>
 <body>
+<nav th:insert="~{navigation :: navigation}"></nav>
 <form class="vertical-box" action="/festival/areas/create" method="post" enctype="multipart/form-data">
     <h1>neuer Bereich</h1>
     <input type="hidden" name="id" th:value="${festival.id}">
