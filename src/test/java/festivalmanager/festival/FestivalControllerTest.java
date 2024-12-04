@@ -70,7 +70,7 @@ public class FestivalControllerTest {
 	public void getFestivalEditor(){
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.getFestivalEditor(model);
-		Assertions.assertEquals("redirect:/festival/create", returnedView);
+		Assertions.assertEquals("festival/festival_edit", returnedView);
 		returnedView = festivalController.getFestivalEditor(model, 1);
 		Assertions.assertEquals("festival/festival_edit", returnedView);
 		Assertions.assertEquals("Festival1", ((Festival)model.getAttribute("festival")).getName());

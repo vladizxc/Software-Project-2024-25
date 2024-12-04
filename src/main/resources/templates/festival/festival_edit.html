@@ -14,10 +14,10 @@
     </a>
 </div>
 <a href="/festival/create" >neues festival erstellen</a>
-<form th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
+<form th:if="${festival != null}" th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
     <button>Lineups ansehen</button>
 </form>
-<div>
+<div th:if="${festival != null}">
     <h2>Karte</h2>
     <a th:href="@{/festival/edit/areas/{id}(id=${festival.id})}">edit</a>
     <div class="container">
@@ -48,7 +48,7 @@
     </div>
 </div>
 
-<div>
+<div th:if="${festival != null}">
     <h2>Zeitraum</h2>
     <p th:text="|${festival.stringOfStartDate} - ${festival.stringOfEndDate}|">
         date</p>
