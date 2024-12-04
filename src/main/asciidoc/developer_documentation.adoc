@@ -173,7 +173,7 @@ Für die Benachrichtigung bei Unterschreiten einer Mindestanzahl an Lagerbestand
 ==== Persistenz
 ==== Benutzeroberfläche
 [[dialogue_map]]
-image::./images/dialogue_map.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
+image::./images/Dialog_map.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
 
 ==== Verwendung externer Frameworks
 
@@ -348,6 +348,23 @@ image::./images/Location.png[context diagram, 100%, 100%, pdfwidth=100%, title= 
 |LocationController         |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
 |Location                   |Klasse die eine Location darstellt
 |LocationRepository         |In dieser Klasse werden alle im System angelegten Locations gespeichert
+|===
+
+==== Messenger
+[[class_diagram]]
+image::./images/messenger.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration             |Beschreibung
+|Messenger                      | Service um Nachrichten zu senden und zu empfangen
+|UnreadNotificationInterceptor  | fügt dem model ein Attribut hinzu um ungelesene nachrichten darzustellen
+|UiSender                       | Klasse die einen Chat eines Nutzers repräsentiert
+|MessageRepository              | In dieser Klasse werden alle im System vorhandenen Nachrichten gespeichert
+|Message                        | Eine einzelne Nachricht im System
+|MessengerController            | Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|Message.SenderType             | unterscheidet die Art von Nachricht
 |===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
