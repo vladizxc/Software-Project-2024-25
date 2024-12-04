@@ -33,8 +33,6 @@
 
         <a class="item" href="ticket.html" th:href="@{/ticket}" sec:authorize="hasRole('VERKAUFSMITARBEITER')">Ticket-erstellen</a>
 
-        <a class="item" href="tickets.html" th:href="@{/tickets}" sec:authorize="isAuthenticated()">Ticket-Übersicht</a>
-
         <a class="item" href="ticket-verification.html" th:href="@{/ticket-verification}" sec:authorize="hasRole('SICHERHEITSPERSONAL')">Ticket-Verifizierung</a>
 
         <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}">

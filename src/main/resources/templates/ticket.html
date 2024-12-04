@@ -21,8 +21,6 @@
     </select>
     <input th:field = '*{festivalId}' type="hidden" required="required" th:value = '${festival.id}'/>
     <button type="submit">Submit</button>
-    <a class="item" th:href="@{/tickets}"
-    >Ticket-List</a>
     <a class="item" th:href="@{/ticket-verification}"
     >Ticket Einlesen</a>
 </form>
