@@ -68,7 +68,7 @@ public class FestivalController {
 		return "festival/festival_plan";
 	}
 	@GetMapping("/festivalPlan")
-	public String getFestivalPlanById( Model model) {
+	public String getFestivalPlanById(Model model) {
 		model.addAttribute("festivals", festivalManagement.findAll());
 
 		return "festival/festival_plan";
