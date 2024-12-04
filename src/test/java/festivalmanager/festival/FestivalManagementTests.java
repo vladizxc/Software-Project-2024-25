@@ -18,15 +18,15 @@ public class FestivalManagementTests {
 	@Test
 	public void testNewFestival() {
 		long previousCount = festivalManagement.findAll().stream().count();
-		festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1");
-		festivalManagement.newFestival(LocalDate.parse("2020-01-02"), LocalDate.parse("2020-01-08"), "Festival2");
-		festivalManagement.newFestival(LocalDate.parse("2020-03-02"), LocalDate.parse("2020-03-02"), "Festival3");
+		festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1", 1, null);
+		festivalManagement.newFestival(LocalDate.parse("2020-01-02"), LocalDate.parse("2020-01-08"), "Festival2", 1, null);
+		festivalManagement.newFestival(LocalDate.parse("2020-03-02"), LocalDate.parse("2020-03-02"), "Festival3", 1, null);
 		Assertions.assertEquals(previousCount + 3, festivalManagement.findAll().stream().count());
 	}
 
 	@Test
 	public void testUpdateFestival(){
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1");
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1", 1, null);
 		Assertions.assertEquals(festival, festivalManagement.findById(festival.getId()));
 		festival.setStartDate(LocalDate.parse("2020-01-08"));
 		festivalManagement.updateFestival(festival);

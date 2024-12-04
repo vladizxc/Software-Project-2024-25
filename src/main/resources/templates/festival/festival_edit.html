@@ -14,14 +14,28 @@
     </a>
 </div>
 <a href="/festival/create" >neues festival erstellen</a>
-<form th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}"><button>Lineups ansehen</button></form>
+<form th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
+    <button>Lineups ansehen</button>
+</form>
 <div>
     <h2>Karte</h2>
     <a th:href="@{/festival/edit/areas/{id}(id=${festival.id})}">edit</a>
     <div class="container">
         <div class="vertical-box">
             <div class="img">
-                <img th:src="@{${festival.mapPath}}" alt="Festival Plan Image"/>
+                <img th:src="@{${'/'+festival.mapPath}}" alt="Festival Plan Image"/>
+            </div>
+            <div class="forms">
+                <h2>upload photo</h2>
+                <form action="/festival/edit/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <button type="submit">upload</button>
+                </form>
+                <form method="POST" action="/festival/edit/deleteMap" oncanplaythrough="">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <button type="submit">delete</button>
+                </form>
             </div>
         </div>
         <div class="vertical-box">

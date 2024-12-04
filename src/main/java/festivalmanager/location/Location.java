@@ -12,7 +12,7 @@ public class Location {
 	private String address;
 
 	protected Location() {}
-	protected Location(Integer id, String name, String address) {
+	public Location(Integer id, String name, String address) {
 		Assert.notNull(name, "Name must not be null");
 		Assert.notNull(address, "Address must not be null");
 		if (id <= 0) {

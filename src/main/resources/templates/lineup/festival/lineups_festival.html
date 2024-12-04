@@ -8,6 +8,9 @@
 </head>
 <body>
 <h1>Lineups</h1>
+<a th:href="@{/festival/edit/{id}(id=${festival.getId()})}">
+    <button>zurück zum festival</button>
+</a>
 <form th:action="@{/festival/edit/{id}/lineup/create(id=${festival.getId()})}"><button>Lineup erstellen</button></form>
 <table style = "width:50%">
     <tr>
