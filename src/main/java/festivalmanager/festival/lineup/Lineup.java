@@ -2,7 +2,13 @@ package festivalmanager.festival.lineup;
 
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import org.salespointframework.time.Interval;
 
 import java.time.LocalDate;

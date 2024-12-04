@@ -7,7 +7,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
-import jakarta.persistence.*;
 import org.salespointframework.useraccount.UserAccount;
 
 import java.io.IOException;

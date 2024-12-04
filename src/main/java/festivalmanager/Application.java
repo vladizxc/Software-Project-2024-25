@@ -19,7 +19,6 @@ import festivalmanager.messenger.Messenger;
 import festivalmanager.messenger.UnreadNotificationInterceptor;
 import org.salespointframework.EnableSalespoint;
 import org.salespointframework.useraccount.AuthenticationManagement;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
