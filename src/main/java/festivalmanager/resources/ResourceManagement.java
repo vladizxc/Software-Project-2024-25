@@ -53,6 +53,7 @@ public class ResourceManagement {
 
 		Resource resource = new Resource(name, price);
 		resource.addCategory(category);
+		System.out.println(resource.getId());
 		inventory.save(new UniqueInventoryItem(resourceCatalog.save(resource), Quantity.of(0)));
 		return resource;
 	}
@@ -89,7 +90,7 @@ public class ResourceManagement {
 		resource.setPrice(price);
 		resource.removeCategory(resource.getCategory());
 		resource.addCategory(category);
-
+		System.out.println(resource.getId());
 		inventory.delete(inventory.findByProductIdentifier(resource.getId()).orElse(null));
 		inventory.save(new UniqueInventoryItem(resourceCatalog.save(resource), quantity));
 		return resource;

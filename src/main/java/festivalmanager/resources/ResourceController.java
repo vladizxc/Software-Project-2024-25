@@ -102,7 +102,7 @@ public class ResourceController {
 	 * edits a resource
 	 * @maps "/resources/edit"
 	 * @param model
-	 * @param resource
+	 * @param resourceId
 	 * @param name
 	 * @param doubleOfPrice
 	 * @param category
@@ -110,11 +110,12 @@ public class ResourceController {
 	 * @return "redirect:/resources/edit/"+id
 	 */
 	@PostMapping("/resources/edit")
-	public String edit(Model model, @ModelAttribute("resource") Resource resource,
+	public String edit(Model model, @RequestParam("id")Product.ProductIdentifier resourceId,
 					   @RequestParam("name") String name,
 					   @RequestParam("price") Double doubleOfPrice,
 					   @RequestParam("category") String category,
 					   @RequestParam("quantity") long quantity) {
+		Resource resource = resourceManagement.findById(resourceId);
 		MonetaryAmount price = Monetary.getDefaultAmountFactory()
 			.setCurrency(Monetary.getCurrency("EUR"))
 			.setNumber(doubleOfPrice)
@@ -127,12 +128,13 @@ public class ResourceController {
 	 * deletes a ressource
 	 * @maps "/resources/delete"
 	 * @param model
-	 * @param resource
+	 * @param resourceId
 	 * @return "redirect:/resources/edit/"
 	 */
 	@PostMapping("/resources/delete")
-	public String delete(Model model, @ModelAttribute("resource") Resource resource) {
+	public String delete(Model model, @RequestParam("id")Product.ProductIdentifier resourceId) {
+		Resource resource = resourceManagement.findById(resourceId);
 		resourceManagement.deleteResource(resource);
-		return "redirect:/resources/edit/";
+		return "redirect:/resources/edit";
 	}
 }
