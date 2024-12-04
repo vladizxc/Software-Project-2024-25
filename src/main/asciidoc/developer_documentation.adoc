@@ -249,9 +249,9 @@ image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%,
 |ResourceManagement         |gibt access zum ResourceCatalog und Speichert die verfügbaren Mengen
 |===
 
-==== Festivalplan
+==== Festival
 [[class_diagram]]
-image::./images/Festival_Package.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+image::./images/festival_package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
 
 [options="header"]
 [cols='1h,4']
