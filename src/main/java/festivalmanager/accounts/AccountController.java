@@ -172,7 +172,9 @@ public class AccountController {
 	@GetMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showEditForm(Model model, EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId){
+		UserAccount account = userAccountManagement.get(userId).orElse(null);
 		model.addAttribute("editForm", form);
+		model.addAttribute("userName", account.getUsername());
 		System.out.println(userId + "userId");
 		currentIdentifier = userId;
 		return "accounts/edit_user";
