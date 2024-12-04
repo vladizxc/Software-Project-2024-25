@@ -1,7 +1,6 @@
 package festivalmanager.festival;
 
 import festivalmanager.festival.area.Area;
-import festivalmanager.festival.area.AssignedResourceAmount;
 import festivalmanager.location.LocationRepository;
 import festivalmanager.resources.ResourceManagement;
 import jakarta.validation.Valid;

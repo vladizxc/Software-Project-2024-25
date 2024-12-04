@@ -1,6 +1,5 @@
 package festivalmanager.artist;
 
-import festivalmanager.festival.Festival;
 import org.jetbrains.annotations.NotNull;
 import org.salespointframework.catalog.Catalog;
 import org.springframework.data.util.Streamable;

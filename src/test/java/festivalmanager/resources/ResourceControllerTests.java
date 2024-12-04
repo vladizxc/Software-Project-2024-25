@@ -122,6 +122,6 @@ public class ResourceControllerTests {
 		String returnedView = resourceController.delete(model, resource.getId());
 		List<Resource> after = resourceManagement.findAll().stream().toList();
 		Assertions.assertEquals(1, before.stream().filter(f->!after.contains(f)).count());
-		Assertions.assertEquals("redirect:/resources/edit/", returnedView);
+		Assertions.assertEquals("redirect:/resources/edit", returnedView);
 	}
 }
