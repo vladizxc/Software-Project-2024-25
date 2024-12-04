@@ -380,6 +380,18 @@ image::./images/messenger.png[context diagram, 100%, 100%, pdfwidth=100%, title=
 |Message.SenderType             | unterscheidet die Art von Nachricht
 |===
 
+==== Area
+[[class_diagram]]
+image::./images/Area_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
+
+[options="header"]
+[cols='1h,4']
+|===
+|Klasse/Enumeration             |Beschreibung
+|Area                           | Klasse die einen Bereich des Festivals darstellt
+|AssignedResourceAmount         | Klasse zum Speichern der Menge in der Eine recource einem Festival zugeordnet ist
+|===
+
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
 
