@@ -75,10 +75,7 @@ public class MessengerController {
 	@PreAuthorize("isAuthenticated()")
 	String userChat(Model model, @LoggedIn Optional<UserAccount> userAccount, @PathVariable String id, MessageForm messageForm) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
-		UserAccount sender = userAccountManagement.findAll()
-			.filter(account -> (account.getId() != null))
-			.filter(account -> account.getId().equals(UserAccount.UserAccountIdentifier.of(id)))
-			.stream().findFirst().orElse(null);
+		UserAccount sender = userAccountManagement.get(UserAccount.UserAccountIdentifier.of(id)).orElse(null);
 		if(sender == null) {
 			return "redirect:/messenger";
 		}
@@ -107,10 +104,7 @@ public class MessengerController {
 			return "redirect:/messenger";
 		}
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
-		UserAccount target = userAccountManagement.findAll()
-			.filter(account -> (account.getId() != null))
-			.filter(account -> account.getId().equals(UserAccount.UserAccountIdentifier.of(messageForm.id())))
-			.stream().findFirst().orElse(null);
+		UserAccount target = userAccountManagement.get(UserAccount.UserAccountIdentifier.of(messageForm.id())).orElse(null);
 		if(target == null) {
 			return "redirect:/messenger";
 		}
