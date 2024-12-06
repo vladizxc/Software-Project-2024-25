@@ -1,5 +1,6 @@
 package festivalmanager.messenger;
 
+import festivalmanager.accounts.AccountManagement;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.UserAccount;
@@ -47,6 +48,23 @@ public class MessengerIntegrationTests {
 		Assertions.assertEquals(message.getContent(), "content");
 		Assertions.assertEquals(message.getSenderName(), "System");
 		Assertions.assertEquals(message.getMessageType(), Message.MessageType.SYSTEM);
+	}
+
+	@Test
+	public void sendGroupMessage() {
+		UserAccount user = userAccountManagement.findAll().stream().findFirst().orElse(null);
+		Assertions.assertNotNull(user);
+		Assertions.assertNotNull(user.getId());
+
+		AccountManagement.UserRole role = AccountManagement.UserRole.valueOf(user.getRoles().stream().findFirst().get().getName());
+		Assertions.assertNotNull(role);
+
+		Assertions.assertEquals(0, messenger.findGroupMessages(role).stream().count());
+
+		messenger.sendGroupMessage("content", role, user);
+
+		Assertions.assertEquals(1, messenger.findGroupMessages(role).stream().count());
+		Assertions.assertEquals(user.getId(), messenger.findGroupMessages(role).stream().findFirst().get().getSender());
 	}
 
 	@Test

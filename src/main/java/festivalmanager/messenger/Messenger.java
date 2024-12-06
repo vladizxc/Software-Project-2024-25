@@ -1,5 +1,6 @@
 package festivalmanager.messenger;
 
+import festivalmanager.accounts.AccountManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.domain.Sort;
@@ -65,6 +66,16 @@ public class Messenger {
 		return SendMessageResponse.SUCCESS;
 	}
 
+	public SendMessageResponse sendGroupMessage(String content,
+												AccountManagement.UserRole targetRole,
+												UserAccount sender) {
+		UserAccount.UserAccountIdentifier senderId = sender.getId();
+		Assert.notNull(senderId, "user id can't be null");
+		Assert.notNull(targetRole, "target role can't be null");
+		messageRepository.save(new Message(content, null, targetRole, Message.MessageType.GROUP, senderId, sender.getUsername()));
+		return SendMessageResponse.SUCCESS;
+	}
+
 	/**
 	 * gets all messages sent to a specific user
 	 * @param user the user
@@ -122,6 +133,15 @@ public class Messenger {
 		return messageRepository.findByRecipientAndSender(userId.toString(),
 			null,
 			Sort.by("timeStamp"));
+	}
+
+	/**
+	 * gets all Group Messages sent to a group
+	 * @param group the group
+	 * @return Streamable of all messages sent to the group, sorted by timestamp in ascending order
+	 */
+	public Streamable<Message> findGroupMessages(AccountManagement.UserRole group) {
+		return messageRepository.findByReceivingRole(group, Sort.by("timeStamp"));
 	}
 
 	/**

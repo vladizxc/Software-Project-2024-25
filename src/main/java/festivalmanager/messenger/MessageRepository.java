@@ -1,5 +1,6 @@
 package festivalmanager.messenger;
 
+import festivalmanager.accounts.AccountManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -37,6 +38,14 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
 	 * @return Streamable of the found messages
 	 */
 	Streamable<Message> findByRecipientInAndSenderIn(Collection<String> recipient, Collection<UserAccount.UserAccountIdentifier> sender, Sort sort);
+
+	/**
+	 * find all group messages sent to a role
+	 * @param receivingRole the role
+	 * @param sort Sort to order the messages by timestamp
+	 * @return Streamable of the found messages
+	 */
+	Streamable<Message> findByReceivingRole(AccountManagement.UserRole receivingRole, Sort sort);
 
 	/**
 	 * find all messages to a specific user with a specific read status
