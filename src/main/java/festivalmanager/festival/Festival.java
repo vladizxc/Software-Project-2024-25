@@ -27,6 +27,7 @@ public class Festival {
 	private String name;
 	private String mapPath;
 	private Integer locationId;
+	private Boolean Sellable;
 	private UserAccount.UserAccountIdentifier leiterId;
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Area> areaDesignation = new ArrayList<>();
@@ -56,6 +57,7 @@ public class Festival {
 		this.mapPath = "";
 		this.locationId = locationId;
 		this.leiterId = leiterId;
+		this.Sellable = false;
 	}
 
 	/**
@@ -87,6 +89,14 @@ public class Festival {
 
 	public UserAccount.UserAccountIdentifier getLeiterId() {
 		return leiterId;
+	}
+
+	public Boolean getSellable() {
+		return Sellable;
+	}
+
+	public void setSellable(Boolean sellable) {
+		Sellable = sellable;
 	}
 
 	/**
