@@ -427,5 +427,12 @@ public class FestivalController {
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/"+ festival.getId();
 	}
+	@PostMapping("festival/edit/toggleSellability")
+	public String toggleSellability(@RequestParam("id") int id){
+		Festival festival = festivalManagement.findById(id);
+		festival.setSellable(!festival.getSellable());
+		festivalManagement.updateFestival(festival);
+		return "redirect:/festival/edit/" + id;
+	}
 
 }
