@@ -46,7 +46,7 @@ public class MessengerIntegrationTests {
 		Assertions.assertEquals(message.getRecipient(), user.getId());
 		Assertions.assertEquals(message.getContent(), "content");
 		Assertions.assertEquals(message.getSenderName(), "System");
-		Assertions.assertEquals(message.getSenderType(), Message.SenderType.SYSTEM);
+		Assertions.assertEquals(message.getMessageType(), Message.MessageType.SYSTEM);
 	}
 
 	@Test
@@ -118,7 +118,7 @@ public class MessengerIntegrationTests {
 		String senderName = senderUser.getUsername();
 		Assertions.assertNotNull(senderName);
 		Assertions.assertEquals(message.getSenderName(), senderName);
-		Assertions.assertEquals(message.getSenderType(), Message.SenderType.USER);
+		Assertions.assertEquals(message.getMessageType(), Message.MessageType.USER);
 
 		messenger.sendUserMessage("content", senderUser, receiverUser);
 		Assertions.assertEquals(messenger.findMessagesByUserAndSender(receiverUser, senderUser).stream().count(), 1);

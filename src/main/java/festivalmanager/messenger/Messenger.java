@@ -42,7 +42,7 @@ public class Messenger {
 												 UserAccount target) {
 		UserAccount.UserAccountIdentifier targetId = target.getId();
 		Assert.notNull(targetId, "user id can't be null");
-		messageRepository.save(new Message(content, targetId, Message.SenderType.SYSTEM, null, "System"));
+		messageRepository.save(new Message(content, targetId, null, Message.MessageType.SYSTEM, null, "System"));
 		return SendMessageResponse.SUCCESS;
 	}
 
@@ -61,7 +61,7 @@ public class Messenger {
 		Assert.notNull(targetId, "user id can't be null");
 		UserAccount.UserAccountIdentifier senderId = sender.getId();
 		Assert.notNull(senderId, "user id can't be null");
-		messageRepository.save(new Message(content, targetId, Message.SenderType.USER, senderId, sender.getUsername()));
+		messageRepository.save(new Message(content, targetId, null, Message.MessageType.USER, senderId, sender.getUsername()));
 		return SendMessageResponse.SUCCESS;
 	}
 
