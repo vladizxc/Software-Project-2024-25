@@ -11,6 +11,9 @@ public class Location {
 	private String name;
 	private String address;
 
+	/**
+	 * constructor for the Objekts of the class Location
+	 */
 	protected Location() {}
 	public Location(Integer id, String name, String address) {
 		Assert.notNull(name, "Name must not be null");
@@ -22,26 +25,51 @@ public class Location {
 		this.name = name;
 		this.address = address;
 	}
+
+	/**
+	 * returns name of the Location
+	 * @return name
+	 */
 	public String getName() {
 		return name;
 	}
 
+	/**
+	 * sets new name of the location
+	 * @param newName new name
+	 */
 	public void setName(String newName) {
 		name = newName;
 	}
 
+	/**
+	 * returns the address of the location
+	 * @return address
+	 */
 	public String getAddress() {
 		return address;
 	}
 
+	/**
+	 * sets new address of the location
+	 * @param newAddress new address
+	 */
 	public void setAddress(String newAddress) {
 		address = newAddress;
 	}
 
+	/**
+	 * sets id of the location
+	 * @param id id
+	 */
 	public void setId(Integer id) {
 		this.id = id;
 	}
 
+	/**
+	 * returns id of the location
+	 * @return id
+	 */
 	public Integer getId() {
 		return id;
 	}

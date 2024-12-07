@@ -11,10 +11,7 @@ import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
 import festivalmanager.cateringstand.CateringController;
 import org.javamoney.moneta.Money;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -88,7 +85,20 @@ public class LagerControllerIntegrationsTest {
 		verify(mockCatalog, times(1)).findAll();
 	}
 
+	@Test
+	@Disabled
+	void changeTest() throws Exception {
+		Food food = new Food("Dummy", Money.of(10, EURO));
+		when(mockCatalog.findAll()).thenReturn(Streamable.of(food));
 
+		var id = mockCatalog.findAll().stream().findFirst().orElseThrow().getId();
+
+		mockMvc.perform(get("/stock/edit/" + id))
+			.andExpect(status().isOk())
+			.andExpect(model().attributeExists("selectedproduct"))
+			.andExpect(model().attributeExists("stock"))
+			.andExpect(view().name("edit-lager"));
+	}
 
 
 	@Test

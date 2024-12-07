@@ -29,20 +29,25 @@ public class LagerInitializerUnitTest {
     @Mock
     private Lager lager;
 
+	@Mock
+	private Watcher watcher;
+
     private LagerInitializer lagerInitializer;
 
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        lagerInitializer = new LagerInitializer(mockInventory, mockCatalog, lager);
+        lagerInitializer = new LagerInitializer(mockInventory, mockCatalog, lager, watcher);
     }
 
     @Test
     @DisplayName("Checks if constructor NullPointerException throws if one of the arguments is null")
     void constructorNullPointerException() {
-        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, mockCatalog, null));
-        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(mockInventory, null, null));
-        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, null, lager));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, mockCatalog, null, null));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(mockInventory, null, null, null));
+        assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, null, lager, null));
+		assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, null, null, watcher));
+		assertThrows(IllegalArgumentException.class, () -> new LagerInitializer(null, null, null, null));
     }
 
     @Test

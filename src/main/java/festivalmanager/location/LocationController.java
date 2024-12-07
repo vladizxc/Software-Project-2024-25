@@ -18,11 +18,20 @@ public class LocationController {
 
 	private final LocationRepository locationRepository;
 
+	/**
+	 * constructor for LocationController with
+	 * @param locationRepository location repository
+	 */
 	public LocationController(LocationRepository locationRepository) {
 		Assert.notNull(locationRepository, "LocationRepository must not be null");
 		this.locationRepository = locationRepository;
 	}
 
+	/**
+	 * provides a view of the locations
+	 * @param model model
+	 * @return "location"
+	 */
 	@GetMapping("/locations")
 	String locations(Model model) {
 		model.addAttribute("locations", locationRepository.findAll());
@@ -32,11 +41,21 @@ public class LocationController {
 		return "location";
 	}
 
+	/**
+	 * provides a view for adding new locations
+	 * @return "add-location"
+	 */
 	@PostMapping("/locations/add")
 	String addLocation() {
 		return "add-location";
 	}
 
+	/**
+	 * method to add new location with
+	 * @param name name
+	 * @param address address
+	 * @return "redirect:/locations"
+	 */
 	@PostMapping("/locations/add/new")
 	String addNewLocation(@RequestParam("name") String name, @ModelAttribute("address") String address) {
 		Assert.notNull(name, "Name must not be null");
@@ -48,11 +67,21 @@ public class LocationController {
 		return "redirect:/locations";
 	}
 
+	/**
+	 * method to go back to the location-view from adding new location
+	 * @return "redirect:/locations"
+	 */
 	@PostMapping("/locations/add/back")
 	String backToLocationFromAdd(){
 		return "redirect:/locations";
 	}
 
+	/**
+	 * provides a view of the editing selected location
+	 * @param selectedLocation location
+	 * @param model model
+	 * @return "edit-location"
+	 */
 	@GetMapping("/locations/edit/{location}")
 	String edit(@PathVariable("location") Location selectedLocation, Model model) {
 		Assert.notNull(selectedLocation, "Location must not be null");
@@ -60,6 +89,12 @@ public class LocationController {
 		return "edit-location";
 	}
 
+	/**
+	 * method to change the name of the selected location
+	 * @param selectedLocation location
+	 * @param name new name
+	 * @return "redirect:/locations/edit/" + selectedLocation.getId()
+	 */
 	@PostMapping("/locations/edit/{location}/change-name")
 	String changeName(@PathVariable("location") Location selectedLocation, @RequestParam("name") String name) {
 		Assert.notNull(selectedLocation, "Location must not be null");
@@ -69,6 +104,12 @@ public class LocationController {
 		return "redirect:/locations/edit/" + selectedLocation.getId();
 	}
 
+	/**
+	 * method to change address of the selected location
+	 * @param selectedLocation location
+	 * @param address new address
+	 * @return "redirect:/locations/edit/" + selectedLocation.getId()
+	 */
 	@PostMapping("locations/edit/{location}/change-address")
 	String changeAddress(@PathVariable("location") Location selectedLocation, @RequestParam("address") String address) {
 		Assert.notNull(selectedLocation, "Location must not be null");
@@ -78,6 +119,11 @@ public class LocationController {
 		return "redirect:/locations/edit/" + selectedLocation.getId();
 	}
 
+	/**
+	 * method to delete selected location
+	 * @param selectedLocation location
+	 * @return "redirect:/locations"
+	 */
 	@PostMapping("locations/edit/{location}/delete")
 	String delete(@PathVariable("location") Location selectedLocation) {
 		Assert.notNull(selectedLocation, "Location must not be null");
@@ -85,6 +131,10 @@ public class LocationController {
 		return "redirect:/locations";
 	}
 
+	/**
+	 * method to go back to the location-view from editing
+	 * @return "redirect:/locations"
+	 */
 	@PostMapping("locations/edit/{location}/back")
 	String backToLocationFromEdit() {
 		return "redirect:/locations";

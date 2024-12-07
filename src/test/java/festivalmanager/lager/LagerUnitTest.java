@@ -65,7 +65,6 @@ public class LagerUnitTest {
 	}
 
 	@Test
-	@Disabled
 	@DisplayName("Checks if setMinQuantity throws NullPointerException if arguments are null")
 	void setMinQuantityNullPointerException(){
 		assertThrows(IllegalArgumentException.class, () -> lager.setMinQuantity(null, Quantity.of(10)));

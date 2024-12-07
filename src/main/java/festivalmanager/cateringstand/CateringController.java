@@ -40,6 +40,14 @@ public class CateringController {
 	private final OrderManagement<Order> orderManagement;
 	private final UserAccountManagement userAccountManagement;
 
+	/**
+	 * constructor for the CateringController with
+	 * @param cateringCatalog
+	 * @param inventory
+	 * @param orderManagement
+	 * @param userAccountManagement
+	 * @param lager
+	 */
 	public CateringController(CateringCatalog cateringCatalog, UniqueInventory<UniqueInventoryItem> inventory, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement, Lager lager) {
 		Assert.notNull(cateringCatalog, "CateringCatalog must not be null!");
 		Assert.notNull(inventory, "UniqueInventory must not be null!");
@@ -53,9 +61,19 @@ public class CateringController {
 		this.lager = lager;
 	}
 
+	/**
+	 * this method initializes cart
+	 * @return new Cart();
+	 */
 	@ModelAttribute("cart")
 	Cart initializeCart() {return new Cart();}
 
+	/**
+	 * provides a view of the catering catalog, inventory and cart -> products, amount and prices
+	 * @param model
+	 * @param cart
+	 * @return "catering"
+	 */
 	@GetMapping("/cart")
 	String catering(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("catalog", cateringCatalog.findAll());
@@ -64,6 +82,13 @@ public class CateringController {
 		return "catering";
 	}
 
+	/**
+	 * method to add products to the cart
+	 * @param productId
+	 * @param number
+	 * @param cart
+	 * @return "redirect:/cart"
+	 */
 	@PostMapping("/cart/add")
 	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart) {
 		int amount = number <= 0 || number > 5 ? 1 : number;
@@ -72,18 +97,36 @@ public class CateringController {
 		return "redirect:/cart";
 	}
 
+	/**
+	 * method to remove a product from the cart
+	 * @param productId
+	 * @param cart
+	 * @return "redirect:/cart"
+	 */
 	@PostMapping("/cart/remove")
 	String removeFood(@RequestParam("pid")String productId, @ModelAttribute Cart cart) {
 		cart.removeItem(productId);
 		return "redirect:/cart";
 	}
 
+	/**
+	 * method to remove all products from the cart
+	 * @param cart
+	 * @return "redirect:/cart"
+	 */
 	@PostMapping("/cart/remove-all")
 	String removeAllFood(@ModelAttribute Cart cart) {
 		cart.clear();
 		return "redirect:/cart";
 	}
 
+	/**
+	 * method to change the amount of the product in the cart
+	 * @param productId
+	 * @param number
+	 * @param cart
+	 * @return "redirect:/cart"
+	 */
 	@PostMapping("/cart/update")
 	String updateCart(@RequestParam("pid")String productId, long number,@ModelAttribute Cart cart){
 
@@ -103,6 +146,14 @@ public class CateringController {
 		return "redirect:/cart";
 	}
 
+	/**
+	 * method to buy products in the cart
+	 * @param cart
+	 * @param model
+	 * @param authentication
+	 * @param redirectAttributes
+	 * @return "redirect:/cart"
+	 */
 	@PostMapping("/cart/buy")
 	@PreAuthorize("hasRole('CATERINGPERSONAL')")
 	String buyFood(@ModelAttribute Cart cart, Model model, Authentication authentication, RedirectAttributes redirectAttributes) {
@@ -133,6 +184,8 @@ public class CateringController {
 		orderManagement.completeOrder(order);
 		cart.clear();
 		redirectAttributes.addFlashAttribute("success", "Erfolgreich abgerechnet");
+		lager.syncWithInventory(inventory);
+		lager.lowStock();
 		return "redirect:/cart";
 	}
 
