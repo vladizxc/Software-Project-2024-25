@@ -39,6 +39,7 @@ public class Location {
 	 * @param newName new name
 	 */
 	public void setName(String newName) {
+		Assert.notNull(newName, "Name must not be null");
 		name = newName;
 	}
 
@@ -55,6 +56,7 @@ public class Location {
 	 * @param newAddress new address
 	 */
 	public void setAddress(String newAddress) {
+		Assert.notNull(newAddress, "Address must not be null");
 		address = newAddress;
 	}
 
@@ -63,6 +65,9 @@ public class Location {
 	 * @param id id
 	 */
 	public void setId(Integer id) {
+		if (id <= 0) {
+			throw new IllegalArgumentException("Id must be greater than 0");
+		}
 		this.id = id;
 	}
 
