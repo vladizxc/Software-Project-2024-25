@@ -82,5 +82,4 @@ class LocationTests {
 		validLocation.setId(1);
 		assertEquals(1, validLocation.getId());
 	}
-
 }
