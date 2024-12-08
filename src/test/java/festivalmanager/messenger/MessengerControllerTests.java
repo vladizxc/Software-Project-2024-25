@@ -74,7 +74,7 @@ public class MessengerControllerTests {
 
 		Model model = new ExtendedModelMap();
 
-		String returnedView = messengerController.systemChat(model, Optional.of(user), new MessengerController.MessageForm(null , null));
+		String returnedView = messengerController.systemChat(model, Optional.of(user));
 
 		Streamable<Message> returnedModel = (Streamable<Message>) model.getAttribute("messages");
 

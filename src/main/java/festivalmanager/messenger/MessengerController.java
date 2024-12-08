@@ -1,5 +1,6 @@
 package festivalmanager.messenger;
 
+import festivalmanager.accounts.AccountManagement;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import org.salespointframework.useraccount.UserAccount;
@@ -50,17 +51,50 @@ public class MessengerController {
 	 * method to get the System chat of a user
 	 * @param model reference to model, will contain System messages after method completion
 	 * @param userAccount account of the user, of which the System messages will be shown
-	 * @param messageForm MessageForm for the initial state of the form in the chat view, may be empty
 	 * @return String "chat", used as view
 	 */
 	@GetMapping("/chat/system")
 	@PreAuthorize("isAuthenticated()")
-	String systemChat(Model model, @LoggedIn Optional<UserAccount> userAccount, MessageForm messageForm) {
+	String systemChat(Model model, @LoggedIn Optional<UserAccount> userAccount) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
 		model.addAttribute("messages", messenger.findSystemMessagesByUser(userAccount.get()));
 		messenger.findSystemMessagesByUser(userAccount.get()).stream().forEach(messenger::markRead);
 		model.addAttribute("accountId", null);
+		model.addAttribute("groupName", null);
 		return "chat";
+	}
+
+	@GetMapping("/chat/group/{groupName}")
+	@PreAuthorize("isAuthenticated()")
+	String groupChat(Model model,
+					 @LoggedIn Optional<UserAccount> userAccount,
+					 @PathVariable String groupName,
+					 GroupMessageForm groupMessageForm) {
+		Assert.isTrue(userAccount.isPresent(), "user account must exist");
+		AccountManagement.UserRole chatRole;
+		try {
+			chatRole = AccountManagement.UserRole.valueOf(groupName);
+		} catch (IllegalArgumentException e) {
+			return "redirect:/messenger";
+		}
+		model.addAttribute("messages", messenger.findGroupMessages(chatRole));
+		model.addAttribute("accountId", null);
+		boolean permitted = false;
+		if(userAccount.get().hasRole(chatRole.toRole())) {
+			permitted = true;
+			messenger.findGroupMessagesToUser(chatRole, userAccount.get()).stream().forEach(messenger::markRead);
+			model.addAttribute("groupName", null);
+		}
+		if (userAccount.get().hasRole(AccountManagement.UserRole.MANAGER.toRole()) |
+			userAccount.get().hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
+			permitted = true;
+			model.addAttribute("groupName", groupName);
+		}
+		if(permitted) {
+			return "chat";
+		} else {
+			return "redirect:/messenger";
+		}
 	}
 
 	/**
@@ -82,6 +116,7 @@ public class MessengerController {
 		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), sender));
 		messenger.findMessagesByUserAndSender(userAccount.get(), sender).stream().forEach(messenger::markRead);
 		model.addAttribute("accountId", id);
+		model.addAttribute("groupName", null);
 		return "chat";
 	}
 
@@ -115,7 +150,31 @@ public class MessengerController {
 		}
 		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), target));
 		model.addAttribute("accountId", messageForm.id());
+		model.addAttribute("groupName", null);
 		return "chat";
+	}
+
+	@PostMapping("/chat/group/**")
+	@PreAuthorize("isAuthenticated()")
+	String sendGroupMessage(Model model,
+							@LoggedIn Optional<UserAccount> userAccount,
+							@Valid GroupMessageForm groupMessageForm,
+							Errors results) {
+		if(results.hasFieldErrors("group")) {
+			return "redirect:/messenger";
+		}
+		AccountManagement.UserRole group;
+		try {
+			group = AccountManagement.UserRole.valueOf(groupMessageForm.group);
+		} catch (IllegalArgumentException e) {
+			return "redirect:/messenger";
+		}
+		Assert.isTrue(userAccount.isPresent(), "user account must exist");
+		if(!results.hasErrors()) {
+			Messenger.SendMessageResponse response =  messenger.sendGroupMessage(groupMessageForm.content(), group, userAccount.get());
+			if(response != Messenger.SendMessageResponse.SUCCESS) return "redirect:/messenger";
+		}
+		return "redirect:/chat/group/" + groupMessageForm.group;
 	}
 
 	/**
@@ -124,4 +183,6 @@ public class MessengerController {
 	 * @param id UserAccountIdentifier of receiving User as String
 	 */
 	public record MessageForm(@NotEmpty String content, @NotEmpty String id) {}
+
+	public record GroupMessageForm(@NotEmpty String content, @NotEmpty String group) {}
 }
