@@ -1,6 +1,7 @@
 package festivalmanager.messenger;
 
 import festivalmanager.accounts.AccountManagement;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.domain.Sort;
@@ -210,6 +211,46 @@ public class Messenger {
 		messageRepository.findById(message.getId()).ifPresent(m -> messageRepository.save(m.setAsRead()));
 	}
 
+	private Streamable<UiSender> getSystemChat(UserAccount user) {
+		return Streamable.of(
+			List.of(new UiSender("System", hasUnreadSystemMessages(user), null, null, null)));
+	}
+
+	private Streamable<UiSender> getGroupChats(UserAccount user) {
+		if (user.hasRole(AccountManagement.UserRole.MANAGER.toRole()) |
+			user.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
+			//Manager und Leiter sehen alle Gruppen
+			return Streamable.of(AccountManagement.UserRole.values())
+				.map(UiSender::fromRole)
+				.map(uiSender -> uiSender.setUnread(hasUnreadGroupMessagesInGroup(user, uiSender.getRole())));
+		} else {
+			//Andere sehen eigene Rollen
+			return user.getRoles()
+				.map(Role::toString)
+				.map(AccountManagement.UserRole::valueOf)
+				.map(UiSender::fromRole)
+				.map(uiSender -> uiSender.setUnread(hasUnreadGroupMessagesInGroup(user, uiSender.getRole())));
+		}
+	}
+
+	private Streamable<UiSender> getUserChats(UserAccount user) {
+		if (user.hasRole(AccountManagement.UserRole.MANAGER.toRole()) |
+			user.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
+			//Manager und Leiter chat mit allen Nutzern
+			return userAccountManagement.findAll()
+				.filter(account -> !account.equals(user))
+				.map(UiSender::fromUserAccount)
+				.map(uiSender -> uiSender.setUnread(hasUnreadMessagesBySender(user, uiSender.getAccount())));
+		} else {
+			//Andere chat mit Managern und Leiter
+			return userAccountManagement.findAll()
+				.filter(account -> account.hasRole(AccountManagement.UserRole.MANAGER.toRole()) |
+					account.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole()))
+				.map(UiSender::fromUserAccount)
+				.map(uiSender -> uiSender.setUnread(hasUnreadMessagesBySender(user, uiSender.getAccount())));
+		}
+	}
+
 	/**
 	 * gets the accounts that a user can receive messages from and converts them to a more useful class
 	 * for the frontend including unread message status
@@ -217,11 +258,10 @@ public class Messenger {
 	 * @return Streamable of UiSenders of all accounts the user can receive messages from
 	 */
 	public Streamable<UiSender> getUiSenders(UserAccount user) {
-		return Streamable.of(
-			List.of(new UiSender("System", hasUnreadSystemMessages(user), null, null)))
-			.and(userAccountManagement.findAll()
-					.filter(account -> !account.equals(user))
-					.map(UiSender::fromUserAccount)
-					.map(uiSender -> uiSender.setUnread(hasUnreadMessagesBySender(user, uiSender.getAccount()))));
+		Streamable<UiSender> emptyStreamable = Streamable.empty();
+		return emptyStreamable
+			.and(getSystemChat(user))
+			.and(getGroupChats(user))
+			.and(getUserChats(user));
 	}
 }

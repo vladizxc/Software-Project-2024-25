@@ -1,5 +1,6 @@
 package festivalmanager.messenger;
 
+import festivalmanager.accounts.AccountManagement;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.UserAccount;
@@ -14,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.DirectFieldBindingResult;
 import org.springframework.validation.Errors;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,11 +39,16 @@ public class MessengerControllerTests {
 		Assertions.assertNotNull(messenger);
 		Assertions.assertNotNull(userAccountManagement);
 		Assertions.assertTrue(userAccountManagement.findAll().stream().count() > 1);
+		Assertions.assertTrue(userAccountManagement.findAll()
+			.filter(account -> account.hasRole(AccountManagement.UserRole.MANAGER.toRole()))
+			.stream().findAny().isPresent());
 	}
 
 	@Test
 	public void messengerOverviewTest() {
-		UserAccount user = userAccountManagement.findAll().stream().findFirst().orElse(null);
+		UserAccount user = userAccountManagement.findAll()
+			.filter(account -> account.hasRole(AccountManagement.UserRole.MANAGER.toRole()))
+			.stream().findFirst().orElse(null);
 		Assertions.assertNotNull(user);
 
 		Model model = new ExtendedModelMap();
@@ -53,7 +60,8 @@ public class MessengerControllerTests {
 		Assertions.assertEquals("messenger", returnedView);
 		Assertions.assertEquals("System", returnedModel.stream().findFirst().get().getName());
 		long usersInSystem = userAccountManagement.findAll().stream().count();
-		Assertions.assertEquals(usersInSystem, returnedModel.stream().count());
+		long roleCount = Arrays.stream(AccountManagement.UserRole.values()).count();
+		Assertions.assertEquals(usersInSystem + roleCount, returnedModel.stream().count());
 	}
 
 	@Test

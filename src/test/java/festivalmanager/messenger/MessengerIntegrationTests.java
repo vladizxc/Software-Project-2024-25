@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Arrays;
 import java.util.List;
 
 @SpringBootTest
@@ -27,6 +28,12 @@ public class MessengerIntegrationTests {
 		Assertions.assertNotNull(userAccountManagement);
 		Assertions.assertNotNull(messenger);
 		Assertions.assertTrue(userAccountManagement.findAll().stream().count() > 1);
+		Assertions.assertTrue(userAccountManagement.findAll()
+			.filter(account -> account.hasRole(AccountManagement.UserRole.MANAGER.toRole()))
+			.stream().findAny().isPresent());
+		Assertions.assertTrue(userAccountManagement.findAll()
+			.filter(account -> account.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole()))
+			.stream().findAny().isPresent());
 	}
 
 	@Test
@@ -187,24 +194,29 @@ public class MessengerIntegrationTests {
 	@Test
 	public void uiSenderTest() {
 		long userCount = userAccountManagement.findAll().stream().count();
+		long roleCount = Arrays.stream(AccountManagement.UserRole.values()).count();
 
 		List<UserAccount> list = userAccountManagement.findAll().stream().toList();
 
-		UserAccount senderUser = list.get(0);
-		UserAccount receiverUser = list.get(1);
+		UserAccount senderUser = userAccountManagement.findAll()
+			.filter(account -> account.hasRole(AccountManagement.UserRole.MANAGER.toRole()))
+			.stream().findFirst().orElse(null);;
+		UserAccount receiverUser = userAccountManagement.findAll()
+			.filter(account -> account.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole()))
+			.stream().findFirst().orElse(null);;
 
 		Assertions.assertNotNull(senderUser);
 		Assertions.assertNotNull(senderUser.getId());
 		Assertions.assertNotNull(receiverUser);
 		Assertions.assertNotNull(receiverUser.getId());
 
-		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), userCount);
+		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), userCount + roleCount);
 		Assertions.assertEquals(messenger.getUiSenders(receiverUser).filter(UiSender::getUnread).stream().count(), 0);
 
 		messenger.sendSystemMessage("content", receiverUser);
 		messenger.sendUserMessage("content", receiverUser, senderUser);
 
-		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), userCount);
+		Assertions.assertEquals(messenger.getUiSenders(receiverUser).stream().count(), userCount + roleCount);
 		Assertions.assertEquals(messenger.getUiSenders(receiverUser).filter(UiSender::getUnread).stream().count(), 2);
 
 		Assertions.assertTrue(messenger.getUiSenders(receiverUser)
@@ -236,5 +248,9 @@ public class MessengerIntegrationTests {
 			.stream().findAny().isPresent());
 
 		Assertions.assertEquals(messenger.getUiSenders(receiverUser).filter(UiSender::getUnread).stream().count(), 1);
+
+		messenger.sendGroupMessage("content 2", AccountManagement.UserRole.FESTIVALLEITER, senderUser);
+
+		Assertions.assertEquals(messenger.getUiSenders(receiverUser).filter(UiSender::getUnread).stream().count(), 2);
 	}
 }
