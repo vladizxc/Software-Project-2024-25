@@ -192,6 +192,7 @@ public class Lager {
 	 * @return watchers.add(watcher)
 	 */
 	public boolean addWatcher(LagerWatcher watcher) {
+		Assert.notNull(watcher, "Watcher cannot be null");
 		return watchers.add(watcher);
 	}
 
@@ -201,6 +202,7 @@ public class Lager {
 	 * @return watchers.remove(watcher)
 	 */
 	public boolean removeWatcher(LagerWatcher watcher) {
+		Assert.notNull(watcher, "Watcher cannot be null");
 		return watchers.remove(watcher);
 	}
 
