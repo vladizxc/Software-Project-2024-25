@@ -4,6 +4,8 @@ import festivalmanager.accounts.AccountManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.util.Streamable;
 
 import java.util.Collection;
@@ -40,12 +42,25 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
 	Streamable<Message> findByRecipientInAndSenderIn(Collection<String> recipient, Collection<UserAccount.UserAccountIdentifier> sender, Sort sort);
 
 	/**
-	 * find all group messages sent to a role
+	 * find all unique group messages sent to a role ordered by timestamp
 	 * @param receivingRole the role
-	 * @param sort Sort to order the messages by timestamp
 	 * @return Streamable of the found messages
 	 */
-	Streamable<Message> findByReceivingRole(AccountManagement.UserRole receivingRole, Sort sort);
+	@Query("""
+    SELECT m FROM Message m
+    WHERE m.receivingRole = :receivingRole
+    AND m.id IN (
+        SELECT MIN(subM.id) FROM Message subM
+        WHERE subM.receivingRole = :receivingRole
+        GROUP BY subM.sharedId
+    )
+    ORDER BY m.timeStamp ASC
+    """)
+	Streamable<Message> findDistinctByReceivingRoleOrderByTimeStampAsc(@Param("receivingRole") AccountManagement.UserRole receivingRole);
+
+	Streamable<Message> findByRecipientAndReceivingRole(String recipient, AccountManagement.UserRole receivingRole, Sort sort);
+
+	Streamable<Message> findByRecipientAndReceivingRoleAndRead(String recipient, AccountManagement.UserRole receivingRole, Boolean read);
 
 	/**
 	 * find all messages to a specific user with a specific read status

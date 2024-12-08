@@ -10,6 +10,7 @@ import org.springframework.util.Assert;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Service to send and receive messages
@@ -43,7 +44,7 @@ public class Messenger {
 												 UserAccount target) {
 		UserAccount.UserAccountIdentifier targetId = target.getId();
 		Assert.notNull(targetId, "user id can't be null");
-		messageRepository.save(new Message(content, targetId, null, Message.MessageType.SYSTEM, null, "System"));
+		messageRepository.save(new Message(content, targetId, null, Message.MessageType.SYSTEM, null, "System", null));
 		return SendMessageResponse.SUCCESS;
 	}
 
@@ -62,7 +63,7 @@ public class Messenger {
 		Assert.notNull(targetId, "user id can't be null");
 		UserAccount.UserAccountIdentifier senderId = sender.getId();
 		Assert.notNull(senderId, "user id can't be null");
-		messageRepository.save(new Message(content, targetId, null, Message.MessageType.USER, senderId, sender.getUsername()));
+		messageRepository.save(new Message(content, targetId, null, Message.MessageType.USER, senderId, sender.getUsername(), null));
 		return SendMessageResponse.SUCCESS;
 	}
 
@@ -72,7 +73,11 @@ public class Messenger {
 		UserAccount.UserAccountIdentifier senderId = sender.getId();
 		Assert.notNull(senderId, "user id can't be null");
 		Assert.notNull(targetRole, "target role can't be null");
-		messageRepository.save(new Message(content, null, targetRole, Message.MessageType.GROUP, senderId, sender.getUsername()));
+		UUID messageSharedId = UUID.randomUUID();
+		messageRepository.saveAll(userAccountManagement.findAll()
+			.filter(user -> user.hasRole(targetRole.toRole()))
+			.filter(user -> user.getId() != null)
+			.map(user -> new Message(content, user.getId(), targetRole, Message.MessageType.GROUP, senderId, sender.getUsername(), messageSharedId)));
 		return SendMessageResponse.SUCCESS;
 	}
 
@@ -100,7 +105,8 @@ public class Messenger {
 		Assert.notNull(senderId, "user id can't be null");
 		return messageRepository.findByRecipientAndSender(userId.toString(),
 			senderId,
-			Sort.by("timeStamp"));
+			Sort.by("timeStamp"))
+			.filter(message -> message.getMessageType().equals(Message.MessageType.USER));
 	}
 
 	/**
@@ -119,7 +125,8 @@ public class Messenger {
 			Arrays.asList(userId.toString(), otherUserId.toString()),
 			Arrays.asList(userId, otherUserId),
 			Sort.by("timeStamp"))
-				.filter(message -> !message.getSender().equals(message.getRecipient()));
+			.filter(message -> !message.getSender().equals(message.getRecipient()))
+			.filter(message -> message.getMessageType().equals(Message.MessageType.USER));
 	}
 
 	/**
@@ -141,7 +148,13 @@ public class Messenger {
 	 * @return Streamable of all messages sent to the group, sorted by timestamp in ascending order
 	 */
 	public Streamable<Message> findGroupMessages(AccountManagement.UserRole group) {
-		return messageRepository.findByReceivingRole(group, Sort.by("timeStamp"));
+		return messageRepository.findDistinctByReceivingRoleOrderByTimeStampAsc(group);
+	}
+
+	public Streamable<Message> findGroupMessagesToUser(AccountManagement.UserRole group, UserAccount user) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		return messageRepository.findByRecipientAndReceivingRole(userId.toString(), group, Sort.by("timeStamp"));
 	}
 
 	/**
@@ -166,6 +179,7 @@ public class Messenger {
 		UserAccount.UserAccountIdentifier userId = user.getId();
 		Assert.notNull(userId, "user id can't be null");
 		return messageRepository.findByRecipientAndReadAndSender(userId.toString(), false, sender.getId())
+			.filter(message -> message.getMessageType().equals(Message.MessageType.USER))
 			.stream().findAny().isPresent();
 	}
 
@@ -178,6 +192,13 @@ public class Messenger {
 		UserAccount.UserAccountIdentifier userId = user.getId();
 		Assert.notNull(userId, "user id can't be null");
 		return messageRepository.findByRecipientAndReadAndSender(userId.toString(), false, null)
+			.stream().findAny().isPresent();
+	}
+
+	public boolean hasUnreadGroupMessagesInGroup(UserAccount user, AccountManagement.UserRole group) {
+		UserAccount.UserAccountIdentifier userId = user.getId();
+		Assert.notNull(userId, "user id can't be null");
+		return messageRepository.findByRecipientAndReceivingRoleAndRead(userId.toString(), group, false)
 			.stream().findAny().isPresent();
 	}
 

@@ -6,17 +6,20 @@ import jakarta.persistence.Id;
 import org.salespointframework.useraccount.UserAccount;
 
 import java.time.LocalTime;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
- * class representing a single message to a User or Group
+ * class representing a single message to a User, may exist multiple times for group messages
  */
 @Entity
 public class Message {
 	@Id
 	private UUID id;
+	// id that may be shared between different message entities representing the same group message
+	private UUID sharedId;
 	private String content;
-	//UserAccountId as String for column duplication reasons may be null for group messages
+	//UserAccountId as String for column duplication reasons
 	private String recipient;
 	//target role of group messages, null if not a group message
 	private AccountManagement.UserRole receivingRole;
@@ -34,14 +37,12 @@ public class Message {
 					  AccountManagement.UserRole receivingRole,
 					  MessageType messageType,
 					  UserAccount.UserAccountIdentifier sender,
-					  String senderName) {
+					  String senderName,
+					  UUID sharedId) {
 		this.id = UUID.randomUUID();
+		this.sharedId = Optional.ofNullable(sharedId).orElseGet(UUID::randomUUID);
 		this.content = content;
-		if(recipient == null) {
-			this.recipient = null;
-		} else {
-			this.recipient = recipient.toString();
-		}
+		this.recipient = recipient.toString();
 		this.receivingRole = receivingRole;
 		this.messageType = messageType;
 		this.sender = sender;
@@ -64,15 +65,15 @@ public class Message {
 		return id;
 	}
 
+	public UUID getSharedId() {
+		return sharedId;
+	}
+
 	/**
-	 * @return UserAccountIdentifier of user that received the message or null for group messages
+	 * @return UserAccountIdentifier of user that received the message
 	 */
 	public UserAccount.UserAccountIdentifier getRecipient() {
-		if (recipient == null) {
-			return null;
-		} else {
-			return UserAccount.UserAccountIdentifier.of(recipient);
-		}
+		return UserAccount.UserAccountIdentifier.of(recipient);
 	}
 
 	/**

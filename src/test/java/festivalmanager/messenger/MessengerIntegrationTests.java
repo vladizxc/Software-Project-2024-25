@@ -3,6 +3,7 @@ package festivalmanager.messenger;
 import festivalmanager.accounts.AccountManagement;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,11 +60,21 @@ public class MessengerIntegrationTests {
 		AccountManagement.UserRole role = AccountManagement.UserRole.valueOf(user.getRoles().stream().findFirst().get().getName());
 		Assertions.assertNotNull(role);
 
+		UserAccount addedUser = userAccountManagement.create("additional user for test", Password.UnencryptedPassword.of("123"), role.toRole());
+
 		Assertions.assertEquals(0, messenger.findGroupMessages(role).stream().count());
+		Assertions.assertEquals(0, messenger.findGroupMessagesToUser(role, user).stream().count());
+		Assertions.assertEquals(0, messenger.findGroupMessagesToUser(role, addedUser).stream().count());
+		Assertions.assertFalse(messenger.hasUnreadGroupMessagesInGroup(user, role));
 
 		messenger.sendGroupMessage("content", role, user);
 
 		Assertions.assertEquals(1, messenger.findGroupMessages(role).stream().count());
+		Assertions.assertEquals(1, messenger.findGroupMessagesToUser(role, user).stream().count());
+		Assertions.assertEquals(1, messenger.findGroupMessagesToUser(role, addedUser).stream().count());
+		Assertions.assertTrue(messenger.hasUnreadGroupMessagesInGroup(user, role));
+		Assertions.assertNotEquals(messenger.findGroupMessagesToUser(role, addedUser).stream().findFirst().get(),
+			messenger.findGroupMessagesToUser(role, user).stream().findFirst().get());
 		Assertions.assertEquals(user.getId(), messenger.findGroupMessages(role).stream().findFirst().get().getSender());
 	}
 
