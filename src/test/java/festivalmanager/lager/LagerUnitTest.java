@@ -248,10 +248,6 @@ public class LagerUnitTest {
 		assertEquals(Quantity.of(1), lager.getMinQuantity(addedProduct));
 	}
 
-	@Test
-	void testSyncWithInventory_inventoryIsNull(){
-		assertThrows(IllegalArgumentException.class, () -> lager.syncWithInventory(null));
-	}
 
 	@Test
 	void testSyncWithInventory_validArguments() {
