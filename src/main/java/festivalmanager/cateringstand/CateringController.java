@@ -91,6 +91,7 @@ public class CateringController {
 	 */
 	@PostMapping("/cart/add")
 	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart) {
+		Assert.notNull(productId, "ProductId must not be null!");
 		int amount = number <= 0 || number > 5 ? 1 : number;
 		Food food = cateringCatalog.findById(productId).orElseThrow();
 		cart.addOrUpdateItem(food, Quantity.of(amount));
@@ -105,6 +106,7 @@ public class CateringController {
 	 */
 	@PostMapping("/cart/remove")
 	String removeFood(@RequestParam("pid")String productId, @ModelAttribute Cart cart) {
+		Assert.notNull(productId, "ProductId must not be null!");
 		cart.removeItem(productId);
 		return "redirect:/cart";
 	}
@@ -129,7 +131,7 @@ public class CateringController {
 	 */
 	@PostMapping("/cart/update")
 	String updateCart(@RequestParam("pid")String productId, long number,@ModelAttribute Cart cart){
-
+		Assert.notNull(productId, "ProductId must not be null!");
 		long amount = number < 0 || number > 5 ? 1 : number;
 
 		cart.getItem(productId).ifPresent(cartItem -> {
