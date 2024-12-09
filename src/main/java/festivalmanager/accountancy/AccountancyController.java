@@ -14,11 +14,21 @@ public class AccountancyController {
 	private final OrderManagement<Order> orderManagement;
 	private final Accountancy accountancy;
 
+	/**
+	 * constructor for the AccountancyController
+	 * @param orderManagement
+	 * @param accountancy
+	 */
 	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy) {
 		this.orderManagement = orderManagement;
 		this.accountancy = accountancy;
 	}
 
+	/**
+	 * This method calculates the expenses and the revenue of the Catering department
+	 * @param model
+	 * @return "accountancy"
+	 */
 	@GetMapping("/accountancy")
 	@PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSTEAMMITGLIED')")
 	public String accountancy(Model model) {
