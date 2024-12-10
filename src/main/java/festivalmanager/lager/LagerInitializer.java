@@ -17,20 +17,33 @@ public class LagerInitializer implements DataInitializer {
 	private final UniqueInventory<UniqueInventoryItem> inventory;
 	private final CateringCatalog cateringCatalog;
 	private final Lager lager;
+	private final Watcher watcher;
 
-
-	public LagerInitializer(UniqueInventory<UniqueInventoryItem> inventory, CateringCatalog cateringCatalog, Lager lager) {
+	/**
+	 * constructor for LagerDatainitializer
+	 * @param inventory inventory
+	 * @param cateringCatalog catalog
+	 * @param lager lager
+	 * @param watcher watcher(Subscriber)
+	 */
+	public LagerInitializer(UniqueInventory<UniqueInventoryItem> inventory, CateringCatalog cateringCatalog, Lager lager, Watcher watcher) {
 		Assert.notNull(inventory, "Inventory cannot be null");
 		Assert.notNull(cateringCatalog, "Catalog cannot be null");
 		Assert.notNull(lager, "Lager cannot be null");
+		Assert.notNull(watcher, "Watcher cannot be null");
 		this.inventory = inventory;
 		this.cateringCatalog = cateringCatalog;
 		this.lager = lager;
-
+		this.watcher = watcher;
 	}
 
+	/**
+	 * initialises lager with products and their quantities
+	 * also, adds a watcher(Subscriber) for the lager
+	 */
 	@Override
 	public void initialize() {
+		lager.addWatcher(watcher);
 		cateringCatalog.findAll().forEach(food -> {
 			if (inventory.findByProduct(food).isEmpty()) {
 				inventory.save(new UniqueInventoryItem(food, Quantity.of(10)));

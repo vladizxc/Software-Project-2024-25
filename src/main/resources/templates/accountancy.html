@@ -30,6 +30,13 @@
         </tbody>
     </table>
 </th:block>
+<br>
+<div>
+    <h2>Umsatz individueller Festivals</h2>
+    <div th:each="fest: ${festivals}">
+        <button><span th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</span></button>
+    </div>
+</div>
 
 </body>
 </html>

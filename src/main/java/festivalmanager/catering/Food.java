@@ -11,8 +11,13 @@ import org.salespointframework.catalog.Product;
 @Entity
 public class Food extends Product {
 
-	private Food(){}
+	public Food(){}
 
+	/**
+	 * A constructor for Objects food with
+	 * @param name
+	 * @param price
+	 */
 	public Food(String name, Money price) {
 		super(name, price);
 	}
