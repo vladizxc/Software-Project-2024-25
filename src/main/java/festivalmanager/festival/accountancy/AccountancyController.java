@@ -207,6 +207,15 @@ public class AccountancyController {
 
 		model.addAttribute("artists", artists);
 
+		//------GENERAL------
+
+		Double totalPrice = totalPriceResources + totalSalary;
+		Double totalProfit = ticketProfit;
+		Double total = totalProfit - totalPrice;
+		model.addAttribute("totalPrice", totalPrice);
+		model.addAttribute("totalProfit", totalProfit);
+		model.addAttribute("total", total);
+
 		return "accountancy_festival";
 
 	}
