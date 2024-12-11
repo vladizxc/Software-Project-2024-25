@@ -115,7 +115,11 @@ public class MessengerController {
 		}
 		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), sender));
 		messenger.findMessagesByUserAndSender(userAccount.get(), sender).stream().forEach(messenger::markRead);
-		model.addAttribute("accountId", id);
+		if(Messenger.allowedToMessage(userAccount.get(), sender)) {
+			model.addAttribute("accountId", id);
+		} else {
+			model.addAttribute("accountId", null);
+		}
 		model.addAttribute("groupName", null);
 		return "chat";
 	}
@@ -143,6 +147,9 @@ public class MessengerController {
 		if(target == null) {
 			return "redirect:/messenger";
 		}
+		if(!Messenger.allowedToMessage(userAccount.get(), target)) {
+			results.rejectValue("id", "unauthorized");
+		}
 		if(!results.hasErrors()) {
 			Messenger.SendMessageResponse response =  messenger.sendUserMessage(messageForm.content(), target, userAccount.get());
 			if(response != Messenger.SendMessageResponse.SUCCESS) return "redirect:/messenger";
@@ -155,7 +162,7 @@ public class MessengerController {
 	}
 
 	@PostMapping("/chat/group/**")
-	@PreAuthorize("isAuthenticated()")
+	@PreAuthorize("hasAnyRole('MANAGER', 'FESTIVALLEITER')")
 	String sendGroupMessage(Model model,
 							@LoggedIn Optional<UserAccount> userAccount,
 							@Valid GroupMessageForm groupMessageForm,

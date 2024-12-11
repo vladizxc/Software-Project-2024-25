@@ -251,6 +251,17 @@ public class Messenger {
 		}
 	}
 
+	static public boolean allowedToMessage(UserAccount sender, UserAccount receiver) {
+		if (sender.hasRole(AccountManagement.UserRole.MANAGER.toRole()) ||
+			sender.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
+			return true;
+		} else if (receiver.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
 	/**
 	 * gets the accounts that a user can receive messages from and converts them to a more useful class
 	 * for the frontend including unread message status
