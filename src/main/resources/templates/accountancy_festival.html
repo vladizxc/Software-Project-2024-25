@@ -64,6 +64,53 @@
 <a>Gesamtprofit Tickets</a>
 <a th:text="${ticketProfit}" style="color: green"></a>
 
-
+<h2>Mietobjekte</h2>
+<th:block>
+    <table style="border: solid 1px black; border-collapse: collapse;">
+        <thead>
+        <tr th:border="1">
+            <th>Name</th>
+            <th>Menge</th>
+            <th>Preis/Einheit</th>
+            <th>Gesamtpreis</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="resourceAmount : ${resources}">
+            <td th:text="${resourceAmount.getResource().getName()}">0.00</td>
+            <td th:text="${resourceAmount.getAmount()}">0.00</td>
+            <td th:text="${resourceAmount.getResource().getPrice()}">0.00</td>
+            <td th:text="${resourceAmount.getResource().getPrice().getNumber().doubleValue() * resourceAmount.getAmount().doubleValue()}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+<a>Gesamtausgaben Mietobjekte: </a>
+<a th:text="${totalPriceResources}"></a></th:block>
+<br>
+<h2>Künstler</h2>
+<th:block>
+    <table style="border: solid 1px black; border-collapse: collapse;">
+        <thead>
+        <tr th:border="1">
+            <th>Name</th>
+            <th>Preis/Stunde</th>
+            <th>Zeit</th>
+            <th>Gesamtpreis</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="resourceAmount : ${resources}">
+            <td th:text="${resourceAmount.getResource().getName()}">0.00</td>
+            <td th:text="${}">0.00</td>
+            <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
+            <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+<a>Gesamtausgaben Künstler: </a>
+<a th:text="${totalPriceResources}"></a></th:block>
+<br>
 </body>
 </html>
