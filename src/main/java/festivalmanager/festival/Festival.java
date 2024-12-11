@@ -27,6 +27,8 @@ public class Festival {
 	private String name;
 	private String mapPath;
 	private Integer locationId;
+	private Integer dayTicketPrice;
+	private Integer campTicketPrice;
 	private Boolean Sellable;
 	private UserAccount.UserAccountIdentifier leiterId;
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -58,6 +60,8 @@ public class Festival {
 		this.locationId = locationId;
 		this.leiterId = leiterId;
 		this.Sellable = false;
+		this.dayTicketPrice = 0;
+		this.campTicketPrice = 0;
 	}
 
 	/**
@@ -120,6 +124,14 @@ public class Festival {
 		this.startDate = startDate;
 	}
 
+	public void setDayTicketPrice(Integer dayTicketPrice) {
+		this.dayTicketPrice = dayTicketPrice;
+	}
+
+	public void setCampTicketPrice(Integer campTicketPrice) {
+		this.campTicketPrice = campTicketPrice;
+	}
+
 	/**
 	 * @return id of the festival in the repository
 	 */
@@ -160,6 +172,14 @@ public class Festival {
 	 */
 	public String getName() {
 		return name;
+	}
+
+	public Integer getDayTicketPrice() {
+		return dayTicketPrice;
+	}
+
+	public Integer getCampTicketPrice() {
+		return campTicketPrice;
 	}
 
 	/**
