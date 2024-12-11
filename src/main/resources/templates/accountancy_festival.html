@@ -63,7 +63,7 @@
 </th:block>
 <a>Gesamtprofit Tickets</a>
 <a th:text="${ticketProfit}" style="color: green"></a>
-
+<br><br>
 <h2>Mietobjekte</h2>
 <th:block>
     <table style="border: solid 1px black; border-collapse: collapse;">
@@ -86,8 +86,8 @@
     </table>
 </th:block>
 <a>Gesamtausgaben Mietobjekte: </a>
-<a th:text="${totalPriceResources}"></a></th:block>
-<br>
+<a th:text="${totalPriceResources}" style="color: red"></a></th:block>
+<br><br>
 <h2>Künstler</h2>
 <th:block>
     <table style="border: solid 1px black; border-collapse: collapse;">
@@ -110,18 +110,17 @@
     </table>
 </th:block>
 <a>Gesamtausgaben Künstler: </a>
-<a th:text="${totalArtistPrice}"></a></th:block>
+<a th:text="${totalArtistPrice}" style="color: red"></a></th:block>
 <br>
-<a th:text="${totalPriceResources}" style="color: red"></a></th:block>
-<br/><br/><br/>
+<br/>
 <th:block>
     <div>
         <h3>Gesamtausgaben:</h3>
         <a th:text="${totalPrice}" style="color: red"></a>
         <br/>
-        <h3>Gesamtprofit:</h3>
+        <h3>Gesamteinnahmen:</h3>
         <a th:text="${totalProfit}" style="color: green"></a>
-        <h3>Gesamtumsatz:</h3>
+        <h3>Gewinn/Verlust:</h3>
         <a th:text="${total}"></a>
     </div>
 
