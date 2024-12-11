@@ -3,7 +3,6 @@ package festivalmanager.festival.lineup;
 import festivalmanager.accounts.AccountManagement;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
-import festivalmanager.location.LocationRepository;
 import org.salespointframework.core.DataInitializer;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;

@@ -24,8 +24,11 @@
     <label for="end">Endzeit:</label>
     <input type="time" id="end" th:field="*{end}" required>
 
+    <label for="stage">Bühne:</label>
+    <select id="stage" th:field="*{stageId}">
+        <option th:each="stage : ${stages}" th:value="${stage.getId()}" th:text="${stage.getName()}"></option>
+    </select>
     <button type="submit">Neuen Act hinzufügen</button>
 </form>
-
 </body>
 </html>

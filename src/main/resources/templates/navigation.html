@@ -16,6 +16,8 @@
         <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
            th:text="#{nav.stock}">Lager</a>
 
+        <a class="item" href="stage.html" th:href="@{/stage}" sec:authorize="hasRole('FESTIVALLEITER')" th:text="#{nav.stage}">Catering</a>
+
         <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.accountancy}">Umsatz</a>
 

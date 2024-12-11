@@ -4,12 +4,19 @@ import festivalmanager.artist.ArtistManagement;
 import festivalmanager.artist.EditForm;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
+import festivalmanager.festival.stage.Stage;
+import festivalmanager.festival.stage.StageManagement;
+import festivalmanager.festival.stage.StageRepository;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -21,6 +28,7 @@ public class LineupController {
 	private final LineupManagement lineupManagement;
 	private final ArtistManagement artistManagement;
 	private final FestivalManagement festivalManagement;
+	private final StageManagement stageManagement;
 
 	/**
 	 * constructor fot the lineupcontroller
@@ -28,10 +36,11 @@ public class LineupController {
 	 * @param artistManagement
 	 * @param festivalManagement
 	 */
-	public LineupController(LineupManagement lineupManagement, ArtistManagement artistManagement, FestivalManagement festivalManagement){
+	public LineupController(LineupManagement lineupManagement, ArtistManagement artistManagement, FestivalManagement festivalManagement, StageManagement stageManagement) {
 		this.lineupManagement = lineupManagement;
 		this.artistManagement = artistManagement;
 		this.festivalManagement = festivalManagement;
+		this.stageManagement = stageManagement;
 	}
 
 
@@ -144,6 +153,8 @@ public class LineupController {
 		model.addAttribute("artists", artistManagement.findAll());
 		model.addAttribute("lineup", lineup);
 		model.addAttribute("lineupForm", form);
+
+		model.addAttribute("stages", stageManagement.findAll());
 		return "/lineup/festival/add_artist";
 	}
 
@@ -167,7 +178,7 @@ public class LineupController {
 		LocalDateTime startDateTime = lineupDate.atTime(startTime);
 		LocalDateTime endDateTime = lineupDate.atTime(endTime);
 
-		lineup.addArtist(artistManagement.findById(form.getArtistId()), startDateTime, endDateTime);
+		lineup.addArtist(artistManagement.findById(form.getArtistId()), startDateTime, endDateTime, stageManagement.findById(form.getStageId()));
 		lineupManagement.save(lineup);
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}
@@ -242,6 +253,15 @@ public class LineupController {
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}
 
+	/**
+	 * handels any IllegalExceptions
+	 * @param ex
+	 * @return returns a message of this Exception
+	 */
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+	}
 	//generell
 	/*
 	@GetMapping("/lineups")

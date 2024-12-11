@@ -1,6 +1,7 @@
 package festivalmanager.festival.lineup;
 
 import festivalmanager.artist.Artist;
+import festivalmanager.festival.stage.Stage;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -25,6 +26,10 @@ public class LineupEntry {
 	@JoinColumn(name = "artist_id", nullable = false)
 	private Artist artist;
 
+	@ManyToOne
+	@JoinColumn(name = "stage_id", nullable = false)
+	private Stage stage;
+
 	protected LineupEntry(){}
 
 	/**
@@ -32,11 +37,13 @@ public class LineupEntry {
 	 * @param lineup
 	 * @param artist
 	 * @param interval
+	 * @param stage
 	 */
-	public LineupEntry(Lineup lineup, Artist artist, Interval interval){
+	public LineupEntry(Lineup lineup, Artist artist, Interval interval, Stage stage) {
 		this.artist = artist;
 		this.interval = interval;
 		this.lineup = lineup;
+		this.stage = stage;
 	}
 
 	/**
@@ -57,4 +64,15 @@ public class LineupEntry {
 	 */
 	public Long getId(){return this.id;}
 
+	/**
+	 * getter for the stage
+	 * @return the object of the class Stage
+	 */
+	public Stage getStage(){return this.stage;}
+
+	/**
+	 * getter for the lineup
+	 * @return the lineup
+	 */
+	public Lineup getLineup(){return this.lineup;}
 }
