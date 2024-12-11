@@ -95,16 +95,16 @@
         <tr th:border="1">
             <th>Name</th>
             <th>Preis/Stunde</th>
-            <th>Zeit</th>
+            <th>Zeit in h</th>
             <th>Gesamtpreis</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="resourceAmount : ${resources}">
-            <td th:text="${resourceAmount.getResource().getName()}">0.00</td>
-            <td th:text="${}">0.00</td>
-            <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
-            <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
+        <tr th:each="artist : ${artists}">
+            <td th:text="${artist.getKey().getName()}">0.00</td>
+            <td th:text="${artist.getKey().getPrice()}">0.00</td>
+            <td th:text="${artist.getValue()}">0.00</td>
+            <td th:text="${artist.getValue() * artist.getKey().getPrice().getNumber().doubleValue}">0.00</td>
         </tr>
         </tbody>
     </table>

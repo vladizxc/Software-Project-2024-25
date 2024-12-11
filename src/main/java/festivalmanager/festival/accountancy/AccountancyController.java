@@ -2,9 +2,13 @@ package festivalmanager.festival.accountancy;
 
 import festivalmanager.accounts.AccountManagement;
 import festivalmanager.accounts.FestivalUserAccount;
+import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.Area;
+import festivalmanager.festival.area.AssignedResourceAmount;
+import festivalmanager.festival.lineup.Lineup;
+import festivalmanager.festival.lineup.LineupEntry;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
 import org.salespointframework.accountancy.Accountancy;
@@ -21,7 +25,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class AccountancyController {
@@ -143,6 +149,63 @@ public class AccountancyController {
 		model.addAttribute("campTicketProfit", campTicketProfit);
 		model.addAttribute("dayTicketCount", dayTicketCount);
 		model.addAttribute("campTicketCount", campTicketCount);
+
+		//------MIETOBJEKTE------
+
+		//alle Mietobjekte werden hier gespeichert
+		List<AssignedResourceAmount> resources = new ArrayList();
+
+		//für jede Area Mietobjekte durchgehen
+		for(Area area : areas){
+			List<AssignedResourceAmount> assignedResources = area.getResources();
+
+			for(AssignedResourceAmount resourceAmount : assignedResources){
+				resources.add(resourceAmount);
+			}
+		}
+
+		double totalPriceResources = 0;
+
+		for(AssignedResourceAmount resourceAmount : resources){
+			totalPriceResources += resourceAmount.getAmount() * resourceAmount.getResource().getPrice().getNumber().doubleValue();
+		}
+
+		model.addAttribute("resources", resources);
+		model.addAttribute("totalPriceResources", totalPriceResources);
+
+
+		//------ARTISTS------
+		Map<Artist, Integer> artists = new HashMap<>();
+
+		//jeden Artist bekommen,der in diesem festival ist
+
+		//jedes Lineup vom Festival bekommen
+		List<Lineup> lineups =  festival.getLineups();
+
+		//von jedem Lineup den artist rausziehen
+		for(Lineup lineup : lineups){
+
+			List<LineupEntry> lineupEntries = lineup.getLineupEntries();
+
+			for(LineupEntry lineupEntry : lineupEntries){
+				Artist artist = lineupEntry.getArtist();
+				//Dauer bekommen vom Artist
+				int duration = lineupEntry.getInterval().getDuration().toHoursPart();
+
+
+				//Wenn artist schon in der map -> Dauer = vorherigedauer + neuedauer
+				if(artists.containsKey(artist)){
+					int oldDuration = artists.get(artist);
+					artists.replace(artist, duration + oldDuration);
+				}else{
+					artists.put(artist, duration);
+				}
+
+			}
+
+		}
+
+		model.addAttribute("artists", artists);
 
 		return "accountancy_festival";
 
