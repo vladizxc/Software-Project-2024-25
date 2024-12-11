@@ -4,10 +4,8 @@ import festivalmanager.festival.area.Area;
 import festivalmanager.resources.Resource;
 import festivalmanager.resources.ResourceManagement;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,8 +22,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.UUID;
-
-import static java.util.function.Predicate.not;
 
 @SpringBootTest
 @Transactional

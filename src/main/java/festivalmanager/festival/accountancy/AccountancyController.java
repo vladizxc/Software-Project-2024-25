@@ -1,17 +1,15 @@
-package festivalmanager.accountancy;
+package festivalmanager.festival.accountancy;
 
 import festivalmanager.accounts.AccountManagement;
 import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.Area;
-import org.apache.catalina.User;
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.time.Interval;
-import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -19,9 +17,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,6 +74,8 @@ public class AccountancyController {
 	@GetMapping("/accountancy/festival/{festivalId}")
 	@PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSTEAMMITGLIED')")
 	public String showFestivalAccountancy(Model model, @PathVariable("festivalId") int festivalId){
+
+		//------EMPLOYEES------
 
 		List<FestivalUserAccount> employees = new ArrayList<>();
 

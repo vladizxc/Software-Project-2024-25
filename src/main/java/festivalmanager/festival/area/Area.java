@@ -11,7 +11,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 
 import java.util.ArrayList;
 import java.util.List;

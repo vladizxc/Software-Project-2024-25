@@ -42,8 +42,6 @@ public class LineupDataInitializer implements DataInitializer {
 		Festival testfestival = festivalManagement.newFestival(date1, dateEnd, "test", 1, Long.valueOf(2));
 		Festival testfestival2 = festivalManagement.newFestival(date1, dateEnd, "test2", 1, Long.valueOf(2));
 
-
-
 		Lineup lineup1 = lineupManagement.createLineup(testfestival, date1, "Lineup1");
 		Lineup lineup2 = lineupManagement.createLineup(testfestival, date1, "Lineup2");
 		Lineup lineup3 = lineupManagement.createLineup(testfestival, date2, "Lineup3");

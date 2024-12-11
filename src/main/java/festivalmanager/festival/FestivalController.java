@@ -7,7 +7,6 @@ import festivalmanager.resources.ResourceManagement;
 import jakarta.validation.Valid;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
