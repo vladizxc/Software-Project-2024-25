@@ -1,5 +1,7 @@
 package festivalmanager.festival;
 
+import festivalmanager.accounts.AccountManagement;
+import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
 import festivalmanager.resources.Resource;
 import festivalmanager.resources.ResourceManagement;
@@ -34,6 +36,9 @@ public class FestivalControllerTest {
 	FestivalManagement festivalManagement;
 	@Autowired
 	FestivalController festivalController;
+	@Autowired
+	private AccountManagement accountManagement;
+
 	//some Tests are dependent on data initializer
 	@Test
 	public void testGetFestivalById() throws Exception {
@@ -126,8 +131,8 @@ public class FestivalControllerTest {
 		Assertions.assertEquals(festivalManagement.findById(1).findAreaById(id),((Area)model.getAttribute("area")));
 		Assertions.assertEquals(resourceManagement.findAll().stream().toList(),
 			((Streamable<Resource>)model.getAttribute("resources")).stream().toList());
-		Assertions.assertEquals(userAccountManagement.findAll().stream().toList(),
-			((Streamable<UserAccount>) model.getAttribute("users")).stream().toList());
+		Assertions.assertEquals(accountManagement.findAllFestivalUsers().stream().toList(),
+			((Streamable<FestivalUserAccount>) model.getAttribute("users")).stream().toList());
 	}
 
 	@Test
