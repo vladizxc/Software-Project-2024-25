@@ -1,4 +1,4 @@
-package festivalmanager.ticket;
+package festivalmanager.festival.ticket;
 
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
