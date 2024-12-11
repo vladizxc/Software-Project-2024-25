@@ -66,7 +66,7 @@
 
 <h2>Mietobjekte</h2>
 <th:block>
-    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
+    <table style="border: solid 1px black; border-collapse: collapse;">
         <thead>
         <tr th:border="1">
             <th>Name</th>
@@ -86,11 +86,11 @@
     </table>
 </th:block>
 <a>Gesamtausgaben Mietobjekte: </a>
-<a th:text="${totalPriceResources} " style="color: red"></a></th:block>
+<a th:text="${totalPriceResources}"></a></th:block>
 <br>
 <h2>Künstler</h2>
 <th:block>
-    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
+    <table style="border: solid 1px black; border-collapse: collapse;">
         <thead>
         <tr th:border="1">
             <th>Name</th>
@@ -110,6 +110,8 @@
     </table>
 </th:block>
 <a>Gesamtausgaben Künstler: </a>
+<a th:text="${totalArtistPrice}"></a></th:block>
+<br>
 <a th:text="${totalPriceResources}" style="color: red"></a></th:block>
 <br/><br/><br/>
 <th:block>

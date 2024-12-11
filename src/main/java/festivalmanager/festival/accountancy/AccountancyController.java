@@ -175,7 +175,7 @@ public class AccountancyController {
 
 
 		//------ARTISTS------
-		Map<Artist, Integer> artists = new HashMap<>();
+		Map<Artist, Double> artists = new HashMap<>();
 
 		//jeden Artist bekommen,der in diesem festival ist
 
@@ -190,22 +190,32 @@ public class AccountancyController {
 			for(LineupEntry lineupEntry : lineupEntries){
 				Artist artist = lineupEntry.getArtist();
 				//Dauer bekommen vom Artist
-				int duration = lineupEntry.getInterval().getDuration().toHoursPart();
+				int durationInMinutes = lineupEntry.getInterval().getDuration().toHoursPart() * 60;
 
+				durationInMinutes += lineupEntry.getInterval().getDuration().toMinutesPart();
+
+				Double durationInHours = (double) (durationInMinutes) / 60;
 
 				//Wenn artist schon in der map -> Dauer = vorherigedauer + neuedauer
 				if(artists.containsKey(artist)){
-					int oldDuration = artists.get(artist);
-					artists.replace(artist, duration + oldDuration);
+					Double oldDuration = artists.get(artist);
+					artists.replace(artist, durationInHours + oldDuration);
 				}else{
-					artists.put(artist, duration);
+					artists.put(artist, durationInHours);
 				}
 
 			}
 
 		}
 
+		double totalArtistPrice = 0;
+
+		for(Artist artist : artists.keySet()){
+			totalArtistPrice += artist.getPrice().getNumber().doubleValue() * artists.get(artist);
+		}
+
 		model.addAttribute("artists", artists);
+		model.addAttribute("totalArtistPrice", totalArtistPrice);
 
 		//------GENERAL------
 
