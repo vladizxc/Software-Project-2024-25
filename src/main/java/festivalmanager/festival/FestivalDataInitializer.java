@@ -34,7 +34,7 @@ class FestivalDataInitializer implements DataInitializer {
 	@Transactional
 	public void initialize() {
 		locationRepository.save(new Location(1, "location1", "adress"));
-		UserAccount.UserAccountIdentifier leiterId = accountManagement.findAllUsers().stream().filter(account -> account.getRoles().toList().contains(Role.of("FESTIVALLEITER"))).findFirst().orElse(null).getId();
+		Long leiterId = accountManagement.findAllFestivalUsers().stream().filter(account -> account.getUserAccount().getRoles().toList().contains(Role.of("FESTIVALLEITER"))).findFirst().orElse(null).getId();
 
 		festivalManagement.resetId();
 		festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1",1, leiterId);

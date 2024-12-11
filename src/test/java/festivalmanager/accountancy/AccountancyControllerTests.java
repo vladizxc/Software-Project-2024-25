@@ -29,7 +29,7 @@ class AccountancyControllerTests {
 
 	void setUp() {
 		MockitoAnnotations.initMocks(this);
-		accountancyController = new AccountancyController(null, mockAccountancy, null);
+		accountancyController = new AccountancyController(null, mockAccountancy, null, null);
 	}
 	//@Test
 	@DisplayName("Check if revenue is displayed correctly")

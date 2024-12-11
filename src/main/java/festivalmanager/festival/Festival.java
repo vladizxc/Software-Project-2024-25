@@ -28,7 +28,7 @@ public class Festival {
 	private String mapPath;
 	private Integer locationId;
 	private Boolean Sellable;
-	private UserAccount.UserAccountIdentifier leiterId;
+	private Long leiterId;
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Area> areaDesignation = new ArrayList<>();
 
@@ -49,7 +49,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, UserAccount.UserAccountIdentifier leiterId) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
@@ -87,7 +87,7 @@ public class Festival {
 		return locationId;
 	}
 
-	public UserAccount.UserAccountIdentifier getLeiterId() {
+	public Long getLeiterId() {
 		return leiterId;
 	}
 

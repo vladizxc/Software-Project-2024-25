@@ -34,7 +34,7 @@ public class FestivalManagement {
 	 * @param name
 	 * @return new Festival
 	 */
-	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, UserAccount.UserAccountIdentifier leiterId) {
+	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
 		nextId++;
 		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId));
 
