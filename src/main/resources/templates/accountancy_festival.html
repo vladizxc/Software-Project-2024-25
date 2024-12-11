@@ -17,7 +17,7 @@
 <br>
 <h2>Mitarbeiter</h2>
 <th:block>
-    <table style="border: solid 1px black; border-collapse: collapse;">
+    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
         <thead>
         <tr th:border="1">
             <th>Name</th>
@@ -35,8 +35,35 @@
     </table>
 </th:block>
 <a>Gesamtausgaben Mitarbeiter: </a>
-<a th:text="${totalSalary}"></a>
-<br>
+<a th:text="${totalSalary}" style="color: red"></a>
+<br/><br/>
+<h2>Ticket-Verkauf</h2>
+<th:block>
+    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
+        <thead>
+        <tr th:border="1">
+            <th>Ticket-Typ</th>
+            <th>Stückzahl</th>
+            <th>Profit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Camping-Ticket</td>
+            <td th:text="${campTicketCount}">0.0</td>
+            <td th:text="${campTicketProfit}">0.0</td>
+        </tr>
+        <tr>
+            <td>Tages-Ticket</td>
+            <td th:text="${dayTicketCount}">0.0</td>
+            <td th:text="${dayTicketProfit}">0.0</td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+<a>Gesamtprofit Tickets</a>
+<a th:text="${ticketProfit}" style="color: green"></a>
+
 
 </body>
 </html>

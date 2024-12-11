@@ -244,8 +244,8 @@ public class FestivalController {
 	}
 
 	@PostMapping("festival/edit/ticketPrice")
-	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Integer dayTicketPrice,
-										  @RequestParam(value = "campticketPrice", required = false) Integer campTicketPrice,
+	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Double dayTicketPrice,
+										  @RequestParam(value = "campticketPrice", required = false) Double campTicketPrice,
 										  @RequestParam("id") int id,
 										  RedirectAttributes redirectAttributes) {
 		Festival festival = festivalManagement.findById(id);

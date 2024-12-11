@@ -5,6 +5,8 @@ import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.Area;
+import festivalmanager.ticket.Ticket;
+import festivalmanager.ticket.TicketManagement;
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
 import org.salespointframework.order.Order;
@@ -27,6 +29,7 @@ public class AccountancyController {
 	private final Accountancy accountancy;
 	private final FestivalManagement festivalManagement;
 	private final AccountManagement accountManagement;
+	private final TicketManagement ticketManagement;
 
 	/**
 	 * constructor for the AccountancyController
@@ -34,11 +37,12 @@ public class AccountancyController {
 	 * @param accountancy
 	 */
 
-	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy, FestivalManagement festivalManagement, AccountManagement accountManagement) {
+	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy, FestivalManagement festivalManagement, AccountManagement accountManagement, TicketManagement ticketManagement) {
 		this.orderManagement = orderManagement;
 		this.accountancy = accountancy;
 		this.festivalManagement = festivalManagement;
 		this.accountManagement = accountManagement;
+		this.ticketManagement = ticketManagement;
 	}
 
 	/**
@@ -116,6 +120,29 @@ public class AccountancyController {
 
 		model.addAttribute("totalSalary", totalSalary);
 		model.addAttribute("festival", festival);
+
+		//------TICKETS------
+
+		Streamable<Ticket> tickets = ticketManagement.findAll();
+		model.addAttribute("tickets", tickets);
+		Integer dayTicketCount = 0;
+		Integer campTicketCount = 0;
+
+		for (Ticket ticket : tickets) {
+			if (ticket.getTicketType() == Ticket.TicketType.DAY_TICKET) {
+				dayTicketCount++;
+			} else {
+				campTicketCount++;
+			}
+		}
+		Double dayTicketProfit = dayTicketCount * festival.getDayTicketPrice().doubleValue();
+		Double campTicketProfit = campTicketCount * festival.getCampTicketPrice().doubleValue();
+		Double ticketProfit = (dayTicketProfit) + (campTicketProfit);
+		model.addAttribute("ticketProfit", ticketProfit);
+		model.addAttribute("dayTicketProfit", dayTicketProfit);
+		model.addAttribute("campTicketProfit", campTicketProfit);
+		model.addAttribute("dayTicketCount", dayTicketCount);
+		model.addAttribute("campTicketCount", campTicketCount);
 
 		return "accountancy_festival";
 
