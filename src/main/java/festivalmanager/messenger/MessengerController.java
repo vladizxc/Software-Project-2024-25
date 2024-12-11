@@ -64,6 +64,14 @@ public class MessengerController {
 		return "chat";
 	}
 
+	/**
+	 * method to get a group chat
+	 * @param model reference to model, will contain Group messages after method completion
+	 * @param userAccount account of the user
+	 * @param groupName name of the group as String value of accounts.AccountManagement.UserRole
+	 * @param groupMessageForm  GroupMessageForm for the initial state of the form in the chat view, may be empty
+	 * @return String "chat", used as view
+	 */
 	@GetMapping("/chat/group/{groupName}")
 	@PreAuthorize("isAuthenticated()")
 	String groupChat(Model model,
@@ -161,6 +169,14 @@ public class MessengerController {
 		return "chat";
 	}
 
+	/**
+	 * method to send a group message
+	 * @param model reference to model
+	 * @param userAccount user sending the message
+	 * @param groupMessageForm form containing the name of the Group and content of the message
+	 * @param results reference to Errors
+	 * @return view name of redirect to messenger or the group chat
+	 */
 	@PostMapping("/chat/group/**")
 	@PreAuthorize("hasAnyRole('MANAGER', 'FESTIVALLEITER')")
 	String sendGroupMessage(Model model,
@@ -191,5 +207,10 @@ public class MessengerController {
 	 */
 	public record MessageForm(@NotEmpty String content, @NotEmpty String id) {}
 
+	/**
+	 * class to represent group message form from "chat" view
+	 * @param content content of the message
+	 * @param group name of the group as String value of accounts.AccountManagement.UserRole
+	 */
 	public record GroupMessageForm(@NotEmpty String content, @NotEmpty String group) {}
 }

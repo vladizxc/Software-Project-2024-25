@@ -68,6 +68,13 @@ public class Messenger {
 		return SendMessageResponse.SUCCESS;
 	}
 
+	/**
+	 * sends message from one user to a group
+	 * @param content content of the message
+	 * @param targetRole the group to receive the message
+	 * @param sender sending user
+	 * @return SUCCESS
+	 */
 	public SendMessageResponse sendGroupMessage(String content,
 												AccountManagement.UserRole targetRole,
 												UserAccount sender) {
@@ -152,6 +159,12 @@ public class Messenger {
 		return messageRepository.findDistinctByReceivingRoleOrderByTimeStampAsc(group);
 	}
 
+	/**
+	 * gets all Group messages sent to a specific user in a specific group
+	 * @param group the group
+	 * @param user the user
+	 * @return Streamable of all found messages, sorted by timestamp in ascending order
+	 */
 	public Streamable<Message> findGroupMessagesToUser(AccountManagement.UserRole group, UserAccount user) {
 		UserAccount.UserAccountIdentifier userId = user.getId();
 		Assert.notNull(userId, "user id can't be null");
@@ -196,6 +209,12 @@ public class Messenger {
 			.stream().findAny().isPresent();
 	}
 
+	/**
+	 * checks if a user has unread Group messages for a group
+	 * @param user the user
+	 * @param group the group
+	 * @return true if there are unread messages for the user sent to the group
+	 */
 	public boolean hasUnreadGroupMessagesInGroup(UserAccount user, AccountManagement.UserRole group) {
 		UserAccount.UserAccountIdentifier userId = user.getId();
 		Assert.notNull(userId, "user id can't be null");
@@ -251,6 +270,12 @@ public class Messenger {
 		}
 	}
 
+	/**
+	 * checks if a user is allowed to send a user message to another user
+	 * @param sender the sending user
+	 * @param receiver the receiving user
+	 * @return true if allowed or false if not allowed
+	 */
 	static public boolean allowedToMessage(UserAccount sender, UserAccount receiver) {
 		if (sender.hasRole(AccountManagement.UserRole.MANAGER.toRole()) ||
 			sender.hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
@@ -263,7 +288,7 @@ public class Messenger {
 	}
 
 	/**
-	 * gets the accounts that a user can receive messages from and converts them to a more useful class
+	 * gets the chats that a user can receive messages from and converts them to a more useful class
 	 * for the frontend including unread message status
 	 * @param user the user
 	 * @return Streamable of UiSenders of all accounts the user can receive messages from
