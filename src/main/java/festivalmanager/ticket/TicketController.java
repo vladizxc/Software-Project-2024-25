@@ -35,7 +35,7 @@ public class TicketController {
 	 */
 	@GetMapping("/ticket")
 	public String ticket(Model model, TicketForm ticketForm, FestivalSubmitForm	festivalSubmitForm) {
-		model.addAttribute("festivalList", festivalManagement.findAll());
+		model.addAttribute("festivalList", festivalManagement.findAllSellable());
 		model.addAttribute("festival", null);
 		return "ticket";
 	}
@@ -149,7 +149,7 @@ public class TicketController {
 	 */
 	@PostMapping("/select_festival")
 	public String selectFestival(Model model, @Valid FestivalSubmitForm festivalSubmitForm, TicketForm ticketForm, Errors result) {
-		model.addAttribute("festivalList", festivalManagement.findAll());
+		model.addAttribute("festivalList", festivalManagement.findAllSellable());
 		if (result.hasErrors()) {
 			return "ticket";
 		}
