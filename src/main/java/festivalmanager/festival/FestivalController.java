@@ -105,6 +105,7 @@ public class FestivalController {
 	public String getFestivalEditor(Model model) {
 		Streamable<Festival> festivals = festivalManagement.findAll();
 		model.addAttribute("festivals", festivals);
+
 		return "festival/festival_edit";
 	}
 
@@ -122,6 +123,13 @@ public class FestivalController {
 		model.addAttribute("festival", festival);
 		model.addAttribute("festivals", festivals);
 		model.addAttribute("areas", festival.getAreas());
+		if (!model.containsAttribute("dayTicketPrice")) {
+			model.addAttribute("dayTicketPrice", festival.getDayTicketPrice());
+		}
+		if (!model.containsAttribute("campTicketPrice")) {
+			model.addAttribute("campTicketPrice", festival.getCampTicketPrice());
+		}
+
 		return "festival/festival_edit";
 	}
 
@@ -235,6 +243,27 @@ public class FestivalController {
 
 		return "redirect:/festivalPlan/" + id;
 	}
+
+	@PostMapping("festival/edit/ticketPrice")
+	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Integer dayTicketPrice,
+										  @RequestParam(value = "campticketPrice", required = false) Integer campTicketPrice,
+										  @RequestParam("id") int id,
+										  RedirectAttributes redirectAttributes) {
+		Festival festival = festivalManagement.findById(id);
+
+		if (dayTicketPrice != null) {
+			festival.setDayTicketPrice(dayTicketPrice);
+			redirectAttributes.addFlashAttribute("dayTicketPrice", dayTicketPrice);
+		}
+		if (campTicketPrice != null) {
+			festival.setCampTicketPrice(campTicketPrice);
+			redirectAttributes.addFlashAttribute("campTicketPrice", campTicketPrice);
+		}
+		festivalManagement.updateFestival(festival);
+
+		return "redirect:/festival/edit/" + id;
+	}
+
 	@PostMapping("/festival/edit/upload")
 	public String editUploadFestivalPlanImage(@RequestParam("file") MultipartFile file,
 										  @RequestParam("id") int id,
@@ -437,5 +466,6 @@ public class FestivalController {
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/" + id;
 	}
+
 
 }
