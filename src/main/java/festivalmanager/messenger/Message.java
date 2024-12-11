@@ -65,6 +65,9 @@ public class Message {
 		return id;
 	}
 
+	/**
+	 * @return shared identifier of message, used to relate group messages received by several users
+	 */
 	public UUID getSharedId() {
 		return sharedId;
 	}

@@ -58,8 +58,22 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
     """)
 	Streamable<Message> findDistinctByReceivingRoleOrderByTimeStampAsc(@Param("receivingRole") AccountManagement.UserRole receivingRole);
 
+	/**
+	 * find all group messages sent to a user for a group
+	 * @param recipient String of the UserAccountIdentifier of the user
+	 * @param receivingRole the group
+	 * @param sort Sort to order the messages by timestamp
+	 * @return Streamable of the found messages
+	 */
 	Streamable<Message> findByRecipientAndReceivingRole(String recipient, AccountManagement.UserRole receivingRole, Sort sort);
 
+	/**
+	 * find all group messages sent to a user for a group with a certain read status
+	 * @param recipient String of the UserAccountIdentifier of the user
+	 * @param receivingRole the group
+	 * @param read the read status
+	 * @return Streamable of the found messages
+	 */
 	Streamable<Message> findByRecipientAndReceivingRoleAndRead(String recipient, AccountManagement.UserRole receivingRole, Boolean read);
 
 	/**

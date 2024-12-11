@@ -58,6 +58,9 @@ public class UiSender {
 		}
 	}
 
+	/**
+	 * @return group of the group chat or null if not a group chat
+	 */
 	public AccountManagement.UserRole getRole() {
 		return role;
 	}
