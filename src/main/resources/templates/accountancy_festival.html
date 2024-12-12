@@ -116,10 +116,10 @@
 <th:block>
     <div>
         <h3>Gesamtausgaben:</h3>
-        <a th:text="${totalPrice}" style="color: red"></a>
+        <a th:text="${totalSpendings}" style="color: red"></a>
         <br/>
         <h3>Gesamteinnahmen:</h3>
-        <a th:text="${totalProfit}" style="color: green"></a>
+        <a th:text="${totalEarnings}" style="color: green"></a>
         <h3>Umsatz:</h3>
         <a th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')"></a>
     </div>

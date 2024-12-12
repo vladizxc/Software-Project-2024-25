@@ -36,6 +36,7 @@ public class AccountancyController {
 	private final FestivalManagement festivalManagement;
 	private final AccountManagement accountManagement;
 	private final TicketManagement ticketManagement;
+	private final AccountancyManagement accountancyManagement;
 
 	/**
 	 * constructor for the AccountancyController
@@ -43,12 +44,13 @@ public class AccountancyController {
 	 * @param accountancy
 	 */
 
-	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy, FestivalManagement festivalManagement, AccountManagement accountManagement, TicketManagement ticketManagement) {
+	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy, FestivalManagement festivalManagement, AccountManagement accountManagement, TicketManagement ticketManagement, AccountancyManagement accountancyManagement) {
 		this.orderManagement = orderManagement;
 		this.accountancy = accountancy;
 		this.festivalManagement = festivalManagement;
 		this.accountManagement = accountManagement;
 		this.ticketManagement = ticketManagement;
+		this.accountancyManagement = accountancyManagement;
 	}
 
 	/**
@@ -87,45 +89,17 @@ public class AccountancyController {
 
 		//------EMPLOYEES------
 
-		List<FestivalUserAccount> employees = new ArrayList<>();
-
 		Festival festival = festivalManagement.findById(festivalId);
+		model.addAttribute("festival", festival);
 
-		//add festivalleiter
-		employees.add(accountManagement.findById(festival.getLeiterId()).orElse(null));
-
-		//get all areas from the festival
-		List<Area> areas = festival.getAreas();
-
-		//get fetival duration in days
-		LocalDateTime startDate = festival.getStartDate().atStartOfDay();
-		LocalDateTime endDate = festival.getEndDate().atStartOfDay();
-		Long festivalDurationInDays = Interval.from(startDate).to(endDate).getDuration().toDays() + 1;
-
-		model.addAttribute("festivalDuration", festivalDurationInDays);
-
-		//go through each area in that festival to get every employee of that festival
-		for(Area area : areas){
-			List<FestivalUserAccount> assignedEmployees = area.getAssignedUsers();
-
-			//add all employees from that area to the list
-			for(FestivalUserAccount user : assignedEmployees){
-				employees.add(user);
-			}
-		}
-
+		List<FestivalUserAccount> employees = accountancyManagement.getEmployeesOfFestival(festival);
 		model.addAttribute("employees", employees);
 
-		//Salary of all employees
-		double totalSalary = 0;
-		for(FestivalUserAccount employee : employees){
-			totalSalary += employee.getSalaryPerDayNumber().doubleValue();
-		}
+		Long festivalDurationInDays = accountancyManagement.getFestivalDurationInDays(festival);
+		model.addAttribute("festivalDuration", festivalDurationInDays);
 
-		totalSalary *= festivalDurationInDays;
-
+		double totalSalary = accountancyManagement.getTotalSalariesOfFestival(festival);
 		model.addAttribute("totalSalary", totalSalary);
-		model.addAttribute("festival", festival);
 
 		//------TICKETS------
 
@@ -152,78 +126,32 @@ public class AccountancyController {
 
 		//------MIETOBJEKTE------
 
-		//alle Mietobjekte werden hier gespeichert
-		List<AssignedResourceAmount> resources = new ArrayList();
-
-		//für jede Area Mietobjekte durchgehen
-		for(Area area : areas){
-			List<AssignedResourceAmount> assignedResources = area.getResources();
-
-			for(AssignedResourceAmount resourceAmount : assignedResources){
-				resources.add(resourceAmount);
-			}
-		}
-
-		double totalPriceResources = 0;
-
-		for(AssignedResourceAmount resourceAmount : resources){
-			totalPriceResources += resourceAmount.getAmount() * resourceAmount.getResource().getPrice().getNumber().doubleValue();
-		}
-
+		//alle Mietobjekte
+		List<AssignedResourceAmount> resources = accountancyManagement.getResourcesOfFestival(festival);
 		model.addAttribute("resources", resources);
+
+		//Gesamtpreis aller Mietobjekte
+		double totalPriceResources = this.accountancyManagement.getTotalResourcesPriceOfFestival(resources);
 		model.addAttribute("totalPriceResources", totalPriceResources);
 
 
 		//------ARTISTS------
-		Map<Artist, Double> artists = new HashMap<>();
 
-		//jeden Artist bekommen,der in diesem festival ist
-
-		//jedes Lineup vom Festival bekommen
-		List<Lineup> lineups =  festival.getLineups();
-
-		//von jedem Lineup den artist rausziehen
-		for(Lineup lineup : lineups){
-
-			List<LineupEntry> lineupEntries = lineup.getLineupEntries();
-
-			for(LineupEntry lineupEntry : lineupEntries){
-				Artist artist = lineupEntry.getArtist();
-				//Dauer bekommen vom Artist
-				int durationInMinutes = lineupEntry.getInterval().getDuration().toHoursPart() * 60;
-
-				durationInMinutes += lineupEntry.getInterval().getDuration().toMinutesPart();
-
-				Double durationInHours = (double) (durationInMinutes) / 60;
-
-				//Wenn artist schon in der map -> Dauer = vorherigedauer + neuedauer
-				if(artists.containsKey(artist)){
-					Double oldDuration = artists.get(artist);
-					artists.replace(artist, durationInHours + oldDuration);
-				}else{
-					artists.put(artist, durationInHours);
-				}
-
-			}
-
-		}
-
-		double totalArtistPrice = 0;
-
-		for(Artist artist : artists.keySet()){
-			totalArtistPrice += artist.getPrice().getNumber().doubleValue() * artists.get(artist);
-		}
-
+		//alle Artists vom Festival bekommen
+		Map<Artist, Double> artists = accountancyManagement.getAllArtistsOfFestival(festival);
 		model.addAttribute("artists", artists);
+
+		//Gesamtpreis aller Artists vom Festival bekommen
+		double totalArtistPrice = accountancyManagement.getTotalArtistPriceOfFestival(artists);
 		model.addAttribute("totalArtistPrice", totalArtistPrice);
 
 		//------GENERAL------
 
-		Double totalPrice = totalPriceResources + totalSalary;
-		Double totalProfit = ticketProfit;
-		Double total = totalProfit - totalPrice;
-		model.addAttribute("totalPrice", totalPrice);
-		model.addAttribute("totalProfit", totalProfit);
+		Double totalSpendings = totalPriceResources + totalSalary;
+		Double totalEarnings = ticketProfit;
+		Double total = totalEarnings - totalSpendings;
+		model.addAttribute("totalSpendings", totalSpendings);
+		model.addAttribute("totalEarnings", totalEarnings);
 		model.addAttribute("total", total);
 
 		return "accountancy_festival";
