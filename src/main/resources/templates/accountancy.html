@@ -38,6 +38,11 @@
             <button><span th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</span></button>
         </form>
     </div>
+    <br/>
+    <h2>Umsatz aller Festivals</h2>
+    <form th:action="@{/accountancy/general}">
+        <button>Gesamtumsatz aller Festivals</button>
+    </form>
 </div>
 
 </body>
