@@ -1,21 +1,14 @@
 package festivalmanager.festival.accountancy;
 
-import festivalmanager.accounts.AccountManagement;
 import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
-import festivalmanager.festival.area.Area;
 import festivalmanager.festival.area.AssignedResourceAmount;
-import festivalmanager.festival.lineup.Lineup;
-import festivalmanager.festival.lineup.LineupEntry;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
-import org.salespointframework.order.Order;
-import org.salespointframework.order.OrderManagement;
-import org.salespointframework.time.Interval;
 import org.springframework.data.util.Streamable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -23,9 +16,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
