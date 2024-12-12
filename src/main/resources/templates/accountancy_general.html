@@ -15,7 +15,12 @@
     <br>
 
     <h2>Ticket-Verkauf</h2>
-    <a style="color: green">0.0</a>
+    <h3>Tagestickets:</h3>
+    <a style="color: green" th:text="${totalProfitDayTickets}"></a><br>
+    <h3>Campingtickets:</h3>
+    <a style="color: green" th:text="${totalProfitCampTickets}"></a><br>
+    <h3>Gesamt-Ticket-Umsatz:</h3>
+    <a style="color: green" th:text="${totalProfitTickets}"></a><br>
     <br>
 
     <h2>Gesamt-Mitarbeiterkosten</h2>
@@ -43,7 +48,7 @@
         <tr>
             <td th:text="${totalEarnings}" style="color: green">0.00</td>
             <td th:text="${totalSpendings}" style="color: red">0.00</td>
-            <td th:text="${total}">0.00</td>
+            <td th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')">0.00</td>
         </tr>
         </tbody>
     </table>

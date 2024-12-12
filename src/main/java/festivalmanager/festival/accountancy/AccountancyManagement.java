@@ -1,5 +1,6 @@
 package festivalmanager.festival.accountancy;
 
+import com.sun.source.doctree.SeeTree;
 import festivalmanager.accounts.AccountManagement;
 import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.artist.Artist;
@@ -8,7 +9,10 @@ import festivalmanager.festival.area.Area;
 import festivalmanager.festival.area.AssignedResourceAmount;
 import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
+import festivalmanager.festival.ticket.Ticket;
+import festivalmanager.festival.ticket.TicketManagement;
 import org.salespointframework.time.Interval;
+import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,10 +26,12 @@ import java.util.Map;
 @Transactional
 public class AccountancyManagement {
 
+	private final TicketManagement ticketManagement;
 	AccountManagement accountManagement;
 
-	public AccountancyManagement(AccountManagement accountManagement) {
+	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement) {
 		this.accountManagement = accountManagement;
+		this.ticketManagement = ticketManagement;
 	}
 
 	/**
@@ -206,6 +212,26 @@ public class AccountancyManagement {
 
 		return totalArtistPrice;
 	}
+
+
+	public Double[] getTotalTicketProfitOfFestival(Festival festival){
+
+		Streamable<Ticket> tickets = ticketManagement.findAll().filter(ticket -> ticket.getFestivalId() == festival.getId());
+		Integer dayTicketCount = 0;
+		Integer campTicketCount = 0;
+		for (Ticket ticket : tickets) {
+			if (ticket.getTicketType() == Ticket.TicketType.DAY_TICKET) {
+				dayTicketCount++;
+			} else {
+				campTicketCount++;
+			}
+		}
+		Double dayTicketProfit = (double )dayTicketCount * festival.getDayTicketPrice();
+		Double campTicketProfit = (double )campTicketCount * festival.getCampTicketPrice();
+
+		return new Double[]{dayTicketProfit, campTicketProfit};
+	}
+
 
 
 }

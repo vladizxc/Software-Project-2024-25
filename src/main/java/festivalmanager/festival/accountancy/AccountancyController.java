@@ -85,26 +85,38 @@ public class AccountancyController {
 		double totalSalaryOfEmployees = 0;
 		double totalPriceOfResources = 0;
 		double totalPriceOfArtists = 0;
+		double totalProfitDayTickets = 0;
+		double totalProfitCampTickets = 0;
+		double totalProfitTickets = 0;
 
 		for (Festival festival : festivals){
 			totalSalaryOfEmployees += accountancyManagement.getTotalSalariesOfFestival(festival);
 			totalPriceOfResources += accountancyManagement.getTotalResourcesPriceOfFestival(accountancyManagement.getResourcesOfFestival(festival));
 			totalPriceOfArtists += accountancyManagement.getTotalArtistPriceOfFestival(accountancyManagement.getAllArtistsOfFestival(festival));
+			totalProfitCampTickets += accountancyManagement.getTotalTicketProfitOfFestival(festival)[1];
+			totalProfitDayTickets += accountancyManagement.getTotalTicketProfitOfFestival(festival)[0];
 		}
 
 		model.addAttribute("totalSalaryOfEmployees", totalSalaryOfEmployees);
 		model.addAttribute("totalPriceOfResources", totalPriceOfResources);
 		model.addAttribute("totalPriceOfArtists", totalPriceOfArtists);
+		model.addAttribute("totalProfitCampTickets", totalProfitCampTickets);
+		model.addAttribute("totalProfitDayTickets", totalProfitDayTickets);
 
+
+		totalProfitTickets += totalProfitCampTickets + totalProfitDayTickets;
+		model.addAttribute("totalProfitTickets", totalProfitTickets);
 
 		double totalSpendings = totalPriceOfArtists + totalPriceOfResources + totalSalaryOfEmployees;
 		model.addAttribute("totalSpendings", totalSpendings);
 
-		double totalEarnings = 0;
+		double totalEarnings = totalProfitTickets;
 		model.addAttribute("totalEarnings", totalEarnings);
 
 		double total = totalEarnings - totalSpendings;
 		model.addAttribute("total", total);
+
+
 
 
 		return "accountancy_general";
@@ -136,7 +148,7 @@ public class AccountancyController {
 
 		//------TICKETS------
 
-		Streamable<Ticket> tickets = ticketManagement.findAll();
+		Streamable<Ticket> tickets = ticketManagement.findAll().filter(ticket -> ticket.getFestivalId() == festivalId);
 		model.addAttribute("tickets", tickets);
 		Integer dayTicketCount = 0;
 		Integer campTicketCount = 0;
