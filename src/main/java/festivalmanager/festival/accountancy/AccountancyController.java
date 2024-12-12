@@ -31,24 +31,19 @@ import java.util.Map;
 
 @Controller
 public class AccountancyController {
-	private final OrderManagement<Order> orderManagement;
 	private final Accountancy accountancy;
 	private final FestivalManagement festivalManagement;
-	private final AccountManagement accountManagement;
 	private final TicketManagement ticketManagement;
 	private final AccountancyManagement accountancyManagement;
 
 	/**
 	 * constructor for the AccountancyController
-	 * @param orderManagement
 	 * @param accountancy
 	 */
 
-	public AccountancyController(OrderManagement<Order> orderManagement, Accountancy accountancy, FestivalManagement festivalManagement, AccountManagement accountManagement, TicketManagement ticketManagement, AccountancyManagement accountancyManagement) {
-		this.orderManagement = orderManagement;
+	public AccountancyController(Accountancy accountancy, FestivalManagement festivalManagement, TicketManagement ticketManagement, AccountancyManagement accountancyManagement) {
 		this.accountancy = accountancy;
 		this.festivalManagement = festivalManagement;
-		this.accountManagement = accountManagement;
 		this.ticketManagement = ticketManagement;
 		this.accountancyManagement = accountancyManagement;
 	}
@@ -83,6 +78,12 @@ public class AccountancyController {
 		return "accountancy";
 	}
 
+	/**
+	 * This method calculates the expenses and the revenue of all sectors of a festival
+	 * @param model
+	 * @param festivalId
+	 * @return "accountancy_festival"
+	 */
 	@GetMapping("/accountancy/festival/{festivalId}")
 	@PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSTEAMMITGLIED')")
 	public String showFestivalAccountancy(Model model, @PathVariable("festivalId") int festivalId){
