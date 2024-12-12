@@ -213,7 +213,11 @@ public class AccountancyManagement {
 		return totalArtistPrice;
 	}
 
-
+	/**
+	 * calculates the entire profit for both tickettypes and the total profit for the tickets
+	 * @param festival
+	 * @return a double array with all vars for the profits, which got calculated before
+	 */
 	public Double[] getTotalTicketProfitOfFestival(Festival festival){
 
 		Streamable<Ticket> tickets = ticketManagement.findAll().filter(ticket -> ticket.getFestivalId() == festival.getId());
