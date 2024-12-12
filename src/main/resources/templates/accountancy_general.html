@@ -8,16 +8,44 @@
     <link rel="stylesheet" href="/resources/css/style.css">
 </head>
 <body>
-<nav th:insert="~{navigation :: navigation}"></nav>
+    <nav th:insert="~{navigation :: navigation}"></nav>
 
-<h1>Genereller Umsatz</h1>
-<h2>Mitarbeiter</h2>
-<br/>
-<h2>Ticket-Verkauf</h2>
-<br/>
-<h2>Mietobjekte</h2>
-<br/>
-<h2>Künstler</h2>
-<br/>
+    <h1>Gesamtumsatz</h1>
+    <br>
+    <br>
+
+    <h2>Ticket-Verkauf</h2>
+    <a style="color: green">0.0</a>
+    <br>
+
+    <h2>Gesamt-Mitarbeiterkosten</h2>
+    <a th:text="${totalSalaryOfEmployees}" style="color: red"></a>
+    <br>
+
+    <h2>Gesamtausgaben Mietobjekte</h2>
+    <a th:text="${totalPriceOfResources}" style="color: red"></a>
+    <br>
+
+    <h2>Gesamtausgaben Künstler</h2>
+    <a th:text="${totalPriceOfArtists}" style="color: red"></a>
+    <br>
+    <br>
+
+    <table style="border: solid 1px black; border-collapse: collapse;">
+        <thead>
+        <tr th:border="1">
+            <th>Gesamteinnahmen</th>
+            <th>Gesamtausgaben</th>
+            <th>Gesamtgewinn/-verlust</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td th:text="${totalEarnings}" style="color: green">0.00</td>
+            <td th:text="${totalSpendings}" style="color: red">0.00</td>
+            <td th:text="${total}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
 </body>
 </html>

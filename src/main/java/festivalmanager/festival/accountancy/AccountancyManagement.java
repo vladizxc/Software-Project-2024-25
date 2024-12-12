@@ -207,4 +207,5 @@ public class AccountancyManagement {
 		return totalArtistPrice;
 	}
 
+
 }
