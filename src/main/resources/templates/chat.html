@@ -13,7 +13,12 @@
 </div>
 <form method="post" role="form" th:action="@{${'/chat/user/' + accountId}}" th:object="${messageForm}" th:unless="${accountId == null}">
     <input th:field="*{content}" th:errorclass="fieldError" type="text" required="required"/>
-    <input th:field="*{id}" th:value="${accountId}" type="hidden">
+    <input name="id" th:value="${accountId}" type="hidden">
+    <button type="submit">Submit</button>
+</form>
+<form method="post" role="form" th:action="@{${'/chat/group/' + groupName}}" th:object="${groupMessageForm}" th:unless="${groupName == null}">
+    <input th:field="*{content}" th:errorclass="fieldError" type="text" required="required"/>
+    <input name="group" th:value="${groupName}" type="hidden">
     <button type="submit">Submit</button>
 </form>
 </body>
