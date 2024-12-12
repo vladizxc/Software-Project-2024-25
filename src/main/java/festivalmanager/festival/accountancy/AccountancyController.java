@@ -78,6 +78,12 @@ public class AccountancyController {
 		return "accountancy";
 	}
 
+	@GetMapping("/accountancy/general")
+	@PreAuthorize("hasRole('MANAGER')")
+	public String showAccountancyGeneral(Model model) {
+		return "accountancy_general";
+	}
+
 	/**
 	 * This method calculates the expenses and the revenue of all sectors of a festival
 	 * @param model
