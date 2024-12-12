@@ -41,7 +41,7 @@ public class Lager {
 	private final Map<Product, Quantity> minStockLevels = new HashMap<>();
 	@ElementCollection
 	private final Map<Product, Money> prices = new HashMap<>();
-	private final Set<LagerWatcher> watchers = new HashSet<>();
+
 	@OneToOne(cascade = CascadeType.ALL)
 	private Festival festival;
 
@@ -51,6 +51,8 @@ public class Lager {
 
 	@Autowired
 	public Lager(int id, Festival festival) {
+		Assert.notNull(festival, "Festival must not be null");
+		Assert.notNull(id, "Id must not be null");
 		this.id = id;
 		this.festival = festival;
 
@@ -98,9 +100,7 @@ public class Lager {
 	 * method that returns a map with Product(Food, Price) as Key and minimal quantity of the product as Value
 	 * @return minStockLevels
 	 */
-	public Map<Product, Quantity> getMinStockLevels() {
-		return minStockLevels;
-	}
+
 
 	/**
 	 * method that allows to set for
@@ -118,19 +118,14 @@ public class Lager {
 	 * @param product product
 	 * @return prices.get(product)
 	 */
-	public Money getPrice(Product product) {
-		Assert.notNull(product, "Product cannot be null");
-		return prices.get(product);
-	}
+
 
 	/**
 	 * method that returns a map with Product(Food, Price) as Key and price of the product as Value
 	 * @return prices
 	 */
 
-	public Map<Product, Money> getPrices() {
-		return prices;
-	}
+
 
 	/**
 	 * method that allows to add new product to the lager
@@ -151,64 +146,12 @@ public class Lager {
 		inventoryService.findAll().forEach(item -> {
 			productQuantityMap.put(item.getProduct(), item.getQuantity()); // Füge aktuelle Daten hinzu
 		});
+
+
 	}
-
-	/**
-	 * method that checks if any of the products on lager below their minimal Quantity.
-	 * If that is a case, watchers(festivalleiter) will be notified.
-	 * A part of the Observer Pattern
-	 */
-	public void lowStock() {
-		for (Map.Entry<Product, Quantity> entry : productQuantityMap.entrySet()) {
-			Product product = entry.getKey();
-			Quantity quantity = entry.getValue();
-			Quantity minQuantity = minStockLevels.get(product);
-
-			if (minQuantity != null && quantity.isLessThan(minQuantity)) {
-				notifyWatchers();
-			}
-		}
-	}
-
-	/**
-	 * method to notify all the watchers (Subscribers).
-	 * part of the Observer Pattern
-	 */
-	public void notifyWatchers() {
-		for (LagerWatcher watcher : watchers) {
-			watcher.stockBelowMinimum();
-		}
-	}
-
-	/**
-	 * method to add watcher (Subscriber)
-	 * @param watcher watcher
-	 * @return watchers.add(watcher)
-	 */
-	public boolean addWatcher(LagerWatcher watcher) {
-		Assert.notNull(watcher, "Watcher cannot be null");
-		return watchers.add(watcher);
-	}
-
-	/**
-	 * method to remove watcher (Subscriber)
-	 * @param watcher watcher
-	 * @return watchers.remove(watcher)
-	 */
-	public boolean removeWatcher(LagerWatcher watcher) {
-		Assert.notNull(watcher, "Watcher cannot be null");
-		return watchers.remove(watcher);
-	}
-
-	/**
-	 * method that returns set of the all watchers (Subscriber)
-	 * @return watchers
-	 */
-	public Set<LagerWatcher> getWatchers() {
-		return watchers;
-	}
-
 	public Integer getId() {
 		return id;
 	}
 }
+
+

@@ -5,6 +5,7 @@ import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
 import festivalmanager.festival.Festival;
+import jakarta.persistence.ElementCollection;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Quantity;
@@ -14,7 +15,10 @@ import org.springframework.util.Assert;
 import org.springframework.stereotype.Service;
 
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import static org.salespointframework.core.Currencies.EURO;
 
@@ -24,11 +28,9 @@ public class LagerManagement {
 	private final LagerRepository lagerRepository;
 	private final CatalogService catalogService;
 	private final InventoryService inventoryService;
-
-	@Bean
-	public LagerManagement lagerManagement() {
-		return new LagerManagement(catalogService, inventoryService, lagerRepository);
-	}
+	private final Set<LagerWatcher> watchers = new HashSet<>();
+	private final Map<Product, Quantity> minStockLevels = new HashMap<>();
+	private final Map<Product, Money> prices = new HashMap<>();
 
 
 	public LagerManagement(CatalogService catalogService, InventoryService inventoryService, LagerRepository lagerRepository) {
@@ -44,16 +46,19 @@ public class LagerManagement {
 		Lager lager = new Lager(nextId, festival);
 		return lagerRepository.save(lager);
 	}
+
 	public Lager findLagerById(Integer id) {
 		return lagerRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Lager not found!"));
 	}
+
 	public void addProductToLager(Integer id, Product product, Quantity quantity, Money price, Quantity minStock) {
 		Lager lager = findLagerById(id);
 		this.getProductQuantityMap().put(product, quantity);
-		lager.getPrices().put(product, price);
-		lager.getMinStockLevels().put(product, minStock);
+		this.getPrices().put(product, price);
+		this.getMinStockLevels().put(product, minStock);
 		lagerRepository.save(lager);
 	}
+
 	public void updateProductQuantity(Integer id, Product product, Quantity newQuantity) {
 		Lager lager = findLagerById(id);
 		Map<Product, Quantity> productQuantities = this.getProductQuantityMap();
@@ -64,9 +69,18 @@ public class LagerManagement {
 		productQuantities.put(product, newQuantity);
 		lagerRepository.save(lager);
 	}
+
+	public Money getPrice(Product product) {
+		Assert.notNull(product, "Product cannot be null");
+		return prices.get(product);
+	}
+	public Map<Product, Money> getPrices() {
+		return prices;
+	}
+
 	public void updateProductPrice(Integer id, Product product, Money newPrice) {
 		Lager lager = findLagerById(id);
-		Map<Product, Money> prices = lager.getPrices();
+		Map<Product, Money> prices = this.getPrices();
 
 		if (!prices.containsKey(product)) {
 			throw new IllegalArgumentException("Product not found!");
@@ -74,9 +88,10 @@ public class LagerManagement {
 		prices.put(product, newPrice);
 		lagerRepository.save(lager);
 	}
+
 	public void checkAndNotify(Integer id) {
 		Lager lager = findLagerById(id);
-		lager.lowStock();
+		this.lowStock();
 	}
 
 
@@ -85,7 +100,7 @@ public class LagerManagement {
 	}
 
 	public void addNewProduct(Integer id, String name, double price, int min, int quantity, double sellPrice) {
-		if(name == null || name.isEmpty()) {
+		if (name == null || name.isEmpty()) {
 			throw new IllegalArgumentException("Name cannot be null or empty");
 		}
 		if (price <= 0 || min <= 0 || quantity <= 0 || sellPrice <= 0) {
@@ -98,8 +113,93 @@ public class LagerManagement {
 		lager.setPrice(food, Money.of(price, EURO));
 		lager.setMinQuantity(food, Quantity.of(min));
 	}
+
 	public void deleteProduct(Integer id, Food product) {
 		Lager lager = findLagerById(id);
 		catalogService.deleteProduct(product);
 	}
+	/**
+	 * method that allows to set for
+	 * @param product product
+	 * @param minQuantity minimal quantity of it
+	 */
+	public void setMinQuantity(Product product, Quantity minQuantity) {
+		Assert.notNull(product, "Product cannot be null");
+		Assert.notNull(minQuantity, "Quantity cannot be null");
+		minStockLevels.put(product, minQuantity);
+	}
+
+	/**
+	 * method that returns for
+	 * @param product its minimal quantity
+	 * @return minStockLevels.get(product)
+	 */
+	public Quantity getMinQuantity(Product product) {
+		Assert.notNull(product, "Product cannot be null");
+		return minStockLevels.get(product);
+	}
+
+	public Map<Product, Quantity> getMinStockLevels() {
+		return this.minStockLevels;
+	}
+	/**
+	 * method that checks if any of the products on lager below their minimal Quantity.
+	 * If that is a case, watchers(festivalleiter) will be notified.
+	 * A part of the Observer Pattern
+	 */
+	public void lowStock() {
+		for (Map.Entry<Product, Quantity> entry : inventoryService.getAllProductsWithQuantities().entrySet()) {
+			Product product = entry.getKey();
+			Quantity quantity = entry.getValue();
+			Quantity minQuantity = minStockLevels.get(product);
+
+			if (minQuantity != null && quantity.isLessThan(minQuantity)) {
+				notifyWatchers();
+			}
+		}
+	}
+
+	/**
+	 * method to notify all the watchers (Subscribers).
+	 * part of the Observer Pattern
+	 */
+	public void notifyWatchers() {
+		for (LagerWatcher watcher : watchers) {
+			watcher.stockBelowMinimum();
+		}
+	}
+
+	/**
+	 * method to add watcher (Subscriber)
+	 *
+	 * @param watcher watcher
+	 * @return watchers.add(watcher)
+	 */
+	public boolean addWatcher(LagerWatcher watcher) {
+		Assert.notNull(watcher, "Watcher cannot be null");
+		return watchers.add(watcher);
+	}
+
+	/**
+	 * method to remove watcher (Subscriber)
+	 *
+	 * @param watcher watcher
+	 * @return watchers.remove(watcher)
+	 */
+	public boolean removeWatcher(LagerWatcher watcher) {
+		Assert.notNull(watcher, "Watcher cannot be null");
+		return watchers.remove(watcher);
+	}
+
+	/**
+	 * method that returns set of the all watchers (Subscriber)
+	 *
+	 * @return watchers
+	 */
+	public Set<LagerWatcher> getWatchers() {
+		return watchers;
+	}
 }
+
+
+

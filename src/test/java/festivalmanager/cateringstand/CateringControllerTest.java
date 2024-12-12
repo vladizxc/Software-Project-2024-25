@@ -1,12 +1,18 @@
 package festivalmanager.cateringstand;
 
+import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
+import festivalmanager.catering.InventoryService;
+import festivalmanager.festival.FestivalController;
+import festivalmanager.festival.FestivalManagement;
 import festivalmanager.lager.Lager;
+import festivalmanager.lager.LagerManagement;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.salespointframework.inventory.Inventory;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.Cart;
@@ -16,6 +22,7 @@ import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -29,13 +36,13 @@ import static org.salespointframework.core.Currencies.EURO;
 public class CateringControllerTest {
 
 	@Autowired
-	private CateringCatalog catalog;
+	private CatalogService catalog;
 
 	@Autowired
-	private UniqueInventory<UniqueInventoryItem> inventory;
+	private InventoryService inventory;
 
 	@Autowired
-	private Lager lager;
+	private LagerManagement lagerManagement;
 
 	@Autowired
 	private OrderManagement<Order> orderManagement;
@@ -46,6 +53,10 @@ public class CateringControllerTest {
 	@Autowired
 	private CateringController controller;
 
+	@Autowired
+	private FestivalManagement festivalManagement;
+
+
 	@BeforeEach
 	void setUp() {
 		controller.initializeCart();
@@ -53,27 +64,31 @@ public class CateringControllerTest {
 
 	@Test
 	void testCateringController_catalogIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> new CateringController(null, inventory, orderManagement, userAccountManagement, lager));
+		assertThrows(IllegalArgumentException.class, () -> new CateringController(festivalManagement, null, inventory, orderManagement, userAccountManagement, lagerManagement));
 	}
 
 	@Test
 	void testCateringController_inventoryIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> new CateringController(catalog, null, orderManagement, userAccountManagement, lager));
+		assertThrows(IllegalArgumentException.class, () -> new CateringController(festivalManagement, catalog, null, orderManagement, userAccountManagement, lagerManagement));
 	}
 
 	@Test
 	void testCateringController_orderManagementIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> new CateringController(catalog, inventory, null, userAccountManagement, lager));
+		assertThrows(IllegalArgumentException.class, () -> new CateringController(festivalManagement, catalog, inventory, null, userAccountManagement, lagerManagement));
 	}
 
 	@Test
 	void testCateringController_userAccountManagementIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> new CateringController(catalog, inventory, orderManagement, null, lager));
+		assertThrows(IllegalArgumentException.class, () -> new CateringController(festivalManagement ,catalog, inventory, orderManagement, null, lagerManagement));
 	}
 
 	@Test
 	void testCateringController_lagerIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> new CateringController(catalog, inventory, orderManagement, null, lager));
+		assertThrows(IllegalArgumentException.class, () -> new CateringController(festivalManagement, catalog, inventory, orderManagement , userAccountManagement,  null));
+	}
+	@Test
+	void testCateringController_festivalmanagementIsNull() {
+		assertThrows(IllegalArgumentException.class, () -> new CateringController(null , catalog, inventory, orderManagement, userAccountManagement,  lagerManagement ));
 	}
 
 	@Test
@@ -96,7 +111,7 @@ public class CateringControllerTest {
 	@Test
 	void testAddFood_negativQuantity() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
 		String returnedView = controller.addFood(food.getId(), -1, cart );
@@ -108,7 +123,7 @@ public class CateringControllerTest {
 	@Test
 	void testAddFood_zeroQuantity() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
 		String returnedView = controller.addFood(food.getId(), 0, cart );
@@ -120,7 +135,7 @@ public class CateringControllerTest {
 	@Test
 	void testAddFood_QuantityGreaterThanFive() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
 		String returnedView = controller.addFood(food.getId(), 6, cart );
@@ -132,7 +147,7 @@ public class CateringControllerTest {
 	@Test
 	void testAddFood_validQuantity() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
 		String returnedView = controller.addFood(food.getId(), 2, cart );
@@ -149,7 +164,7 @@ public class CateringControllerTest {
 	@Test
 	void testRemoveFood_validProductId() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 		cart.addOrUpdateItem(food, Quantity.of(1));
 
@@ -165,8 +180,8 @@ public class CateringControllerTest {
 	void removeAllFood() {
 		Food food1 = new Food("Dummy1", Money.of(10, EURO));
 		Food food2 = new Food("Dummy2", Money.of(10, EURO));
-		catalog.save(food1);
-		catalog.save(food2);
+		catalog.saveProduct(food1);
+		catalog.saveProduct(food2);
 		Cart cart = new Cart();
 		controller.addFood(food1.getId(),1, cart);
 		controller.addFood(food2.getId(),1, cart);
@@ -188,7 +203,7 @@ public class CateringControllerTest {
 	@Test
 	void testUpdateCart_negativQuantity() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
@@ -202,7 +217,7 @@ public class CateringControllerTest {
 	@Test
 	void testUpdateCart_QuantityIsZero() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
@@ -216,7 +231,7 @@ public class CateringControllerTest {
 	@Test
 	void testUpdateCart_QuantityGreaterThanFive() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
@@ -230,7 +245,7 @@ public class CateringControllerTest {
 	@Test
 	void testUpdateCart_increaseQuantity() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
@@ -244,7 +259,7 @@ public class CateringControllerTest {
 	@Test
 	void testUpdateCart_decreaseQuantity() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalog.saveProduct(food);
 		Cart cart = new Cart();
 		cart.addOrUpdateItem(food, Quantity.of(3));
 		assertEquals(Quantity.of(3), cart.getQuantity(food.getId()));

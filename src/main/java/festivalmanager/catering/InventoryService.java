@@ -43,6 +43,10 @@ public class InventoryService {
 		return item.getQuantity();
 	}
 
+	public Optional<Product.ProductIdentifier> findByProduct(Product product){
+		return Optional.of(product.getId());
+	}
+
 	public void updateProductQuantity(Product product, int quantity) {
 		inventory.findByProduct(product).ifPresent(item -> {
 			item.increaseQuantity(Quantity.of(quantity));

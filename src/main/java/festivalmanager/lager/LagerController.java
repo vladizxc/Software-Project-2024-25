@@ -100,7 +100,7 @@ public class LagerController {
 		}
 		Lager lager = lagerManagement.findLagerById(id);
 		lager.setMinQuantity(selectedProduct, Quantity.of(number));
-		lager.lowStock();
+		lagerManagement.lowStock();
 		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 	}
 

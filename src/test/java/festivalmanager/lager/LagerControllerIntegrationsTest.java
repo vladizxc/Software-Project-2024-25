@@ -7,8 +7,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
+import festivalmanager.catering.InventoryService;
 import festivalmanager.cateringstand.CateringController;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.*;
@@ -38,13 +41,13 @@ public class LagerControllerIntegrationsTest {
 
 
 	@Mock
-	private UniqueInventory<UniqueInventoryItem> mockInventory;
+	private InventoryService mockInventory;
 
 	@Mock
-	private Lager mockLager;
+	private LagerManagement mockLager;
 
 	@Mock
-	private CateringCatalog mockCatalog;
+	private CatalogService mockCatalog;
 
 	@InjectMocks
 	private LagerController lagerController;
@@ -54,23 +57,23 @@ public class LagerControllerIntegrationsTest {
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
-		lagerController = new LagerController(mockInventory, mockLager, mockCatalog);
+		lagerController = new LagerController(mockLager, mockInventory, mockCatalog);
 		mockMvc = MockMvcBuilders.standaloneSetup(lagerController).build();
 	}
 
 	@Test
 	@DisplayName("Checks if constructor throws IllegalArgumentExceptions if arguments are null")
 	void constructorTest() throws Exception {
-		assertThrows(IllegalArgumentException.class, () -> new LagerController(null, mockLager, mockCatalog));
-		assertThrows(IllegalArgumentException.class, () -> new LagerController(mockInventory, null, mockCatalog));
-		assertThrows(IllegalArgumentException.class, () -> new LagerController(mockInventory, mockLager, null));
+		assertThrows(IllegalArgumentException.class, () -> new LagerController(null,mockInventory, mockCatalog));
+		assertThrows(IllegalArgumentException.class, () -> new LagerController( mockLager,null , mockCatalog));
+		assertThrows(IllegalArgumentException.class, () -> new LagerController( mockLager, mockInventory, null));
 		assertThrows(IllegalArgumentException.class, () -> new LagerController(null, null, null));
 	}
 
 	@Test
 	void stockTest() throws Exception {
 		when(mockInventory.findAll()).thenReturn(Streamable.empty());
-		when(mockCatalog.findAll()).thenReturn(Streamable.empty());
+		when(mockCatalog.getAllProducts()).thenReturn(Streamable.empty());
 		when(mockLager.getProductQuantityMap()).thenReturn(Map.of());
 
 		mockMvc.perform(get("/stock"))
@@ -82,16 +85,16 @@ public class LagerControllerIntegrationsTest {
 			.andExpect(model().attributeExists("catalog"));
 
 		verify(mockInventory, times(1)).findAll();
-		verify(mockCatalog, times(1)).findAll();
+		verify(mockCatalog, times(1)).getAllProducts();
 	}
 
 	@Test
 	@Disabled
 	void changeTest() throws Exception {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		when(mockCatalog.findAll()).thenReturn(Streamable.of(food));
+		when(mockCatalog.getAllProducts()).thenReturn(Streamable.of(food));
 
-		var id = mockCatalog.findAll().stream().findFirst().orElseThrow().getId();
+		var id = mockCatalog.getAllProducts().stream().findFirst().orElseThrow().getId();
 
 		mockMvc.perform(get("/stock/edit/" + id))
 			.andExpect(status().isOk())
@@ -111,8 +114,8 @@ public class LagerControllerIntegrationsTest {
 	@Test
 	void backToLagerFromEditTest() throws Exception {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		when(mockCatalog.findAll()).thenReturn(Streamable.of(food));
-		var id = mockCatalog.findAll().stream().findFirst().orElseThrow().getId();
+		when(mockCatalog.getAllProducts()).thenReturn(Streamable.of(food));
+		var id = mockCatalog.getAllProducts().stream().findFirst().orElseThrow().getId();
 		mockMvc.perform(post("/stock/edit/"+ id + "/back"))
 			.andExpect(status().is3xxRedirection()).andExpect(view().name("redirect:/stock"));
 	}

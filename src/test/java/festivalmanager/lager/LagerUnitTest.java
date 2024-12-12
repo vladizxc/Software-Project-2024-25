@@ -1,7 +1,9 @@
 package festivalmanager.lager;
 
+import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
+import festivalmanager.catering.InventoryService;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -31,31 +33,36 @@ import static org.salespointframework.core.Currencies.EURO;
 @SpringBootTest
 @Transactional
 public class LagerUnitTest {
-	private Lager lager;
+
+
 	@Autowired
-	private UniqueInventory<UniqueInventoryItem> inventory;
+	private LagerManagement lagerManagement;
 	@Autowired
-	private CateringCatalog catalog;
+	private InventoryService inventory;
+	@Autowired
+	private CatalogService catalogService;
+	@Autowired
+	private InventoryService inventoryService;
 
 	@BeforeEach
 	void setUp() {
-		catalog.deleteAll();
-		inventory.deleteAll();
-		lager = new Lager(inventory, catalog);
+
+		Lager lager = lagerManagement.findLagerById(1);
 	}
 
 	@Test
-	void testLagerConstructor_inventoryIsNull() {
-		Executable executable = () -> new Lager(null, catalog);
-		assertThrows(IllegalArgumentException.class, executable, "Inventory cannot be null");
+	void testLagerConstructor_FestivalIsNull() {
+		Executable executable = () -> new Lager(1, null);
+		assertThrows(IllegalArgumentException.class, executable, "Festival must not be null");
 	}
 
 	@Test
-	void testLagerConstructor_catalogIsNull() {
-		Executable executable = () -> new Lager(inventory, null);
-		assertThrows(IllegalArgumentException.class, executable, "Catalog cannot be null");
+	void testLagerConstructor_IDIsNull() {
+		Executable executable = () -> new Lager(0, null);
+		assertThrows(IllegalArgumentException.class, executable, "Id must not be null");
 	}
 
+	Lager lager = lagerManagement.findLagerById(1);
 	@Test
 	void testLagerConstructor_validArguments() {
 		assertNotNull(lager);
@@ -63,7 +70,7 @@ public class LagerUnitTest {
 
 	@Test
 	void testGetProductQuantityMap_emptyMap() {
-		Map<Product, Quantity> result = lager.getProductQuantityMap();
+		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap();
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 	}
@@ -71,11 +78,11 @@ public class LagerUnitTest {
 	@Test
 	void testGetProductQuantityMap() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalogService.saveProduct(food);
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
-		inventory.save(item);
+		lagerManagement.updateProductQuantity(1, item.getProduct(), Quantity.of(10));
 
-		Map<Product, Quantity> result = lager.getProductQuantityMap();
+		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap();
 
 		assertNotNull(result);
 		assertEquals(1, result.size());
@@ -91,11 +98,11 @@ public class LagerUnitTest {
 	@Test
 	void testGetProductQuantity_productIsValid() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalog.save(food);
+		catalogService.saveProduct(food);
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
-		inventory.save(item);
+		inventory.updateProductQuantity(item.getProduct(), 1);
 
-		lager.getProductQuantityMap();
+		lagerManagement.getProductQuantityMap();
 		assertEquals(Quantity.of(10), lager.getProductQuantity(food));
 	}
 
@@ -147,7 +154,7 @@ public class LagerUnitTest {
 
 	@Test
 	void testGetMinStockLevels_isEmpty() {
-		Map<Product, Quantity> result = lager.getMinStockLevels();
+		Map<Product, Quantity> result = lagerManagement.getMinStockLevels();
 		assertNotNull(result);
 	}
 
@@ -155,7 +162,7 @@ public class LagerUnitTest {
 	void testGetMaxStockLevels_notEmpty() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setMinQuantity(food, Quantity.of(5));
-		Map<Product, Quantity> result = lager.getMinStockLevels();
+		Map<Product, Quantity> result = lagerManagement.getMinStockLevels();
 		assertNotNull(result);
 		Map<Product, Quantity> expected = new HashMap<>();
 		expected.put(food, Quantity.of(5));
@@ -177,41 +184,41 @@ public class LagerUnitTest {
 	void testSetPrice_validArguments() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setPrice(food, Money.of(5, EURO));
-		Money result = lager.getPrice(food);
+		Money result = lagerManagement.getPrice(food);
 		assertEquals(Money.of(5, EURO), result);
 	}
 
 	@Test
 	void testGetPrice_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> lager.getPrice(null));
+		assertThrows(IllegalArgumentException.class, () -> lagerManagement.getPrice(null));
 	}
 
 	@Test
 	void testGetPrice_productIsValid() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setPrice(food, Money.of(5, EURO));
-		Money result = lager.getPrice(food);
+		Money result = lagerManagement.getPrice(food);
 		assertEquals(Money.of(5, EURO), result);
 	}
 
 	@Test
 	void testGetPrice_productNotFound() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		Money result = lager.getPrice(food);
+		Money result = lagerManagement.getPrice(food);
 		assertNull(result);
 	}
 
 	@Test
 	void testGetPrices_isEmpty() {
-		lager.getPrices();
-		assertNotNull(lager.getPrices());
+		lagerManagement.getPrices();
+		assertNotNull(lagerManagement.getPrices());
 	}
 
 	@Test
 	void testGetPrices_isNotEmpty() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setPrice(food, Money.of(5, EURO));
-		Map<Product, Money> result = lager.getPrices();
+		Map<Product, Money> result = lagerManagement.getPrices();
 		assertNotNull(result);
 		Map<Product, Money> expected = new HashMap<>();
 		expected.put(food, Money.of(5, EURO));
@@ -220,31 +227,31 @@ public class LagerUnitTest {
 
 	@Test
 	void testAddNewProduct_emptyString() {
-		assertThrows(IllegalArgumentException.class, () -> lager.addNewProduct(null, 1, 1, 1, 1));
+		assertThrows(IllegalArgumentException.class, () -> lagerManagement.addNewProduct(1, null, 1, 1, 1, 1));
 	}
 
 	@Test
 	void testAddNewProduct_negativeArguments() {
-		assertThrows(IllegalArgumentException.class, () -> lager.addNewProduct("Dummy", -1, -1, -1, -1));
+		assertThrows(IllegalArgumentException.class, () -> lagerManagement.addNewProduct(1, "Dummy", -1, -1, -1, -1));
 	}
 
 	@Test
 	void testAddNewProduct_zeroArguments() {
-		assertThrows(IllegalArgumentException.class, () -> lager.addNewProduct("Dummy", 0, 0, 0, 0));
+		assertThrows(IllegalArgumentException.class, () -> lagerManagement.addNewProduct(1, "Dummy", 0, 0, 0, 0));
 	}
 
 	@Test
 	void testAddNewProduct_validArguments() {
-		lager.addNewProduct("Dummy", 1, 1, 1, 1);
+		lagerManagement.addNewProduct(1,"Dummy",1, 1, 1, 1);
 
-		assertEquals(1, lager.getProductQuantityMap().size(), "Product quantity map should contain one product.");
-		assertEquals(1, lager.getPrices().size(), "Prices map should contain one product.");
-		assertEquals(1, lager.getMinStockLevels().size(), "Min stock levels should contain one product.");
+		assertEquals(1, lagerManagement.getProductQuantityMap().size(), "Product quantity map should contain one product.");
+		assertEquals(1, lagerManagement.getPrices().size(), "Prices map should contain one product.");
+		assertEquals(1, lagerManagement.getMinStockLevels().size(), "Min stock levels should contain one product.");
 
-		Product addedProduct = lager.getProductQuantityMap().keySet().iterator().next();
+		Product addedProduct = lagerManagement.getProductQuantityMap().keySet().iterator().next();
 		assertEquals("Dummy", addedProduct.getName());
 		assertEquals(Quantity.of(1), lager.getProductQuantity(addedProduct));
-		assertEquals(Money.of(1, EURO), lager.getPrice(addedProduct));
+		assertEquals(Money.of(1, EURO), lagerManagement.getPrice(addedProduct));
 		assertEquals(Quantity.of(1), lager.getMinQuantity(addedProduct));
 	}
 
@@ -252,13 +259,13 @@ public class LagerUnitTest {
 	@Test
 	void testSyncWithInventory_validArguments() {
 		Food food = new Food("Dummy", Money.of(1, EURO));
-		catalog.save(food);
+		catalogService.saveProduct(food);
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
-		inventory.save(item);
+		inventoryService.updateProductQuantity(item.getProduct(), 10);
 
 		lager.syncWithInventory(inventory);
 
-		Map<Product, Quantity> result = lager.getProductQuantityMap();
+		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap();
 		assertEquals(1, result.size());
 		assertEquals(Quantity.of(10), result.get(food));
 	}
@@ -282,10 +289,10 @@ public class LagerUnitTest {
 		TestLagerWatcher watcher1 = new TestLagerWatcher();
 		TestLagerWatcher watcher2 = new TestLagerWatcher();
 
-		lager.addWatcher(watcher1);
-		lager.addWatcher(watcher2);
+		lagerManagement.addWatcher(watcher1);
+		lagerManagement.addWatcher(watcher2);
 
-		lager.notifyWatchers();
+		lagerManagement.notifyWatchers();
 
 		assertTrue(watcher1.isNotified());
 		assertTrue(watcher2.isNotified());
@@ -293,7 +300,7 @@ public class LagerUnitTest {
 
 	@Test
 	void testAddWatcher_watcherIsNull(){
-		assertThrows(IllegalArgumentException.class, () -> lager.addWatcher(null));
+		assertThrows(IllegalArgumentException.class, () -> lagerManagement.addWatcher(null));
 	}
 
 	@Test
@@ -311,14 +318,14 @@ public class LagerUnitTest {
 			}
 		}
 		TestLagerWatcher watcher1 = new TestLagerWatcher();
-		lager.addWatcher(watcher1);
-		assertNotNull(lager.getWatchers());
-		assertEquals(1, lager.getWatchers().size());
+		lagerManagement.addWatcher(watcher1);
+		assertNotNull(lagerManagement.getWatchers());
+		assertEquals(1, lagerManagement.getWatchers().size());
 	}
 
 	@Test
 	void testRemoveWatcher_watcherIsNull(){
-		assertThrows(IllegalArgumentException.class, () -> lager.addWatcher(null));
+		assertThrows(IllegalArgumentException.class, () -> lagerManagement.addWatcher(null));
 	}
 
 	@Test
@@ -336,20 +343,20 @@ public class LagerUnitTest {
 			}
 		}
 		TestLagerWatcher watcher1 = new TestLagerWatcher();
-		lager.addWatcher(watcher1);
-		assertNotNull(lager.getWatchers());
-		assertEquals(1, lager.getWatchers().size());
+		lagerManagement.addWatcher(watcher1);
+		assertNotNull(lagerManagement.getWatchers());
+		assertEquals(1, lagerManagement.getWatchers().size());
 
-		lager.removeWatcher(watcher1);
-		assertNotNull(lager.getWatchers());
-		assertEquals(0, lager.getWatchers().size());
+		lagerManagement.removeWatcher(watcher1);
+		assertNotNull(lagerManagement.getWatchers());
+		assertEquals(0, lagerManagement.getWatchers().size());
 	}
 
 	@Test
 	void testGetWatchers_isEmpty() {
-		lager.getWatchers();
-		assertNotNull(lager.getWatchers());
-		assertEquals(0, lager.getWatchers().size());
+		lagerManagement.getWatchers();
+		assertNotNull(lagerManagement.getWatchers());
+		assertEquals(0, lagerManagement.getWatchers().size());
 	}
 
 	@Test
@@ -367,8 +374,8 @@ public class LagerUnitTest {
 			}
 		}
 		TestLagerWatcher watcher1 = new TestLagerWatcher();
-		lager.addWatcher(watcher1);
-		assertNotNull(lager.getWatchers());
-		assertEquals(1, lager.getWatchers().size());
+		lagerManagement.addWatcher(watcher1);
+		assertNotNull(lagerManagement.getWatchers());
+		assertEquals(1, lagerManagement.getWatchers().size());
 	}
 }
