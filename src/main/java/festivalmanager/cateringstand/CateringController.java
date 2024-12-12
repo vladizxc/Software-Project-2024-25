@@ -1,9 +1,14 @@
 package festivalmanager.cateringstand;
 
 
+import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
+import festivalmanager.catering.InventoryService;
+import festivalmanager.festival.Festival;
 import festivalmanager.lager.Lager;
+import festivalmanager.lager.LagerManagement;
+import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
@@ -34,31 +39,33 @@ import java.util.Optional;
 @SessionAttributes("cart")
 public class CateringController {
 
-	private final CateringCatalog cateringCatalog;
-	private final UniqueInventory<UniqueInventoryItem> inventory;
-	private final Lager lager;
+	private final CatalogService catalogService;
+	private final InventoryService inventoryService;
 	private final OrderManagement<Order> orderManagement;
 	private final UserAccountManagement userAccountManagement;
+	private final LagerManagement lagerManagement;
+	private final Festival festival;
 
 	/**
 	 * constructor for the CateringController with
-	 * @param cateringCatalog
-	 * @param inventory
+	 * @param catalogService
+	 * @param inventoryService
 	 * @param orderManagement
 	 * @param userAccountManagement
-	 * @param lager
+	 * @param lagerManagement
 	 */
-	public CateringController(CateringCatalog cateringCatalog, UniqueInventory<UniqueInventoryItem> inventory, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement, Lager lager) {
-		Assert.notNull(cateringCatalog, "CateringCatalog must not be null!");
-		Assert.notNull(inventory, "UniqueInventory must not be null!");
+	public CateringController(Festival festival, CatalogService catalogService, InventoryService inventoryService, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement, LagerManagement lagerManagement, LagerManagement lagerManagement) {
+		Assert.notNull(catalogService, "CateringCatalog must not be null!");
+		Assert.notNull(inventoryService, "UniqueInventory must not be null!");
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
-		Assert.notNull(lager, "Lager must not be null!");
-		this.cateringCatalog = cateringCatalog;
-		this.inventory = inventory;
+		Assert.notNull(lagerManagement, "Lager must not be null!");
+		this.catalogService = catalogService;
+		this.inventoryService = inventoryService;
 		this.orderManagement = orderManagement;
 		this.userAccountManagement = userAccountManagement;
-		this.lager = lager;
+		this.lagerManagement = lagerManagement;
+		this.festival = festival;
 	}
 
 	/**
@@ -76,8 +83,8 @@ public class CateringController {
 	 */
 	@GetMapping("/cart")
 	String catering(Model model, @ModelAttribute Cart cart) {
-		model.addAttribute("catalog", cateringCatalog.findAll());
-		Map<Product, Quantity> productsQuantities = lager.getProductQuantityMap();
+		model.addAttribute("catalog", catalogService.getAllProducts());
+		Map<Product, Quantity> productsQuantities = lagerManagement.getProductQuantityMap();
 		model.addAttribute("productsQuantities", productsQuantities);
 		return "catering";
 	}
@@ -93,7 +100,7 @@ public class CateringController {
 	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart) {
 		Assert.notNull(productId, "ProductId must not be null!");
 		int amount = number <= 0 || number > 5 ? 1 : number;
-		Food food = cateringCatalog.findById(productId).orElseThrow();
+		Food food = catalogService.getProduct(productId).orElseThrow();
 		cart.addOrUpdateItem(food, Quantity.of(amount));
 		return "redirect:/cart";
 	}
@@ -173,7 +180,8 @@ public class CateringController {
 		for (CartItem cartItem : cart) {
 			var product = cartItem.getProduct();
 			var amountToBuy = cartItem.getQuantity();
-			var inventoryItem = inventory.findByProduct(product).orElseThrow();
+			var inventoryItem = inventoryService.getInventoryItem(product);
+
 
 			if (inventoryItem.getQuantity().isLessThan(amountToBuy)) {
 				redirectAttributes.addFlashAttribute("error", "Es ist nicht genügend " + product.getName() + " auf Lager.");
@@ -181,12 +189,15 @@ public class CateringController {
 			}
 			order.addOrderLine(product, amountToBuy);
 		}
+		/*
 		orderManagement.save(order);
 		orderManagement.payOrder(order);
 		orderManagement.completeOrder(order);
+		*/
 		cart.clear();
 		redirectAttributes.addFlashAttribute("success", "Erfolgreich abgerechnet");
-		lager.syncWithInventory(inventory);
+		Lager lager = lagerManagement.findLagerById(festival.getId());
+		lager.syncWithInventory(inventoryService);
 		lager.lowStock();
 		return "redirect:/cart";
 	}

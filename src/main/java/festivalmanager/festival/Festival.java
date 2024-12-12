@@ -1,12 +1,14 @@
 package festivalmanager.festival;
 
+import festivalmanager.catering.CateringCatalog;
 import festivalmanager.festival.area.Area;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import festivalmanager.lager.Lager;
+import jakarta.persistence.*;
+
 import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
+import org.salespointframework.inventory.UniqueInventory;
+import org.salespointframework.inventory.UniqueInventoryItem;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -36,6 +38,10 @@ public class Festival {
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Lineup> lineups = new ArrayList<>();
 
+	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+	private Lager lager;
+
+
 	/**
 	 * no arg constructor for entity
 	 */
@@ -61,6 +67,7 @@ public class Festival {
 		this.Sellable = false;
 		this.dayTicketPrice = 0.0;
 		this.campTicketPrice = 0.0;
+		this.lager = new Lager(this.id, this);
 	}
 
 	/**
@@ -85,6 +92,11 @@ public class Festival {
 	public void updateArea(Area newArea) {
 
 	}
+
+	public Lager getLager(){
+		return this.lager;
+	}
+
 
 	public Integer getLocationId() {
 		return locationId;

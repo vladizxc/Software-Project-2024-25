@@ -1,43 +1,44 @@
 package festivalmanager.lager;
 
-import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;
+import festivalmanager.catering.InventoryService;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import static org.salespointframework.core.Currencies.EURO;
 
 @Controller
 @PreAuthorize("hasRole('FESTIVALLEITER')")
 public class LagerController {
-	private final UniqueInventory<UniqueInventoryItem> inventory;
-	private final Lager lager;
-	private final CateringCatalog catalog;
+	private final LagerManagement lagerManagement;
+	private final InventoryService inventoryService;
+	private final CatalogService catalogService;
+
 
 	/**
 	 * constructor for the LagerController with
-	 * @param inventory inventory
-	 * @param lager lager
-	 * @param catalog catalog
+	 * @param lagerManagement
+	 * @param inventoryService
+	 * @param catalogService
 	 */
-	public LagerController(UniqueInventory<UniqueInventoryItem> inventory, Lager lager, CateringCatalog catalog) {
-		Assert.notNull(inventory, "inventory must not be null");
-		Assert.notNull(lager, "lager must not be null");
-		Assert.notNull(catalog, "catalog must not be null");
-		this.inventory = inventory;
-		this.lager = lager;
-		this.catalog = catalog;
+
+	LagerController(LagerManagement lagerManagement, InventoryService inventoryService, CatalogService catalogService) {
+		Assert.notNull(inventoryService, "inventory must not be null");
+		Assert.notNull(lagerManagement, "lager must not be null");
+		Assert.notNull(catalogService, "catalog must not be null");
+
+		this.lagerManagement = lagerManagement;
+		this.inventoryService = inventoryService;
+		this.catalogService = catalogService;
+
+
 	}
 
 	/**
@@ -45,12 +46,12 @@ public class LagerController {
 	 * @param model model
 	 * @return "lager"
 	 */
-	@GetMapping("/stock")
-	String stock(Model model) {
-		model.addAttribute("inventory", inventory.findAll());
-		model.addAttribute("stock", lager);
-		model.addAttribute("quantity", lager.getProductQuantityMap());
-		model.addAttribute("catalog", catalog.findAll());
+	@GetMapping("/stock/{id}")
+	String stock(Model model, @PathVariable("id") Integer id) {
+		model.addAttribute("inventory", inventoryService.getInventory());
+		model.addAttribute("stock", lagerManagement.findLagerById(id));
+		model.addAttribute("quantity", lagerManagement.getProductQuantityMap());
+		model.addAttribute("catalog", catalogService.getAllProducts());
 		return "lager";
 	}
 
@@ -60,11 +61,11 @@ public class LagerController {
 	 * @param model model
 	 * @return "edit-lager"
 	 */
-	@GetMapping("/stock/edit/{product}")
-	String change(@PathVariable("product") Product selectedProduct, Model model) {
+	@GetMapping("/stock/{id}/edit/{product}")
+	String change(@PathVariable("product") Product selectedProduct, Model model, int id) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		model.addAttribute("selectedproduct", selectedProduct);
-		model.addAttribute("stock", lager);
+		model.addAttribute("stock", lagerManagement.findLagerById(id));
 		//model.addAttribute("hasUnreadMessages", true);
 		return "edit-lager";
 	}
@@ -75,14 +76,14 @@ public class LagerController {
 	 * @param price price
 	 * @return "redirect:/stock/edit/" + selectedProduct.getId()
 	 */
-	@PostMapping("/stock/edit/{product}/change-price")
-	String changePrice(@PathVariable("product") Product selectedProduct, @RequestParam("price") double price) {
+	@PostMapping("/stock/{id}/edit/{product}/change-price")
+	String changePrice(@PathVariable("id") Integer id, @PathVariable("product") Product selectedProduct, @RequestParam("price") double price) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(price <= 0) {
 			throw new IllegalArgumentException("Price must be greater than zero");
 		}
-		lager.setPrice(selectedProduct, Money.of(price, EURO));
-		return "redirect:/stock/edit/" + selectedProduct.getId();
+		lagerManagement.updateProductPrice(id, selectedProduct, (Money.of(price, EURO)));
+		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 	}
 
 	/**
@@ -91,34 +92,33 @@ public class LagerController {
 	 * @param number new minimal quantity
 	 * @return "redirect:/stock/edit/" + selectedProduct.getId()
 	 */
-	@PostMapping("/stock/edit/{product}/change-min")
-	String changeMinimum(@PathVariable("product") Product selectedProduct, @RequestParam("number") int number){
+	@PostMapping("/stock/{id}/edit/{product}/change-min")
+	String changeMinimum(@PathVariable("product") Product selectedProduct,@PathVariable("id") Integer id, @RequestParam("number") int number){
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(number <= 0) {
 			throw new IllegalArgumentException("Number must be greater than zero");
 		}
+		Lager lager = lagerManagement.findLagerById(id);
 		lager.setMinQuantity(selectedProduct, Quantity.of(number));
 		lager.lowStock();
-		return "redirect:/stock/edit/" + selectedProduct.getId();
+		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 	}
 
 	/**
 	 * method to change quantity of the selected product
 	 * @param selectedProduct product
 	 * @param number new quantity
-	 * @return "redirect:/stock/edit/" + selectedProduct.getId()
+	 * @return "redirect:/stock/{id}/edit/" + selectedProduct.getId()
 	 */
-	@PostMapping("/stock/edit/{product}/change-quantity")
-	String updateQuantity(@PathVariable("product") Product selectedProduct, @RequestParam("number") int number) {
+	@PostMapping("/stock/{id}/edit/{product}/change-quantity")
+	String updateQuantity(@PathVariable("product") Product selectedProduct,@PathVariable("id") Integer id, @RequestParam("number") int number) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(number <= 0) {
 			throw new IllegalArgumentException("Number must be greater than zero");
 		}
-		inventory.findByProduct(selectedProduct).ifPresent(inventoryItem -> {
-			inventoryItem.increaseQuantity(Quantity.of(number));
-			inventory.save(inventoryItem);});
-		lager.lowStock();
-		return "redirect:/stock/edit/" + selectedProduct.getId();
+
+		lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
+		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 	}
 
 	/**
@@ -127,15 +127,15 @@ public class LagerController {
 	 * @param price new sell-price
 	 * @return "redirect:/stock/edit/" + selectedProduct.getId()
 	 */
-	@PostMapping("/stock/edit/{product}/change-sellprice")
-	String changeSellPrice(@PathVariable("product") Food selectedProduct, @RequestParam("price") double price) {
+	@PostMapping("/stock/{id}/edit/{product}/change-sellprice")
+	String changeSellPrice(@PathVariable("product") Food selectedProduct, @RequestParam("price") double price, @PathVariable("id") Integer id) {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		if(price <= 0) {
 			throw new IllegalArgumentException("Price must be greater than zero");
 		}
 		selectedProduct.setPrice(Money.of(price, EURO));
-		catalog.save(selectedProduct);
-		return "redirect:/stock/edit/" + selectedProduct.getId();
+		catalogService.saveProduct(selectedProduct);
+		return "redirect:/stock/"+ id + "/edit/" + selectedProduct.getId();
 	}
 
 	/**
@@ -143,12 +143,11 @@ public class LagerController {
 	 * @param selectedProduct product
 	 * @return "redirect:/stock"
 	 */
-	@PostMapping("/stock/edit/{product}/delete")
-	String deleteProduct(@PathVariable("product") Food selectedProduct) {
+	@PostMapping("/stock/{id}/edit/{product}/delete")
+	String deleteProduct(@PathVariable("product") Food selectedProduct, @PathVariable("id") Integer id) {
 		Assert.notNull(selectedProduct, "Product must not be null");
-		inventory.findByProduct(selectedProduct).ifPresent(inventoryItem -> inventory.delete(inventoryItem));
-		catalog.delete(selectedProduct);
-		return "redirect:/stock";
+		lagerManagement.deleteProduct(id, selectedProduct);
+		return "redirect:/stock/" + id;
 	}
 
 	/**
@@ -156,16 +155,16 @@ public class LagerController {
 	 * @param model model
 	 * @return "redirect:/stock"
 	 */
-	@PostMapping("/stock/edit/{product}/back")
-	String backToLagerFromEdit(Model model) {
-		return "redirect:/stock";
+	@PostMapping("/stock/{id}/edit/{product}/back")
+	String backToLagerFromEdit(Model model,@PathVariable("id") Integer id ) {
+		return "redirect:/stock/" + id;
 	}
 
 	/**
 	 * provides a view for adding a new product
 	 * @return "add-product"
 	 */
-	@PostMapping("/stock/add")
+	@PostMapping("/stock/{id}/add")
 	String addInterface(){
 		return "add-product";
 	}
@@ -181,15 +180,15 @@ public class LagerController {
 	 * to the lager
 	 * @return "redirect:/stock"
 	 */
-	@PostMapping("/stock/add/new")
-	String addNewProduct(Model model, @RequestParam("name") String name, @RequestParam("price") double price, @RequestParam("min") int min, @RequestParam("quantity") int quantity, @RequestParam("sellprice") double sellPrice) {
+	@PostMapping("/stock/{id}/add/new")
+	String addNewProduct(Model model,@PathVariable("id") Integer id,  @RequestParam("name") String name, @RequestParam("price") double price, @RequestParam("min") int min, @RequestParam("quantity") int quantity, @RequestParam("sellprice") double sellPrice) {
 		Assert.notNull(name, "Name must not be null");
 		if (price <= 0 || min <= 0 || quantity <= 0 || sellPrice <= 0) {
 			model.addAttribute("error", "Alle Werte müssen gültig sein.");
 			return "add-product";
 		}
-		lager.addNewProduct(name, price, min, quantity, sellPrice);
-		return "redirect:/stock";
+		lagerManagement.addNewProduct( id, name, price, min, quantity, sellPrice);
+		return "redirect:/stock/" + id;
 	}
 
 	/**
@@ -197,8 +196,8 @@ public class LagerController {
 	 * @param model model
 	 * @return "redirect:/stock"
 	 */
-	@PostMapping("/stock/add/back")
-	String backToLagerFromAdd(Model model) {
-		return "redirect:/stock";
+	@PostMapping("/stock/{id}/add/back")
+	String backToLagerFromAdd(Model model, @PathVariable("id") Integer id) {
+		return "redirect:/stock/" + id;
 	}
 }

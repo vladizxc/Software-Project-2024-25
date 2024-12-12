@@ -1,14 +1,22 @@
 package festivalmanager.lager;
 
+import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
+import festivalmanager.catering.InventoryService;
+import festivalmanager.festival.Festival;
+import jakarta.persistence.*;
+import org.intellij.lang.annotations.JdkConstants;
 import org.javamoney.moneta.Money;
 import org.jetbrains.annotations.NotNull;
+import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
 import java.util.HashMap;
@@ -22,39 +30,37 @@ import static org.salespointframework.core.Currencies.EURO;
  * class that provides the whole logic of the Lager.
  * Also, a part of the Observer-Pattern (Publisher)
  */
-@Component
+
+@Entity
 public class Lager {
-	private final UniqueInventory<UniqueInventoryItem> inventory;
-	private final CateringCatalog cateringCatalog;
+	@Id
+	private int id;
+	@ElementCollection
 	private final Map<Product, Quantity> productQuantityMap = new HashMap<>();
+	@ElementCollection
 	private final Map<Product, Quantity> minStockLevels = new HashMap<>();
+	@ElementCollection
 	private final Map<Product, Money> prices = new HashMap<>();
 	private final Set<LagerWatcher> watchers = new HashSet<>();
+	@OneToOne(cascade = CascadeType.ALL)
+	private Festival festival;
 
-	/**
-	 * constructor for Lager
-	 * @param inventory
-	 * @param cateringCatalog
-	 */
-	public Lager(UniqueInventory<UniqueInventoryItem> inventory, CateringCatalog cateringCatalog) {
-		Assert.notNull(inventory, "Inventory cannot be null");
-		Assert.notNull(cateringCatalog, "Catalog cannot be null");
-		this.inventory = inventory;
-		this.cateringCatalog = cateringCatalog;
+	protected Lager() {
+
+	}
+
+	@Autowired
+	public Lager(int id, Festival festival) {
+		this.id = id;
+		this.festival = festival;
+
 	}
 
 	/**
 	 * method that returns a map with Product(Food, Price) as Key and Quantity of the product as Value
 	 * @return productQuantityMap
 	 */
-	public Map<Product, Quantity> getProductQuantityMap() {
-		cateringCatalog.findAll().forEach(product -> {
-			inventory.findByProduct(product).ifPresent(item -> {
-				productQuantityMap.put(product, item.getQuantity());
-			});
-		});
-		return productQuantityMap;
-	}
+
 
 	/**
 	 * method that returns for
@@ -121,6 +127,7 @@ public class Lager {
 	 * method that returns a map with Product(Food, Price) as Key and price of the product as Value
 	 * @return prices
 	 */
+
 	public Map<Product, Money> getPrices() {
 		return prices;
 	}
@@ -133,28 +140,15 @@ public class Lager {
 	 * @param quantity Quantity
 	 * @param sellPrice sell-price of the product
 	 */
-	public void addNewProduct(String name, double price, int min, int quantity, double sellPrice) {
-		if(name == null || name.isEmpty()) {
-			throw new IllegalArgumentException("Name cannot be null or empty");
-		}
-		if (price <= 0 || min <= 0 || quantity <= 0 || sellPrice <= 0) {
-			throw new IllegalArgumentException("arguments cannot be null or negative");
-		}
-		Food food = new Food(name, Money.of(sellPrice, EURO));
-		cateringCatalog.save(food);
-		inventory.save(new UniqueInventoryItem(food, Quantity.of(quantity)));
-		this.setPrice(food, Money.of(price, EURO));
-		this.setMinQuantity(food, Quantity.of(min));
-	}
 
 	/**
 	 * method that allows to synchronize the productQuantityMap with the inventory
 	 * @param inventory inventory
 	 * is important for the buyFood() method in the cateringController
 	 */
-	public void syncWithInventory(@NotNull UniqueInventory<UniqueInventoryItem> inventory) {
+	public void syncWithInventory(@NotNull InventoryService inventoryService) {
 		productQuantityMap.clear();
-		inventory.findAll().forEach(item -> {
+		inventoryService.findAll().forEach(item -> {
 			productQuantityMap.put(item.getProduct(), item.getQuantity()); // Füge aktuelle Daten hinzu
 		});
 	}
@@ -212,5 +206,9 @@ public class Lager {
 	 */
 	public Set<LagerWatcher> getWatchers() {
 		return watchers;
+	}
+
+	public Integer getId() {
+		return id;
 	}
 }
