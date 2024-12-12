@@ -49,7 +49,7 @@ public class TicketControllerTests {
 		Assertions.assertNull(model.getAttribute("festival"));
 
 		Assertions.assertEquals("ticket", returnedView);
-		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAll().stream().count());
+		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAllSellable().stream().count());
 	}
 
 	@Test
@@ -210,7 +210,7 @@ public class TicketControllerTests {
 		Assertions.assertFalse(result.hasErrors());
 		Assertions.assertEquals("ticket", returnedView);
 		Assertions.assertEquals(festival, returnedFestival);
-		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAll().stream().count());
+		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAllSellable().stream().count());
 	}
 
 	@Test
@@ -226,7 +226,7 @@ public class TicketControllerTests {
 
 		Assertions.assertEquals("NotAId.festivalSubmitForm.festivalId", result.getFieldError("festivalId").getCodes()[0]);
 		Assertions.assertEquals("ticket", returnedView);
-		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAll().stream().count());
+		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAllSellable().stream().count());
 	}
 
 	@Test
@@ -246,6 +246,6 @@ public class TicketControllerTests {
 
 		Assertions.assertEquals("NotFound.festivalSubmitForm.festivalId", result.getFieldError("festivalId").getCodes()[0]);
 		Assertions.assertEquals("ticket", returnedView);
-		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAll().stream().count());
+		Assertions.assertEquals(returnedFestivals.stream().count(), festivalManagement.findAllSellable().stream().count());
 	}
 }
