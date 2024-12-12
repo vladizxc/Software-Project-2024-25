@@ -127,22 +127,17 @@ public class AccountancyController {
 
 		//------MIETOBJEKTE------
 
-		//alle Mietobjekte
 		List<AssignedResourceAmount> resources = accountancyManagement.getResourcesOfFestival(festival);
 		model.addAttribute("resources", resources);
 
-		//Gesamtpreis aller Mietobjekte
 		double totalPriceResources = this.accountancyManagement.getTotalResourcesPriceOfFestival(resources);
 		model.addAttribute("totalPriceResources", totalPriceResources);
 
-
 		//------ARTISTS------
 
-		//alle Artists vom Festival bekommen
 		Map<Artist, Double> artists = accountancyManagement.getAllArtistsOfFestival(festival);
 		model.addAttribute("artists", artists);
 
-		//Gesamtpreis aller Artists vom Festival bekommen
 		double totalArtistPrice = accountancyManagement.getTotalArtistPriceOfFestival(artists);
 		model.addAttribute("totalArtistPrice", totalArtistPrice);
 
