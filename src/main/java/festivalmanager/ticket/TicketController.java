@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -109,6 +110,20 @@ public class TicketController {
 
 	}
 
+	/**
+	 * display attendance numbers
+	 * @param model
+	 * @param id festivalId
+	 * @return /festival/attendance
+	 */
+	@GetMapping("/festivalPlan/{id}/besucherzahlen")
+	public String getAttendancenumbers(Model model, @PathVariable int id) {
+		model.addAttribute("festival", festivalManagement.findById(id));
+		model.addAttribute("attendance", ticketManagement.getTotalAttendance(id));
+		model.addAttribute("dayAttendance", ticketManagement.getDayAttendance(id, LocalDate.now()));
+		return "festival/attendance";
+	}
+
 	/** displays tickets after search by id
 	 * @param verificationForm
 	 * @param result
@@ -132,6 +147,7 @@ public class TicketController {
 			Ticket ticket = ticketManagement.findById(id);
 			if(ticket != null){
 				model.addAttribute("ticket", ticket);
+				ticketManagement.use(id);
 
 				return "print";
 			}

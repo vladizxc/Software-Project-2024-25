@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Festivals</title>
+</head>
+<body>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<a th:href="@{/festivalPlan/{id}(id=${festival.id})}">
+    <button>Zurück zur Übersicht</button>
+</a>
+<p>Besucher insgesamt:</p>
+<p th:text="${attendance}"></p>
+<p>Besucher heute:</p>
+<p th:text="${dayAttendance}"></p>
+</body>
+</html>
