@@ -75,6 +75,8 @@ public class TicketControllerTests {
 	@Test
 	public void addTicketFailsWrongDate() {
 		Festival festival = festivalManagement.findAll().stream().findFirst().get();
+		festival.addArea(new Area("area", Area.AreaType.CATERING, 20, festival));
+		festivalManagement.updateFestival(festival);
 		Assertions.assertNotNull(festival);
 		Model model = new ExtendedModelMap();
 		TicketForm ticketForm = new TicketForm("name",
@@ -91,6 +93,8 @@ public class TicketControllerTests {
 	@Test
 	public void addTicketFailsInvalidDate() {
 		Festival festival = festivalManagement.findAll().stream().findFirst().get();
+		festival.addArea(new Area("area", Area.AreaType.CATERING, 20, festival));
+		festivalManagement.updateFestival(festival);
 		Assertions.assertNotNull(festival);
 		Model model = new ExtendedModelMap();
 		TicketForm ticketForm = new TicketForm("name",
