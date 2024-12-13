@@ -49,12 +49,22 @@ public class LagerManagement {
 		this.festivalManagement = festivalManagement;
 	}
 
+	/**
+	 * method that creates a new lager
+	 * @param festival festival
+	 * @return
+	 */
 	public Lager createLager(Festival festival) {
 		nextId++;
 		Lager lager = new Lager(nextId, festival);
 		return lagerRepository.save(lager);
 	}
 
+	/**
+	 * method that returns the lager by its id
+	 * @param id id
+	 * @return Lager
+	 */
 	public Lager findLagerById(Integer id) {
 		return lagerRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Lager not found!"));
 	}
@@ -72,6 +82,12 @@ public class LagerManagement {
 		lagerRepository.save(lager);
 	}
 
+	/**
+	 * method that returns the productQuantityMap from the lager
+	 * @param id
+	 * @param product
+	 * @param newQuantity
+	 */
 	public void updateProductQuantity(Integer id, Product product, Quantity newQuantity) {
 		Lager lager = findLagerById(id);
 		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
@@ -83,22 +99,45 @@ public class LagerManagement {
 		lagerRepository.save(lager);
 	}
 
+	/**
+	 * method that returns the quantity of a product
+	 * @param id lagerId
+	 * @param product product
+	 * @return
+	 */
 	public Quantity getQuantity(Integer id, Product product) {
 		Assert.notNull(product, "Product cannot be null");
 		Lager lager = findLagerById(id);
 		return lager.getProductQuantity(product);
 	}
 
+	/**
+	 * method that returns the prices of the products
+	 * @param id lagerId
+	 * @param product product
+	 * @return Money
+	 */
 	public Money getPrice(Integer id, Product product) {
 		Assert.notNull(product, "Product cannot be null");
 		Lager lager = findLagerById(id);
 		return lager.getPrice(product);
 	}
+
+	/**
+	 * method that returns the prices of the products
+	 * @param id lagerId
+	 * @return Map<Product, Money>
+	 */
 	public Map<Product, Money> getPrices(Integer id) {
 		Lager lager = findLagerById(id);
 		return lager.getPrices();
 	}
-
+	/**
+	 * method that allows to change the price of the product
+	 * @param id lagerId
+	 * @param product product
+	 * @param newPrice new price
+	 */
 	public void updateProductPrice(Integer id, Product product, Money newPrice) {
 		Lager lager = findLagerById(id);
 		Map<Product, Money> prices = lager.getPrices();
@@ -110,15 +149,33 @@ public class LagerManagement {
 		lagerRepository.save(lager);
 	}
 
+	/**
+	 * method that checks if the product is below the minimal quantity and notifies the watchers
+	 * @param id lagerId
+	 */
 	public void checkAndNotify(Integer id) {
 		Lager lager = findLagerById(id);
 		this.lowStock();
 	}
 
+	/**
+	 * method that returns the productQuantityMap from the lager
+	 * @param id lagerId
+	 */
 	public Map<Product, Quantity> getProductQuantityMap(Integer id) {
 		Lager lager = findLagerById(id);
 		return lager.getProductQuantityMap();
 	}
+
+	/**
+	 * method that allows to add new product to the lager
+	 * @param id lagerId
+	 * @param name name
+	 * @param price price
+	 * @param min minimal Quantity
+	 * @param quantity quantity
+	 * @param sellPrice sell price
+	 */
 
 	public void addNewProduct(Integer id, String name, double price, int min, int quantity, double sellPrice) {
 		if (name == null || name.isEmpty()) {
@@ -142,7 +199,7 @@ public class LagerManagement {
 		catalogService.deleteProduct(product);
 	}
 	/**
-	 * method that allows to set for
+	 * method that allows to set the minimum quantity of a product
 	 * @param product product
 	 * @param minQuantity minimal quantity of it
 	 */
@@ -169,6 +226,11 @@ public class LagerManagement {
 		return lager.getMinStockLevels().get(product);
 	}
 
+	/**
+	 * method that returns a map with Product(Food, Price) as Key and minimal quantity of the product as Value
+	 * @param id lagerId
+	 * @return
+	 */
 	public Map<Product, Quantity> getMinStockLevels(Integer id) {
 		Lager lager = findLagerById(id);
 		return lager.getMinStockLevels();
