@@ -28,12 +28,12 @@
             <tbody>
             <tr th:each="product : ${catalog}">
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getName()}">Bratwurst</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${quantity.containsKey(product) ? quantity.get(product).amount : 'Nicht verügbar'}">10</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${stock.getMinQuantity(product)}">3</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${stock.getPrice(product)}">0.30€</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getQuantity(lagerId, product)}">10</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getMinQuantity(lagerId,product)}">3</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getPrice(lagerId,product)}">0.30€</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getPrice()}">4.99€</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;">
-                    <a th:href="@{/stock/edit/{productId}(productId=${product.id})}">
+                    <a th:href="@{/stock/{lagerId}/edit/{productId}(lagerId=${lagerId},productId=${product.id})}">
                         <input type="hidden" name="pid" th:value="${product.getId()}"/>
                         <button class="button" style="padding: 5px 10px; cursor: pointer;">Bearbeiten</button>
                     </a>
@@ -41,7 +41,7 @@
             </tr>
             </tbody>
         </table>
-        <form class="ui-form" th:action="@{/stock/add}" method="post">
+        <form class="ui-form" th:action="@{/stock/{lagerId}/add(lagerId=${lagerId})}" method="get">
             <button style="padding: 5px 10px; cursor: pointer;">Hinzufügen</button>
         </form>
     </div>

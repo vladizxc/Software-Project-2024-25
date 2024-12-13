@@ -24,7 +24,7 @@
     </select>
     <label for="Leiter">Festivalleiter</label>
     <select name="Festivalleiter" id="Leiter">
-        <option th:each="leit: ${leiter}" th:value="${leit.id}" th:text="${leit.username}">name</option>
+        <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().getUsername()}">name</option>
     </select>
     <button type="submit"> Erstellen </button>
 </form>

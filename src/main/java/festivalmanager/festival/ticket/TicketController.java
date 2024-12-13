@@ -1,5 +1,5 @@
 
-package festivalmanager.ticket;
+package festivalmanager.festival.ticket;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import jakarta.validation.Valid;
@@ -99,7 +99,7 @@ public class TicketController {
 	 * @return /tickets
 	 */
 	@GetMapping("/tickets")
-	String tickets(Model model) {
+	public String tickets(Model model) {
 
 		model.addAttribute("ticketList", ticketManagement.findAll());
 		return "tickets";
@@ -111,7 +111,7 @@ public class TicketController {
 	 * @return /ticket-verification
 	 */
 	@GetMapping("/ticket-verification")
-	String ticketVerification(Model model, VerificationForm  verificationForm) {
+	public String ticketVerification(Model model, VerificationForm verificationForm) {
 		return "ticket-verification";
 
 	}

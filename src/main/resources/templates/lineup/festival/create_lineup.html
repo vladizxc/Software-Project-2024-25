@@ -4,6 +4,7 @@
 <head>
     <link rel="stylesheet" href="/resources/css/style.css">
     <title>Lineup hinzufügen</title>
+    <meta charset="UTF-8">
 </head>
 <body>
 <nav th:insert="~{navigation :: navigation}"></nav>
@@ -17,10 +18,11 @@
     <input type="text" id="name" th:field="*{name}" required>
 
     <label for="date">Datum:</label>
-    <input type="date" id="date" th:field="*{date}" required>
-
+    <input type="date" id="date" th:field="*{date}" required th:errorclass="fieldError">
 
     <button type="submit">Neues Lineup hinzufügen</button>
+
+    <div th:if="${#fields.hasErrors('date')}" th:errors="*{date}" style="color: red"><p>Ungültiges Datum</p></div>
 </form>
 
 </body>

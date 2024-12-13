@@ -26,7 +26,7 @@ public class ArtistDataInitializer implements DataInitializer {
 	@Override
 	@Transactional
 	public void initialize(){
-		artistManagement.createArtist("Michael Jackson", Money.of(5000, "USD"));
+		artistManagement.createArtist("Michael Jackson", Money.of(5000, "EUR"));
 		artistManagement.createArtist("SSIO", Money.of(500, "EUR"));
 		artistManagement.createArtist("GehLekTek", Money.of(50, "EUR"));
 

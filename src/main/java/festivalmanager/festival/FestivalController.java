@@ -1,12 +1,12 @@
 package festivalmanager.festival;
 
+import festivalmanager.accounts.AccountManagement;
 import festivalmanager.festival.area.Area;
 import festivalmanager.location.LocationRepository;
 import festivalmanager.resources.ResourceManagement;
 import jakarta.validation.Valid;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
@@ -36,17 +36,19 @@ public class FestivalController {
 	private final UserAccountManagement userAccountManagement;
 	private final ResourceManagement resourceManagement;
 	private final LocationRepository locationRepository;
+	private final AccountManagement accountManagement;
 
 	/**
 	 * Autowired constructor
 	 * @param festivalManagement
 	 */
 	@Autowired
-	public FestivalController(FestivalManagement festivalManagement, UserAccountManagement userAccountManagement, ResourceManagement resourceManagement, LocationRepository locationRepository) {
+	public FestivalController(FestivalManagement festivalManagement, UserAccountManagement userAccountManagement, ResourceManagement resourceManagement, LocationRepository locationRepository, AccountManagement accountManagement) {
 		this.festivalManagement = festivalManagement;
 		this.userAccountManagement = userAccountManagement;
 		this.resourceManagement = resourceManagement;
 		this.locationRepository = locationRepository;
+		this.accountManagement = accountManagement;
 	}
 
 
@@ -82,10 +84,10 @@ public class FestivalController {
 	@GetMapping("/festival/create")
 	public String getFestivalCreator(Model model) {
 		model.addAttribute("leiter",
-			userAccountManagement
-				.findAll()
+			accountManagement
+				.findAllFestivalUsers()
 				.stream()
-				.filter(account -> account.getRoles().toList().contains(Role.of("FESTIVALLEITER")))
+				.filter(account -> account.getUserAccount().getRoles().toList().contains(Role.of("FESTIVALLEITER")))
 				.toList());
 		System.out.println(model.getAttribute("leiter"));
 		model.addAttribute("locations", locationRepository.findAll());
@@ -102,6 +104,7 @@ public class FestivalController {
 	public String getFestivalEditor(Model model) {
 		Streamable<Festival> festivals = festivalManagement.findAll();
 		model.addAttribute("festivals", festivals);
+
 		return "festival/festival_edit";
 	}
 
@@ -119,6 +122,13 @@ public class FestivalController {
 		model.addAttribute("festival", festival);
 		model.addAttribute("festivals", festivals);
 		model.addAttribute("areas", festival.getAreas());
+		if (!model.containsAttribute("dayTicketPrice")) {
+			model.addAttribute("dayTicketPrice", festival.getDayTicketPrice());
+		}
+		if (!model.containsAttribute("campTicketPrice")) {
+			model.addAttribute("campTicketPrice", festival.getCampTicketPrice());
+		}
+
 		return "festival/festival_edit";
 	}
 
@@ -138,7 +148,7 @@ public class FestivalController {
 								 @RequestParam("date") String startDate,
 								 @RequestParam("date2") String endDate,
 								 @RequestParam("locations") Integer location,
-								 @RequestParam("Festivalleiter") UserAccount.UserAccountIdentifier festivalleiter) {
+								 @RequestParam("Festivalleiter") Long festivalleiter) {
 		LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
 		LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
 		return "redirect:edit/" + festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, name, location, festivalleiter).getId();
@@ -232,6 +242,27 @@ public class FestivalController {
 
 		return "redirect:/festivalPlan/" + id;
 	}
+
+	@PostMapping("festival/edit/ticketPrice")
+	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Double dayTicketPrice,
+										  @RequestParam(value = "campticketPrice", required = false) Double campTicketPrice,
+										  @RequestParam("id") int id,
+										  RedirectAttributes redirectAttributes) {
+		Festival festival = festivalManagement.findById(id);
+
+		if (dayTicketPrice != null) {
+			festival.setDayTicketPrice(dayTicketPrice);
+			redirectAttributes.addFlashAttribute("dayTicketPrice", dayTicketPrice);
+		}
+		if (campTicketPrice != null) {
+			festival.setCampTicketPrice(campTicketPrice);
+			redirectAttributes.addFlashAttribute("campTicketPrice", campTicketPrice);
+		}
+		festivalManagement.updateFestival(festival);
+
+		return "redirect:/festival/edit/" + id;
+	}
+
 	@PostMapping("/festival/edit/upload")
 	public String editUploadFestivalPlanImage(@RequestParam("file") MultipartFile file,
 										  @RequestParam("id") int id,
@@ -276,7 +307,7 @@ public class FestivalController {
 	@GetMapping("festival/edit/areas/{id}/{areaId}")
 	public String editArea(Model model, @PathVariable("id") int id, @PathVariable("areaId") UUID areaId){
 		Festival festival = festivalManagement.findById(id);
-		model.addAttribute("users", userAccountManagement.findAll());
+		model.addAttribute("users", accountManagement.findAllFestivalUsers());
 		model.addAttribute("resources", resourceManagement.findAll());
 		model.addAttribute("festival", festival);
 		model.addAttribute("area", festival.findAreaById(areaId));
@@ -327,7 +358,7 @@ public class FestivalController {
 	@PostMapping("festival/areas/unassign")
 	public String unassignUser(@RequestParam("id") int id, Model model,
 							   @RequestParam("areaId") UUID areaId,
-							   @RequestParam("accountId")UserAccount.UserAccountIdentifier accountId) {
+							   @RequestParam("accountId")Long accountId) {
 		Festival festival = festivalManagement.findById(id);
 		@Valid
 		Area area = festival.findAreaById(areaId);
@@ -339,11 +370,11 @@ public class FestivalController {
 	@PostMapping("festival/areas/assign")
 	public String assignUser(@RequestParam("id") int id, Model model,
 							 @RequestParam("areaId") UUID areaId,
-							 @RequestParam("user")UserAccount.UserAccountIdentifier user) {
+							 @RequestParam("user")Long user) {
 		Festival festival = festivalManagement.findById(id);
 		@Valid
 		Area area = festival.findAreaById(areaId);
-		area.assignUser(userAccountManagement.get(user).orElse(null));
+		area.assignUser(accountManagement.findById(user).orElse(null));
 		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/" + festival.getId();
@@ -434,5 +465,6 @@ public class FestivalController {
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/" + id;
 	}
+
 
 }

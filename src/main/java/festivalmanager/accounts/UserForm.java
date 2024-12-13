@@ -1,11 +1,13 @@
 package festivalmanager.accounts;
 
 import festivalmanager.accounts.AccountManagement.UserRole;
+import org.javamoney.moneta.Money;
 
 public class UserForm {
 
 	private final String username, password;
 	private UserRole role;
+	private Number salaryPerDay;
 
 	/**
 	 * constructor for the UserForm
@@ -13,10 +15,11 @@ public class UserForm {
 	 * @param password
 	 * @param role
 	 */
-	public UserForm(String username, String password, UserRole role){
+	public UserForm(String username, String password, UserRole role, Number salaryPerDay){
 		this.username = username;
 		this.password = password;
 		this.role = role;
+		this.salaryPerDay = salaryPerDay;
 	}
 
 	/**
@@ -42,4 +45,6 @@ public class UserForm {
 	public UserRole getRole(){
 		return this.role;
 	}
+
+	public Number getSalaryPerDay(){ return this.salaryPerDay; }
 }

@@ -16,12 +16,14 @@
 <a>Manager</a>
 <table style = "width:50%">
     <tr>
-        <th>Benutzernamen</th>
+        <th>Benutzername</th>
+        <th>Gehalt/Tag</th>
         <th>Benutzer bearbeiten</th>
         <th>Benutzer löschen</th>
     </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.hasRole('MANAGER')}">
-        <td th:text="${account.getUsername()}">name</td>
+    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('MANAGER')}">
+        <td th:text="${account.getUserAccount().getUsername()}">name</td>
+        <td th:text="${account.getSalaryPerDay()}">salary</td>
         <td>
             <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
@@ -34,12 +36,14 @@
 <a>Festivalleiter</a>
 <table style = "width:50%">
     <tr>
-        <th>Benutzernamen</th>
+        <th>Benutzername</th>
+        <th>Gehalt/Tag</th>
         <th>Benutzer bearbeiten</th>
         <th>Benutzer löschen</th>
     </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.hasRole('FESTIVALLEITER')}">
-        <td th:text="${account.getUsername()}">name</td>
+    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('FESTIVALLEITER')}">
+        <td th:text="${account.getUserAccount().getUsername()}">name</td>
+        <td th:text="${account.getSalaryPerDay()}">salary</td>
         <td>
             <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
@@ -52,12 +56,14 @@
 <a>Planungsteam</a>
 <table style = "width:50%">
     <tr>
-        <th>Benutzernamen</th>
+        <th>Benutzername</th>
+        <th>Gehalt/Tag</th>
         <th>Benutzer bearbeiten</th>
         <th>Benutzer löschen</th>
     </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.hasRole('PLANUNGSTEAMMITGLIED')}">
-        <td th:text="${account.getUsername()}">name</td>
+    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('PLANUNGSTEAMMITGLIED')}">
+        <td th:text="${account.getUserAccount().getUsername()}">name</td>
+        <td th:text="${account.getSalaryPerDay()}">salary</td>
         <td>
             <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
@@ -70,12 +76,14 @@
 <a>Sicherheitspersonal</a>
 <table style = "width:50%">
     <tr>
-        <th>Benutzernamen</th>
+        <th>Benutzername</th>
+        <th>Gehalt/Tag</th>
         <th>Benutzer bearbeiten</th>
         <th>Benutzer löschen</th>
     </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.hasRole('SICHERHEITSPERSONAL')}">
-        <td th:text="${account.getUsername()}">name</td>
+    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('SICHERHEITSPERSONAL')}">
+        <td th:text="${account.getUserAccount().getUsername()}">name</td>
+        <td th:text="${account.getSalaryPerDay()}">salary</td>
         <td>
             <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
@@ -88,12 +96,14 @@
 <a>Verkaufsmitarbeiter</a>
 <table style = "width:50%">
     <tr>
-        <th>Benutzernamen</th>
+        <th>Benutzername</th>
+        <th>Gehalt/Tag</th>
         <th>Benutzer bearbeiten</th>
         <th>Benutzer löschen</th>
     </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.hasRole('VERKAUFSMITARBEITER')}">
-        <td th:text="${account.getUsername()}">name</td>
+    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('VERKAUFSMITARBEITER')}">
+        <td th:text="${account.getUserAccount().getUsername()}">name</td>
+        <td th:text="${account.getSalaryPerDay()}">salary</td>
         <td>
             <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>
@@ -106,12 +116,14 @@
 <a>Cateringpersonal</a>
 <table style = "width:50%">
     <tr>
-        <th>Benutzernamen</th>
+        <th>Benutzername</th>
+        <th>Gehalt/Tag</th>
         <th>Benutzer bearbeiten</th>
         <th>Benutzer löschen</th>
     </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.hasRole('CATERINGPERSONAL')}">
-        <td th:text="${account.getUsername()}">name</td>
+    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('CATERINGPERSONAL')}">
+        <td th:text="${account.getUserAccount().getUsername()}">name</td>
+        <td th:text="${account.getSalaryPerDay()}">salary</td>
         <td>
             <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
         </td>

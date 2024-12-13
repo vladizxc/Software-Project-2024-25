@@ -1,4 +1,4 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 import festivalmanager.accounts.AccountManagement;
 import festivalmanager.messenger.Messenger;
@@ -28,16 +28,16 @@ public class Watcher implements LagerWatcher {
 	}
 
 	/**
-	 * realizes a method of the LagerWathcer-Interface
+	 * realizes a method of the LagerWatcher-Interface
 	 * if some products on lager are below the minimum Level than festival-leiter will be notified via messenger
 	 */
 	@Override
 	public void stockBelowMinimum(){
-		accountManagement.findAllUsers().stream()
-			.filter(userAccount -> userAccount.hasRole(FESTIVALLEITER.toRole()))
+		accountManagement.findAllFestivalUsers().stream()
+			.filter(userAccount -> userAccount.getUserAccount().hasRole(FESTIVALLEITER.toRole()))
 			.findFirst()
 			.ifPresent(leiter -> {
-				messenger.sendSystemMessage("Es gibt Produkte mit niedrigem Lagerbestand. Bitte überprüfen Sie das Lager.", leiter);
+				messenger.sendSystemMessage("Es gibt Produkte mit niedrigem Lagerbestand. Bitte überprüfen Sie das Lager.", leiter.getUserAccount());
 			});
 	}
 }

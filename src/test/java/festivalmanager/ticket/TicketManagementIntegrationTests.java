@@ -1,7 +1,7 @@
 package festivalmanager.ticket;
 
-import festivalmanager.ticket.Ticket;
-import festivalmanager.ticket.TicketManagement;
+import festivalmanager.festival.ticket.Ticket;
+import festivalmanager.festival.ticket.TicketManagement;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 import org.springframework.beans.factory.annotation.Autowired;

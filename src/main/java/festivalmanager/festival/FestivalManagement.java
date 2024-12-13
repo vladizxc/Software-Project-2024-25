@@ -5,6 +5,10 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 
 /**
@@ -34,7 +38,7 @@ public class FestivalManagement {
 	 * @param name
 	 * @return new Festival
 	 */
-	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, UserAccount.UserAccountIdentifier leiterId) {
+	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
 		nextId++;
 		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId));
 
@@ -68,6 +72,24 @@ public class FestivalManagement {
 	public Streamable<Festival> findAllSellable(){
 		return festivalRepository.findAll().filter(Festival::getSellable);
 	}
+
+	public Map<Long, List<Integer>> mapLeiterToFestivals() {
+		List<Festival> festivals = festivalRepository.findAll().toList();
+
+		Map<Long, List<Integer>> leiterFestivalMap = festivals.stream()
+			.collect(Collectors.groupingBy(
+				Festival::getLeiterId,  // Schlüssel: Leiter ID
+				Collectors.mapping(Festival::getId, Collectors.toList()) // Wert: Liste der Festival IDs
+			));
+
+		return leiterFestivalMap;
+	}
+
+	public List<Integer> findLagerIdsByLeiterId(Long leiterId) {
+		Map<Long, List<Integer>> leiterFestivalMap = mapLeiterToFestivals();
+		return leiterFestivalMap.get(leiterId);
+	}
+
 
 	public long getCapacityOfId(Integer id){
 		return festivalRepository.findById(id).get().getCapacity();

@@ -1,0 +1,161 @@
+package festivalmanager.festival.lager;
+
+import festivalmanager.catering.CatalogService;
+import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.Food;
+import festivalmanager.catering.InventoryService;
+import festivalmanager.festival.Festival;
+import jakarta.persistence.*;
+import org.intellij.lang.annotations.JdkConstants;
+import org.javamoney.moneta.Money;
+import org.jetbrains.annotations.NotNull;
+import org.salespointframework.catalog.Catalog;
+import org.salespointframework.catalog.Product;
+import org.salespointframework.inventory.UniqueInventory;
+import org.salespointframework.inventory.UniqueInventoryItem;
+import org.salespointframework.quantity.Quantity;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+import org.springframework.util.Assert;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+import static org.salespointframework.core.Currencies.EURO;
+
+/**
+ * class that provides the whole logic of the Lager.
+ * Also, a part of the Observer-Pattern (Publisher)
+ */
+
+@Entity
+public class Lager {
+	@Id
+	private int id;
+	@ElementCollection
+	private final Map<Product, Quantity> productQuantityMap = new HashMap<>();
+	@ElementCollection
+	private final Map<Product, Quantity> minStockLevels = new HashMap<>();
+	@ElementCollection
+	private final Map<Product, Money> prices = new HashMap<>();
+
+	@OneToOne(cascade = CascadeType.ALL)
+	private Festival festival;
+	private double lagerExpenses;
+	private double cateringRevenue;
+
+	protected Lager() {
+
+	}
+
+	@Autowired
+	public Lager(int id, Festival festival) {
+		Assert.notNull(festival, "Festival must not be null");
+		this.id = id;
+		this.festival = festival;
+		this.lagerExpenses = 0;
+		this.cateringRevenue = 0;
+
+	}
+
+	/**
+	 * method that returns for
+	 * @param product
+	 * Quantity of it
+	 * @return productQuantityMap.get(product)
+	 */
+	public Quantity getProductQuantity(Product product) {
+		Assert.notNull(product, "Product cannot be null");
+		return productQuantityMap.get(product);
+	}
+
+	/**
+	 * method that allows to set for
+	 * @param product product
+	 * @param minQuantity minimal quantity of it
+	 */
+	public void setMinQuantity(Product product, Quantity minQuantity) {
+		Assert.notNull(product, "Product cannot be null");
+		Assert.notNull(minQuantity, "Quantity cannot be null");
+		minStockLevels.put(product, minQuantity);
+	}
+
+	/**
+	 * method that returns for
+	 * @param product its minimal quantity
+	 * @return minStockLevels.get(product)
+	 */
+	public Quantity getMinQuantity(Product product) {
+		Assert.notNull(product, "Product cannot be null");
+		return minStockLevels.get(product);
+	}
+
+	/**
+	 * method that allows to set for
+	 * @param product product
+	 * @param price its price
+	 */
+	public void setPrice(Product product, Money price) {
+		Assert.notNull(product, "Product cannot be null");
+		Assert.notNull(price, "Price cannot be null");
+		prices.put(product, price);
+	}
+
+	/**
+	 * method that allows to synchronize the productQuantityMap with the inventory
+	 * @param inventoryService inventoryService
+	 * is important for the buyFood() method in the cateringController
+	 */
+	public void syncWithInventory(@NotNull InventoryService inventoryService) {
+		productQuantityMap.clear();
+		inventoryService.findAll().forEach(item -> {
+			productQuantityMap.put(item.getProduct(), item.getQuantity()); // Füge aktuelle Daten hinzu
+		});
+
+
+	}
+
+	public Money getPrice(Product product){
+		Assert.notNull(product, "Product cannot be null");
+		return prices.get(product);
+	}
+
+	public Map<Product, Quantity> getProductQuantityMap() {
+		return productQuantityMap;
+	}
+
+	public Map<Product, Money> getPrices() {
+		return prices;
+	}
+
+	public Map<Product, Quantity> getMinStockLevels() {
+		return minStockLevels;
+	}
+
+	public Integer getId() {
+		return this.id;
+	}
+
+	public Quantity getQuantity(Product product){
+		return productQuantityMap.get(product);
+	}
+
+	public void setLagerExpenses(double lagerExpenses) {
+		this.lagerExpenses += lagerExpenses;
+	}
+
+	public double getLagerExpenses() {
+		return lagerExpenses;
+	}
+	public void setCateringRevenue(double cateringRevenue) {
+		this.cateringRevenue += cateringRevenue;
+	}
+	public double getCateringRevenue() {
+		return cateringRevenue;
+	}
+}
+
+
