@@ -2,6 +2,7 @@ package festivalmanager.ticket;
 
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
+import festivalmanager.festival.area.Area;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +56,8 @@ public class TicketControllerTests {
 	@Test
 	public void addTicketTest() {
 		Festival festival = festivalManagement.findAll().stream().findFirst().get();
+		festival.addArea(new Area("area", Area.AreaType.CATERING, 20, festival));
+		festivalManagement.updateFestival(festival);
 		Assertions.assertNotNull(festival);
 		Model model = new ExtendedModelMap();
 		TicketForm ticketForm = new TicketForm("name", festival.getStartDate().toString(), String.valueOf(festival.getId()));

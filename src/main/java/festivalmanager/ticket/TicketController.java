@@ -53,6 +53,7 @@ public class TicketController {
 			return "ticket";
 		}
 
+
 		Ticket ticket;
 		int festivalID;
 		Festival festival;
@@ -67,6 +68,9 @@ public class TicketController {
 		if(festival == null) {
 			result.rejectValue("festivalId", "FestivalNotFound");
 			return "ticket";
+		}
+		if (ticketManagement.findByFestivalId(festivalID).stream().count() >= festivalManagement.getCapacityOfId(festivalID)){
+			result.rejectValue("festivalId", "CapacityExceeded");
 		}
 		if(ticketForm.getDate().equals("camping")) {
 			ticket = ticketManagement.createCampingTicket(ticketForm.getName(),festivalID);

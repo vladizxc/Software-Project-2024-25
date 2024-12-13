@@ -68,4 +68,8 @@ public class FestivalManagement {
 	public Streamable<Festival> findAllSellable(){
 		return festivalRepository.findAll().filter(Festival::getSellable);
 	}
+
+	public long getCapacityOfId(Integer id){
+		return festivalRepository.findById(id).get().getCapacity();
+	}
 }
