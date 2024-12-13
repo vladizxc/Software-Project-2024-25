@@ -71,7 +71,7 @@
     <div class="horizontal-box" th:each="assignedAccount:${area.assignedUsers}">
         <span th:text="${assignedAccount.username != '' ? assignedAccount.username : 'empty name'}">empty name</span>
         <br>
-        <span th:text="${assignedAccount.getRoles()}">no roles</span>
+        <span th:text="${assignedAccount.getRoles().stream().findFirst().orElse(null).toString()}">no roles</span>
         <br>
         <form action="/festival/areas/unassign" method="post" enctype="multipart/form-data">
             <input type="hidden" name="id" th:value="${festival.id}">
