@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -68,7 +69,7 @@ public class ResourceControllerTests {
 		Assertions.assertEquals("resources/resources_create", returnedView);
 	}
 	@Test
-	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testCreatePost(){
 		Model model = new ExtendedModelMap();
 		List<Resource> before = resourceManagement.findAll().stream().toList();
@@ -83,7 +84,7 @@ public class ResourceControllerTests {
 
 	}
 	@Test
-	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testEditPost(){
 		Model model = new ExtendedModelMap();
 		Resource resource = resourceManagement.newResource("name", "Stage",
@@ -114,7 +115,7 @@ public class ResourceControllerTests {
 
 	}
 	@Test
-	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testDelete(){
 		Model model = new ExtendedModelMap();
 		Resource resource = resourceManagement.newResource("name", "Stage",
