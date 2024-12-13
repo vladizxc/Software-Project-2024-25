@@ -70,7 +70,9 @@ public class TicketController {
 			return "ticket";
 		}
 		if (ticketManagement.findByFestivalId(festivalID).stream().count() >= festivalManagement.getCapacityOfId(festivalID)){
-			result.rejectValue("festivalId", "CapacityExceeded");
+			throw new IllegalArgumentException("Kapazität zu niedrig");
+			/* result.rejectValue("festivalId", "CapacityExceeded");
+			return "ticket";*/
 		}
 		if(ticketForm.getDate().equals("camping")) {
 			ticket = ticketManagement.createCampingTicket(ticketForm.getName(),festivalID);
