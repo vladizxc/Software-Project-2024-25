@@ -1,4 +1,4 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 
 import festivalmanager.accounts.AccountManagement;
@@ -7,20 +7,15 @@ import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
-import jakarta.persistence.ElementCollection;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Quantity;
-import org.salespointframework.useraccount.UserAccountManagement;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
 import org.springframework.util.Assert;
 import org.springframework.stereotype.Service;
 
 
 import java.util.*;
 
-import static festivalmanager.accounts.AccountManagement.UserRole.FESTIVALLEITER;
 import static org.salespointframework.core.Currencies.EURO;
 
 @Service

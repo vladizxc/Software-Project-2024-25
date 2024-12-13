@@ -7,7 +7,7 @@ import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.AssignedResourceAmount;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
-import festivalmanager.lager.LagerManagement;
+import festivalmanager.festival.lager.LagerManagement;
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
 import org.springframework.data.util.Streamable;

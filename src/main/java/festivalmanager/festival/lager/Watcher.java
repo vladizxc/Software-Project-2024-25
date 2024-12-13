@@ -1,4 +1,4 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 import festivalmanager.accounts.AccountManagement;
 import festivalmanager.messenger.Messenger;

@@ -1,22 +1,16 @@
-package festivalmanager.cateringstand;
+package festivalmanager.festival.cateringstand;
 
 
 import festivalmanager.catering.CatalogService;
-import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
-import festivalmanager.festival.ticket.TicketController;
-import festivalmanager.festival.ticket.TicketForm;
-import festivalmanager.lager.Lager;
-import festivalmanager.lager.LagerManagement;
+import festivalmanager.festival.lager.Lager;
+import festivalmanager.festival.lager.LagerManagement;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
-import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
 import org.salespointframework.order.Order;

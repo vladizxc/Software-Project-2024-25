@@ -1,14 +1,10 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 import festivalmanager.catering.CatalogService;
-import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.InventoryService;
-import org.hibernate.dialect.function.InverseDistributionFunction;
 import org.javamoney.moneta.Money;
 import org.springframework.util.Assert;
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.stereotype.Component;
 

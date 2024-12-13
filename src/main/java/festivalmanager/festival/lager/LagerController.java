@@ -1,4 +1,4 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;

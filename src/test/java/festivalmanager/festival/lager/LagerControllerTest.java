@@ -1,16 +1,15 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 import festivalmanager.catering.CatalogService;
-import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
-import festivalmanager.cateringstand.CateringController;
+import festivalmanager.festival.lager.Lager;
+import festivalmanager.festival.lager.LagerController;
+import festivalmanager.festival.lager.LagerManagement;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,10 +18,6 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

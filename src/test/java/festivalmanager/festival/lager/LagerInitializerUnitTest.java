@@ -1,21 +1,19 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 import static org.mockito.Mockito.*;
 
 import festivalmanager.catering.CatalogService;
-import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
-import festivalmanager.lager.Lager;
-import festivalmanager.lager.LagerInitializer;
+import festivalmanager.festival.lager.Lager;
+import festivalmanager.festival.lager.LagerInitializer;
+import festivalmanager.festival.lager.LagerManagement;
+import festivalmanager.festival.lager.Watcher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.data.util.Streamable;
 

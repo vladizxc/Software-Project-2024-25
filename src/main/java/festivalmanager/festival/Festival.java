@@ -1,14 +1,11 @@
 package festivalmanager.festival;
 
-import festivalmanager.catering.CateringCatalog;
 import festivalmanager.festival.area.Area;
-import festivalmanager.lager.Lager;
+import festivalmanager.festival.lager.Lager;
 import jakarta.persistence.*;
 
 import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 
 import java.io.IOException;
 import java.nio.file.Files;
