@@ -68,6 +68,7 @@ public class CateringController {
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
 		Assert.notNull(lagerManagement, "Lager must not be null!");
+		Assert.notNull(festivalManagement, "FestivalManagement must not be null");
 		this.catalogService = catalogService;
 		this.inventoryService = inventoryService;
 		this.orderManagement = orderManagement;
