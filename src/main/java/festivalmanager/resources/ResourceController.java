@@ -3,6 +3,7 @@ package festivalmanager.resources;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -88,6 +89,7 @@ public class ResourceController {
 	 * @return "redirect:/resources/edit/"+id of new ressource
 	 */
 	@PostMapping("/resources/create")
+	@PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
 	public String create(@RequestParam("name") String name,
 						 @RequestParam("price") Double doubleOfPrice,
 						 @RequestParam("category") String category, Model model) {
@@ -110,6 +112,7 @@ public class ResourceController {
 	 * @return "redirect:/resources/edit/"+id
 	 */
 	@PostMapping("/resources/edit")
+	@PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
 	public String edit(Model model, @RequestParam("id")Product.ProductIdentifier resourceId,
 					   @RequestParam("name") String name,
 					   @RequestParam("price") Double doubleOfPrice,
@@ -132,6 +135,7 @@ public class ResourceController {
 	 * @return "redirect:/resources/edit/"
 	 */
 	@PostMapping("/resources/delete")
+	@PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
 	public String delete(Model model, @RequestParam("id")Product.ProductIdentifier resourceId) {
 		Resource resource = resourceManagement.findById(resourceId);
 		resourceManagement.deleteResource(resource);
