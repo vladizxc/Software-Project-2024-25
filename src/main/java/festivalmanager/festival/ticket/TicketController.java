@@ -1,5 +1,5 @@
 
-package festivalmanager.ticket;
+package festivalmanager.festival.ticket;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import jakarta.validation.Valid;
@@ -53,6 +53,7 @@ public class TicketController {
 			return "ticket";
 		}
 
+
 		Ticket ticket;
 		int festivalID;
 		Festival festival;
@@ -67,6 +68,11 @@ public class TicketController {
 		if(festival == null) {
 			result.rejectValue("festivalId", "FestivalNotFound");
 			return "ticket";
+		}
+		if (ticketManagement.findByFestivalId(festivalID).stream().count() >= festivalManagement.getCapacityOfId(festivalID)){
+			throw new IllegalArgumentException("Kapazität zu niedrig");
+			/* result.rejectValue("festivalId", "CapacityExceeded");
+			return "ticket";*/
 		}
 		if(ticketForm.getDate().equals("camping")) {
 			ticket = ticketManagement.createCampingTicket(ticketForm.getName(),festivalID);
@@ -93,7 +99,7 @@ public class TicketController {
 	 * @return /tickets
 	 */
 	@GetMapping("/tickets")
-	String tickets(Model model) {
+	public String tickets(Model model) {
 
 		model.addAttribute("ticketList", ticketManagement.findAll());
 		return "tickets";
@@ -105,7 +111,7 @@ public class TicketController {
 	 * @return /ticket-verification
 	 */
 	@GetMapping("/ticket-verification")
-	String ticketVerification(Model model, VerificationForm  verificationForm) {
+	public String ticketVerification(Model model, VerificationForm verificationForm) {
 		return "ticket-verification";
 
 	}

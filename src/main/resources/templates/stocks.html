@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Lagerer Auswählen</title>
+</head>
+<body>
+<div class="header" style="padding: 20px; background-color: gray">
+    <div>Lager</div>
+</div>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<div style="padding: 20px;">
+    <h2>Lager auswählen</h2>
+    <table style = "width:50%">
+        <tr>
+            <th>Lager</th>
+            <th>Anzeigen</th>
+        </tr>
+        <tr th:each="lager : ${stocks}">
+            <td th:text="${lager.getId()}">id</td>
+            <td>
+                <form th:action="@{stock/{lagerId}(lagerId=${lager.getId()})}"><button>Anzeigen</button></form>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

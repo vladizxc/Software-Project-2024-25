@@ -38,9 +38,8 @@ public class LineupDataInitializer implements DataInitializer {
 		LocalDate date1 = LocalDate.of(2024, 12, 06);
 		LocalDate date2 = LocalDate.of(2025, 10, 05);
 
-		Festival testfestival = festivalManagement.newFestival(date1, dateEnd, "test", 1, null);
-		Festival testfestival2 = festivalManagement.newFestival(date1, dateEnd, "test2", 1, null);
-
+		Festival testfestival = festivalManagement.newFestival(date1, dateEnd, "test", 1, Long.valueOf(2));
+		Festival testfestival2 = festivalManagement.newFestival(date1, dateEnd, "test2", 1, Long.valueOf(2));
 
 		Lineup lineup1 = lineupManagement.createLineup(testfestival, date1, "Lineup1");
 		Lineup lineup2 = lineupManagement.createLineup(testfestival, date1, "Lineup2");

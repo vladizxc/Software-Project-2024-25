@@ -9,13 +9,16 @@
 <nav th:insert="~{navigation :: navigation}"></nav>
 <form th:action="@{/accounts}"><button>Zurück</button></form>
 <h1>Benutzer bearbeiten</h1>
-<form method="post" th:action="@{/account/{id}/edit}" th:object="${editForm}">
+<form method="post" th:action="@{/account/{id}/edit(id=${userId})}" th:object="${editForm}">
 
     <label for="username">Benutzername:</label>
     <input type="text" id="username" th:field="*{username}" th:placeholder="${userName}"/><br/>
 
     <label for="password">Passwort:</label>
     <input type="text" id="password" th:field="*{password}"/><br/>
+
+    <label for="salaryPerDay">Gehalt/Tag:</label>
+    <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" th:placeholder="${currentSalary}"/><br/>
 
     <button type="submit">Daten ändern</button>
 

@@ -69,9 +69,9 @@
 
 <div class="vertical-box" th:unless="${area == null}">
     <div class="horizontal-box" th:each="assignedAccount:${area.assignedUsers}">
-        <span th:text="${assignedAccount.username != '' ? assignedAccount.username : 'empty name'}">empty name</span>
+        <span th:text="${assignedAccount.getUserAccount().getUsername() != '' ? assignedAccount.getUserAccount().getUsername() : 'empty name'}">empty name</span>
         <br>
-        <span th:text="${assignedAccount.getRoles().stream().findFirst().orElse(null).toString()}">no roles</span>
+        <span th:text="${assignedAccount.getUserAccount().getRoles().stream().findFirst().orElse(null).toString()}">no roles</span>
         <br>
         <form action="/festival/areas/unassign" method="post" enctype="multipart/form-data">
             <input type="hidden" name="id" th:value="${festival.id}">
@@ -85,8 +85,8 @@
         <input type="hidden" name="areaId" th:value="${area.id}">
         <select id="user" name="user">
             <option th:each="user:${users}"
-                    th:text="|${user.username} - ${user.getRoles().stream().findFirst().get().toString()}|"
-                    th:value="${user.id}">User1
+                    th:text="|${user.getUserAccount().getUsername()} - ${user.getUserAccount().getRoles().stream().findFirst().get().toString()}|"
+                    th:value="${user.getId()}">User1
             </option>
         </select>
         <button type="submit">assign</button>
