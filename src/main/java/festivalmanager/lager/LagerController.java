@@ -41,10 +41,14 @@ public class LagerController {
 
 	}
 
+	/**
+	 *
+	 * @param model model
+	 * @return "stocks"
+	 */
 	@GetMapping("/stock")
 	String stocks(Model model){
 		model.addAttribute("stocks", lagerManagement.getLagerByLeiterId());
-		model.addAttribute("selectedLagerId", 1);
 		return "stocks";
 	}
 
