@@ -17,6 +17,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
+import org.springframework.validation.DirectFieldBindingResult;
+import org.springframework.validation.Errors;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -73,8 +75,9 @@ public class LineupControllerTest {
 	public void testHandleCreateLineupOfFestival(){
 		Model model = new ExtendedModelMap();
 		LineupForm form = new LineupForm(LocalDate.parse("2020-02-02"), "lineupform");
+		Errors result = new DirectFieldBindingResult(form, "lineupForm");
 		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
-		String returnedView = lineupController.handleCreateLineupOfFestival(festival.getId(), form, null, model);
+		String returnedView = lineupController.handleCreateLineupOfFestival(festival.getId(), form, result, model);
 		Assertions.assertEquals("redirect:/festival/edit/" + festival.getId() + "/lineups", returnedView);
 	}
 	@Test
