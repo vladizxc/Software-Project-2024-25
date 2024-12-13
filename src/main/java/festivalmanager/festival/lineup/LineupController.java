@@ -8,10 +8,12 @@ import festivalmanager.festival.stage.Stage;
 import festivalmanager.festival.stage.StageManagement;
 import festivalmanager.festival.stage.StageRepository;
 import jakarta.validation.Valid;
+import org.salespointframework.time.Interval;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,6 +23,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 
 @Controller
 public class LineupController {
@@ -109,14 +112,23 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineups"
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/create")
-	public String handleCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Model model){
+	public String handleCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Errors errors, Model model){
+		if (errors.hasErrors()) {
+			return "lineup/festival/lineups_festival";
+		}
 		model.addAttribute("festivalId", festivalId);
 		Festival festival = festivalManagement.findById(festivalId);
-		Lineup lineup = new Lineup(form.getDate(), form.getName());
-		lineup.setFestival(festival);
-		lineupManagement.save(lineup);
-
-		return "redirect:/festival/edit/" + festivalId + "/lineups";
+		ArrayList<LocalDate> dates = festival.getDates();
+		for (LocalDate date : dates) {
+			if (form.getDate().equals(date)) {
+				Lineup lineup = new Lineup(form.getDate(), form.getName());
+				lineup.setFestival(festival);
+				lineupManagement.save(lineup);
+				return "redirect:/festival/edit/" + festivalId + "/lineups";
+			}
+		}
+		errors.rejectValue("date", "notInRange");
+		return "lineup/festival/create_lineup";
 	}
 
 	/**
