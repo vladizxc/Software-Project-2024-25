@@ -7,6 +7,7 @@ import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.AssignedResourceAmount;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
+import festivalmanager.lager.LagerManagement;
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
 import org.springframework.data.util.Streamable;
@@ -25,17 +26,19 @@ public class AccountancyController {
 	private final FestivalManagement festivalManagement;
 	private final TicketManagement ticketManagement;
 	private final AccountancyManagement accountancyManagement;
+	private final LagerManagement lagerManagement;
 
 	/**
 	 * constructor for the AccountancyController
 	 * @param accountancy
 	 */
 
-	public AccountancyController(Accountancy accountancy, FestivalManagement festivalManagement, TicketManagement ticketManagement, AccountancyManagement accountancyManagement) {
+	public AccountancyController(Accountancy accountancy, FestivalManagement festivalManagement, TicketManagement ticketManagement, AccountancyManagement accountancyManagement, LagerManagement lagerManagement) {
 		this.accountancy = accountancy;
 		this.festivalManagement = festivalManagement;
 		this.ticketManagement = ticketManagement;
 		this.accountancyManagement = accountancyManagement;
+		this.lagerManagement = lagerManagement;
 	}
 
 	/**
@@ -88,6 +91,9 @@ public class AccountancyController {
 		double totalProfitDayTickets = 0;
 		double totalProfitCampTickets = 0;
 		double totalProfitTickets = 0;
+		double totalExpenseCatering = 0;
+		double totalRevenueCatering = 0;
+		double totalProfitCatering = 0;
 
 		for (Festival festival : festivals){
 			totalSalaryOfEmployees += accountancyManagement.getTotalSalariesOfFestival(festival);
@@ -95,6 +101,9 @@ public class AccountancyController {
 			totalPriceOfArtists += accountancyManagement.getTotalArtistPriceOfFestival(accountancyManagement.getAllArtistsOfFestival(festival));
 			totalProfitCampTickets += accountancyManagement.getTotalTicketProfitOfFestival(festival)[1];
 			totalProfitDayTickets += accountancyManagement.getTotalTicketProfitOfFestival(festival)[0];
+			totalExpenseCatering += lagerManagement.getCateringExpenses(festival.getId());
+			totalRevenueCatering += lagerManagement.getCateringRevenue(festival.getId());
+			totalProfitCatering += lagerManagement.getCateringProfit(festival.getId());
 		}
 
 		model.addAttribute("totalSalaryOfEmployees", totalSalaryOfEmployees);
@@ -102,6 +111,9 @@ public class AccountancyController {
 		model.addAttribute("totalPriceOfArtists", totalPriceOfArtists);
 		model.addAttribute("totalProfitCampTickets", totalProfitCampTickets);
 		model.addAttribute("totalProfitDayTickets", totalProfitDayTickets);
+		model.addAttribute("totalExpenseCatering", totalExpenseCatering);
+		model.addAttribute("totalRevenueCatering", totalRevenueCatering);
+		model.addAttribute("totalProfitCatering", totalProfitCatering);
 
 
 		totalProfitTickets += totalProfitCampTickets + totalProfitDayTickets;
@@ -110,7 +122,7 @@ public class AccountancyController {
 		double totalSpendings = totalPriceOfArtists + totalPriceOfResources + totalSalaryOfEmployees;
 		model.addAttribute("totalSpendings", totalSpendings);
 
-		double totalEarnings = totalProfitTickets;
+		double totalEarnings = totalProfitTickets + totalProfitCatering;
 		model.addAttribute("totalEarnings", totalEarnings);
 
 		double total = totalEarnings - totalSpendings;
@@ -185,11 +197,19 @@ public class AccountancyController {
 		double totalArtistPrice = accountancyManagement.getTotalArtistPriceOfFestival(artists);
 		model.addAttribute("totalArtistPrice", totalArtistPrice);
 
+		//------CATERING------
+		double totalExpenseCatering = this.lagerManagement.getCateringExpenses(festivalId);
+		model.addAttribute("totalExpenseCatering", totalExpenseCatering);
+		double totalRevenueCatering = this.lagerManagement.getCateringRevenue(festivalId);
+		model.addAttribute("totalRevenueCatering", totalRevenueCatering);
+		double totalProfitCatering = this.lagerManagement.getCateringProfit(festivalId);
+		model.addAttribute("totalProfitCatering", totalProfitCatering);
+
 
 		//------GENERAL------
 
-		Double totalSpendings = totalPriceResources + totalSalary;
-		Double totalEarnings = ticketProfit;
+		Double totalSpendings = totalPriceResources + totalSalary + totalExpenseCatering;
+		Double totalEarnings = ticketProfit + totalRevenueCatering;
 		Double total = totalEarnings - totalSpendings;
 		model.addAttribute("totalSpendings", totalSpendings);
 		model.addAttribute("totalEarnings", totalEarnings);

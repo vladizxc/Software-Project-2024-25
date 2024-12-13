@@ -113,6 +113,27 @@
 <a th:text="${totalArtistPrice}" style="color: red"></a></th:block>
 <br>
 <br/>
+<h2>Catering</h2>
+<th:block>
+    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
+        <thead>
+        <tr th:border="1">
+            <th>Einnahmen</th>
+            <th>Ausgaben</th>
+            <th>Profit</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td th:text="${totalRevenueCatering}">0.00</td>
+            <td th:text="${totalExpenseCatering}">0.00</td>
+            <td th:text="${totalProfitCatering}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+<br>
 <th:block>
     <div>
         <h3>Gesamtausgaben:</h3>
