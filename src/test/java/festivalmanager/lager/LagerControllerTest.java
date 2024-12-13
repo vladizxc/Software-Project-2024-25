@@ -260,7 +260,7 @@ public class LagerControllerTest {
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testAddInterface(){
-		String returnedView = controller.addInterface();
+		String returnedView = controller.addInterface(1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals("add-product", returnedView);
 	}

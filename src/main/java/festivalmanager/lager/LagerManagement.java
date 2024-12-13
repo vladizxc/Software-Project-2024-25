@@ -1,25 +1,26 @@
 package festivalmanager.lager;
 
 
+import festivalmanager.accounts.AccountManagement;
 import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
 import festivalmanager.festival.Festival;
+import festivalmanager.festival.FestivalManagement;
 import jakarta.persistence.ElementCollection;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Quantity;
+import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.util.Assert;
 import org.springframework.stereotype.Service;
 
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
+import static festivalmanager.accounts.AccountManagement.UserRole.FESTIVALLEITER;
 import static org.salespointframework.core.Currencies.EURO;
 
 @Service
@@ -31,14 +32,21 @@ public class LagerManagement {
 	private final Set<LagerWatcher> watchers = new HashSet<>();
 	private final Map<Product, Quantity> minStockLevels = new HashMap<>();
 	private final Map<Product, Money> prices = new HashMap<>();
+	private final AccountManagement accountManagement;
+	private final FestivalManagement festivalManagement;
 
-
-	public LagerManagement(CatalogService catalogService, InventoryService inventoryService, LagerRepository lagerRepository) {
+	public LagerManagement(CatalogService catalogService, InventoryService inventoryService, LagerRepository lagerRepository, AccountManagement accountManagement, FestivalManagement festivalManagement) {
 		Assert.notNull(lagerRepository, "LagerRepository can not be null!");
+		Assert.notNull(catalogService, "CatalogService can not be null!");
+		Assert.notNull(inventoryService, "InventoryService can not be null!");
+		Assert.notNull(accountManagement, "AccountManagement can not be null!");
+		Assert.notNull(festivalManagement, "FestivalManagement can not be null!");
 		this.nextId = 0;
 		this.catalogService = catalogService;
 		this.inventoryService = inventoryService;
 		this.lagerRepository = lagerRepository;
+		this.accountManagement = accountManagement;
+		this.festivalManagement = festivalManagement;
 	}
 
 	public Lager createLager(Festival festival) {
@@ -83,7 +91,7 @@ public class LagerManagement {
 		Map<Product, Money> prices = this.getPrices();
 
 		if (!prices.containsKey(product)) {
-			throw new IllegalArgumentException("Product not found!");
+			prices.put(product, Money.of(0.30, EURO));
 		}
 		prices.put(product, newPrice);
 		lagerRepository.save(lager);
@@ -93,7 +101,6 @@ public class LagerManagement {
 		Lager lager = findLagerById(id);
 		this.lowStock();
 	}
-
 
 	public Map<Product, Quantity> getProductQuantityMap() {
 		return inventoryService.getAllProductsWithQuantities();
@@ -198,6 +205,19 @@ public class LagerManagement {
 	 */
 	public Set<LagerWatcher> getWatchers() {
 		return watchers;
+	}
+
+	public List<Lager> getLagerByLeiterId(){
+		Long leiterId = accountManagement.getAuthenticatedUserId();
+
+		List<Integer> allLagerId = festivalManagement.findLagerIdsByLeiterId(leiterId);
+
+		List<Lager> allLager = new ArrayList<>();
+		for(Integer id : allLagerId){
+			Lager lager = findLagerById(id);
+			allLager.add(lager);
+		}
+		return allLager;
 	}
 }
 

@@ -9,6 +9,9 @@ import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.util.Streamable;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
@@ -121,6 +124,22 @@ public class AccountManagement{
 
 	public Optional<FestivalUserAccount> findById(Long id){ return festivalUserRepository.findById(id); }
 
+
+	public Long getAuthenticatedUserId() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		if (authentication != null && authentication.isAuthenticated()) {
+			Object principal = authentication.getPrincipal();
+			if (principal instanceof UserDetails) {
+				UserDetails userDetails = (UserDetails) principal;
+				// Angenommen, UserAccount hat eine Methode 'getId()' oder ähnliches.
+				// Hier holen wir uns den UserAccount basierend auf dem Username
+				Long userAccount = findByUsername(userDetails.getUsername()).getId();
+
+				return userAccount;
+				}
+			}
+		return Long.valueOf(-1);
+	}
 
 	/*
 	/**

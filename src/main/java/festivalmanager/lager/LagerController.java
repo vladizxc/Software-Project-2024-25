@@ -41,6 +41,13 @@ public class LagerController {
 
 	}
 
+	@GetMapping("/stock")
+	String stocks(Model model){
+		model.addAttribute("stocks", lagerManagement.getLagerByLeiterId());
+		model.addAttribute("selectedLagerId", 1);
+		return "stocks";
+	}
+
 	/**
 	 * provides a view of the lager
 	 * @param model model
@@ -48,6 +55,7 @@ public class LagerController {
 	 */
 	@GetMapping("/stock/{id}")
 	String stock(Model model, @PathVariable("id") Integer id) {
+		lagerManagement.addNewProduct(id, "Standard Produkt", 1.0, 1, 100, 2.99);
 		model.addAttribute("inventory", inventoryService.getInventory());
 		model.addAttribute("stock", lagerManagement.findLagerById(id));
 		model.addAttribute("quantity", lagerManagement.getProductQuantityMap());
@@ -164,8 +172,8 @@ public class LagerController {
 	 * provides a view for adding a new product
 	 * @return "add-product"
 	 */
-	@PostMapping("/stock/{id}/add")
-	String addInterface(){
+	@GetMapping("/stock/{id}/add")
+	String addInterface(@PathVariable("id") Integer id){
 		return "add-product";
 	}
 

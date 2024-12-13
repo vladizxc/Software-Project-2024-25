@@ -150,7 +150,7 @@ public class Lager {
 
 	}
 	public Integer getId() {
-		return id;
+		return this.id;
 	}
 }
 
