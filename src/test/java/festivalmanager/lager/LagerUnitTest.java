@@ -1,34 +1,24 @@
 package festivalmanager.lager;
 
 import festivalmanager.catering.CatalogService;
-import festivalmanager.catering.CateringCatalog;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
-import org.mockito.Mock;
-import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.util.Streamable;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
 import static org.salespointframework.core.Currencies.EURO;
 @SpringBootTest
 @Transactional
@@ -38,16 +28,14 @@ public class LagerUnitTest {
 	@Autowired
 	private LagerManagement lagerManagement;
 	@Autowired
-	private InventoryService inventory;
+	private InventoryService inventoryService;
 	@Autowired
 	private CatalogService catalogService;
-	@Autowired
-	private InventoryService inventoryService;
+	Lager lager;
 
 	@BeforeEach
 	void setUp() {
-
-		Lager lager = lagerManagement.findLagerById(1);
+		lager = lagerManagement.findLagerById(1);
 	}
 
 	@Test
@@ -62,7 +50,6 @@ public class LagerUnitTest {
 		assertThrows(IllegalArgumentException.class, executable, "Id must not be null");
 	}
 
-	Lager lager = lagerManagement.findLagerById(1);
 	@Test
 	void testLagerConstructor_validArguments() {
 		assertNotNull(lager);
@@ -100,7 +87,7 @@ public class LagerUnitTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
-		inventory.updateProductQuantity(item.getProduct(), 1);
+		inventoryService.updateProductQuantity(item.getProduct(), 1);
 
 		lagerManagement.getProductQuantityMap(1);
 		assertEquals(Quantity.of(10), lager.getProductQuantity(food));
@@ -242,13 +229,21 @@ public class LagerUnitTest {
 
 	@Test
 	void testAddNewProduct_validArguments() {
+		int productCount = lagerManagement.getProductQuantityMap(1).size();
+		int priceCount = lagerManagement.getPrices(1).size();
+		int stockLevelCount = lagerManagement.getMinStockLevels(1).size();
+
 		lagerManagement.addNewProduct(1,"Dummy",1, 1, 1, 1);
 
-		assertEquals(1, lagerManagement.getProductQuantityMap(1).size(), "Product quantity map should contain one product.");
-		assertEquals(1, lagerManagement.getPrices(1).size(), "Prices map should contain one product.");
-		assertEquals(1, lagerManagement.getMinStockLevels(1).size(), "Min stock levels should contain one product.");
+		assertEquals(productCount + 1, lagerManagement.getProductQuantityMap(1).size(), "Product quantity map should contain one more product.");
+		assertEquals(priceCount+ 1, lagerManagement.getPrices(1).size(), "Prices map should contain one product.");
+		assertEquals(stockLevelCount + 1, lagerManagement.getMinStockLevels(1).size(), "Min stock levels should contain one product.");
 
-		Product addedProduct = lagerManagement.getProductQuantityMap(1).keySet().iterator().next();
+		Product addedProduct = lagerManagement.getProductQuantityMap(1)
+			.keySet()
+			.stream()
+			.filter(product -> product.getName().equals("Dummy"))
+			.iterator().next();
 		assertEquals("Dummy", addedProduct.getName());
 		assertEquals(Quantity.of(1), lager.getProductQuantity(addedProduct));
 		assertEquals(Money.of(1, EURO), lagerManagement.getPrice(1, addedProduct));
@@ -261,13 +256,14 @@ public class LagerUnitTest {
 		Food food = new Food("Dummy", Money.of(1, EURO));
 		catalogService.saveProduct(food);
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
+		inventoryService.getInventory().save(item);
 		inventoryService.updateProductQuantity(item.getProduct(), 10);
 
-		lager.syncWithInventory(inventory);
-
+		lager.syncWithInventory(inventoryService);
+		System.out.println(inventoryService.findAll().stream().count());
 		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 		assertEquals(1, result.size());
-		assertEquals(Quantity.of(10), result.get(food));
+		assertEquals(Quantity.of(20), result.get(food));
 	}
 
 	@Test

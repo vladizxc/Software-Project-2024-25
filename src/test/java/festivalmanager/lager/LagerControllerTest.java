@@ -118,6 +118,7 @@ public class LagerControllerTest {
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangePrice_validArguments() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
+		catalogService.saveProduct(food);
 		controller.changePrice(1, food, 5);
 		Lager lager = lagerManagement.findLagerById(1);
 		Assertions.assertTrue(lagerManagement.getPrices(1).containsKey(food));
@@ -125,7 +126,7 @@ public class LagerControllerTest {
 
 		String returnedView = controller.changePrice(1, food, 5);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals("redirect:/stock/edit/" + food.getId(), returnedView);
+		Assertions.assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView);
 	}
 
 	@Test
@@ -159,7 +160,7 @@ public class LagerControllerTest {
 
 		String returnedView = controller.changeMinimum(food,1, 5);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals("redirect:/stock/edit/" + food.getId(), returnedView);
+		Assertions.assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView);
 	}
 
 	@Test
@@ -191,12 +192,12 @@ public class LagerControllerTest {
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(5));
 		inventoryService.updateProductQuantity(item.getProduct(), 5);
 
-		String returnedView = controller.updateQuantity(food,1, 5);
+		String returnedView = controller.updateQuantity(food,1, 10);
 		Quantity result = lager.getProductQuantity(food);
 
 		Assertions.assertEquals(Quantity.of(10), result);
 
-		assertEquals("redirect:/stock/edit/" + food.getId(), returnedView );
+		assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView );
 	}
 
 	@Test
@@ -228,9 +229,25 @@ public class LagerControllerTest {
 		String returnedView = controller.changeSellPrice(food, 5, 1);
 		Money result = (Money) catalogService.getProduct(food.getId()).orElseThrow().getPrice();
 		Assertions.assertEquals(Money.of(5, EURO), result);
-		assertEquals("redirect:/stock/edit/" + food.getId(), returnedView);
+		assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView);
 	}
 
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testDelete_productIsNull() {
+		assertThrows(IllegalArgumentException.class, () -> controller.deleteProduct(null, 1));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testDelete_validProduct() {
+		Food food = new Food("Dummy", Money.of(10, EURO));
+		catalogService.saveProduct(food);
+		String returnedView = controller.deleteProduct(food, 1);
+		Assertions.assertEquals(Optional.empty(),catalogService.getProduct(food.getId()));
+		Assertions.assertNotNull(returnedView);
+		Assertions.assertEquals("redirect:/stock/1", returnedView);
+	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
@@ -238,7 +255,7 @@ public class LagerControllerTest {
 		Model model = new ExtendedModelMap();
 		String returnedView = controller.backToLagerFromEdit(model, 1);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals("redirect:/stock", returnedView);
+		Assertions.assertEquals("redirect:/stock/1", returnedView);
 	}
 
 	@Test
@@ -253,7 +270,7 @@ public class LagerControllerTest {
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testAddNewProduct_nameIsNull(){
 		Model model = new ExtendedModelMap();
-		assertThrows(IllegalArgumentException.class, () -> controller.addNewProduct(model, null, "dummy",1,  1, 1, 1));
+		assertThrows(IllegalArgumentException.class, () -> controller.addNewProduct(model, null, null,1,  1, 1, 1));
 	}
 
 	@Test
@@ -280,7 +297,7 @@ public class LagerControllerTest {
 		Model model = new ExtendedModelMap();
 		String returnedView = controller.addNewProduct(model,1, "Dummy", 0.01, 1, 1, 0.01);
 		Assertions.assertFalse(model.containsAttribute("error"));
-		Assertions.assertEquals("redirect:/stock", returnedView);
+		Assertions.assertEquals("redirect:/stock/1", returnedView);
 	}
 
 	@Test
@@ -291,7 +308,7 @@ public class LagerControllerTest {
 		String returnedView = controller.addNewProduct(model, 1, "Dummy", 1, 1, 1, 1);
 
 		Assertions.assertFalse(model.containsAttribute("error"));
-		Assertions.assertEquals("redirect:/stock", returnedView);
+		Assertions.assertEquals("redirect:/stock/1", returnedView);
 	}
 
 	@Test
@@ -300,6 +317,6 @@ public class LagerControllerTest {
 		Model model = new ExtendedModelMap();
 		String returnedView = controller.backToLagerFromAdd(model, 1);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals("redirect:/stock", returnedView);
+		Assertions.assertEquals("redirect:/stock/1", returnedView);
 	}
 }
