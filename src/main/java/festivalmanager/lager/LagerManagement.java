@@ -131,8 +131,9 @@ public class LagerManagement {
 		Food food = new Food(name, Money.of(sellPrice, EURO));
 		catalogService.saveProduct(food);
 		inventoryService.updateProductQuantity(food, quantity);
-		lager.setPrice(food, Money.of(price, EURO));
-		lager.setMinQuantity(food, Quantity.of(min));
+		updateProductPrice(id, food, Money.of(price, EURO));
+		updateProductQuantity(id, food, Quantity.of(quantity));
+		updateMinQuantity(id, food, Quantity.of(min));
 	}
 
 	//TODO kann nicht funktionieren
@@ -145,11 +146,16 @@ public class LagerManagement {
 	 * @param product product
 	 * @param minQuantity minimal quantity of it
 	 */
-	public void setMinQuantity(Integer id, Product product, Quantity minQuantity) {
+	public void updateMinQuantity(Integer id, Product product, Quantity minQuantity) {
 		Assert.notNull(product, "Product cannot be null");
 		Assert.notNull(minQuantity, "Quantity cannot be null");
 		Lager lager = findLagerById(id);
+		Map<Product, Quantity> minStockLevels = lager.getMinStockLevels();
+		if (!minStockLevels.containsKey(product)) {
+			minStockLevels.put(product, Quantity.of(5));
+		}
 		lager.getMinStockLevels().put(product, minQuantity);
+		lagerRepository.save(lager);
 	}
 
 	/**
