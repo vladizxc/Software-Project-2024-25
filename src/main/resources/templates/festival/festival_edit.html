@@ -19,7 +19,7 @@
         <button> festival erstellen</button>
     </a>
 </div>
-<div class="vertical-box">
+<div class="vertical-box" th:if="${festival != null}">
 <form th:if="${festival != null}" th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
     <button>Lineups ansehen</button>
 </form>

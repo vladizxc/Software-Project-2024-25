@@ -54,7 +54,7 @@ public class FestivalController {
 	/**
 	 * gets the festivalPlan to be editted by a FESTIVALLEITER or viewed
 	 * @maps "/festivalPlan/{id}"
-	 * @param id
+	 * @param id int festival
 	 * @param model
 	 * @return "festival/festival_plan"
 	 */
@@ -67,6 +67,13 @@ public class FestivalController {
 
 		return "festival/festival_plan";
 	}
+
+	/**
+	 * gets the List of Festivals to choose a Plan
+	 * @maps "/festivalPlan"
+	 * @param model
+	 * @return "festival/festival_plan"
+	 */
 	@GetMapping("/festivalPlan")
 	public String getFestivalPlanById(Model model) {
 		model.addAttribute("festivals", festivalManagement.findAll());
@@ -110,7 +117,7 @@ public class FestivalController {
 	 * gets festival edit dialogue
 	 * @maps "festival/edit/{id}"
 	 * @param model
-	 * @param id
+	 * @param id int festival
 	 * @return "festival/festival_edit"
 	 */
 	@GetMapping("festival/edit/{id}")
@@ -135,10 +142,10 @@ public class FestivalController {
 	 * creates a new festival
 	 * @maps "/festival/create"
 	 * @param name
-	 * @param startDate
-	 * @param endDate
-	 * @param location
-	 * @param festivalLeiter
+	 * @param startDate String
+	 * @param endDate String
+	 * @param location Integer
+	 * @param festivalLeiter UserAccount.UserAccountIdentifier
 	 * @return "redirect:edit/"+newId
 	 */
 	@PostMapping("/festival/create")
@@ -156,7 +163,7 @@ public class FestivalController {
 	/**
 	 * deletes Map of current festival
 	 * @maps "/festivalPlan/deleteMap"
-	 * @param id
+	 * @param id int festival
 	 * @return "redirect:/festivalPlan/" + id
 	 */
 	@PostMapping("/festivalPlan/deleteMap")
@@ -168,6 +175,13 @@ public class FestivalController {
 		}
 		return "redirect:/festivalPlan/" + id;
 	}
+
+	/**
+	 * deletes Map of current festival
+	 * @maps "/festival/edit/deleteMap"
+	 * @param id int festival
+	 * @return "redirect:/festival/edit/" + id
+	 */
 	@PostMapping("/festival/edit/deleteMap")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String editDeleteMap(@RequestParam("id") int id) {
@@ -179,11 +193,13 @@ public class FestivalController {
 	}
 
 	/**
-	 * updates dates of current festival
-	 * @maps "/festival/update_date"
-	 * @param id
-	 * @param startDate
-	 * @param endDate
+	 * updates a festival
+	 * @param id int festival
+	 * @param startDate String
+	 * @param endDate String
+	 * @param name String
+	 * @param location Integer
+	 * @param festivalLeiter UserAccount.UserAccountIdentifier
 	 * @return "redirect:/festival/edit/" + id
 	 */
 	@PostMapping("/festival/update_festival")
@@ -213,7 +229,7 @@ public class FestivalController {
 	 * uploads a new image for the current festival
 	 * @maps "/festivalPlan/upload"
 	 * @param file
-	 * @param id
+	 * @param id int festival
 	 * @param redirectAttributes
 	 * @return "redirect:/festivalPlan/" + id
 	 */
@@ -253,6 +269,15 @@ public class FestivalController {
 
 		return "redirect:/festivalPlan/" + id;
 	}
+
+	/**
+	 * uploads a new image for the current festival
+	 * @maps "/festival/edit/upload"
+	 * @param file MultipartFile
+	 * @param id int festival
+	 * @param redirectAttributes
+	 * @return "redirect:/festival/edit/" + id
+	 */
 	@PostMapping("/festival/edit/upload")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String editUploadFestivalPlanImage(@RequestParam("file") MultipartFile file,
@@ -289,12 +314,29 @@ public class FestivalController {
 
 		return "redirect:/festival/edit/" + id;
 	}
+
+	/**
+	 * gets the list of areas to edit
+	 * @maps "festival/edit/areas/{id}"
+	 * @param model
+	 * @param id int festival
+	 * @return "festival/festival_areas"
+	 */
 	@GetMapping("festival/edit/areas/{id}")
 	public String getFestivalAreas(Model model, @PathVariable("id") int id) {
 		Festival festival = festivalManagement.findById(id);
 		model.addAttribute("festival", festival);
 		return "festival/festival_areas";
 	}
+
+	/**
+	 * edits an area
+	 * @maps "festival/edit/areas/{id}/{areaId}"
+	 * @param model
+	 * @param id int festival
+	 * @param areaId UUID area
+	 * @return "festival/festival_areas"
+	 */
 	@GetMapping("festival/edit/areas/{id}/{areaId}")
 	public String editArea(Model model, @PathVariable("id") int id, @PathVariable("areaId") UUID areaId){
 		Festival festival = festivalManagement.findById(id);
@@ -304,12 +346,30 @@ public class FestivalController {
 		model.addAttribute("area", festival.findAreaById(areaId));
 		return "festival/festival_areas";
 	}
+
+	/**
+	 * gets area creation dialogue
+	 * @param model
+	 * @param id int festival
+	 * @return "festival/festival_areas_create"
+	 */
 	@GetMapping("festival/areas/create/{id}")
 	public String getAreaCreator(Model model,@PathVariable("id") int id) {
 		Festival festival = festivalManagement.findById(id);
 		model.addAttribute("festival", festival);
 		return "festival/festival_areas_create";
 	}
+
+	/**
+	 * creates an area for a festival
+	 * @maps "festival/areas/create"
+	 * @param name
+	 * @param model
+	 * @param capacity Integer
+	 * @param type String
+	 * @param id int festival
+	 * @return "redirect:/festival/edit/areas/" + festival.getId()
+	 */
 	@PostMapping("festival/areas/create")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String createArea(@RequestParam("name") String name, Model model,
@@ -323,15 +383,36 @@ public class FestivalController {
 		festival.addArea(area);
 		festivalManagement.updateFestival(festival);
 
-		return "redirect:/festival/edit/areas/" + festival.getId();
+		return "redirect:/festival/edit/areas/" + id;
 	}
+
+	/**
+	 * deletes an area
+	 * @maps "festival/areas/delete"
+	 * @param model
+	 * @param id int festival
+	 * @param areaId UUID area
+	 * @return "redirect:/festival/edit/areas/" + id
+	 */
 	@PostMapping("festival/areas/delete")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String deleteArea(Model model, @RequestParam("id") int id, @RequestParam("areaId") UUID areaId){
 		Festival festival = festivalManagement.findById(id);
 		festival.removeArea(festival.findAreaById(areaId));
-		return "redirect:/festival/edit/areas/" + festival.getId();
+		return "redirect:/festival/edit/areas/" + id;
 	}
+
+	/**
+	 * edits an area
+	 * @maps "festival/areas/edit"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @param name
+	 * @param type String
+	 * @param capacity Integer
+	 * @return "redirect:/festival/edit/areas/" + id
+	 */
 	@PostMapping("festival/areas/edit")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String editArea(@RequestParam("id") int id, Model model,
@@ -345,10 +426,19 @@ public class FestivalController {
 		area.setName(name);
 		area.setCapacity(capacity);
 		area.setType(Area.AreaType.valueOf(type));
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + festival.getId();
+		return "redirect:/festival/edit/areas/" + id;
 	}
+
+	/**
+	 * unassigns a user from an area
+	 * @maps "festival/areas/unassign"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @param accountId UserAccount.UserAccountIdentifier
+	 * @return "redirect:/festival/edit/areas/" + id
+	 */
 	@PostMapping("festival/areas/unassign")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String unassignUser(@RequestParam("id") int id, Model model,
@@ -358,10 +448,19 @@ public class FestivalController {
 		@Valid
 		Area area = festival.findAreaById(areaId);
 		area.unassignUser(accountId);
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + festival.getId();
+		return "redirect:/festival/edit/areas/" + id;
 	}
+
+	/**
+	 * assigns a user to an area
+	 * @maps "festival/areas/assign"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @param user UserAccount.UserAccountIdentifier
+	 * @return "redirect:/festival/edit/areas/" + id
+	 */
 	@PostMapping("festival/areas/assign")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String assignUser(@RequestParam("id") int id, Model model,
@@ -371,10 +470,18 @@ public class FestivalController {
 		@Valid
 		Area area = festival.findAreaById(areaId);
 		area.assignUser(userAccountManagement.get(user).orElse(null));
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + festival.getId();
+		return "redirect:/festival/edit/areas/" + id;
 	}
+
+	/**
+	 * add a resource to an area
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @param resourceId Product.ProductIdentifier
+	 * @return "redirect:/festival/edit/areas/" + id
+	 */
 	@PostMapping("festival/areas/add_resource")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String addResource(@RequestParam("id") int id, Model model,
@@ -384,10 +491,20 @@ public class FestivalController {
 		@Valid
 		Area area = festival.findAreaById(areaId);
 		area.addResource(resourceManagement.findById(resourceId));
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + festival.getId();
+		return "redirect:/festival/edit/areas/" + id;
 	}
+
+	/**
+	 * edit the Qunatity of a resource assigned to an area
+	 * @maps "festival/areas/edit_quantity"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @param resourceId UUID assignedResourceAmount
+	 * @param quantity Integer
+	 * @return "redirect:/festival/edit/areas/" + id
+	 */
 	@PostMapping("festival/areas/edit_quantity")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String editQuantity(@RequestParam("id") int id, Model model,
@@ -401,10 +518,18 @@ public class FestivalController {
 	}else{
 		area.removeResource(resourceId);
 	}
-	festival.updateArea(area);
 	festivalManagement.updateFestival(festival);
-	return "redirect:/festival/edit/areas/" + festival.getId();
+	return "redirect:/festival/edit/areas/" + id;
 	}
+
+	/**
+	 * closes an area
+	 * @maps "festival/areas/close"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @return "redirect:/festival/edit/areas/"+ id
+	 */
 	@PostMapping("festival/areas/close")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String close(@RequestParam("id") int id, Model model,
@@ -412,10 +537,18 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 		Area area = festival.findAreaById(areaId);
 		area.close();
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/"+ festival.getId();
+		return "redirect:/festival/edit/areas/"+ id;
 	}
+
+	/**
+	 * opens an area
+	 * @maps "festival/areas/open"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @return "redirect:/festival/edit/areas/"+ id
+	 */
 	@PostMapping("festival/areas/open")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String open(@RequestParam("id") int id, Model model,
@@ -423,10 +556,18 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 		Area area = festival.findAreaById(areaId);
 		area.open();
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/"+ festival.getId();
+		return "redirect:/festival/edit/areas/"+ id;
 	}
+
+	/**
+	 * closes an area
+	 * @maps "festivalPlan/areas/close"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @return "redirect:/festivalPlan/"+ id
+	 */
 	@PostMapping("festivalPlan/areas/close")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String planClose(@RequestParam("id") int id, Model model,
@@ -434,10 +575,18 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 		Area area = festival.findAreaById(areaId);
 		area.close();
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festivalPlan/"+ festival.getId();
+		return "redirect:/festivalPlan/"+ id;
 	}
+
+	/**
+	 * opens an area
+	 * @maps "festivalPlan/areas/open"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @return "redirect:/festivalPlan/" + id
+	 */
 	@PostMapping("festivalPlan/areas/open")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String planOpen(@RequestParam("id") int id, Model model,
@@ -445,10 +594,19 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 		Area area = festival.findAreaById(areaId);
 		area.open();
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festivalPlan/" + festival.getId();
+		return "redirect:/festivalPlan/" + id;
 	}
+
+	/**
+	 * uploads the legend for an Area
+	 * @maps "festival/areas/upload_legend"
+	 * @param id int festival
+	 * @param model
+	 * @param areaId UUID area
+	 * @param legend String
+	 * @return "redirect:/festival/edit/areas/"+ id
+	 */
 	@PostMapping("festival/areas/upload_legend")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String uploadLegend(@RequestParam("id") int id, Model model,
@@ -457,10 +615,16 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 		Area area = festival.findAreaById(areaId);
 		area.setLegend(legend);
-		festival.updateArea(area);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/"+ festival.getId();
+		return "redirect:/festival/edit/areas/"+ id;
 	}
+
+	/**
+	 * toggles the availability to be sold of a festival
+	 * @maps "festival/edit/toggleSellability"
+	 * @param id int festival
+	 * @return "redirect:/festival/edit/" + id
+	 */
 	@PostMapping("festival/edit/toggleSellability")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String toggleSellability(@RequestParam("id") int id){

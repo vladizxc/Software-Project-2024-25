@@ -44,7 +44,7 @@ public class FestivalManagement {
 	}
 
 	/**
-	 * @return Streamable off al Festivals
+	 * @return Streamable off all Festivals
 	 */
 
 	public Streamable<Festival> findAll() {
@@ -63,7 +63,7 @@ public class FestivalManagement {
 	}
 
 	/**
-	 * finds a festival by the id
+	 * finds a festival by its id
 	 * @param id
 	 * @return Festival
 	 */
@@ -71,6 +71,9 @@ public class FestivalManagement {
 		return festivalRepository.findById(id).orElse(null);
 	}
 
+	/**
+	 * @return Streamable off all Festivals that are available for sale
+	 */
 	public Streamable<Festival> findAllSellable(){
 		return festivalRepository.findAll().filter(Festival::getSellable);
 	}

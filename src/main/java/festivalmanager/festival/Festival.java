@@ -67,10 +67,18 @@ public class Festival {
 		return mapPath;
 	}
 
+	/**
+	 * add an area to the festival
+	 * @param area
+	 */
 	public void addArea(Area area) {
 		this.areaDesignation.add(area);
 	}
 
+	/**
+	 * remove an area from the festival
+	 * @param area
+	 */
 	public void removeArea(Area area) {
 		this.areaDesignation.remove(area);
 	}
@@ -79,9 +87,6 @@ public class Festival {
 		return this.areaDesignation;
 	}
 
-	public void updateArea(Area newArea) {
-
-	}
 
 	public Integer getLocationId() {
 		return locationId;
@@ -173,6 +178,12 @@ public class Festival {
 			}
 		} catch (IOException e) {}
 	}
+
+	/**
+	 * returns an area wirh the given id
+	 * @param id
+	 * @return area or null
+	 */
 	public Area findAreaById(UUID id){
 		return areaDesignation
 			.stream()
@@ -196,6 +207,10 @@ public class Festival {
 
 	public List<Lineup> getLineups(){return this.lineups;}
 
+	/**
+	 * removes a lineup
+	 * @param lineup
+	 */
 	public void removeLineup(Lineup lineup){
 		lineups.remove(lineup);
 	}
