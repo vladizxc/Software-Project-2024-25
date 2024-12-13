@@ -14,6 +14,11 @@ public class AssignedResourceAmount {
 	private Integer amount;
 	@Id
 	private UUID uuid;
+
+	/**
+	 * constructor for AssignedResourceAmount assigns an amount of 1
+	 * @param resource Resource
+	 */
 	public AssignedResourceAmount(Resource resource) {
 		this.resource = resource;
 		this.amount = 1;
