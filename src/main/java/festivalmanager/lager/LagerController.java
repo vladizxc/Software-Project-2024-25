@@ -111,9 +111,8 @@ public class LagerController {
 		if(number <= 0) {
 			throw new IllegalArgumentException("Number must be greater than zero");
 		}
-		Lager lager = lagerManagement.findLagerById(id);
-		lager.setMinQuantity(selectedProduct, Quantity.of(number));
-		lagerManagement.lowStock();
+		lagerManagement.updateMinQuantity(id, selectedProduct, Quantity.of(number));
+		lagerManagement.lowStock(id);
 		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 	}
 
@@ -129,8 +128,9 @@ public class LagerController {
 		if(number <= 0) {
 			throw new IllegalArgumentException("Number must be greater than zero");
 		}
-
 		lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
+		//inventoryService.updateProductQuantity(selectedProduct, number);
+		//lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
 		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 	}
 
@@ -151,17 +151,6 @@ public class LagerController {
 		return "redirect:/stock/"+ id + "/edit/" + selectedProduct.getId();
 	}
 
-	/**
-	 * method to delete selected product
-	 * @param selectedProduct product
-	 * @return "redirect:/stock"
-	 */
-	@PostMapping("/stock/{lagerId}/edit/{product}/delete")
-	String deleteProduct(@PathVariable("product") Food selectedProduct, @PathVariable("lagerId") Integer id) {
-		Assert.notNull(selectedProduct, "Product must not be null");
-		lagerManagement.deleteProduct(id, selectedProduct);
-		return "redirect:/stock/" + id;
-	}
 
 	/**
 	 * method to go back to the lager view after editing

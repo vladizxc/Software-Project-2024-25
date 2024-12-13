@@ -231,22 +231,6 @@ public class LagerControllerTest {
 		assertEquals("redirect:/stock/edit/" + food.getId(), returnedView);
 	}
 
-	@Test
-	@WithMockUser(roles = "FESTIVALLEITER")
-	void testDelete_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.deleteProduct(null, 1));
-	}
-
-	@Test
-	@WithMockUser(roles = "FESTIVALLEITER")
-	void testDelete_validProduct() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalogService.saveProduct(food);
-		String returnedView = controller.deleteProduct(food, 1);
-		Assertions.assertEquals(Optional.empty(),catalogService.getProduct(food.getId()));
-		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals("redirect:/stock", returnedView);
-	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
