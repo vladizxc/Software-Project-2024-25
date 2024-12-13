@@ -34,8 +34,15 @@
 <div>
     <h2>Umsatz individueller Festivals</h2>
     <div th:each="fest: ${festivals}">
-        <button><span th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</span></button>
+        <form th:action="@{/accountancy/festival/{festivalId}(festivalId=${fest.getId()})}">
+            <button><span th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</span></button>
+        </form>
     </div>
+    <br/>
+    <h2>Umsatz aller Festivals</h2>
+    <form th:action="@{/accountancy/general}">
+        <button>Gesamtumsatz aller Festivals</button>
+    </form>
 </div>
 
 </body>

@@ -1,9 +1,8 @@
 package festivalmanager.accountancy;
 
+import festivalmanager.festival.accountancy.AccountancyController;
 import org.javamoney.moneta.Money;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.salespointframework.accountancy.Accountancy;
@@ -29,7 +28,7 @@ class AccountancyControllerTests {
 
 	void setUp() {
 		MockitoAnnotations.initMocks(this);
-		accountancyController = new AccountancyController(null, mockAccountancy, null);
+		accountancyController = new AccountancyController(null, null, null, null, null);
 	}
 	//@Test
 	@DisplayName("Check if revenue is displayed correctly")
