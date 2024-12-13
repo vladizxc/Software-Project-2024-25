@@ -40,12 +40,15 @@ public class FestivalManagement {
 	 */
 	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
 		nextId++;
+		if (startDate.isAfter(endDate)) {
+			throw new IllegalArgumentException("start darf nicht nach ende sein");
+		}
 		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId));
 
 	}
 
 	/**
-	 * @return Streamable off al Festivals
+	 * @return Streamable off all Festivals
 	 */
 
 	public Streamable<Festival> findAll() {
@@ -57,11 +60,14 @@ public class FestivalManagement {
 	 * @param festival
 	 */
 	public Festival updateFestival(Festival festival) {
+		if (festival.getStartDate().isAfter(festival.getEndDate())) {
+			throw new IllegalArgumentException("start darf nicht nach ende sein");
+		}
 		return festivalRepository.save(festival);
 	}
 
 	/**
-	 * finds a festival by the id
+	 * finds a festival by its id
 	 * @param id
 	 * @return Festival
 	 */
@@ -69,6 +75,9 @@ public class FestivalManagement {
 		return festivalRepository.findById(id).orElse(null);
 	}
 
+	/**
+	 * @return Streamable off all Festivals that are available for sale
+	 */
 	public Streamable<Festival> findAllSellable(){
 		return festivalRepository.findAll().filter(Festival::getSellable);
 	}
