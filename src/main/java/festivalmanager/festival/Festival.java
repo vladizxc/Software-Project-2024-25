@@ -227,5 +227,9 @@ public class Festival {
 	public void removeLineup(Lineup lineup){
 		lineups.remove(lineup);
 	}
+
+	public long getCapacity(){
+		return areaDesignation.stream().mapToLong(Area::getCapacity).sum();
+	}
 }
 

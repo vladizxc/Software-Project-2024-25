@@ -90,4 +90,8 @@ public class FestivalManagement {
 		return leiterFestivalMap.get(leiterId);
 	}
 
+
+	public long getCapacityOfId(Integer id){
+		return festivalRepository.findById(id).get().getCapacity();
+	}
 }
