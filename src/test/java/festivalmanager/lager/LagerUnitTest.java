@@ -70,7 +70,7 @@ public class LagerUnitTest {
 
 	@Test
 	void testGetProductQuantityMap_emptyMap() {
-		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap();
+		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 	}
@@ -82,7 +82,7 @@ public class LagerUnitTest {
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
 		lagerManagement.updateProductQuantity(1, item.getProduct(), Quantity.of(10));
 
-		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap();
+		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 
 		assertNotNull(result);
 		assertEquals(1, result.size());
@@ -102,7 +102,7 @@ public class LagerUnitTest {
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
 		inventory.updateProductQuantity(item.getProduct(), 1);
 
-		lagerManagement.getProductQuantityMap();
+		lagerManagement.getProductQuantityMap(1);
 		assertEquals(Quantity.of(10), lager.getProductQuantity(food));
 	}
 
@@ -154,7 +154,7 @@ public class LagerUnitTest {
 
 	@Test
 	void testGetMinStockLevels_isEmpty() {
-		Map<Product, Quantity> result = lagerManagement.getMinStockLevels();
+		Map<Product, Quantity> result = lagerManagement.getMinStockLevels(1);
 		assertNotNull(result);
 	}
 
@@ -162,7 +162,7 @@ public class LagerUnitTest {
 	void testGetMaxStockLevels_notEmpty() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setMinQuantity(food, Quantity.of(5));
-		Map<Product, Quantity> result = lagerManagement.getMinStockLevels();
+		Map<Product, Quantity> result = lagerManagement.getMinStockLevels(1);
 		assertNotNull(result);
 		Map<Product, Quantity> expected = new HashMap<>();
 		expected.put(food, Quantity.of(5));
@@ -184,41 +184,41 @@ public class LagerUnitTest {
 	void testSetPrice_validArguments() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setPrice(food, Money.of(5, EURO));
-		Money result = lagerManagement.getPrice(food);
+		Money result = lagerManagement.getPrice(1, food);
 		assertEquals(Money.of(5, EURO), result);
 	}
 
 	@Test
 	void testGetPrice_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> lagerManagement.getPrice(null));
+		assertThrows(IllegalArgumentException.class, () -> lagerManagement.getPrice(1,null));
 	}
 
 	@Test
 	void testGetPrice_productIsValid() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setPrice(food, Money.of(5, EURO));
-		Money result = lagerManagement.getPrice(food);
+		Money result = lagerManagement.getPrice(1, food);
 		assertEquals(Money.of(5, EURO), result);
 	}
 
 	@Test
 	void testGetPrice_productNotFound() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		Money result = lagerManagement.getPrice(food);
+		Money result = lagerManagement.getPrice(1, food);
 		assertNull(result);
 	}
 
 	@Test
 	void testGetPrices_isEmpty() {
-		lagerManagement.getPrices();
-		assertNotNull(lagerManagement.getPrices());
+		lagerManagement.getPrices(1);
+		assertNotNull(lagerManagement.getPrices(1));
 	}
 
 	@Test
 	void testGetPrices_isNotEmpty() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		lager.setPrice(food, Money.of(5, EURO));
-		Map<Product, Money> result = lagerManagement.getPrices();
+		Map<Product, Money> result = lagerManagement.getPrices(1);
 		assertNotNull(result);
 		Map<Product, Money> expected = new HashMap<>();
 		expected.put(food, Money.of(5, EURO));
@@ -244,14 +244,14 @@ public class LagerUnitTest {
 	void testAddNewProduct_validArguments() {
 		lagerManagement.addNewProduct(1,"Dummy",1, 1, 1, 1);
 
-		assertEquals(1, lagerManagement.getProductQuantityMap().size(), "Product quantity map should contain one product.");
-		assertEquals(1, lagerManagement.getPrices().size(), "Prices map should contain one product.");
-		assertEquals(1, lagerManagement.getMinStockLevels().size(), "Min stock levels should contain one product.");
+		assertEquals(1, lagerManagement.getProductQuantityMap(1).size(), "Product quantity map should contain one product.");
+		assertEquals(1, lagerManagement.getPrices(1).size(), "Prices map should contain one product.");
+		assertEquals(1, lagerManagement.getMinStockLevels(1).size(), "Min stock levels should contain one product.");
 
-		Product addedProduct = lagerManagement.getProductQuantityMap().keySet().iterator().next();
+		Product addedProduct = lagerManagement.getProductQuantityMap(1).keySet().iterator().next();
 		assertEquals("Dummy", addedProduct.getName());
 		assertEquals(Quantity.of(1), lager.getProductQuantity(addedProduct));
-		assertEquals(Money.of(1, EURO), lagerManagement.getPrice(addedProduct));
+		assertEquals(Money.of(1, EURO), lagerManagement.getPrice(1, addedProduct));
 		assertEquals(Quantity.of(1), lager.getMinQuantity(addedProduct));
 	}
 
@@ -265,7 +265,7 @@ public class LagerUnitTest {
 
 		lager.syncWithInventory(inventory);
 
-		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap();
+		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 		assertEquals(1, result.size());
 		assertEquals(Quantity.of(10), result.get(food));
 	}

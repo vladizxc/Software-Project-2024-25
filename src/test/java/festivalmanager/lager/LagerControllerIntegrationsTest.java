@@ -74,7 +74,7 @@ public class LagerControllerIntegrationsTest {
 	void stockTest() throws Exception {
 		when(mockInventory.findAll()).thenReturn(Streamable.empty());
 		when(mockCatalog.getAllProducts()).thenReturn(Streamable.empty());
-		when(mockLager.getProductQuantityMap()).thenReturn(Map.of());
+		when(mockLager.getProductQuantityMap(1)).thenReturn(Map.of());
 
 		mockMvc.perform(get("/stock"))
 			.andExpect(status().isOk())

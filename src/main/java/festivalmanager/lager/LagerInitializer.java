@@ -50,7 +50,7 @@ public class LagerInitializer implements DataInitializer {
 			if (inventory.getInventoryItem(food)== null) {
 				inventory.updateProductQuantity(food , 10);
 			}
-			lagerManagement.setMinQuantity(food, Quantity.of(3));
+			lagerManagement.setMinQuantity(1,food, Quantity.of(3));
 			//lagerManagement.updateProductPrice(1,food, Money.of(0.30, EURO));
 		});
 	}

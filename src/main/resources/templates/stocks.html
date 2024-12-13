@@ -21,7 +21,7 @@
         <tr th:each="lager : ${stocks}">
             <td th:text="${lager.getId()}">id</td>
             <td>
-                <form th:action="@{stock/{id}(id=${lager.getId()})}"><button>Anzeigen</button></form>
+                <form th:action="@{stock/{lagerId}(lagerId=${lager.getId()})}"><button>Anzeigen</button></form>
             </td>
         </tr>
     </table>

@@ -81,7 +81,7 @@ public class LagerControllerTest {
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChange_productIsNull() {
 		Model model = new ExtendedModelMap();
-		assertThrows(IllegalArgumentException.class, () -> controller.change(null, model, 1));
+		assertThrows(IllegalArgumentException.class, () -> controller.change(null, 1, model));
 	}
 
 	@Test
@@ -89,7 +89,7 @@ public class LagerControllerTest {
 	void testChange_validProduct() {
 		Model model = new ExtendedModelMap();
 		Food food = new Food("Dummy", Money.of(10, EURO));
-		String returnedView = controller.change(food, model, 1);
+		String returnedView = controller.change(food, 1, model);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertTrue(model.containsAttribute("selectedproduct"));
 		Assertions.assertTrue(model.containsAttribute("stock"));
@@ -120,8 +120,8 @@ public class LagerControllerTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		controller.changePrice(1, food, 5);
 		Lager lager = lagerManagement.findLagerById(1);
-		Assertions.assertTrue(lagerManagement.getPrices().containsKey(food));
-		assertEquals(Money.of(5, EURO), lagerManagement.getPrice(food));
+		Assertions.assertTrue(lagerManagement.getPrices(1).containsKey(food));
+		assertEquals(Money.of(5, EURO), lagerManagement.getPrice(lager.getId(), food));
 
 		String returnedView = controller.changePrice(1, food, 5);
 		Assertions.assertNotNull(returnedView);
@@ -154,7 +154,7 @@ public class LagerControllerTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		controller.changeMinimum(food,1, 5);
 		Lager lager = lagerManagement.findLagerById(1);
-		Assertions.assertTrue(lagerManagement.getMinStockLevels().containsKey(food));
+		Assertions.assertTrue(lagerManagement.getMinStockLevels(1).containsKey(food));
 		Assertions.assertEquals(Quantity.of(5), lager.getMinQuantity(food));
 
 		String returnedView = controller.changeMinimum(food,1, 5);

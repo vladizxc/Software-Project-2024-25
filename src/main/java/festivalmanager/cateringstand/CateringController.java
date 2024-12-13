@@ -91,7 +91,7 @@ public class CateringController {
 	@GetMapping("/cart")
 	String catering(Model model, @ModelAttribute Cart cart) {
 		model.addAttribute("catalog", catalogService.getAllProducts());
-		Map<Product, Quantity> productsQuantities = lagerManagement.getProductQuantityMap();
+		Map<Product, Quantity> productsQuantities = lagerManagement.getProductQuantityMap(1);
 		model.addAttribute("productsQuantities", productsQuantities);
 		return "catering";
 	}

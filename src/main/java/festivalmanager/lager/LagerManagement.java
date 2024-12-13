@@ -61,15 +61,15 @@ public class LagerManagement {
 
 	public void addProductToLager(Integer id, Product product, Quantity quantity, Money price, Quantity minStock) {
 		Lager lager = findLagerById(id);
-		this.getProductQuantityMap().put(product, quantity);
-		this.getPrices().put(product, price);
-		this.getMinStockLevels().put(product, minStock);
+		lager.getProductQuantityMap().put(product, quantity);
+		lager.getPrices().put(product, price);
+		lager.getMinStockLevels().put(product, minStock);
 		lagerRepository.save(lager);
 	}
 
 	public void updateProductQuantity(Integer id, Product product, Quantity newQuantity) {
 		Lager lager = findLagerById(id);
-		Map<Product, Quantity> productQuantities = this.getProductQuantityMap();
+		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
 
 		if (!productQuantities.containsKey(product)) {
 			throw new IllegalArgumentException("Product not found!");
@@ -78,17 +78,25 @@ public class LagerManagement {
 		lagerRepository.save(lager);
 	}
 
-	public Money getPrice(Product product) {
+	public Quantity getQuantity(Integer id, Product product) {
 		Assert.notNull(product, "Product cannot be null");
-		return prices.get(product);
+		Lager lager = findLagerById(id);
+		return lager.getProductQuantity(product);
 	}
-	public Map<Product, Money> getPrices() {
-		return prices;
+
+	public Money getPrice(Integer id, Product product) {
+		Assert.notNull(product, "Product cannot be null");
+		Lager lager = findLagerById(id);
+		return lager.getPrice(product);
+	}
+	public Map<Product, Money> getPrices(Integer id) {
+		Lager lager = findLagerById(id);
+		return lager.getPrices();
 	}
 
 	public void updateProductPrice(Integer id, Product product, Money newPrice) {
 		Lager lager = findLagerById(id);
-		Map<Product, Money> prices = this.getPrices();
+		Map<Product, Money> prices = lager.getPrices();
 
 		if (!prices.containsKey(product)) {
 			prices.put(product, Money.of(0.30, EURO));
@@ -102,8 +110,9 @@ public class LagerManagement {
 		this.lowStock();
 	}
 
-	public Map<Product, Quantity> getProductQuantityMap() {
-		return inventoryService.getAllProductsWithQuantities();
+	public Map<Product, Quantity> getProductQuantityMap(Integer id) {
+		Lager lager = findLagerById(id);
+		return lager.getProductQuantityMap();
 	}
 
 	public void addNewProduct(Integer id, String name, double price, int min, int quantity, double sellPrice) {
@@ -121,6 +130,7 @@ public class LagerManagement {
 		lager.setMinQuantity(food, Quantity.of(min));
 	}
 
+	//TODO kann nicht funktionieren
 	public void deleteProduct(Integer id, Food product) {
 		Lager lager = findLagerById(id);
 		catalogService.deleteProduct(product);
@@ -130,10 +140,11 @@ public class LagerManagement {
 	 * @param product product
 	 * @param minQuantity minimal quantity of it
 	 */
-	public void setMinQuantity(Product product, Quantity minQuantity) {
+	public void setMinQuantity(Integer id, Product product, Quantity minQuantity) {
 		Assert.notNull(product, "Product cannot be null");
 		Assert.notNull(minQuantity, "Quantity cannot be null");
-		minStockLevels.put(product, minQuantity);
+		Lager lager = findLagerById(id);
+		lager.getMinStockLevels().put(product, minQuantity);
 	}
 
 	/**
@@ -141,13 +152,15 @@ public class LagerManagement {
 	 * @param product its minimal quantity
 	 * @return minStockLevels.get(product)
 	 */
-	public Quantity getMinQuantity(Product product) {
+	public Quantity getMinQuantity(Integer id, Product product) {
 		Assert.notNull(product, "Product cannot be null");
-		return minStockLevels.get(product);
+		Lager lager = findLagerById(id);
+		return lager.getMinStockLevels().get(product);
 	}
 
-	public Map<Product, Quantity> getMinStockLevels() {
-		return this.minStockLevels;
+	public Map<Product, Quantity> getMinStockLevels(Integer id) {
+		Lager lager = findLagerById(id);
+		return lager.getMinStockLevels();
 	}
 	/**
 	 * method that checks if any of the products on lager below their minimal Quantity.

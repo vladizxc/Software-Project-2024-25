@@ -149,8 +149,30 @@ public class Lager {
 
 
 	}
+
+	public Money getPrice(Product product){
+		Assert.notNull(product, "Product cannot be null");
+		return prices.get(product);
+	}
+
+	public Map<Product, Quantity> getProductQuantityMap() {
+		return productQuantityMap;
+	}
+
+	public Map<Product, Money> getPrices() {
+		return prices;
+	}
+
+	public Map<Product, Quantity> getMinStockLevels() {
+		return minStockLevels;
+	}
+
 	public Integer getId() {
 		return this.id;
+	}
+
+	public Quantity getQuantity(Product product){
+		return productQuantityMap.get(product);
 	}
 }
 
