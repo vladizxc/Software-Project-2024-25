@@ -51,10 +51,10 @@ public class ResourceController {
 	}
 
 	/**
-	 * gets the edit dialouge for a resource
+	 * gets the edit dialogue for a resource
 	 * @maps "/resources/edit/{id}"
 	 * @param model
-	 * @param id
+	 * @param id Resource.ProductIdentifier
 	 * @return "redirect:/resources/edit"
 	 */
 	@GetMapping("/resources/edit/{id}")
@@ -82,9 +82,9 @@ public class ResourceController {
 	/**
 	 * creates a new ressource
 	 * @maps "/resources/create"
-	 * @param name
+	 * @param name String
 	 * @param doubleOfPrice
-	 * @param category
+	 * @param category String
 	 * @param model
 	 * @return "redirect:/resources/edit/"+id of new ressource
 	 */
@@ -104,11 +104,11 @@ public class ResourceController {
 	 * edits a resource
 	 * @maps "/resources/edit"
 	 * @param model
-	 * @param resourceId
-	 * @param name
+	 * @param resourceId Product.ProductIdentifier
+	 * @param name String
 	 * @param doubleOfPrice
-	 * @param category
-	 * @param quantity
+	 * @param category String
+	 * @param quantity long
 	 * @return "redirect:/resources/edit/"+id
 	 */
 	@PostMapping("/resources/edit")
@@ -128,10 +128,10 @@ public class ResourceController {
 	}
 
 	/**
-	 * deletes a ressource
+	 * deletes a resource
 	 * @maps "/resources/delete"
 	 * @param model
-	 * @param resourceId
+	 * @param resourceId Product.ProductIdentifier
 	 * @return "redirect:/resources/edit/"
 	 */
 	@PostMapping("/resources/delete")
