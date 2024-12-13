@@ -29,13 +29,11 @@ import java.util.Map;
 public class AccountancyManagement {
 
 	private final TicketManagement ticketManagement;
-	private final Accountancy accountancy;
 	AccountManagement accountManagement;
 
-	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement, @Qualifier("accountancy") Accountancy accountancy) {
+	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement) {
 		this.accountManagement = accountManagement;
 		this.ticketManagement = ticketManagement;
-		this.accountancy = accountancy;
 	}
 
 	/**
