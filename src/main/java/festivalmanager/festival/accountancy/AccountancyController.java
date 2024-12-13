@@ -185,6 +185,7 @@ public class AccountancyController {
 		double totalArtistPrice = accountancyManagement.getTotalArtistPriceOfFestival(artists);
 		model.addAttribute("totalArtistPrice", totalArtistPrice);
 
+
 		//------GENERAL------
 
 		Double totalSpendings = totalPriceResources + totalSalary;
@@ -195,6 +196,8 @@ public class AccountancyController {
 		model.addAttribute("total", total);
 
 		return "accountancy_festival";
+
+
 
 	}
 }

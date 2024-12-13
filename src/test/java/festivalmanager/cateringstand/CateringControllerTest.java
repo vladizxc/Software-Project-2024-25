@@ -95,7 +95,7 @@ public class CateringControllerTest {
 	void testCatering() {
 		Model model = new ExtendedModelMap();
 
-		String returnedView = controller.catering(model, new Cart());
+		String returnedView = controller.catering(model, new Cart(), new CateringController.FestivalCartSubmitForm(null));
 
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertTrue(model.containsAttribute("catalog"));

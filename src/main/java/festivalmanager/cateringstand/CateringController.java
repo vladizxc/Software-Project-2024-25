@@ -89,7 +89,8 @@ public class CateringController {
 	 * @return "catering"
 	 */
 	@GetMapping("/cart")
-	String catering(Model model, @ModelAttribute Cart cart) {
+	String catering(Model model, @ModelAttribute Cart cart, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
+		model.addAttribute("festivalList", festivalManagement.findAll());
 		model.addAttribute("catalog", catalogService.getAllProducts());
 		Map<Product, Quantity> productsQuantities = lagerManagement.getProductQuantityMap(1);
 		model.addAttribute("productsQuantities", productsQuantities);
@@ -209,16 +210,24 @@ public class CateringController {
 		lagerManagement.lowStock();
 		return "redirect:/cart";
 	}
-	@PostMapping("/select_lager_festival")
-	public String selectFestival(Model model, @Valid CateringController.FestivalSubmitForm festivalSubmitForm, Errors result) {
+	@GetMapping("/select_lager_festival")
+	public String showFestivalForm(Model model, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
+		model.addAttribute("festivalCartSubmitForm", festivalCartSubmitForm);
 		model.addAttribute("festivalList", festivalManagement.findAll());
+		return "catering";
+	}
+	@PostMapping("/select_lager_festival")
+	public String selectFestival(Model model, @Valid CateringController.FestivalCartSubmitForm festivalCartSubmitForm, Errors result) {
+		model.addAttribute("festivalList", festivalManagement.findAll());
+		model.addAttribute("festivalCartSubmitForm",festivalCartSubmitForm);
+
 		if (result.hasErrors()) {
 			return "catering";
 		}
 		int festivalID;
 
 		try {
-			festivalID = Integer.parseInt(festivalSubmitForm.festivalId());
+			festivalID = Integer.parseInt(festivalCartSubmitForm.festivalId());
 		} catch (NumberFormatException e) {
 			result.rejectValue("festivalId", "NotAId");
 			return "catering";
@@ -232,7 +241,7 @@ public class CateringController {
 		model.addAttribute("festival", festival);
 		return "catering";
 	}
-	public record FestivalSubmitForm(@NotEmpty String festivalId) {}
+	public record FestivalCartSubmitForm(@NotEmpty String festivalId) {}
 }
 
 

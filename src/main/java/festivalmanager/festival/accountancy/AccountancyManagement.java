@@ -11,7 +11,9 @@ import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
+import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.time.Interval;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,11 +29,13 @@ import java.util.Map;
 public class AccountancyManagement {
 
 	private final TicketManagement ticketManagement;
+	private final Accountancy accountancy;
 	AccountManagement accountManagement;
 
-	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement) {
+	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement, @Qualifier("accountancy") Accountancy accountancy) {
 		this.accountManagement = accountManagement;
 		this.ticketManagement = ticketManagement;
+		this.accountancy = accountancy;
 	}
 
 	/**
