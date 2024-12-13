@@ -15,6 +15,7 @@ public class Ticket {
 	//can be null
 	private LocalDate date;
 	private Integer festivalId;
+	private Boolean used;
 
 	/**
 	 * no arg constructor for entity
@@ -34,6 +35,7 @@ public class Ticket {
 		this.ticketType = ticketType;
 		this.date = date;
 		this.festivalId = festivalId;
+		this.used = false;
 	}
 
 	/**
@@ -64,6 +66,16 @@ public class Ticket {
 	}
 	public LocalDate getDate() {
 		return date;
+	}
+
+	/**
+	 * sets ticket to used
+	 */
+	public void use(){
+		this.used = true;
+	}
+	public Boolean getUsed() {
+		return used;
 	}
 
 }

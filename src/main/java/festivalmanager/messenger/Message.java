@@ -1,25 +1,31 @@
 package festivalmanager.messenger;
 
+import festivalmanager.accounts.AccountManagement;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import org.salespointframework.useraccount.UserAccount;
 
 import java.time.LocalTime;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
- * class representing a single message to a User, can be a duplicate if message was send to a user group
+ * class representing a single message to a User, may exist multiple times for group messages
  */
 @Entity
 public class Message {
 	@Id
 	private UUID id;
+	// id that may be shared between different message entities representing the same group message
+	private UUID sharedId;
 	private String content;
 	//UserAccountId as String for column duplication reasons
 	private String recipient;
+	//target role of group messages, null if not a group message
+	private AccountManagement.UserRole receivingRole;
 	private LocalTime timeStamp;
 	private Boolean read;
-	private SenderType senderType;
+	private MessageType messageType;
 	//may be null
 	private UserAccount.UserAccountIdentifier sender;
 	private String senderName;
@@ -28,13 +34,17 @@ public class Message {
 
 	protected Message(String content,
 					  UserAccount.UserAccountIdentifier recipient,
-					  SenderType senderType,
+					  AccountManagement.UserRole receivingRole,
+					  MessageType messageType,
 					  UserAccount.UserAccountIdentifier sender,
-					  String senderName) {
+					  String senderName,
+					  UUID sharedId) {
 		this.id = UUID.randomUUID();
+		this.sharedId = Optional.ofNullable(sharedId).orElseGet(UUID::randomUUID);
 		this.content = content;
 		this.recipient = recipient.toString();
-		this.senderType = senderType;
+		this.receivingRole = receivingRole;
+		this.messageType = messageType;
 		this.sender = sender;
 		this.senderName = senderName;
 		this.timeStamp = LocalTime.now();
@@ -56,10 +66,24 @@ public class Message {
 	}
 
 	/**
+	 * @return shared identifier of message, used to relate group messages received by several users
+	 */
+	public UUID getSharedId() {
+		return sharedId;
+	}
+
+	/**
 	 * @return UserAccountIdentifier of user that received the message
 	 */
 	public UserAccount.UserAccountIdentifier getRecipient() {
 		return UserAccount.UserAccountIdentifier.of(recipient);
+	}
+
+	/**
+	 * @return UserRole the group message was sent to or null
+	 */
+	public AccountManagement.UserRole getReceivingRole() {
+		return receivingRole;
 	}
 
 	/**
@@ -86,16 +110,17 @@ public class Message {
 		return timeStamp;
 	}
 
-	public enum SenderType {
+	public enum MessageType {
 		SYSTEM,
 		USER,
+		GROUP,
 	}
 
 	/**
-	 * @return the Type of message, either System or User
+	 * @return the Type of message, either System, User, or Group
 	 */
-	public SenderType getSenderType() {
-		return senderType;
+	public MessageType getMessageType() {
+		return messageType;
 	}
 
 	/**

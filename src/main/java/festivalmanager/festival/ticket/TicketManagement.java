@@ -59,4 +59,37 @@ public class TicketManagement {
 	public Ticket findById(UUID id) {
 		return ticketRepository.findById(id).orElse(null);
 	}
+
+	/**
+	 * gets attendance number
+	 * @param festivalId
+	 * @return long of used tickets
+	 */
+	public long getTotalAttendance(Integer festivalId) {
+		return ticketRepository.findByFestivalId(festivalId).filter(Ticket::getUsed).stream().count();
+	}
+
+	/**
+	 * gets attendance number for a day
+	 * @param festivalId
+	 * @param date
+	 * @return long of used tickets valid for date
+	 */
+	public long getDayAttendance(Integer festivalId, LocalDate date) {
+		return ticketRepository.findByFestivalId(festivalId)
+			.filter(ticket ->
+				ticket.getTicketType().equals(Ticket.TicketType.CAMPING_TICKET) || ticket.getDate().equals(date)
+			).filter(Ticket::getUsed)
+			.stream().count();
+	}
+
+	/**
+	 * sets the ticket to used
+	 * @param id
+	 */
+	public void use(UUID id){
+		Ticket ticket = ticketRepository.findById(id).orElse(null);
+		ticket.use();
+		ticketRepository.save(ticket);
+	}
 }

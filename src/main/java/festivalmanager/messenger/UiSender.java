@@ -1,5 +1,6 @@
 package festivalmanager.messenger;
 
+import festivalmanager.accounts.AccountManagement;
 import org.salespointframework.useraccount.UserAccount;
 
 /**
@@ -10,12 +11,14 @@ public class UiSender {
 	private Boolean unread;
 	final private UserAccount.UserAccountIdentifier userId;
 	final private UserAccount account;
+	final private AccountManagement.UserRole role;
 
-	protected UiSender(String name, Boolean unread, UserAccount.UserAccountIdentifier userId, UserAccount account) {
+	protected UiSender(String name, Boolean unread, UserAccount.UserAccountIdentifier userId, UserAccount account, AccountManagement.UserRole role) {
 		this.name = name;
 		this.unread = unread;
 		this.userId = userId;
 		this.account = account;
+		this.role = role;
 	}
 
 	/**
@@ -46,16 +49,29 @@ public class UiSender {
 	 * @return end of the link either "system" or "user/{id}"
 	 */
 	public String getLink() {
-		if(account == null) {
-			return "system";
-		} else {
+		if(account != null) {
 			return "user/" + userId.toString();
+		} else if (role != null) {
+			return "group/" + role.getRoleName();
+		} else {
+			return "system";
 		}
+	}
+
+	/**
+	 * @return group of the group chat or null if not a group chat
+	 */
+	public AccountManagement.UserRole getRole() {
+		return role;
+	}
+
+	protected static UiSender fromRole(AccountManagement.UserRole role) {
+		return new UiSender("Group:" + role.getRoleName(), false, null, null, role);
 	}
 
 	protected static UiSender fromUserAccount(UserAccount account) {
 		UserAccount.UserAccountIdentifier userId = account.getId();
 		String name = account.getUsername();
-		return new UiSender(name, false, userId, account);
+		return new UiSender(name, false, userId, account, null);
 	}
 }

@@ -9,16 +9,20 @@ public class LineupEntryForm {
 
 	private final Product.ProductIdentifier artistId;
 
+	private final Long stageId;
+
 	/**
 	 * constructor for the lineupentryform
 	 * @param artistId
 	 * @param start
 	 * @param end
+	 * @param stageId
 	 */
-	public LineupEntryForm(Product.ProductIdentifier artistId, LocalTime start, LocalTime end){
+	public LineupEntryForm(Product.ProductIdentifier artistId, LocalTime start, LocalTime end, Long stageId) {
 		this.artistId = artistId;
 		this.start = start;
 		this.end = end;
+		this.stageId = stageId;
 	}
 
 	/**
@@ -39,4 +43,9 @@ public class LineupEntryForm {
 	 */
 	public Product.ProductIdentifier getArtistId(){return this.artistId;}
 
+	/**
+	 * getter for the stageId of the lineupentryform
+	 * @return the stageId for the lineupentryform
+	 */
+	public Long getStageId(){return this.stageId;}
 }

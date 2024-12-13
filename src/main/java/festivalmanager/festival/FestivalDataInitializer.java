@@ -37,8 +37,14 @@ class FestivalDataInitializer implements DataInitializer {
 		Long leiterId = accountManagement.findAllFestivalUsers().stream().filter(account -> account.getUserAccount().getRoles().toList().contains(Role.of("FESTIVALLEITER"))).findFirst().orElse(null).getId();
 
 		festivalManagement.resetId();
-		festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1",1, leiterId);
-		festivalManagement.newFestival(LocalDate.parse("2020-01-02"), LocalDate.parse("2020-01-08"),"Festival2",1, leiterId);
-		festivalManagement.newFestival(LocalDate.parse("2020-03-02"), LocalDate.parse("2020-03-02"),"Festival3",1, leiterId);
+		Festival festival1 = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1",1, leiterId);
+		festival1.setSellable(true);
+		festivalManagement.updateFestival(festival1);
+		Festival festival2 = festivalManagement.newFestival(LocalDate.parse("2020-01-02"), LocalDate.parse("2020-01-08"),"Festival2",1, leiterId);
+		festival2.setSellable(true);
+		festivalManagement.updateFestival(festival2);
+		Festival festival3 = festivalManagement.newFestival(LocalDate.parse("2020-03-02"), LocalDate.parse("2020-03-02"),"Festival3",1, leiterId);
+		festival3.setSellable(true);
+		festivalManagement.updateFestival(festival3);
 	}
 }

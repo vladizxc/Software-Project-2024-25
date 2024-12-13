@@ -1,0 +1,85 @@
+
+== Protokoll Gruppe 05
+
+Treffen am 09.12.2024
+
+Ort:      JAN/027/H +
+Beginn:   09:20 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft (Julians Notizen)
+
+*Nächstes Treffen:* +
+17.12.2024 (Dienstag), 16:40 Uhr, Merkel Bau/ Raumnummer: E023
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Jasper Günther
+- Vladislav Ulrich
+
+
+== Bemerkungen
+- Meilenstein Grundfunktionalität korrigiert
+- Gustav fehlt
+
+== Retrospektive des letzten Sprints
+- Grundfunktionen sind nun zugänglich und Meilenstein ist bestanden 
+- 
+== Aktueller Stand
+--
+** Planung für diese Woche (Gruppen-intern):
+*** Alle Muss-Kriterien in Issues übertragen
+*** Donnerstag Treffen/Standbesprechung
+*** Freitag Pflichtenheft durchgehen
+-- 
+-- 
+** Ausblick (bis und nach Weihnachten): 
+*** Crosstesting (ab nächster Woche)
+*** bis zum 20ten Projekt als Zipdatei refactoren:
+**** Pflichtenheft
+**** Zugangsdaten
+**** Einstiegspunkt-URLs
+**** Hinweise für Benutzer
+**** Compliled Application
+*** nächste Woche: Crosstesting Report Blumenshop
+--
+--
+**Fragen/konkrete Ziele:
+*** gibt es schon Beschränkungen für das UI?
+**** --> noch nicht wirklich wichtig
+*** Refactoren von Festivalcontroller?
+**** definitiv notwendig aber nicht zwingend bis zum Meilenstein
+*** Validierung
+**** am besten sichtbares Errorhandling im UI
+**** Account/Rechte-Valdierung auf Post-Request wenn möglich
+--
+--
+** _empfohlen_:
+*** Absprache für einheitliches Design 
+*** SonarCube rechtzeitig beraten 
+*** Github Issues für Development jetzt schon anlegen, d.h. für jeden Akzeptanzfall, größere Commitschritte ein Issue anlegen und zuweisen
+*** Partner reviewt *vor* Merges den Code 
+*** Lernraum SWTP für technischere Fragen aber ggf. auch grobere Orga Probleme
+--
+
+
+== Planung des nächsten Sprints +
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher   |Status
+|x|Einzelarbeit an schon stehenden Issues|Jeder probiert je nach Zeit und Gebiet zmd. schonmal Teil der existierenden Github Issues zu bearbeiten|alle |offen
+|x||Gruppentreffen für Aufgabenteilung|Treffen zum Klären des IST-Stand und was bis zum Meilentstein noch fehlt|alle | offen
+|x|Dev-Doku/Java-Doku führen| Jeder dokumentiert im Laufe der Entwicklung sowohl größere Veränderungen/Überarbeitungen/Erweiterungen in der Dev-Doku als auch einzelne Funktionen in Java|alle|offen
+|x|Tools/Regeln Lernen & Nutzen|Es gilt für alle neue Tools/Regeln bestmöglich und flächendeckend einzusetzen und zu Beachten: Github Issues, Github Projects, Solar Cube, CI-Tests, Java-Docu, Code-Review|alle|offen
+|===
+

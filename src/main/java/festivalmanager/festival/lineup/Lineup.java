@@ -2,6 +2,7 @@ package festivalmanager.festival.lineup;
 
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
+import festivalmanager.festival.stage.Stage;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -38,7 +39,6 @@ public class Lineup {
 	@JoinColumn(name = "festival_id", nullable = false)
 	private Festival festival;
 
-
 	protected Lineup(){}
 
 	/**
@@ -46,7 +46,7 @@ public class Lineup {
 	 * @param date
 	 * @param name
 	 */
-	public Lineup(LocalDate date, String name){
+	public Lineup(LocalDate date, String name) {
 		this.date = date;
 		this.name = name;
 	}
@@ -91,7 +91,7 @@ public class Lineup {
 	 * @param start
 	 * @param end
 	 */
-	public void addArtist(Artist artist, LocalDateTime start, LocalDateTime end){
+	public void addArtist(Artist artist, LocalDateTime start, LocalDateTime end, Stage stage){
 		Interval interval = Interval.from(start).to(end);
 
 		//if artist doesnt have time -> Error
@@ -101,7 +101,7 @@ public class Lineup {
 		if(!isSameDay(interval)){throw new IllegalArgumentException("Time Interval excceeds the Lineup Date.");}
 
 		//if interval is already taken in the lineup -> Error
-		if(isAlreadyTaken(interval)){throw new IllegalArgumentException("Time Interval already Taken in Lineup.");}
+		//if(isAlreadyTaken(interval)){throw new IllegalArgumentException("Time Interval already Taken in Lineup.");}
 
 		//assign him to the given time
 		artist.assign(start, end);
@@ -109,8 +109,18 @@ public class Lineup {
 		//add him to the map
 		//artistLineup.put(artist, interval);
 
+		//if artist is already scheduled -> Error
+		if (isArtistAlreadyScheduled(artist, interval)) {
+			throw new IllegalArgumentException("Artist is already scheduled during this period.");
+		}
+
+		//only one artist can be during a period on a stage -> Error
+		if (isStageOccupied(stage, interval)) {
+			throw new IllegalArgumentException("Stage is already occupied during this period.");
+		}
+
 		//add him to the list
-		LineupEntry lineupEntry = new LineupEntry(this, artist, interval);
+		LineupEntry lineupEntry = new LineupEntry(this, artist, interval, stage);
 		lineupEntries.add(lineupEntry);
 	}
 
@@ -155,6 +165,36 @@ public class Lineup {
 
 		}
 
+		return false;
+	}
+
+	/**
+	 * checks if artist already scheduled
+	 * @param artist
+	 * @param interval
+	 * @return returns true if yes, returns false if not
+	 */
+	public boolean isArtistAlreadyScheduled(Artist artist, Interval interval) {
+		for (LineupEntry lineupEntry : lineupEntries) {
+			if (lineupEntry.getArtist().equals(artist) && lineupEntry.getInterval().overlaps(interval)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * checks if one artist already on the stage during the period
+	 * @param stage
+	 * @param interval
+	 * @return true if yes, false if not
+	 */
+	public boolean isStageOccupied(Stage stage, Interval interval) {
+		for (LineupEntry lineupEntry : lineupEntries) {
+			if (lineupEntry.getStage().equals(stage) && lineupEntry.getInterval().overlaps(interval)) {
+				return true;
+			}
+		}
 		return false;
 	}
 
