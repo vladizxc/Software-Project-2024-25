@@ -199,5 +199,17 @@ public class Festival {
 	public void removeLineup(Lineup lineup){
 		lineups.remove(lineup);
 	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setLocation(Integer location) {
+		this.locationId = location;
+	}
+
+	public void setLeiter(UserAccount.UserAccountIdentifier festivalLeiter) {
+		this.leiterId = festivalLeiter;
+	}
 }
 

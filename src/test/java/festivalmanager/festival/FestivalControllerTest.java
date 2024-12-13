@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -29,6 +30,7 @@ import static java.util.function.Predicate.not;
 
 @SpringBootTest
 @Transactional
+@WithMockUser
 public class FestivalControllerTest {
 	@Autowired
 	UserAccountManagement userAccountManagement;
@@ -47,6 +49,7 @@ public class FestivalControllerTest {
 		Assertions.assertEquals("Festival1",((Festival)model.getAttribute("festival")).getName());
 	}
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testCreateFestival() throws Exception {
 		Model model = new ExtendedModelMap();
 		List<Integer> before = festivalManagement.findAll().stream().map(Festival::getId).toList();
@@ -77,15 +80,17 @@ public class FestivalControllerTest {
 		//Assertions.assertEquals(3,((Streamable<?>) model.getAttribute("festivals")).stream().count());
 	}
 	@Test
-	public void testUpdateDate(){
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
+	public void testUpdateFestival(){
 		Model model = new ExtendedModelMap();
-		String returnedView = festivalController.updateDate(1, "2020-01-02", "2020-01-08");
+		String returnedView = festivalController.updateFestival(1, "2020-01-02", "2020-01-08", "name", 1,null);
 		Assertions.assertEquals("redirect:/festival/edit/1", returnedView);
 		festivalController.getFestivalPlanById(1, model);
 		Assertions.assertEquals("2020-01-02", ((Festival)model.getAttribute("festival")).getStringOfStartDate());
 		Assertions.assertEquals("2020-01-08", ((Festival)model.getAttribute("festival")).getStringOfEndDate());
 	}
 	@Test
+	@WithMockUser(roles = {"FESTIVALLEITER"})
 	public void testMapData(){
 		Model model = new ExtendedModelMap();
 		MultipartFile file = new MockMultipartFile("test","a".getBytes());
@@ -119,6 +124,7 @@ public class FestivalControllerTest {
 	}
 
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testGetFestivalArea(){
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
@@ -135,6 +141,7 @@ public class FestivalControllerTest {
 	}
 
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testEditArea(){
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
@@ -149,6 +156,7 @@ public class FestivalControllerTest {
 	}
 
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testDeleteArea(){
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
