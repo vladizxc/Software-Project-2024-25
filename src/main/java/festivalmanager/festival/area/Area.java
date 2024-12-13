@@ -1,5 +1,6 @@
 package festivalmanager.festival.area;
 
+import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.festival.Festival;
 import festivalmanager.resources.Resource;
 import jakarta.persistence.CascadeType;
@@ -10,7 +11,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +42,7 @@ public class Area {
 	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
 	List<AssignedResourceAmount> resources = new ArrayList<>();
 	@OneToMany(cascade = CascadeType.ALL)
-	List<UserAccount> assignedUsers = new ArrayList<>();
+	List<FestivalUserAccount> assignedUsers = new ArrayList<>();
 	String legend;
 	@ManyToOne
 	@JoinColumn(name = "festival_id", nullable = false)
@@ -66,10 +66,10 @@ public class Area {
 		return legend;
 	}
 
-	public void assignUser(UserAccount user) {
+	public void assignUser(FestivalUserAccount user) {
 		assignedUsers.add(user);
 	}
-	public void unassignUser(UserAccount.UserAccountIdentifier identifier ) {
+	public void unassignUser(Long identifier ) {
 		var remove = assignedUsers.stream().filter(user->user.getId().equals(identifier)).toList();
 		assignedUsers.removeAll(remove);
 	}
@@ -77,11 +77,11 @@ public class Area {
 	public long countSecurity(){
 		return assignedUsers
 			.stream()
-			.filter(user->user.hasRole(Role.of("SICHERHEITSPERSONAL")))
+			.filter(user->user.getUserAccount().hasRole(Role.of("SICHERHEITSPERSONAL")))
 			.count();
 	}
 
-	public List<UserAccount> getAssignedUsers(){
+	public List<FestivalUserAccount> getAssignedUsers(){
 		return assignedUsers;
 	}
 

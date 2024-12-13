@@ -45,6 +45,18 @@
                 <pre th:text="${area.legend}"></pre>
             </div>
         </div>
+        <div class="vertical-box">
+            <h3>Ticketpreise festlegen</h3>
+            <form action="/festival/edit/ticketPrice" method="post">
+                Tagesticket-Preise <br/>
+                <input type="text" id="dayticketPrice" name="dayticketPrice" th:placeholder="${dayTicketPrice}"/><br/><br/>
+                Campingticket-Preise <br/>
+                <input type="text" id="campticketPrice" name="campticketPrice" th:placeholder="${campTicketPrice}" /><br/>
+                Währung: Euro<br/>
+                <button type="submit">Preis ändern</button>
+                <input type="hidden" name="id" th:value="${festival.id}">
+            </form>
+        </div>
     </div>
 </div>
 

@@ -1,12 +1,16 @@
-package festivalmanager.cateringstand;
+package festivalmanager.festival.cateringstand;
 
 
-import festivalmanager.catering.CateringCatalog;
+import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;
-import festivalmanager.lager.Lager;
+import festivalmanager.catering.InventoryService;
+import festivalmanager.festival.Festival;
+import festivalmanager.festival.FestivalManagement;
+import festivalmanager.festival.lager.Lager;
+import festivalmanager.festival.lager.LagerManagement;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
 import org.salespointframework.order.Order;
@@ -20,6 +24,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,6 +32,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import javax.money.MonetaryAmount;
 import java.util.Map;
 import java.util.Optional;
 
@@ -34,31 +40,36 @@ import java.util.Optional;
 @SessionAttributes("cart")
 public class CateringController {
 
-	private final CateringCatalog cateringCatalog;
-	private final UniqueInventory<UniqueInventoryItem> inventory;
-	private final Lager lager;
+	private final CatalogService catalogService;
+	private final InventoryService inventoryService;
 	private final OrderManagement<Order> orderManagement;
 	private final UserAccountManagement userAccountManagement;
+	private final LagerManagement lagerManagement;
+	private final FestivalManagement festivalManagement;
+	private double cateringTotal = 0;
 
 	/**
 	 * constructor for the CateringController with
-	 * @param cateringCatalog
-	 * @param inventory
+	 * @param catalogService
+	 * @param inventoryService
 	 * @param orderManagement
 	 * @param userAccountManagement
-	 * @param lager
+	 * @param lagerManagement
 	 */
-	public CateringController(CateringCatalog cateringCatalog, UniqueInventory<UniqueInventoryItem> inventory, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement, Lager lager) {
-		Assert.notNull(cateringCatalog, "CateringCatalog must not be null!");
-		Assert.notNull(inventory, "UniqueInventory must not be null!");
+	public CateringController(FestivalManagement festivalManagement, CatalogService catalogService, InventoryService inventoryService, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement, LagerManagement lagerManagement) {
+		Assert.notNull(catalogService, "CateringCatalog must not be null!");
+		Assert.notNull(inventoryService, "UniqueInventory must not be null!");
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
-		Assert.notNull(lager, "Lager must not be null!");
-		this.cateringCatalog = cateringCatalog;
-		this.inventory = inventory;
+		Assert.notNull(lagerManagement, "Lager must not be null!");
+		Assert.notNull(festivalManagement, "FestivalManagement must not be null");
+		this.catalogService = catalogService;
+		this.inventoryService = inventoryService;
 		this.orderManagement = orderManagement;
 		this.userAccountManagement = userAccountManagement;
-		this.lager = lager;
+		this.lagerManagement = lagerManagement;
+		this.festivalManagement = festivalManagement;
+
 	}
 
 	/**
@@ -75,9 +86,11 @@ public class CateringController {
 	 * @return "catering"
 	 */
 	@GetMapping("/cart")
-	String catering(Model model, @ModelAttribute Cart cart) {
-		model.addAttribute("catalog", cateringCatalog.findAll());
-		Map<Product, Quantity> productsQuantities = lager.getProductQuantityMap();
+	String catering(Model model, @ModelAttribute Cart cart, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
+		//model.addAttribute("festivalList", festivalManagement.findAll());
+		model.addAttribute("catalog", catalogService.getAllProducts());
+		//Integer festivalID = Integer.parseInt(festivalCartSubmitForm.festivalId);
+		Map<Product, Quantity> productsQuantities = lagerManagement.getProductQuantityMap(1);
 		model.addAttribute("productsQuantities", productsQuantities);
 		return "catering";
 	}
@@ -93,7 +106,7 @@ public class CateringController {
 	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart) {
 		Assert.notNull(productId, "ProductId must not be null!");
 		int amount = number <= 0 || number > 5 ? 1 : number;
-		Food food = cateringCatalog.findById(productId).orElseThrow();
+		Food food = catalogService.getProduct(productId).orElseThrow();
 		cart.addOrUpdateItem(food, Quantity.of(amount));
 		return "redirect:/cart";
 	}
@@ -158,7 +171,7 @@ public class CateringController {
 	 */
 	@PostMapping("/cart/buy")
 	@PreAuthorize("hasRole('CATERINGPERSONAL')")
-	String buyFood(@ModelAttribute Cart cart, Model model, Authentication authentication, RedirectAttributes redirectAttributes) {
+	String buyFood(@ModelAttribute Cart cart, Model model, Authentication authentication, RedirectAttributes redirectAttributes, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
 		if (cart.isEmpty()) {
 			model.addAttribute("error", "cart is empty");
 			return "redirect:/cart";
@@ -173,7 +186,8 @@ public class CateringController {
 		for (CartItem cartItem : cart) {
 			var product = cartItem.getProduct();
 			var amountToBuy = cartItem.getQuantity();
-			var inventoryItem = inventory.findByProduct(product).orElseThrow();
+			var inventoryItem = inventoryService.getInventoryItem(product);
+
 
 			if (inventoryItem.getQuantity().isLessThan(amountToBuy)) {
 				redirectAttributes.addFlashAttribute("error", "Es ist nicht genügend " + product.getName() + " auf Lager.");
@@ -181,15 +195,55 @@ public class CateringController {
 			}
 			order.addOrderLine(product, amountToBuy);
 		}
+		/*
 		orderManagement.save(order);
 		orderManagement.payOrder(order);
 		orderManagement.completeOrder(order);
+		*/
+		MonetaryAmount total = order.getTotal();
+		cateringTotal += total.getNumber().doubleValueExact();
+		Integer festivalID = Integer.parseInt(festivalCartSubmitForm.festivalId);
 		cart.clear();
 		redirectAttributes.addFlashAttribute("success", "Erfolgreich abgerechnet");
-		lager.syncWithInventory(inventory);
-		lager.lowStock();
+		Lager lager = lagerManagement.findLagerById(festivalID);
+		lager.syncWithInventory(inventoryService);
+		lager.setCateringRevenue(cateringTotal);
+		lagerManagement.lowStock(festivalID);
+		cateringTotal = 0;
 		return "redirect:/cart";
 	}
+	@GetMapping("/select_lager_festival")
+	public String showFestivalForm(Model model, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
+		model.addAttribute("festivalCartSubmitForm", festivalCartSubmitForm);
+		model.addAttribute("festivalList", festivalManagement.findAll());
+		return "catering";
+	}
+	@PostMapping("/select_lager_festival")
+	public String selectFestival(Model model, @Valid CateringController.FestivalCartSubmitForm festivalCartSubmitForm, Errors result) {
+		model.addAttribute("festivalList", festivalManagement.findAll());
+		model.addAttribute("festivalCartSubmitForm",festivalCartSubmitForm);
 
+		if (result.hasErrors()) {
+			return "catering";
+		}
+		int festivalID;
+
+		try {
+			festivalID = Integer.parseInt(festivalCartSubmitForm.festivalId());
+		} catch (NumberFormatException e) {
+			result.rejectValue("festivalId", "NotAId");
+			return "catering";
+		}
+
+		Festival festival = festivalManagement.findById(festivalID);
+		if (festival == null) {
+			result.rejectValue("festivalId", "NotFound");
+			return "catering";
+		}
+		model.addAttribute("festival", festival);
+		return "catering";
+	}
+	public record FestivalCartSubmitForm(@NotEmpty String festivalId) {}
 }
+
 

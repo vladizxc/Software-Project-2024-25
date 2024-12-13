@@ -1,4 +1,4 @@
-package festivalmanager.ticket;
+package festivalmanager.festival.ticket;
 
 import jakarta.validation.constraints.NotEmpty;
 

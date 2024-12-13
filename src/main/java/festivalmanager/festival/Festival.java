@@ -1,13 +1,11 @@
 package festivalmanager.festival;
 
 import festivalmanager.festival.area.Area;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import festivalmanager.festival.lager.Lager;
+import jakarta.persistence.*;
+
 import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
-import org.salespointframework.useraccount.UserAccount;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -27,13 +25,19 @@ public class Festival {
 	private String name;
 	private String mapPath;
 	private Integer locationId;
+	private Double dayTicketPrice;
+	private Double campTicketPrice;
 	private Boolean Sellable;
-	private UserAccount.UserAccountIdentifier leiterId;
+	private Long leiterId;
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Area> areaDesignation = new ArrayList<>();
 
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Lineup> lineups = new ArrayList<>();
+
+	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+	private Lager lager;
+
 
 	/**
 	 * no arg constructor for entity
@@ -49,7 +53,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, UserAccount.UserAccountIdentifier leiterId) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
@@ -58,6 +62,9 @@ public class Festival {
 		this.locationId = locationId;
 		this.leiterId = leiterId;
 		this.Sellable = false;
+		this.dayTicketPrice = 0.0;
+		this.campTicketPrice = 0.0;
+		this.lager = new Lager(this.id, this);
 	}
 
 	/**
@@ -83,11 +90,16 @@ public class Festival {
 
 	}
 
+	public Lager getLager(){
+		return this.lager;
+	}
+
+
 	public Integer getLocationId() {
 		return locationId;
 	}
 
-	public UserAccount.UserAccountIdentifier getLeiterId() {
+	public Long getLeiterId() {
 		return leiterId;
 	}
 
@@ -118,6 +130,14 @@ public class Festival {
 	 */
 	public void setStartDate(LocalDate startDate) {
 		this.startDate = startDate;
+	}
+
+	public void setDayTicketPrice(Double dayTicketPrice) {
+		this.dayTicketPrice = dayTicketPrice;
+	}
+
+	public void setCampTicketPrice(Double campTicketPrice) {
+		this.campTicketPrice = campTicketPrice;
 	}
 
 	/**
@@ -160,6 +180,14 @@ public class Festival {
 	 */
 	public String getName() {
 		return name;
+	}
+
+	public Double getDayTicketPrice() {
+		return dayTicketPrice.doubleValue();
+	}
+
+	public Double getCampTicketPrice() {
+		return campTicketPrice.doubleValue();
 	}
 
 	/**

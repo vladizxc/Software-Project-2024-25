@@ -1,6 +1,7 @@
-package festivalmanager.lager;
+package festivalmanager.festival.lager;
 
 import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.lager.Watcher;
 import festivalmanager.messenger.Messenger;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

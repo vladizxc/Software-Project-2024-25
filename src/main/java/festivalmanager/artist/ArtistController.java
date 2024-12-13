@@ -90,6 +90,11 @@ public class 	ArtistController {
 	public String showEditArtist(@PathVariable("id") Product.ProductIdentifier artistId, Model model, @Valid EditForm form){
 		model.addAttribute("editForm", form);
 		model.addAttribute("artistId", artistId);
+
+		Artist artist = artistManagement.findById(artistId);
+		model.addAttribute("currentName", artist.getName());
+		model.addAttribute("currentPrice", artist.getPrice());
+
 		return "artist/edit_artist";
 	}
 
