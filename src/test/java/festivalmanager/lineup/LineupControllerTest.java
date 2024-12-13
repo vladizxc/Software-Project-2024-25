@@ -74,7 +74,7 @@ public class LineupControllerTest {
 		Model model = new ExtendedModelMap();
 		LineupForm form = new LineupForm(LocalDate.parse("2020-02-02"), "lineupform");
 		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
-		String returnedView = lineupController.handleCreateLineupOfFestival(festival.getId(), form, model);
+		String returnedView = lineupController.handleCreateLineupOfFestival(festival.getId(), form, null, model);
 		Assertions.assertEquals("redirect:/festival/edit/" + festival.getId() + "/lineups", returnedView);
 	}
 	@Test
