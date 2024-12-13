@@ -95,8 +95,13 @@ public class LagerManagement {
 		if (!productQuantities.containsKey(product)) {
 			productQuantities.put(product, Quantity.of(10));
 		}
+		Quantity oldQuantity = lager.getQuantity(product);
 		productQuantities.put(product, newQuantity);
 		lagerRepository.save(lager);
+		double oldQuantityAsDouble = oldQuantity.getAmount().doubleValue();
+		double newQuantityAsDouble = newQuantity.getAmount().doubleValue();
+		double expense = newQuantityAsDouble - oldQuantityAsDouble;
+		lager.setLagerExpenses(expense);
 	}
 
 	/**
@@ -305,6 +310,21 @@ public class LagerManagement {
 		}
 		return allLager;
 	}
+	public double getCateringExpenses(int id){
+		Lager lager = findLagerById(id);
+		return lager.getLagerExpenses();
+	}
+	public double getCateringRevenue(int id){
+		Lager lager = findLagerById(id);
+		return lager.getCateringRevenue();
+	}
+	public double getCateringProfit(int id){
+		Lager lager = findLagerById(id);
+		double lagerExpenses = lager.getLagerExpenses();
+		double cateringRevenue = lager.getCateringRevenue();
+		return cateringRevenue - lagerExpenses;
+	}
+
 }
 
 

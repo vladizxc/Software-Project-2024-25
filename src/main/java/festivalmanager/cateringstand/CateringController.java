@@ -38,6 +38,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import javax.money.MonetaryAmount;
 import java.util.Map;
 import java.util.Optional;
 
@@ -51,6 +52,7 @@ public class CateringController {
 	private final UserAccountManagement userAccountManagement;
 	private final LagerManagement lagerManagement;
 	private final FestivalManagement festivalManagement;
+	private double cateringTotal = 0;
 
 	/**
 	 * constructor for the CateringController with
@@ -173,7 +175,7 @@ public class CateringController {
 	 */
 	@PostMapping("/cart/buy")
 	@PreAuthorize("hasRole('CATERINGPERSONAL')")
-	String buyFood(@ModelAttribute Cart cart, Model model, Authentication authentication, RedirectAttributes redirectAttributes, CateringController.FestivalSubmitForm festivalSubmitForm) {
+	String buyFood(@ModelAttribute Cart cart, Model model, Authentication authentication, RedirectAttributes redirectAttributes, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
 		if (cart.isEmpty()) {
 			model.addAttribute("error", "cart is empty");
 			return "redirect:/cart";
@@ -202,12 +204,16 @@ public class CateringController {
 		orderManagement.payOrder(order);
 		orderManagement.completeOrder(order);
 		*/
-		int festivalID = Integer.parseInt(festivalSubmitForm.festivalId);
+		MonetaryAmount total = order.getTotal();
+		cateringTotal += total.getNumber().doubleValueExact();
+		Integer festivalID = Integer.parseInt(festivalCartSubmitForm.festivalId);
 		cart.clear();
 		redirectAttributes.addFlashAttribute("success", "Erfolgreich abgerechnet");
 		Lager lager = lagerManagement.findLagerById(festivalID);
 		lager.syncWithInventory(inventoryService);
+		lager.setCateringRevenue(cateringTotal);
 		lagerManagement.lowStock();
+		cateringTotal = 0;
 		return "redirect:/cart";
 	}
 	@GetMapping("/select_lager_festival")

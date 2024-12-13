@@ -44,6 +44,8 @@ public class Lager {
 
 	@OneToOne(cascade = CascadeType.ALL)
 	private Festival festival;
+	private double lagerExpenses;
+	private double cateringRevenue;
 
 	protected Lager() {
 
@@ -52,17 +54,12 @@ public class Lager {
 	@Autowired
 	public Lager(int id, Festival festival) {
 		Assert.notNull(festival, "Festival must not be null");
-		Assert.notNull(id, "Id must not be null");
 		this.id = id;
 		this.festival = festival;
+		this.lagerExpenses = 0;
+		this.cateringRevenue = 0;
 
 	}
-
-	/**
-	 * method that returns a map with Product(Food, Price) as Key and Quantity of the product as Value
-	 * @return productQuantityMap
-	 */
-
 
 	/**
 	 * method that returns for
@@ -97,12 +94,6 @@ public class Lager {
 	}
 
 	/**
-	 * method that returns a map with Product(Food, Price) as Key and minimal quantity of the product as Value
-	 * @return minStockLevels
-	 */
-
-
-	/**
 	 * method that allows to set for
 	 * @param product product
 	 * @param price its price
@@ -114,31 +105,8 @@ public class Lager {
 	}
 
 	/**
-	 * method that returns a price of
-	 * @param product product
-	 * @return prices.get(product)
-	 */
-
-
-	/**
-	 * method that returns a map with Product(Food, Price) as Key and price of the product as Value
-	 * @return prices
-	 */
-
-
-
-	/**
-	 * method that allows to add new product to the lager
-	 * @param name name
-	 * @param price price
-	 * @param min minimal Quantity
-	 * @param quantity Quantity
-	 * @param sellPrice sell-price of the product
-	 */
-
-	/**
 	 * method that allows to synchronize the productQuantityMap with the inventory
-	 * @param inventory inventory
+	 * @param inventoryService inventoryService
 	 * is important for the buyFood() method in the cateringController
 	 */
 	public void syncWithInventory(@NotNull InventoryService inventoryService) {
@@ -173,6 +141,20 @@ public class Lager {
 
 	public Quantity getQuantity(Product product){
 		return productQuantityMap.get(product);
+	}
+
+	public void setLagerExpenses(double lagerExpenses) {
+		this.lagerExpenses += lagerExpenses;
+	}
+
+	public double getLagerExpenses() {
+		return lagerExpenses;
+	}
+	public void setCateringRevenue(double cateringRevenue) {
+		this.cateringRevenue += cateringRevenue;
+	}
+	public double getCateringRevenue() {
+		return cateringRevenue;
 	}
 }
 
