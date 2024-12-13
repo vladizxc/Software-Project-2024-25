@@ -93,8 +93,9 @@ public class CateringController {
 	 */
 	@GetMapping("/cart")
 	String catering(Model model, @ModelAttribute Cart cart, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
-		model.addAttribute("festivalList", festivalManagement.findAll());
+		//model.addAttribute("festivalList", festivalManagement.findAll());
 		model.addAttribute("catalog", catalogService.getAllProducts());
+		//Integer festivalID = Integer.parseInt(festivalCartSubmitForm.festivalId);
 		Map<Product, Quantity> productsQuantities = lagerManagement.getProductQuantityMap(1);
 		model.addAttribute("productsQuantities", productsQuantities);
 		return "catering";
@@ -213,7 +214,7 @@ public class CateringController {
 		Lager lager = lagerManagement.findLagerById(festivalID);
 		lager.syncWithInventory(inventoryService);
 		lager.setCateringRevenue(cateringTotal);
-		lagerManagement.lowStock();
+		lagerManagement.lowStock(festivalID);
 		cateringTotal = 0;
 		return "redirect:/cart";
 	}

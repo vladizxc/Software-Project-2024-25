@@ -39,7 +39,7 @@
                     <tr th:each="product : ${catalog}">
                         <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getName()}">Bratwurst</td>
                         <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getPrice()}">4.99€</td>
-                        <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${productsQuantities.containsKey(product) ? productsQuantities.get(product).amount : 'Nicht verfügbar'}">10</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${productsQuantities.get(product)}">10</td>
                         <td style="padding: 8px; border-bottom: 1px solid #ddd;">
                             <form class="ui form" th:action="@{/cart/add}" method="post">
                                 <input type="hidden" name="pid" th:value="${product.getId()}"/>

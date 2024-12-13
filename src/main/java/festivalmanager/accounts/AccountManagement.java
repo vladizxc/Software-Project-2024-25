@@ -131,10 +131,7 @@ public class AccountManagement{
 			Object principal = authentication.getPrincipal();
 			if (principal instanceof UserDetails) {
 				UserDetails userDetails = (UserDetails) principal;
-				// Angenommen, UserAccount hat eine Methode 'getId()' oder ähnliches.
-				// Hier holen wir uns den UserAccount basierend auf dem Username
 				Long userAccount = findByUsername(userDetails.getUsername()).getId();
-
 				return userAccount;
 				}
 			}

@@ -93,10 +93,14 @@ public class LagerManagement {
 		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
 
 		if (!productQuantities.containsKey(product)) {
-			productQuantities.put(product, Quantity.of(10));
+			productQuantities.put(product, Quantity.of(0));
 		}
 		Quantity oldQuantity = lager.getQuantity(product);
-		productQuantities.put(product, newQuantity);
+		Quantity currentQuantity = productQuantities.get(product);
+
+		Quantity updatedQuantity = currentQuantity.add(newQuantity);
+
+		productQuantities.put(product, updatedQuantity);
 		lagerRepository.save(lager);
 		double oldQuantityAsDouble = oldQuantity.getAmount().doubleValue();
 		double newQuantityAsDouble = newQuantity.getAmount().doubleValue();
@@ -160,7 +164,7 @@ public class LagerManagement {
 	 */
 	public void checkAndNotify(Integer id) {
 		Lager lager = findLagerById(id);
-		this.lowStock();
+		this.lowStock(id);
 	}
 
 	/**
@@ -198,11 +202,6 @@ public class LagerManagement {
 		updateMinQuantity(id, food, Quantity.of(min));
 	}
 
-	//TODO kann nicht funktionieren
-	public void deleteProduct(Integer id, Food product) {
-		Lager lager = findLagerById(id);
-		catalogService.deleteProduct(product);
-	}
 	/**
 	 * method that allows to set the minimum quantity of a product
 	 * @param product product
@@ -245,11 +244,12 @@ public class LagerManagement {
 	 * If that is a case, watchers(festivalleiter) will be notified.
 	 * A part of the Observer Pattern
 	 */
-	public void lowStock() {
-		for (Map.Entry<Product, Quantity> entry : inventoryService.getAllProductsWithQuantities().entrySet()) {
+	public void lowStock(Integer id) {
+		Lager lager = findLagerById(id);
+		for (Map.Entry<Product, Quantity> entry : lager.getProductQuantityMap().entrySet()) {
 			Product product = entry.getKey();
 			Quantity quantity = entry.getValue();
-			Quantity minQuantity = minStockLevels.get(product);
+			Quantity minQuantity = lager.getMinStockLevels().get(product);
 
 			if (minQuantity != null && quantity.isLessThan(minQuantity)) {
 				notifyWatchers();
