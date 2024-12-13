@@ -59,6 +59,11 @@ public class LagerManagement {
 		return lagerRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Lager not found!"));
 	}
 
+	public void initializeLager(Integer id) {
+		Lager lager = findLagerById(id);
+		lagerRepository.save(lager);
+	}
+
 	public void addProductToLager(Integer id, Product product, Quantity quantity, Money price, Quantity minStock) {
 		Lager lager = findLagerById(id);
 		lager.getProductQuantityMap().put(product, quantity);
@@ -72,7 +77,7 @@ public class LagerManagement {
 		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
 
 		if (!productQuantities.containsKey(product)) {
-			throw new IllegalArgumentException("Product not found!");
+			productQuantities.put(product, Quantity.of(10));
 		}
 		productQuantities.put(product, newQuantity);
 		lagerRepository.save(lager);

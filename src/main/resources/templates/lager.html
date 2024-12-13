@@ -29,7 +29,7 @@
             <tr th:each="product : ${catalog}">
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getName()}">Bratwurst</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getQuantity(lagerId, product)}">10</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${stock.getMinQuantity(product)}">3</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getMinQuantity(lagerId,product)}">3</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getPrice(lagerId,product)}">0.30€</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getPrice()}">4.99€</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;">
