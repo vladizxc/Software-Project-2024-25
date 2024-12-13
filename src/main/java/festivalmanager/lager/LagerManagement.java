@@ -93,16 +93,13 @@ public class LagerManagement {
 		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
 
 		if (!productQuantities.containsKey(product)) {
-			productQuantities.put(product, Quantity.of(10));
+			productQuantities.put(product, Quantity.of(0));
 		}
 		Quantity oldQuantity = lager.getQuantity(product);
-		// Aktuellen Bestand abrufen (Standardwert 0, falls nicht vorhanden)
 		Quantity currentQuantity = productQuantities.get(product);
 
-		// Neuen Bestand zum aktuellen Bestand addieren
 		Quantity updatedQuantity = currentQuantity.add(newQuantity);
 
-		// Aktualisierte Menge in die Map einfügen
 		productQuantities.put(product, updatedQuantity);
 		lagerRepository.save(lager);
 		double oldQuantityAsDouble = oldQuantity.getAmount().doubleValue();

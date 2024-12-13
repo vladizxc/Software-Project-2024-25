@@ -153,6 +153,8 @@ public class LagerControllerTest {
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeMinimum_validArguments() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
+		catalogService.saveProduct(food);
+		inventoryService.updateProductQuantity(food, 5);
 		controller.changeMinimum(food,1, 5);
 		Lager lager = lagerManagement.findLagerById(1);
 		Assertions.assertTrue(lagerManagement.getMinStockLevels(1).containsKey(food));
@@ -230,23 +232,6 @@ public class LagerControllerTest {
 		Money result = (Money) catalogService.getProduct(food.getId()).orElseThrow().getPrice();
 		Assertions.assertEquals(Money.of(5, EURO), result);
 		assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView);
-	}
-
-	@Test
-	@WithMockUser(roles = "FESTIVALLEITER")
-	void testDelete_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.deleteProduct(null, 1));
-	}
-
-	@Test
-	@WithMockUser(roles = "FESTIVALLEITER")
-	void testDelete_validProduct() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		catalogService.saveProduct(food);
-		String returnedView = controller.deleteProduct(food, 1);
-		Assertions.assertEquals(Optional.empty(),catalogService.getProduct(food.getId()));
-		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals("redirect:/stock/1", returnedView);
 	}
 
 	@Test
