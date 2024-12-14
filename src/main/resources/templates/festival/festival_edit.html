@@ -93,7 +93,7 @@
         <button type="submit">aktualisieren</button>
     </form>
 </div>
-    <div class="vertical-box">
+    <div class="vertical-box" th:if="${festival != null}">
         <h3>Ticketpreise festlegen</h3>
         <form action="/festival/edit/ticketPrice" method="post">
             Tagesticket-Preise <br/>
