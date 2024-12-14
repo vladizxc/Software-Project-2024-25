@@ -44,7 +44,7 @@ public class MessengerController {
 	String messenger(Model model, @LoggedIn Optional<UserAccount> userAccount) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
 		model.addAttribute("chats", messenger.getUiSenders(userAccount.get()));
-		return "messenger";
+		return "chat";
 	}
 
 	/**
@@ -57,8 +57,10 @@ public class MessengerController {
 	@PreAuthorize("isAuthenticated()")
 	String systemChat(Model model, @LoggedIn Optional<UserAccount> userAccount) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
-		model.addAttribute("messages", messenger.findSystemMessagesByUser(userAccount.get()));
+		model.addAttribute("chats", messenger.getUiSenders(userAccount.get()));
+		model.addAttribute("messages", messenger.findSystemMessagesByUser(userAccount.get()).map(UiMessage::new).toList());
 		messenger.findSystemMessagesByUser(userAccount.get()).stream().forEach(messenger::markRead);
+		model.addAttribute("chatName", "System");
 		model.addAttribute("accountId", null);
 		model.addAttribute("groupName", null);
 		return "chat";
@@ -79,13 +81,14 @@ public class MessengerController {
 					 @PathVariable String groupName,
 					 GroupMessageForm groupMessageForm) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
+		model.addAttribute("chats", messenger.getUiSenders(userAccount.get()));
 		AccountManagement.UserRole chatRole;
 		try {
 			chatRole = AccountManagement.UserRole.valueOf(groupName);
 		} catch (IllegalArgumentException e) {
 			return "redirect:/messenger";
 		}
-		model.addAttribute("messages", messenger.findGroupMessages(chatRole));
+		model.addAttribute("messages", messenger.findGroupMessages(chatRole).map(UiMessage::new).toList());
 		model.addAttribute("accountId", null);
 		boolean permitted = false;
 		if(userAccount.get().hasRole(chatRole.toRole())) {
@@ -97,6 +100,7 @@ public class MessengerController {
 			userAccount.get().hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
 			permitted = true;
 			model.addAttribute("groupName", groupName);
+			model.addAttribute("chatName", groupName);
 		}
 		if(permitted) {
 			return "chat";
@@ -117,14 +121,16 @@ public class MessengerController {
 	@PreAuthorize("isAuthenticated()")
 	String userChat(Model model, @LoggedIn Optional<UserAccount> userAccount, @PathVariable String id, MessageForm messageForm) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
+		model.addAttribute("chats", messenger.getUiSenders(userAccount.get()));
 		UserAccount sender = userAccountManagement.get(UserAccount.UserAccountIdentifier.of(id)).orElse(null);
 		if(sender == null) {
 			return "redirect:/messenger";
 		}
-		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), sender));
+		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), sender).map(UiMessage::new).toList());
 		messenger.findMessagesByUserAndSender(userAccount.get(), sender).stream().forEach(messenger::markRead);
 		if(Messenger.allowedToMessage(userAccount.get(), sender)) {
 			model.addAttribute("accountId", id);
+			model.addAttribute("chatName", userAccountManagement.get(UserAccount.UserAccountIdentifier.of(id)).orElse(null).getUsername());
 		} else {
 			model.addAttribute("accountId", null);
 		}
@@ -163,9 +169,11 @@ public class MessengerController {
 			if(response != Messenger.SendMessageResponse.SUCCESS) return "redirect:/messenger";
 			return "redirect:/chat/user/" + messageForm.id();
 		}
-		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), target));
+		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), target).map(UiMessage::new).toList());
 		model.addAttribute("accountId", messageForm.id());
+		model.addAttribute("chatName", userAccountManagement.get(UserAccount.UserAccountIdentifier.of(messageForm.id)).orElse(null).getUsername());
 		model.addAttribute("groupName", null);
+		model.addAttribute("chats", messenger.getUiSenders(userAccount.get()));
 		return "chat";
 	}
 
