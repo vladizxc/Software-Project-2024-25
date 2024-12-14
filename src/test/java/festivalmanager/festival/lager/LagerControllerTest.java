@@ -185,11 +185,11 @@ public class LagerControllerTest {
 	void testUpdateQuantity_validArguments() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
+		inventoryService.createNewInventoryItem( food, Quantity.of(5));
 		Lager lager = lagerManagement.findLagerById(1);
-		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(5));
-		inventoryService.updateProductQuantity(item.getProduct(), 5);
+		//inventoryService.updateProductQuantity(food, 5);
 
-		String returnedView = controller.updateQuantity(food,1, 10);
+		String returnedView = controller.updateQuantity(food,1, 5);
 		Quantity result = lager.getProductQuantity(food);
 
 		Assertions.assertEquals(Quantity.of(10), result);

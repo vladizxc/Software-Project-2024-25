@@ -111,7 +111,7 @@ public class CateringControllerTest {
 		String returnedView = controller.addFood(food.getId(), -1, cart , 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/"+1, returnedView);
 	}
 
 	@Test
@@ -123,7 +123,7 @@ public class CateringControllerTest {
 		String returnedView = controller.addFood(food.getId(), 0, cart , 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/"+1, returnedView);
 	}
 
 	@Test
@@ -135,7 +135,7 @@ public class CateringControllerTest {
 		String returnedView = controller.addFood(food.getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -147,7 +147,7 @@ public class CateringControllerTest {
 		String returnedView = controller.addFood(food.getId(), 2, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(2), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -167,7 +167,7 @@ public class CateringControllerTest {
 		String returnedView = controller.removeFood(cart.stream().findFirst().orElseThrow().getId(), cart,1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(0, cart.getNumberOfItems());
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -185,7 +185,7 @@ public class CateringControllerTest {
 		String returnedView = controller.removeAllFood(cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(0, cart.getNumberOfItems());
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -205,7 +205,7 @@ public class CateringControllerTest {
 		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), -1, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -219,7 +219,7 @@ public class CateringControllerTest {
 		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 0, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(0), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -233,7 +233,7 @@ public class CateringControllerTest {
 		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -247,7 +247,7 @@ public class CateringControllerTest {
 		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 3, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(3), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -261,7 +261,7 @@ public class CateringControllerTest {
 		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 1, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	//TODO tests für BuyFood()
