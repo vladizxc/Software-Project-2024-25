@@ -26,9 +26,10 @@ img {
 .closed{
     text-decoration: line-through;
 }
-textarea{
-    min-width: 200px;
-    min-height: 100px;
+textarea {
+    height: 40px;
+    width: 600px;
+    resize: none;
 }
 .container {
     display: flex; /* Use flexbox */
@@ -56,4 +57,22 @@ textarea{
 
 .current{
     color: darkred;
+}
+
+.unread{
+    border-style: solid;
+    border-color: red;
+    border-width: 2px;
+}
+
+.scrollable_box{
+    overflow:auto;
+    height:500px;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #666;
+}
+
+.message_box{
+    width:1000px;
 }
