@@ -58,7 +58,8 @@ public class MessengerController {
 	String systemChat(Model model, @LoggedIn Optional<UserAccount> userAccount) {
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
 		model.addAttribute("chats", messenger.getUiSenders(userAccount.get()));
-		model.addAttribute("messages", messenger.findSystemMessagesByUser(userAccount.get()).map(UiMessage::new).toList());
+		UiMessageFactory uiMessageFactory = new UiMessageFactory(userAccount.get());
+		model.addAttribute("messages", messenger.findSystemMessagesByUser(userAccount.get()).map(uiMessageFactory::fromMessage).toList());
 		messenger.findSystemMessagesByUser(userAccount.get()).stream().forEach(messenger::markRead);
 		model.addAttribute("chatName", "System");
 		model.addAttribute("accountId", null);
@@ -88,11 +89,14 @@ public class MessengerController {
 		} catch (IllegalArgumentException e) {
 			return "redirect:/messenger";
 		}
-		model.addAttribute("messages", messenger.findGroupMessages(chatRole).map(UiMessage::new).toList());
+		UiMessageFactory uiMessageFactory = new UiMessageFactory(userAccount.get());
 		model.addAttribute("accountId", null);
 		boolean permitted = false;
+		model.addAttribute("messages", messenger.findGroupMessages(chatRole).map(uiMessageFactory::fromMessage).toList());
 		if(userAccount.get().hasRole(chatRole.toRole())) {
 			permitted = true;
+			//overwrite with messages to the user if in correct group to show unread
+			model.addAttribute("messages", messenger.findGroupMessagesToUser(chatRole, userAccount.get()).map(uiMessageFactory::fromMessage).toList());
 			messenger.findGroupMessagesToUser(chatRole, userAccount.get()).stream().forEach(messenger::markRead);
 			model.addAttribute("groupName", null);
 		}
@@ -126,7 +130,8 @@ public class MessengerController {
 		if(sender == null) {
 			return "redirect:/messenger";
 		}
-		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), sender).map(UiMessage::new).toList());
+		UiMessageFactory uiMessageFactory = new UiMessageFactory(userAccount.get());
+		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), sender).map(uiMessageFactory::fromMessage).toList());
 		messenger.findMessagesByUserAndSender(userAccount.get(), sender).stream().forEach(messenger::markRead);
 		if(Messenger.allowedToMessage(userAccount.get(), sender)) {
 			model.addAttribute("accountId", id);
@@ -169,7 +174,8 @@ public class MessengerController {
 			if(response != Messenger.SendMessageResponse.SUCCESS) return "redirect:/messenger";
 			return "redirect:/chat/user/" + messageForm.id();
 		}
-		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), target).map(UiMessage::new).toList());
+		UiMessageFactory uiMessageFactory = new UiMessageFactory(userAccount.get());
+		model.addAttribute("messages", messenger.findFullChatMessages(userAccount.get(), target).map(uiMessageFactory::fromMessage).toList());
 		model.addAttribute("accountId", messageForm.id());
 		model.addAttribute("chatName", userAccountManagement.get(UserAccount.UserAccountIdentifier.of(messageForm.id)).orElse(null).getUsername());
 		model.addAttribute("groupName", null);
