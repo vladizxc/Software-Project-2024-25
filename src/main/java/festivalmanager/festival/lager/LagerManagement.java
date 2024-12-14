@@ -9,6 +9,8 @@ import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
+import org.salespointframework.inventory.UniqueInventory;
+import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.util.Assert;
 import org.springframework.stereotype.Service;
@@ -77,6 +79,11 @@ public class LagerManagement {
 		lagerRepository.save(lager);
 	}
 
+	public void updateProductQuantityMap(Integer id, Map<Product, Quantity> productQuantities) {
+		Lager lager = findLagerById(id);
+		lager.getProductQuantityMap().putAll(productQuantities);
+	}
+
 	/**
 	 * method that returns the productQuantityMap from the lager
 	 * @param id
@@ -85,22 +92,23 @@ public class LagerManagement {
 	 */
 	public void updateProductQuantity(Integer id, Product product, Quantity newQuantity) {
 		Lager lager = findLagerById(id);
-		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
+//		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
 
-		if (!productQuantities.containsKey(product)) {
-			productQuantities.put(product, Quantity.of(0));
-		}
-		Quantity oldQuantity = lager.getQuantity(product);
-		Quantity currentQuantity = productQuantities.get(product);
+//		if (!productQuantities.containsKey(product)) {
+//			productQuantities.put(product, Quantity.of(0));
+//		}
+		inventoryService.getInventory().findByProduct(product).ifPresent(item -> {
+			item.increaseQuantity(newQuantity);
+			inventoryService.getInventory().save(item);});
 
-		Quantity updatedQuantity = currentQuantity.add(newQuantity);
+		updateProductQuantityMap(id, inventoryService.getAllProductsWithQuantities());
 
-		productQuantities.put(product, updatedQuantity);
+		//productQuantities.putAll(inventoryService.getAllProductsWithQuantities());
 		lagerRepository.save(lager);
-		double oldQuantityAsDouble = oldQuantity.getAmount().doubleValue();
-		double newQuantityAsDouble = newQuantity.getAmount().doubleValue();
-		double expense = newQuantityAsDouble - oldQuantityAsDouble;
-		lager.setLagerExpenses(expense);
+//		double oldQuantityAsDouble = oldQuantity.getAmount().doubleValue();
+//		double newQuantityAsDouble = newQuantity.getAmount().doubleValue();
+//		double expense = newQuantityAsDouble - oldQuantityAsDouble;
+//		lager.setLagerExpenses(expense);
 	}
 
 	/**
@@ -191,9 +199,9 @@ public class LagerManagement {
 		Lager lager = findLagerById(id);
 		Food food = new Food(name, Money.of(sellPrice, EURO));
 		catalogService.saveProduct(food);
-		inventoryService.updateProductQuantity(food, quantity);
+		inventoryService.createNewInventoryItem(food, Quantity.of(quantity));
 		updateProductPrice(id, food, Money.of(price, EURO));
-		updateProductQuantity(id, food, Quantity.of(quantity));
+		updateProductQuantityMap(id, inventoryService.getAllProductsWithQuantities());
 		updateMinQuantity(id, food, Quantity.of(min));
 	}
 
@@ -211,6 +219,7 @@ public class LagerManagement {
 			minStockLevels.put(product, Quantity.of(5));
 		}
 		lager.getMinStockLevels().put(product, minQuantity);
+		checkAndNotify(id);
 		lagerRepository.save(lager);
 	}
 
@@ -320,6 +329,14 @@ public class LagerManagement {
 		return cateringRevenue - lagerExpenses;
 	}
 
+	public void syncWithInventory(Integer id) {
+		Lager lager = findLagerById(id);
+		lager.getProductQuantityMap().clear();
+		UniqueInventory<UniqueInventoryItem> inventory = inventoryService.getInventory();
+		inventory.findAll().forEach(item -> {
+			lager.getProductQuantityMap().put(item.getProduct(), item.getQuantity());
+		});
+	}
 }
 
 

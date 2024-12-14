@@ -25,6 +25,11 @@ public class InventoryService {
 		return this.inventory;
 	}
 
+	public void createNewInventoryItem(Product product, Quantity quantity) {
+		UniqueInventoryItem item = new UniqueInventoryItem(product, quantity);
+		inventory.save(item);
+	}
+
 	public UniqueInventoryItem getInventoryItem(Product product) {
 		return inventory.findByProduct(product).orElse(null);
 	}

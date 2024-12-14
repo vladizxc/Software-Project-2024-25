@@ -27,6 +27,10 @@ public class CatalogService {
 		return cateringCatalog.findAll();
 	}
 
+	public CateringCatalog getCateringCatalog() {
+		return cateringCatalog;
+	}
+
 	/**
 	 * saves a product in the catalog
 	 * @param food food

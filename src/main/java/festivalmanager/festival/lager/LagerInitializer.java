@@ -43,11 +43,10 @@ public class LagerInitializer implements DataInitializer {
 	public void initialize() {
 		lagerManagement.addWatcher(watcher);
 		catalogService.getAllProducts().forEach(food -> {
-			if (inventory.findAll().isEmpty()) {
-				inventory.updateProductQuantity(food, 10);
-			}
+			inventory.createNewInventoryItem(food, Quantity.of(10));
 			lagerManagement.updateMinQuantity(1,food, Quantity.of(3));
-			lagerManagement.updateProductQuantity(1, food, Quantity.of(10));
+			lagerManagement.updateProductQuantityMap(1, inventory.getAllProductsWithQuantities());
+			//lagerManagement.updateProductQuantity(1, food, Quantity.of(10));
 			lagerManagement.updateProductPrice(1,food, Money.of(0.30, EURO));
 		});
 	}
