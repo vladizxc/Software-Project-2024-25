@@ -51,7 +51,7 @@ public class TicketController {
 		httpServletResponse.setContentType(MimeTypeUtils.APPLICATION_OCTET_STREAM.getType());
 		httpServletResponse.setHeader("Content-Disposition", "attachment; filename=" + "ticket.pdf");
 		Ticket ticket = ticketManagement.findById(ticketId);
-		//handle null
+		//TODO: handle null
 		ticketRenderer.renderTicket(httpServletResponse.getOutputStream(), ticket);
 	}
 
@@ -103,7 +103,6 @@ public class TicketController {
 				return "ticket";
 			}
 		}
-		model.addAttribute("ticket", ticket);
 
 		return "redirect:/ticket-download/" + ticket.getId().toString();
 	}
