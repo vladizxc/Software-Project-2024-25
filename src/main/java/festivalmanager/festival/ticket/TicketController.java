@@ -2,14 +2,17 @@
 package festivalmanager.festival.ticket;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.MimeTypeUtils;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.UUID;
@@ -19,12 +22,14 @@ import java.util.UUID;
 public class TicketController {
 	private final TicketManagement ticketManagement;
 	private final FestivalManagement festivalManagement;
+	private final TicketRenderer ticketRenderer;
 	/**
 	 * constructor for tickerController
 	 * */
-	TicketController(TicketManagement ticketManagement, FestivalManagement festivalManagement) {
+	TicketController(TicketManagement ticketManagement, FestivalManagement festivalManagement, TicketRenderer ticketRenderer) {
 		this.ticketManagement = ticketManagement;
 		this.festivalManagement = festivalManagement;
+		this.ticketRenderer = ticketRenderer;
 	}
 
 	/**
@@ -39,6 +44,15 @@ public class TicketController {
 		model.addAttribute("festivalList", festivalManagement.findAllSellable());
 		model.addAttribute("festival", null);
 		return "ticket";
+	}
+
+	@GetMapping("/ticket-download/{id}")
+	public void ticketDownload(HttpServletResponse httpServletResponse, @PathVariable("id") UUID ticketId) throws IOException {
+		httpServletResponse.setContentType(MimeTypeUtils.APPLICATION_OCTET_STREAM.getType());
+		httpServletResponse.setHeader("Content-Disposition", "attachment; filename=" + "ticket.pdf");
+		Ticket ticket = ticketManagement.findById(ticketId);
+		//handle null
+		ticketRenderer.renderTicket(httpServletResponse.getOutputStream(), ticket);
 	}
 
 	/** creates a new ticket
@@ -91,7 +105,7 @@ public class TicketController {
 		}
 		model.addAttribute("ticket", ticket);
 
-		return "print";
+		return "redirect:/ticket-download/" + ticket.getId().toString();
 	}
 
 	/** display the page to view a list of all the tickets
