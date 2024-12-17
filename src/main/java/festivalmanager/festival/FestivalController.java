@@ -597,7 +597,7 @@ public class FestivalController {
 	 * @return "redirect:/festivalPlan/"+ id
 	 */
 	@PostMapping("festivalPlan/areas/close")
-	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	@PreAuthorize("hasAnyRole('FESTIVALLEITER')")
 	public String planClose(@RequestParam("id") int id, Model model,
 						@RequestParam("areaId") UUID areaId){
 		Festival festival = festivalManagement.findById(id);
@@ -616,7 +616,7 @@ public class FestivalController {
 	 * @return "redirect:/festivalPlan/" + id
 	 */
 	@PostMapping("festivalPlan/areas/open")
-	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	@PreAuthorize("hasAnyRole('FESTIVALLEITER')")
 	public String planOpen(@RequestParam("id") int id, Model model,
 						   @RequestParam("areaId") UUID areaId) {
 		Festival festival = festivalManagement.findById(id);

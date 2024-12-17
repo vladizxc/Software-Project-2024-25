@@ -113,6 +113,12 @@ public class Festival {
 	}
 
 	public void setSellable(Boolean sellable) {
+		if (sellable &&
+			!this.areaDesignation
+				.stream()
+				.map(area -> area.countSecurity()*100 >= area.getCapacity())
+				.reduce(true, Boolean::logicalAnd)
+		) throw new IllegalArgumentException("nicht genug Sicherheitspersonal");
 		Sellable = sellable;
 	}
 

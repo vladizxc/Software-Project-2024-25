@@ -7,6 +7,8 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
@@ -41,7 +43,11 @@ public class Area {
 	Integer capacity;
 	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
 	List<AssignedResourceAmount> resources = new ArrayList<>();
-	@OneToMany(cascade = CascadeType.ALL)
+	@ManyToMany(cascade = CascadeType.ALL)
+	@JoinTable(name = "assinged_users",
+		joinColumns = @JoinColumn(name = "area_id"),
+		inverseJoinColumns = @JoinColumn(name = "user_id")
+	)
 	List<FestivalUserAccount> assignedUsers = new ArrayList<>();
 	String legend;
 	@ManyToOne
@@ -62,6 +68,8 @@ public class Area {
 	 * @param festival Festival
 	 */
 	public Area(String name, AreaType type, Integer capacity, Festival festival) {
+		if (festival.getSellable() && capacity!=0)
+			throw new IllegalArgumentException("hinzufügen von Bereichen mit Kapazität zu Festivals die Verkauft werden nicht möglich");
 		this.name = name;
 		this.type = type;
 		this.capacity = capacity;
@@ -87,6 +95,16 @@ public class Area {
 	 * @param identifier Long
 	 */
 	public void unassignUser(Long identifier ) {
+		if (festival.getSellable()
+			&& assignedUsers
+				.stream()
+				.filter(user->user.getId().equals(identifier))
+				.findFirst()
+				.map(FestivalUserAccount::getUserAccount)
+				.filter(user -> user.hasRole(Role.of("SICHERHEITSPERSONAL")))
+				.isPresent()
+			&& this.capacity + 100 > 100*this.countSecurity()
+		)throw new IllegalArgumentException("sicherheitspersonal von verkaufbaren festivals darf nicht zu gering werden");
 		var remove = assignedUsers.stream().filter(user->user.getId().equals(identifier)).toList();
 		assignedUsers.removeAll(remove);
 	}
@@ -147,6 +165,8 @@ public class Area {
 		return capacity;
 	}
 	public void setCapacity(Integer capacity) {
+		if (festival.getSellable() && capacity > 100*this.countSecurity())
+			throw new IllegalArgumentException("Kapazität kann bei verkaufbaren festivals nicht über sicherheitsdeckung erhöht werden");
 		this.capacity = capacity;
 	}
 	public List<AssignedResourceAmount> getResources() {
