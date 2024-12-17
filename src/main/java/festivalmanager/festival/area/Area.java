@@ -100,9 +100,9 @@ public class Area {
 				.stream()
 				.filter(user->user.getId().equals(identifier))
 				.findFirst()
-				.orElse(null)
-				.getUserAccount()
-				.hasRole(Role.of("SICHERHEITSPERSONAL"))
+				.map(FestivalUserAccount::getUserAccount)
+				.filter(user -> user.hasRole(Role.of("SICHERHEITSPERSONAL")))
+				.isPresent()
 			&& this.capacity + 100 > 100*this.countSecurity()
 		)throw new IllegalArgumentException("sicherheitspersonal von verkaufbaren festivals darf nicht zu gering werden");
 		var remove = assignedUsers.stream().filter(user->user.getId().equals(identifier)).toList();
