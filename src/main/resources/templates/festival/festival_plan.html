@@ -11,7 +11,7 @@
     <a href="/festivalPlan">
         <button>anderes Festival wählen</button>
     </a>
-    <a th:href="@{/festivalPlan/{id}/besucherzahlen(id=${festival.id})}">
+    <a th:href="@{/festivalPlan/{id}/besucherzahlen(id=${festival.id})}" sec:authorize="hasRole('FESTIVALLEITER')">
         <button>Besucherzahlen</button>
     </a>
     <p><strong>ID:</strong> <span th:text="${festival.id}"></span></p>
