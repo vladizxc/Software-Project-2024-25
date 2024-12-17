@@ -52,8 +52,9 @@ class FestivalDataInitializer implements DataInitializer {
 		festivalManagement.updateFestival(festival2);
 		Festival festival3 = festivalManagement.newFestival(LocalDate.parse("2020-03-02"), LocalDate.parse("2020-03-02"),"Festival3",1, leiterId);
 		Area area3 = new Area("Area1", Area.AreaType.STAGE, 1, festival3);
+		area3.assignUser(security);
 		festival3.addArea(area3);
-		festival2.setSellable(true);
+		festival3.setSellable(true);
 		festivalManagement.updateFestival(festival3);
 	}
 }
