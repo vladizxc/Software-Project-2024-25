@@ -16,7 +16,7 @@
         </a>
     </div>
 </div>
-<div class="vertical-box" th:unless="${accountId == null && groupName == null}">
+<div class="vertical-box" th:unless="${chatName == null}">
     <h2 th:unless="${chatName == null}" th:text="${chatName}"></h2>
 <div class="scrollable_box message_box">
 <div th:each="message : ${messages}" th:class="${!message.read ? 'unread horizontal-box' : 'horizontal-box'}">
