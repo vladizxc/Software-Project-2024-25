@@ -1,0 +1,8 @@
+= Crosstesting Ordner
+
+In diesem Ordner sollten alle Dateien gesammelt werden, die für das Corsstesting notwendig sind.
+Das beinhaltet maßgeblich:
+
+* Ausführbare JAR-Datei
+* Pflichtenheft als PDF
+* Dokument mit Passwörtern, Einstiegspunkten und notwendigen Benutzungshinweisen
