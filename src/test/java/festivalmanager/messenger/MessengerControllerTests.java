@@ -57,7 +57,7 @@ public class MessengerControllerTests {
 
 		Streamable<UiSender> returnedModel = (Streamable<UiSender>) model.getAttribute("chats");
 
-		Assertions.assertEquals("messenger", returnedView);
+		Assertions.assertEquals("chat", returnedView);
 		Assertions.assertEquals("System", returnedModel.stream().findFirst().get().getName());
 		long usersInSystem = userAccountManagement.findAll().stream().count();
 		long roleCount = Arrays.stream(AccountManagement.UserRole.values()).count();
@@ -76,7 +76,7 @@ public class MessengerControllerTests {
 
 		String returnedView = messengerController.systemChat(model, Optional.of(user));
 
-		Streamable<Message> returnedModel = (Streamable<Message>) model.getAttribute("messages");
+		List<UiMessage> returnedModel = (List<UiMessage>) model.getAttribute("messages");
 
 		long systemMessageCount = messenger.findSystemMessagesByUser(user).stream().count();
 		Assertions.assertEquals("chat", returnedView);
@@ -104,7 +104,7 @@ public class MessengerControllerTests {
 			senderUser.getId().toString(),
 			new MessengerController.MessageForm(null, null));
 
-		Streamable<Message> returnedModel = (Streamable<Message>) model.getAttribute("messages");
+		List<UiMessage> returnedModel = (List<UiMessage>) model.getAttribute("messages");
 
 		long userMessageCount = messenger.findFullChatMessages(receiverUser, senderUser).stream().count();
 		Assertions.assertEquals("chat", returnedView);
