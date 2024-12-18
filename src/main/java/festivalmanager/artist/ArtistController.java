@@ -3,9 +3,12 @@ package festivalmanager.artist;
 import jakarta.validation.Valid;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -40,7 +43,6 @@ public class 	ArtistController {
 	 * @param form
 	 * @return "artist/create_artist"
 	 */
-
 	@GetMapping("/artist/create")
 	public String showCreateArtist(Model model, RegistrationForm form){
 		model.addAttribute("registrationForm", form);
@@ -72,7 +74,6 @@ public class 	ArtistController {
 	 * @param artistId
 	 * @return "redirect:/artists"
 	 */
-
 	@PostMapping("/artist/{id}/remove")
 	public String removeArtist(@PathVariable("id") Product.ProductIdentifier artistId){
 		artistManagement.removeArtist(artistId);
@@ -123,6 +124,16 @@ public class 	ArtistController {
 		}
 
 		return "redirect:/artists";
+	}
+
+	/**
+	 * handels any IllegalExceptions
+	 * @param ex
+	 * @return returns a message of this Exception
+	 */
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
 	}
 
 }

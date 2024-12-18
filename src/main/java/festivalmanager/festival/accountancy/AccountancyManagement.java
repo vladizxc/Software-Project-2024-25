@@ -1,6 +1,5 @@
 package festivalmanager.festival.accountancy;
 
-import com.sun.source.doctree.SeeTree;
 import festivalmanager.accounts.AccountManagement;
 import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.artist.Artist;
@@ -11,9 +10,7 @@ import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
-import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.time.Interval;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -237,7 +234,5 @@ public class AccountancyManagement {
 
 		return new Double[]{dayTicketProfit, campTicketProfit};
 	}
-
-
 
 }

@@ -16,7 +16,6 @@ class AccountDataInitializer implements DataInitializer {
 	 * constructor for the accountdatainitializer
 	 * @param accountManagement
 	 */
-
 	public AccountDataInitializer(AccountManagement accountManagement){
 		this.accountManagement = accountManagement;
 	}

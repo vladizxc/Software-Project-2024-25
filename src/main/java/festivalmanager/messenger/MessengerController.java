@@ -99,6 +99,7 @@ public class MessengerController {
 			model.addAttribute("messages", messenger.findGroupMessagesToUser(chatRole, userAccount.get()).map(uiMessageFactory::fromMessage).toList());
 			messenger.findGroupMessagesToUser(chatRole, userAccount.get()).stream().forEach(messenger::markRead);
 			model.addAttribute("groupName", null);
+			model.addAttribute("chatName", groupName);
 		}
 		if (userAccount.get().hasRole(AccountManagement.UserRole.MANAGER.toRole()) |
 			userAccount.get().hasRole(AccountManagement.UserRole.FESTIVALLEITER.toRole())) {
@@ -135,11 +136,11 @@ public class MessengerController {
 		messenger.findMessagesByUserAndSender(userAccount.get(), sender).stream().forEach(messenger::markRead);
 		if(Messenger.allowedToMessage(userAccount.get(), sender)) {
 			model.addAttribute("accountId", id);
-			model.addAttribute("chatName", userAccountManagement.get(UserAccount.UserAccountIdentifier.of(id)).orElse(null).getUsername());
 		} else {
 			model.addAttribute("accountId", null);
 		}
 		model.addAttribute("groupName", null);
+		model.addAttribute("chatName", userAccountManagement.get(UserAccount.UserAccountIdentifier.of(id)).orElse(null).getUsername());
 		return "chat";
 	}
 
