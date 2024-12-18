@@ -16,8 +16,16 @@ public class FestivalUserAccount{
 	@OneToOne
 	private UserAccount userAccount;
 
+	/**
+	 * No-Arg Constructor for FestivalUserAccount
+	 */
 	protected FestivalUserAccount(){}
 
+	/**
+	 * Constructor for FestivalUserAccount
+	 * @param userAccount
+	 * @param salaryPerDay
+	 */
 	public FestivalUserAccount(UserAccount userAccount, Money salaryPerDay){
 		this.userAccount = userAccount;
 		this.salaryPerDay = salaryPerDay;

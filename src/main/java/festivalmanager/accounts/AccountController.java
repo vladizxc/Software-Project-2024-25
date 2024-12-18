@@ -6,11 +6,14 @@ import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,7 +39,6 @@ public class AccountController {
 	 * @return "redirect:/cart" if the user is a caterer, "redirect:/default-dashboard" if
 	 * the user is logged in, "redirect:/login" if the user isn't logged in
 	 */
-
 	@GetMapping("/")
 	public String index() {
 
@@ -61,6 +63,11 @@ public class AccountController {
 		return "redirect:/default-dashboard";
 	}
 
+	/**
+	 * getmapping for the login Page
+	 * @param model
+	 * @return "redirect:/login"
+	 */
 	@GetMapping("/login")
 	public String getLoginPage(Model model){return "redirect:/login";}
 
@@ -69,7 +76,6 @@ public class AccountController {
 	 * @param model
 	 * @return "redirect:/manager-dashboard" if the user is a manager, "default_dashboard" if the user is not a manager
 	 */
-
 	@GetMapping("/default-dashboard")
 	public String homePage(Model model) {
 		return "default_dashboard";
@@ -81,7 +87,6 @@ public class AccountController {
 	 * @param model
 	 * @return "manager_dashboard"
 	 */
-
 	@GetMapping("/accounts")
 	@PreAuthorize("hasRole('MANAGER')")
 	public String managerDashboard(Authentication authentication, Model model) {
@@ -100,7 +105,6 @@ public class AccountController {
 	 * @param userId
 	 * @return "redirect:/manager-dashboard
 	 */
-
 	@PostMapping("/account/{id}/remove")
 	@PreAuthorize("hasRole('MANAGER')")
 	String removeAccount(@PathVariable("id") Long userId) {
@@ -125,7 +129,6 @@ public class AccountController {
 	 * @param form
 	 * @return "register"
 	 */
-
 	@GetMapping("/account/register")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showRegistrationForm(Model model, RegistrationForm form){
@@ -140,7 +143,6 @@ public class AccountController {
 	 * @param result
 	 * @return "register" if errors occure, "redirect:/" if the account was created
 	 */
-
 	@PostMapping("/account/register")
 	@PreAuthorize("hasRole('MANAGER')")
 	String handleRegistration(@Valid RegistrationForm form, Errors result){
@@ -161,7 +163,6 @@ public class AccountController {
 	 * @param userId
 	 * @return "edit_user"
 	 */
-
 	@GetMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showEditForm(Model model, EditForm form, @PathVariable("id") Long userId){
@@ -186,7 +187,6 @@ public class AccountController {
 	 * @param userId
 	 * @return "redirect:/manager-dashboard"
 	 */
-
 	@PostMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
 	String editUser(@Valid EditForm form, @PathVariable("id") Long userId) {
@@ -214,6 +214,16 @@ public class AccountController {
 		}
 
 		return "redirect:/accounts";
+	}
+
+	/**
+	 * handels any IllegalExceptions
+	 * @param ex
+	 * @return returns a message of this Exception
+	 */
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
 	}
 
 }
