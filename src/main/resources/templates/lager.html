@@ -3,10 +3,12 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <meta charset="UTF-8">
     <title>Lager</title>
 </head>
 <body>
+
 <div class="header" style="padding: 20px; background-color: gray">
     <div>Lager</div>
 </div>
@@ -28,7 +30,7 @@
             <tbody>
             <tr th:each="product : ${catalog}">
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getName()}">Bratwurst</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getQuantity(lagerId, product)}">10</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${quantity.containsKey(product) ? quantity.get(product).amount : 'Nicht verügbar'}">10</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getMinQuantity(lagerId,product)}">3</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getPrice(lagerId,product)}">0.30€</td>
                 <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getPrice()}">4.99€</td>

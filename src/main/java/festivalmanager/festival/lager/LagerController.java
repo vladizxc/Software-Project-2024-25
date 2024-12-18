@@ -129,8 +129,6 @@ public class LagerController {
 			throw new IllegalArgumentException("Number must be greater than zero");
 		}
 		lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
-		//inventoryService.updateProductQuantity(selectedProduct, number);
-		//lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
 		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 	}
 

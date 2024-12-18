@@ -89,7 +89,7 @@ public class CateringControllerTest {
 	void testCatering() {
 		Model model = new ExtendedModelMap();
 
-		String returnedView = controller.catering(model, new Cart(), new CateringController.FestivalCartSubmitForm(null));
+		String returnedView = controller.catering(model, new Cart(), 1);
 
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertTrue(model.containsAttribute("catalog"));
@@ -99,7 +99,7 @@ public class CateringControllerTest {
 
 	@Test
 	void testAddFood_productIdIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.addFood(null, 1, new Cart()));
+		assertThrows(IllegalArgumentException.class, () -> controller.addFood(null, 1, new Cart(), 1));
 	}
 
 	@Test
@@ -108,10 +108,10 @@ public class CateringControllerTest {
 		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
-		String returnedView = controller.addFood(food.getId(), -1, cart );
+		String returnedView = controller.addFood(food.getId(), -1, cart , 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/"+1, returnedView);
 	}
 
 	@Test
@@ -120,10 +120,10 @@ public class CateringControllerTest {
 		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
-		String returnedView = controller.addFood(food.getId(), 0, cart );
+		String returnedView = controller.addFood(food.getId(), 0, cart , 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/"+1, returnedView);
 	}
 
 	@Test
@@ -132,10 +132,10 @@ public class CateringControllerTest {
 		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
-		String returnedView = controller.addFood(food.getId(), 6, cart );
+		String returnedView = controller.addFood(food.getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -144,15 +144,15 @@ public class CateringControllerTest {
 		catalog.saveProduct(food);
 		Cart cart = new Cart();
 
-		String returnedView = controller.addFood(food.getId(), 2, cart );
+		String returnedView = controller.addFood(food.getId(), 2, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(2), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
 	void testRemoveFood_productIdIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.removeFood(null, new Cart()));
+		assertThrows(IllegalArgumentException.class, () -> controller.removeFood(null, new Cart(), 1));
 	}
 
 	@Test
@@ -164,10 +164,10 @@ public class CateringControllerTest {
 
 
 		Assertions.assertEquals(1, cart.getNumberOfItems());
-		String returnedView = controller.removeFood(cart.stream().findFirst().orElseThrow().getId(), cart);
+		String returnedView = controller.removeFood(cart.stream().findFirst().orElseThrow().getId(), cart,1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(0, cart.getNumberOfItems());
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -177,21 +177,21 @@ public class CateringControllerTest {
 		catalog.saveProduct(food1);
 		catalog.saveProduct(food2);
 		Cart cart = new Cart();
-		controller.addFood(food1.getId(),1, cart);
-		controller.addFood(food2.getId(),1, cart);
+		controller.addFood(food1.getId(),1, cart, 1);
+		controller.addFood(food2.getId(),1, cart, 1);
 
 		Assertions.assertEquals(2, cart.getNumberOfItems());
 
-		String returnedView = controller.removeAllFood(cart);
+		String returnedView = controller.removeAllFood(cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(0, cart.getNumberOfItems());
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
 	void testUpdateCart_productIdIsNull() {
 		Cart cart = new Cart();
-		assertThrows(IllegalArgumentException.class, () -> controller.updateCart(null, 1, cart) );
+		assertThrows(IllegalArgumentException.class, () -> controller.updateCart(null, 1, cart, 1) );
 	}
 
 	@Test
@@ -202,10 +202,10 @@ public class CateringControllerTest {
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
 
-		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), -1, cart);
+		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), -1, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -216,10 +216,10 @@ public class CateringControllerTest {
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
 
-		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 0, cart);
+		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 0, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(0), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -230,10 +230,10 @@ public class CateringControllerTest {
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
 
-		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 6, cart);
+		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -244,10 +244,10 @@ public class CateringControllerTest {
 		cart.addOrUpdateItem(food, Quantity.of(1));
 		assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
 
-		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 3, cart);
+		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 3, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(3), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	@Test
@@ -258,10 +258,10 @@ public class CateringControllerTest {
 		cart.addOrUpdateItem(food, Quantity.of(3));
 		assertEquals(Quantity.of(3), cart.getQuantity(food.getId()));
 
-		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 1, cart);
+		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 1, cart, 1);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
-		Assertions.assertEquals("redirect:/cart", returnedView);
+		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
 	//TODO tests für BuyFood()

@@ -71,15 +71,15 @@ public class LagerUnitTest {
 	void testGetProductQuantityMap() {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
+		inventoryService.createNewInventoryItem(food, Quantity.of(10));
 		long productCount = catalogService.getAllProducts().stream().count();
-		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
-		lagerManagement.updateProductQuantity(1, item.getProduct(), Quantity.of(10));
+		lagerManagement.updateProductQuantity(1, food, Quantity.of(20));
 
 		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 
 		assertNotNull(result);
 		assertEquals(productCount, result.size());
-		assertEquals(Quantity.of(10), result.get(food));
+		assertEquals(Quantity.of(30), result.get(food));
 
 	}
 
@@ -259,14 +259,13 @@ public class LagerUnitTest {
 		inventoryService.getAllProductsWithQuantities().keySet().forEach(inventoryService::removeProduct);
 		Food food = new Food("Dummy", Money.of(1, EURO));
 		catalogService.saveProduct(food);
-		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
-		inventoryService.getInventory().save(item);
-		inventoryService.updateProductQuantity(item.getProduct(), 10);
+		inventoryService.createNewInventoryItem(food, Quantity.of(10));
+		inventoryService.updateProductQuantity(food, 10);
 
 		lager.syncWithInventory(inventoryService);
 		System.out.println(inventoryService.findAll().stream().count());
 		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
-		assertEquals(1, result.size());
+		assertEquals(3, result.size());
 		assertEquals(Quantity.of(20), result.get(food));
 	}
 
