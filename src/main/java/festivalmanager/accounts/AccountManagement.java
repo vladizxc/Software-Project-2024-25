@@ -100,7 +100,6 @@ public class AccountManagement{
 
 	public void delete(FestivalUserAccount festivalUserAccount){
 
-
 		//UserAccount userAccount = festivalUserAccount.getUserAccount();
 
 		/*
@@ -112,27 +111,10 @@ public class AccountManagement{
 
 		festivalUserAccount.setUserAccount(null);
 		*/
-		System.out.println("Alle user vorher: ");
-		List<FestivalUserAccount> users = festivalUserRepository.findAll().stream().toList();
-
-		for(FestivalUserAccount user : users){
-
-			System.out.print(user.getUserAccount().getUsername() + ", ");
-
-		}
-
-		festivalUserRepository.delete(festivalUserAccount);
-
-		System.out.println("Alle user nachher: ");
-		List<FestivalUserAccount> users2 = festivalUserRepository.findAll().stream().toList();
-
-		for(FestivalUserAccount user : users2){
-
-			System.out.print(user.getUserAccount().getUsername() + ", ");
-
-		}
 
 		//userAccountManagement.delete(userAccount);
+
+		festivalUserRepository.delete(festivalUserAccount);
 	}
 
 	public FestivalUserAccount save(FestivalUserAccount festivalUserAccount){
