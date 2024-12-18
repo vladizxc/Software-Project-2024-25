@@ -39,7 +39,6 @@
 	</properties>
 
 	<dependencies>
-
 		<!--
 			Additional project dependencies go here.
 
@@ -53,6 +52,11 @@
 
 			Use Maven Central for package search (https://search.maven.org/).
 		-->
+		<dependency>
+			<groupId>org.xhtmlrenderer</groupId>
+			<artifactId>flying-saucer-pdf</artifactId>
+			<version>9.5.1</version>
+		</dependency>
 
 	</dependencies>
 

@@ -15,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.DirectFieldBindingResult;
 import org.springframework.validation.Errors;
 
+import java.util.Arrays;
 import java.util.UUID;
 
 @SpringBootTest
@@ -64,11 +65,9 @@ public class TicketControllerTests {
 
 		String returnedView = ticketController.addTicket(ticketForm, result, model);
 
-		Ticket ticket = (Ticket) model.getAttribute("ticket");
-
-		Assertions.assertEquals("print", returnedView);
+		Assertions.assertTrue(returnedView.startsWith("redirect:/ticket-download/"));
+		Assertions.assertNotNull(ticketManagement.findById(UUID.fromString(Arrays.stream(returnedView.split("/")).toList().getLast())));
 		Assertions.assertFalse(result.hasErrors());
-		Assertions.assertEquals(ticket, ticketManagement.findById(ticket.getId()));
 	}
 
 	@Test
