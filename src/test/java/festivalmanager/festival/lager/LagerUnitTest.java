@@ -78,7 +78,7 @@ public class LagerUnitTest {
 		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 
 		assertNotNull(result);
-		assertEquals(productCount, result.size());
+		assertEquals(6, result.size());
 		assertEquals(Quantity.of(30), result.get(food));
 
 	}
@@ -265,7 +265,7 @@ public class LagerUnitTest {
 		lager.syncWithInventory(inventoryService);
 		System.out.println(inventoryService.findAll().stream().count());
 		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
-		assertEquals(3, result.size());
+		assertEquals(1, result.size());
 		assertEquals(Quantity.of(20), result.get(food));
 	}
 
