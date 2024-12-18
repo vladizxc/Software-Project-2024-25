@@ -3,13 +3,13 @@ package festivalmanager.festival.area;
 import festivalmanager.resources.Resource;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
 
 import java.util.UUID;
 
 @Entity
 public class AssignedResourceAmount {
-	@OneToOne
+	@ManyToOne
 	private Resource resource;
 	private Integer amount;
 	@Id

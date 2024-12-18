@@ -256,6 +256,7 @@ public class LagerUnitTest {
 
 	@Test
 	void testSyncWithInventory_validArguments() {
+		inventoryService.getAllProductsWithQuantities().keySet().forEach(inventoryService::removeProduct);
 		Food food = new Food("Dummy", Money.of(1, EURO));
 		catalogService.saveProduct(food);
 		UniqueInventoryItem item = new UniqueInventoryItem(food, Quantity.of(10));
@@ -268,6 +269,7 @@ public class LagerUnitTest {
 		assertEquals(1, result.size());
 		assertEquals(Quantity.of(20), result.get(food));
 	}
+
 
 	@Test
 	void testNotifyWatchers() {
