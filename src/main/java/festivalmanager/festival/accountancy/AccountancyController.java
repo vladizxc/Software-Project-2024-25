@@ -11,9 +11,12 @@ import festivalmanager.festival.lager.LagerManagement;
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
 import org.springframework.data.util.Streamable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -32,7 +35,6 @@ public class AccountancyController {
 	 * constructor for the AccountancyController
 	 * @param accountancy
 	 */
-
 	public AccountancyController(Accountancy accountancy, FestivalManagement festivalManagement, TicketManagement ticketManagement, AccountancyManagement accountancyManagement, LagerManagement lagerManagement) {
 		this.accountancy = accountancy;
 		this.festivalManagement = festivalManagement;
@@ -129,8 +131,6 @@ public class AccountancyController {
 		model.addAttribute("total", total);
 
 
-
-
 		return "accountancy_general";
 	}
 
@@ -216,8 +216,15 @@ public class AccountancyController {
 		model.addAttribute("total", total);
 
 		return "accountancy_festival";
+	}
 
-
-
+	/**
+	 * handels any IllegalExceptions
+	 * @param ex
+	 * @return returns a message of this Exception
+	 */
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
 	}
 }

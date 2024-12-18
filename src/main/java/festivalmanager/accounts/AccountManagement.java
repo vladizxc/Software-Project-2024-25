@@ -72,7 +72,6 @@ public class AccountManagement{
 	 * constructor for the AccountManagement with userAccountManagement and the accountRepository
 	 * @param userAccountManagement
 	 */
-
 	public AccountManagement(UserAccountManagement userAccountManagement, FestivalUserRepository festivalUserRepository){
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
 		Assert.notNull(festivalUserRepository, "festivalUserRepository must not be null!");
@@ -101,9 +100,10 @@ public class AccountManagement{
 
 	public void delete(FestivalUserAccount festivalUserAccount){
 
-		/*
-		UserAccount userAccount = festivalUserAccount.getUserAccount();
 
+		//UserAccount userAccount = festivalUserAccount.getUserAccount();
+
+		/*
 		List<Role> roles = userAccount.getRoles().stream().toList();
 
 		for(Role role : roles){
@@ -111,11 +111,28 @@ public class AccountManagement{
 		}
 
 		festivalUserAccount.setUserAccount(null);
+		*/
+		System.out.println("Alle user vorher: ");
+		List<FestivalUserAccount> users = festivalUserRepository.findAll().stream().toList();
 
-		userAccountManagement.delete(userAccount);
-		 */
+		for(FestivalUserAccount user : users){
+
+			System.out.print(user.getUserAccount().getUsername() + ", ");
+
+		}
 
 		festivalUserRepository.delete(festivalUserAccount);
+
+		System.out.println("Alle user nachher: ");
+		List<FestivalUserAccount> users2 = festivalUserRepository.findAll().stream().toList();
+
+		for(FestivalUserAccount user : users2){
+
+			System.out.print(user.getUserAccount().getUsername() + ", ");
+
+		}
+
+		//userAccountManagement.delete(userAccount);
 	}
 
 	public FestivalUserAccount save(FestivalUserAccount festivalUserAccount){
