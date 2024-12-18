@@ -3,11 +3,73 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Title</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .ticket {
+            width: 350px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #aaa;
+        }
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .ticket-header h1 {
+            font-size: 24px;
+            color: #333;
+            margin: 0;
+        }
+        .ticket-header p {
+            font-size: 14px;
+            color: #777;
+            margin: 5px 0;
+        }
+        .ticket-info {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+        .ticket-info div {
+            margin-bottom: 10px;
+        }
+        .ticket-info span {
+            font-weight: bold;
+        }
+        .ticket-footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+        .ticket-footer p {
+            margin: 5px 0;
+        }
+    </style>
 </head>
 <body>
-name: <div th:text="${ticket.name}">Error</div> <br/>
-id: <div th:text="${ticket.id}"></div>
-type: <div th:text="${ticket.ticketType}"></div>
-<div th:unless="${ticket.date == null}">date:</div> <div th:text="${ticket.date}"></div>
+<div class="ticket">
+    <div class="ticket-header">
+        <h1 th:text="${festival.name}">Festival Name</h1>
+    </div>
+    <div class="ticket-info">
+        <div><span>ID:</span> <span th:text="${ticket.id}">id</span></div>
+        <div>
+            <span>Date:</span>
+            <span th:unless="${ticket.date == null}" th:text="${ticket.date}">date</span>
+            <span th:if="${ticket.date == null}" th:text="${festival.startDate}">date</span>
+            <span th:if="${ticket.date == null}"> to </span>
+            <span th:if="${ticket.date == null}" th:text="${festival.startDate}">date</span>
+        </div>
+        <div><span>Ticket Owner:</span> <span th:text="${ticket.name}">Error</span></div>
+    </div>
+    <div class="ticket-footer">
+        <p>Enjoy the event! Don't forget your ticket!</p>
+    </div>
+</div>
 </body>
 </html>
