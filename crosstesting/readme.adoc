@@ -33,7 +33,7 @@ Das beinhaltet maßgeblich:
 
 == Anhänge
 
-= Autritt hinzufügen Whitelabel Error
+=== Autritt hinzufügen Whitelabel Error
 
 [[auftritt-step1]]
 image::./images/image1.png[auftritt-step1, 100%, 100%, pdfwidth=100%, title= "Auftritt hinzufügen: Schritt 1", align=center]
