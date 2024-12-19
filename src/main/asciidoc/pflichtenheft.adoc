@@ -927,7 +927,7 @@ image::./images/GUI/verkauf_messages.png[context diagram, 100%, 100%, pdfwidth=1
 
 === Überblick: Klassendiagramm
 [[class_diagram]]
-image::./images/datenmodell.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des {project_name}'s", align=center]
+image::./images/datenmodell.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des {project_name}'s", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
@@ -1387,17 +1387,15 @@ Betriebswirtschaftliche Daten: Ein Modul für die finanzielle Überwachung, das 
 
 Terminal: Ein Terminal ist eine Hardwarelösung (z.B. ein PC, ein Tablet oder Ähnliches), womit man auf das System zugreifen kann.
 
-Ressourcen: Ressourcen fassen Objekte wie Mietobjekte oder Künstler zusammen.F
+Ressourcen: Ressourcen fassen Objekte wie Mietobjekte oder Künstler zusammen.
 
 Lineup: Überbegriff für die Übersicht aller Künstler, welche auf dem Festival einen Act spielen und der dazugehörigen Reihenfolge, in welcher diese spielen. 
 
 Lagerbestand: Fasst alle Objekte und Ressourcen zusammen, welche sich gesammelt im Lager befinden und dort verwaltet werden können. 
 
-Instanz: Eine Instanz ist ein konkretes, einzelnes Exemplar eines Objektes oder einer Klasse. #
+Instanz: Eine Instanz ist ein konkretes, einzelnes Exemplar eines Objektes oder einer Klasse.
 
 Reiter: Ein Reiter ist ein Untermenüpunkt im System, unter dem meist neue Methoden aufgelistet werden.
 
 Visuelles Signal: Eine Anzeige im System, welche den Benutzer über einen Eingang einer Neuigkeit informiert. Meist ist dies über eine Nachricht im Nachrichtensystem. 
 |===
-== Offene Punkte
-- Interessengruppen Prioritäten undefiniert
