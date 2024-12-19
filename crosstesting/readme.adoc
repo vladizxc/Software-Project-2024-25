@@ -1,8 +1,31 @@
 = Crosstesting Ordner
 
-In diesem Ordner sollten alle Dateien gesammelt werden, die für das Corsstesting notwendig sind.
+In diesem Ordner sind alle Dateien gesammelt, die für das Crosstesting notwendig sind.
 Das beinhaltet maßgeblich:
 
 * Ausführbare JAR-Datei
 * Pflichtenheft als PDF
 * Dokument mit Passwörtern, Einstiegspunkten und notwendigen Benutzungshinweisen
+
+
+== Zugangsdaten
+
+[options="header"]
+[cols="1, 2, 2"]
+|===
+|Rolle |Benutzername | Passwort 
+|Manager |manager| 123
+|Festivalleiter|leiter| 123
+|Planungsteammitglied|planung| 123
+|Sicherheitspersonal|sicherheit| 123
+|Verkaufspersonal|verkauf| 123
+|Cateringmitarbeiter|catering| 123
+|===
+
+== Einstiegspunkt
+ * localhost:8080/ -> localhost:8080/default-dashboard
+
+== Bekannte Probleme
+ * Wenn man einen Account löscht und versucht einen neuen Account mit dem schon gelöschten Benutzernamen anzulegen, gibt es folgenden Fehler aus: _"User with name [username] already exists!"_
+ * Kapazität von ressourcen wird noch nicht überprüft beim hinzufügen zu Bereichen
+ * Die Bezahlung der Mitarbeiter erfolgt global und noch nicht Festivalspezifisch
