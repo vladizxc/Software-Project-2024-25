@@ -29,3 +29,4 @@ Das beinhaltet maßgeblich:
  * Wenn man einen Account löscht und versucht einen neuen Account mit dem schon gelöschten Benutzernamen anzulegen, gibt es folgenden Fehler aus: _"User with name [username] already exists!"_
  * Kapazität von ressourcen wird noch nicht überprüft beim hinzufügen zu Bereichen
  * Die Bezahlung der Mitarbeiter erfolgt global und noch nicht Festivalspezifisch
+ * Lineup "Auftritt hinzufügen" wirft Whitelabel Error (Dieser Fehler tritt nur bei der jar Version auf)
