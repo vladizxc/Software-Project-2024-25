@@ -31,6 +31,24 @@ Das beinhaltet maßgeblich:
  * Die Bezahlung der Mitarbeiter erfolgt global und noch nicht Festivalspezifisch
  * Lineup "Auftritt hinzufügen" wirft Whitelabel Error (Dieser Fehler tritt nur bei der jar Version auf) _siehe Anhänge - "Autritt hinzufügen Whitelabel Error"_
 
+=== Bekannte Fehlercodes
+Einige nicht zugelassene Aktionen haben im aktuellen Programm Error Nachrichten, welche spezifiziert was man falsch macht. Diese werden nicht angezeigt wenn man die .jar benutzt, deshalb haben wir hier eine Tabelle von Aktionen, welche nicht funktionieren sollen und die Error Nachrichten die sie werfen würden wenn man spring boot benutzt.
+
+[options="header"]
+[cols="2, 1"]
+|===
+|Aktion die zum Fehler führt | Spezifische Error Nachricht
+| ein Festival zum verkauf Freigeben, das Bereiche mit unzureichender Sicherheitsbelegung hat| "nicht genug Sicherheitspersonal"
+| Hinzufügen eines Bereiches mit Kapazität zu einem Festival das zum Verkauf freigegeben ist| "hinzufügen von Bereichen mit Kapazität zu Festivals die Verkauft werden nicht möglich"
+| Sicherheitspersonal entfernen von einem Bereich mit nicht genug Sicherheitsbelegung auf einem zum Verkauf freigegebenen Festival| "sicherheitspersonal von verkaufbaren festivals darf nicht zu gering werden"
+| Kapazität eines Bereiches auf einem zum Verkauf freigeschaltetem Festival über die Sicherheitsdeckung erhöhen| "Kapazität kann bei verkaufbaren festivals nicht über sicherheitsdeckung erhöht werden"
+| Festival erstellen mit startdatum nach enddatum | "start darf nicht nach ende sein"
+| Erstellen eines Tickets auf einem Festival mit zu wenig Kapazität| "Kapazität zu niedrig"
+| Zuweisen eines "Artists" zu einem "Lineup", zu einem Zeitpunkt, an welchem er gerade einen Auftritt hat | "Artist is not avaiable during this time Interval!"
+| Hinzufügen eines Auftritts, welcher außerhalb des Datums des Lineups liegt | "Time Interval excceeds the Lineup Date".
+| Hinzufügen eines "Artists" zu einer Bühne, welche zu diesem Zeitpunkt belegt ist | "Stage is already occupied during this period."
+|===
+
 == Anhänge
 
 === Autritt hinzufügen Whitelabel Error
