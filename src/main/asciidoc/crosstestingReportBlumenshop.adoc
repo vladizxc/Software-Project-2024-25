@@ -4,8 +4,6 @@ __Durchführende Gruppe:__ Gruppe 05 +
 __Anwendung von Gruppe:__ Gruppe 07 
 
 == Getestetes System
-Welche Aufgabe/Problemstellung löst die Anwendung.
-
 Bei der Anwendung handelt es sich um ein digitales Verkaufsmanagmentprogramm für einen Blumenladen. Die Anwendung soll bei Finanzverwaltung, Verkauf, Lagermanagement, Dienstleistungen und Administrator Aufgaben im Blumenladen digital helfen. Insgesamt soll die Abläufe im Laden digitatliseren und Effizienz steigern.
 
 == Fehler-Report
