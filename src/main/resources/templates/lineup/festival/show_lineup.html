@@ -26,6 +26,7 @@
         <th>Bis</th>
         <th>Dauer</th>
         <th>Preis</th>
+        <th>Bühne</th>
         <th>Löschen</th>
     </tr>
     <tr th:each="entry : ${artistLineup}">
@@ -34,6 +35,7 @@
         <td th:text ="${entry.getInterval().getEnd()}">ende</td>
         <td th:text ="${entry.getInterval().getDuration()}">dauer</td>
         <td th:text ="${entry.getArtist().getPrice()}">preis</td>
+        <td th:text ="${entry.getStage().getName()}">bühne</td>
         <td>
             <form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/remove/{lineupEntryId}(festivalId=${festivalId}, lineupId=${lineup.getId()}, lineupEntryId=${entry.getId()})}"><button>Löschen</button></form>
         </td>

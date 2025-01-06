@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Bühnen</title>
+</head>
+<body>
+<div class="header" style="padding: 20px; background-color: gray">
+    <div>Bühnen</div>
+</div>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<div class="container" style="display: flex; padding: 20px;">
+
+    <div class="inventory-table" style="border: 1px solid #000; padding: 10px; width: 96%;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Bühne</th>
+                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Ansehen</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="stage : ${stages}">
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${stage.getName()}">Bühne 1</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">
+                    <form th:action="@{/stage/show/{stageId}(stageId=${stage.id})}" method="get">
+                        <select name="date" required>
+                            <option value="" disabled selected>Datum wählen</option>
+                            <option th:each="date : ${stageDatesMap[stage.getId()]}"
+                                    th:value="${date}"
+                                    th:text="${date}"></option>
+                        </select>
+                        <button type="submit" style="padding: 5px 10px;">Zeigen</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

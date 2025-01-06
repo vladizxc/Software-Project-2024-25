@@ -1,0 +1,159 @@
+= Cross-Testing Feedback
+
+__Durchführende Gruppe:__ Gruppe 05 +
+__Anwendung von Gruppe:__ Gruppe 07 
+
+== Getestetes System
+Bei der Anwendung handelt es sich um ein digitales Verkaufsmanagmentprogramm für einen Blumenladen. Die Anwendung soll bei Finanzverwaltung, Verkauf, Lagermanagement, Dienstleistungen und Administrator Aufgaben im Blumenladen digital helfen. Insgesamt soll die Abläufe im Laden digitatliseren und Effizienz steigern.
+
+== Fehler-Report
+
+=== Anhand der UseCases
+[options="header"]
+|===
+|Use Case|Beschreibung| Notiz
+|UC001|Rechnungen ansehen und filtern|funktioniert.
+|UC002|Tagesrechnungen|funktioniert.
+|UC003|Monatsrechnung|funktioniert.
+|UC005|Kassenstand sehen|funktioniert.
+|UC006|Rechnungen als PDF exportieren|funktioniert.
+|UC301|Blumen als Rohstoff einkaufen|Lager und Verkauf-Fenster aktualisiert nicht die Anzahl der Blumen (müssten mehr werden) und der Verkäufer aktualisiert nicht die anzahl der Blumen (müssten weniger werden). Man kann auch mehr Blumen kaufen, als beim Verkäufer eigentlich im Lager angezeigt werden
+|UC302|Blumen im Lager filtern und Suchen|funktioniert.
+|UC304|Verwelkte Blumen als Verlust berechnen|funktioniert.
+|UC101|Verkauf von Blumen bzw. Straußen im Laden|funktioniert.
+|UC102|Fertigstrauß erstellen|funktioniert.
+|UC201|Eine Veranstalltung mit Blumen ausstatten|funktioniert.
+|UC202|Ein/Mehrmaliger Blumenservice|funktioniert.
+|UC203|Blumen zur Abholung im Laden|Nichte kann Lagerbestand nicht überprüfen, weil Sie kein Zugriff aufs Lager hat
+|UC401|Kalendar navigieren|funktioniert.
+|UC402|Services im Kalendar|funktioniert.
+|UC403|Sonstige Termine im Kalendar|Wenn man mehrere Verträge anlegt, ändern sich die Kundennamen immer zum Kundennamen des zuletzt angelegten Vertrages (Bis auf John Doe, den vorgefertigten Vertrag)
+|===
+
+=== Anhand der Muss-Kriterien
+
+[options="header"]
+|===
+|Nummer	|Beschreibung	|Problem
+|F0001|	Rechnungen ansehen|	Kein Problem
+|F0002|	Tagesabrechnung|	Das System soll am Ende des Tages die Einnahmen und Ausgaben automatisch zusammenstellen und den aktuellen Kassenstand anzeigen (nach Pflichtenheft). Aber dies passiert nicht automatisch, sondern man muss auf „Tagesauszug erstellen“ klicken. +
+(kein großes Problem)
+|F0003|	Monatsabrechnung|	Funktioniert, Verbesserungsvorschlag: dem Benutzer eine Möglichkeit bieten, zwischen Monaten auswählen, anstatt den gewünschten Monat per Hand eintippen zu lassen
+|F0005|	Kassenstand sehen, aktualisieren|	Kein Problem
+|F0006|	Rechnungen als PDF exportieren|	Kein Problem
+
+|F0007|	Rechnungen filtern|	Die Filterfunktion soll es ermöglichen, nach Datum, Betrag, Kundenname und Transaktionstyp zu suchen, um gezielt Rechnungen anzuzeigen. Die markierte Kriterien sind nicht da. + 
+Ein anderes Problem ist, dass man nicht gleichzeitig nach einem Datum und z.B. Ausgaben in diesem Zeitraum filtern.
+|F0008|	Zahlungsart|	Kein Problem (Bei den Rechnungen wird nicht berücksichtigt)
+|F0101|	Verkauf von Blumen bzw. Sträußen im Laden|	Kein Problem
+|F0102|	Fertigsträuße erstellen|	Problem: Man kann für ein Strauß einen negativen Preis eingeben +
+URL: http://localhost:8080/inventory/add-flower +
+Eingaben: Rose: 4 Stück, Sunflower: 2 Stück, Name: Rose+Sunflower, Price: -100 → +
+Eingaben: Rose: 2 Stück, Sunflower: 2 Stück, Name: B, Price: 0 → Ausgabe beim Preis: 50.0 +
+
+|F0103|	Warenkorb|	Kein Problem
+|F0201|	Eine Veranstaltung mit Blumen ausstatten|Problem? Man kann eine Veranstaltung in Vergangenheit erstellen. +
+URL: http://localhost:8080/services/create +
+Eingaben: +
+Name: Test client name + 
+Datum: 01.01.2025, 12:00, obwohl heute 04.01.2025 +
+Adresse: Test delivery address +
+Telefon: +49151232233 +
+
+Problem: Man kann eine Veranstaltung ohne Produkte und Lieferpreis = 0 erstellen +
+URL: http://localhost:8080/services/create +
+Eingaben: +
+Name: Test client name +
+Datum: 01.01.2025, 12:00 +
+Adresse: Test delivery address +
+Telefon: +49151232233 + 
+Keine Produkte hinzugefügt +
+Lieferpreis: 0 +
+
+Problem: Man kann eine Veranstaltung mit einem negativen Lieferpreis erstellen +
+URL: http://localhost:8080/services/create +
+Eingaben: +
+Name: Test client name +
+Datum: 01.01.2025, 12:00 +
+Adresse: Test delivery address +
+Telefon: +49151232234 +
+Produkt: Rose, Anzahl 1 → Preis =  20 € +
+Lieferpreis: -10 +
+→ Ausgabe: Gesamtpreis = 10 € +
+Gleiche Probleme beim Bearbeiten von Veranstaltungen +
+|F0202|	Mehr-oder einmaliges Blumenservice|	Problem: Man kann einen Vertrag ohne Produkte und Dienstleistungspreis = 0 erstellen +
+URL: http://localhost:8080/services/create +
+Eingaben: +
+Name: Test client name +
+Datum: 01.01.2025, 12:00 +
+Adresse: Test delivery address +
+Telefon: +49151232232 +
+Keine Produkte hinzugefügt +
+Dienstleistungspreis: 0 +
+
+Problem: Man kann einen Vertrag mit einem negativen Lieferpreis erstellen +
+URL: http://localhost:8080/services/create +
+Eingaben: +
+Name: Test client name +
+Datum: 01.01.2025, 12:00 +
+Adresse: Test delivery address +
+Telefon: +49151232234 +
+Produkt: Rose, Anzahl 1 → Preis =  20 € +
+Dienstleistungspreis: -10 +
+→ Ausgabe: Gesamtpreis = 10 € +
+Gleiche Probleme beim Bearbeiten von Verträgen +
+|F0203|	Blumen zur Abholung im Laden|	Problem: Man kann abholen, obwohl man noch nicht bezahlt hat +
+URL: http://localhost:8080/services +
+Reservierungen, Beispiel-Reservierung: +
+Kundenname: Test client name +
+Reservierungszeit: 2025-01-06T12:30 +
+Bestellungsstatus: Offen +
+Reservierungsstatus: Bereit für Abholung +
+Zahlungsmethode: Bar +
+Produkt +
+•	Jasmine, 100, EUR 600 +
+
+Gesamtpreis: EUR 600 +
+→ nach dem man auf „abgeholt“ klickt ändert sich der Status auf abgeholt, aber der Bestellstatus bleibt offen
+|F0204|	Bestellansicht|	Kein Problem
+
+|F0205|	Lieferungen	Probleme| siehe F0201
+|F0206|	Informationen zu Produkttypen in Services anzeigen|	Keine Probleme
+|F0301|	Blumen als Rohstoff einkaufen| Lager updated sich teilweise nicht. 
+|F0302|	Blumen im Lager filtern, suchen|	Keine Probleme
+|F0304|	Verwelkte Blumen als Verlust berechnen|	Keine Probleme
+|F0305|	Lagerbestand für Blumen reduzieren|	Problem: Blumen können nicht verwelken wenn sie somit den Mindestbestand überschreiten +
+URL: http://localhost:8080/inventory? +
+Bestand von Rose 9/9 +
+Quantity to withered: 5 +
+Ausgabe: You chosed more quantity than the existing +
+Ist das ein Problem?
+|F0401|	Kalender navigieren|	Keine Probleme
+|F0402|	Services und Reservierungen im Kalender anzeigen|	Kleines Problem: wenn man im Kalender bei einem Ereignis auf „Ereignis anzeigen“ klickt, kommt eine Übersicht mit einer Überschrift „Ereignisformular bearbeiten“, obwohl nichts bearbeiten werden kann, da es nur zum Anschauen dient +
+
+Problem: Wenn man im Kalender Datum einer Reservierung ändert, ändert sich der Kalender nicht +
+URL:http://localhost:8080/services/reservations/edit/a27a623f-185d-47ba-a7ed-3e61f67b4329 +
+Name: Test +
+Reservierungsdatum (Anfang): 06.01.2025 +
+… weitere Eingaben sind unwichtig +
+im Kalender wird das Ereignis am 6.1 angezeigt. +
+→ jetzt gehen wir auf „Bearbeiten“ dieses Ereignisses im Kalender und ändern Datum auf 07.01.2025. +
+Erwarten: Das Ereignis wird am 07.01 im Kalender angezeigt. +
+Ergebnis: Das Ereignis bleibt am 06.01 im Kalender stehen +
+|F0403|	Sonstige Termine|	Keine Probleme
+|F0501|	Zugriffskontrolle und Berechtigungen|	Keine Probleme
+|===
+
+
+== Sonstiges
+* teilweise Sprachen nicht Uniform (z.B. in Finanzen und Lager)
+* Sonderzeichen werden in Finanzen nicht angezeigt
+* Rechtschreib/Grammatikfehler im UI ("verlorene" Produkte, Fehlermeldung im Storage bei zu wenig Inventar)
+* Formatunterschied im Lager 
+* Shopworker hat kein Zugriff aufs Lager
+* Abbruch im Kalender leitet zu Dienstleistungen weiter, statt zurück zum Kalender
+* Reserviert Blumen (z.B. Rosen) lassen sich weiterhin im Cart hinzufügen trotz, dass sie reserviert sind
+
+== Verbesserungsvorschläge
+* Im Blumenladen anzeigen wieviele Blumen nicht reserviert sind
+* Im Cart statt +/- Möglichkeit für direkte Zahleneigabe 

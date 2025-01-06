@@ -4,6 +4,7 @@ import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
+import festivalmanager.festival.stage.Stage;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -23,6 +24,8 @@ public class TestLineupEntry {
 	Interval interval;
 	@Autowired
 	Festival festival;
+	@Autowired
+	Stage stage;
 	@Test
 	public void testLineUpEntry() {
 		LocalDate date = LocalDate.of(2024, 12, 25);
@@ -35,7 +38,7 @@ public class TestLineupEntry {
 		lineup = new Lineup(date, "lineup1");
 		lineup.setFestival(festival);
 		Interval interval = Interval.from(LocalDateTime.of(datestart, timestart)).to(LocalDateTime.of(dateend, timeend));
-		LineupEntry lineupentry = new LineupEntry(lineup, artist, interval);
+		LineupEntry lineupentry = new LineupEntry(lineup, artist, interval, stage);
 		Assertions.assertEquals(artist, lineupentry.getArtist());
 		Assertions.assertEquals(interval, lineupentry.getInterval());
 		Assertions.assertNull(lineupentry.getId());

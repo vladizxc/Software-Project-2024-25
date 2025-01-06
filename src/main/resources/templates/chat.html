@@ -2,19 +2,39 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Title</title>
 </head>
 <body>
 <nav th:insert="~{navigation :: navigation}"></nav>
-<div th:each="message : ${messages}" style="border-style: solid; border-color: black; border-width: 2px">
-    <p>read: <div th:text="${message.read}"></div></p>
-    <p>name: <div th:text="${message.senderName}"></div></p>
-    <p>content: <div th:text="${message.content}"></div></p>
+<div class="container">
+<div class="vertical-box">
+    <h3>Chats</h3>
+    <div th:each="chat : ${chats}" th:class="${chat.unread ? 'unread' : ''}">
+        <a th:href="@{${'/chat/' + chat.getLink()}}">
+            <button th:text="${chat.name}"></button>
+        </a>
+    </div>
+</div>
+<div class="vertical-box" th:unless="${chatName == null}">
+    <h2 th:unless="${chatName == null}" th:text="${chatName}"></h2>
+<div class="scrollable_box message_box">
+<div th:each="message : ${messages}" th:class="${!message.read ? 'unread horizontal-box' : 'horizontal-box'}">
+    <h4 th:text="${message.senderName}"></h4><br>
+    <pre th:text="${message.content}"></pre>
+</div>
 </div>
 <form method="post" role="form" th:action="@{${'/chat/user/' + accountId}}" th:object="${messageForm}" th:unless="${accountId == null}">
-    <input th:field="*{content}" th:errorclass="fieldError" type="text" required="required"/>
-    <input th:field="*{id}" th:value="${accountId}" type="hidden">
+    <textarea th:field="*{content}" th:errorclass="fieldError" required="required"></textarea>
+    <input name="id" th:value="${accountId}" type="hidden">
     <button type="submit">Submit</button>
 </form>
+<form method="post" role="form" th:action="@{${'/chat/group/' + groupName}}" th:object="${groupMessageForm}" th:unless="${groupName == null}">
+    <textarea th:field="*{content}" th:errorclass="fieldError" required="required"></textarea>
+    <input name="group" th:value="${groupName}" type="hidden">
+    <button type="submit">Submit</button>
+</form>
+</div>
+</div>
 </body>
 </html>

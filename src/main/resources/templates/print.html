@@ -10,6 +10,4 @@ id: <div th:text="${ticket.id}"></div>
 type: <div th:text="${ticket.ticketType}"></div>
 <div th:unless="${ticket.date == null}">date:</div> <div th:text="${ticket.date}"></div>
 </body>
-<a class="item" th:href="@{/ticket}"
->Ticket</a>
 </html>

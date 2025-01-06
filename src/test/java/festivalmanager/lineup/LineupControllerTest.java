@@ -7,6 +7,8 @@ import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 
 import festivalmanager.festival.lineup.*;
+import festivalmanager.festival.stage.Stage;
+import festivalmanager.festival.stage.StageManagement;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -15,6 +17,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
+import org.springframework.validation.DirectFieldBindingResult;
+import org.springframework.validation.Errors;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -31,6 +35,8 @@ public class LineupControllerTest {
 	ArtistManagement artistManagement;
 	@Autowired
 	FestivalManagement festivalManagement;
+	@Autowired
+	StageManagement stageManagement;
 
 	@Test
 	public void contextLoads(){
@@ -69,8 +75,9 @@ public class LineupControllerTest {
 	public void testHandleCreateLineupOfFestival(){
 		Model model = new ExtendedModelMap();
 		LineupForm form = new LineupForm(LocalDate.parse("2020-02-02"), "lineupform");
+		Errors result = new DirectFieldBindingResult(form, "lineupForm");
 		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
-		String returnedView = lineupController.handleCreateLineupOfFestival(festival.getId(), form, model);
+		String returnedView = lineupController.handleCreateLineupOfFestival(festival.getId(), form, result, model);
 		Assertions.assertEquals("redirect:/festival/edit/" + festival.getId() + "/lineups", returnedView);
 	}
 	@Test
@@ -87,7 +94,8 @@ public class LineupControllerTest {
 		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		Artist artist = artistManagement.createArtist("LeBron James", Money.of(5000, "USD"));
-		LineupEntryForm form = new LineupEntryForm(artist.getId(), LocalTime.of(15,15,15), LocalTime.of(16,15,15));
+		Stage stage = stageManagement.createStage(Long.valueOf(1), "Bühne1", festival);
+		LineupEntryForm form = new LineupEntryForm(artist.getId(), LocalTime.of(15,15,15), LocalTime.of(16,15,15), stage.getId());
 		String returnedView = lineupController.showLineupAddOfFestival(festival.getId(),lineup.getId() ,model, form);
 		Assertions.assertEquals("/lineup/festival/add_artist", returnedView);
 	}
@@ -97,7 +105,8 @@ public class LineupControllerTest {
 		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		Artist artist = artistManagement.createArtist("LeBron James", Money.of(5000, "USD"));
-		LineupEntryForm form = new LineupEntryForm(artist.getId(), LocalTime.of(15,15,15), LocalTime.of(16,15,15));
+		Stage stage = stageManagement.createStage(Long.valueOf(1), "Bühne1", festival);
+		LineupEntryForm form = new LineupEntryForm(artist.getId(), LocalTime.of(15,15,15), LocalTime.of(16,15,15), stage.getId());
 		String returnedView = lineupController.handleLineupAddOfFestival(festival.getId(),lineup.getId() ,model, form);
 		Assertions.assertEquals("redirect:/festival/edit/" + festival.getId() + "/lineup/" + lineup.getId(), returnedView);
 	}

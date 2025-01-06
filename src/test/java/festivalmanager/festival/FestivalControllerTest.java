@@ -1,19 +1,20 @@
 package festivalmanager.festival;
 
+import festivalmanager.accounts.AccountManagement;
+import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
 import festivalmanager.resources.Resource;
 import festivalmanager.resources.ResourceManagement;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -25,10 +26,9 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.UUID;
 
-import static java.util.function.Predicate.not;
-
 @SpringBootTest
 @Transactional
+@WithMockUser
 public class FestivalControllerTest {
 	@Autowired
 	UserAccountManagement userAccountManagement;
@@ -38,6 +38,9 @@ public class FestivalControllerTest {
 	FestivalManagement festivalManagement;
 	@Autowired
 	FestivalController festivalController;
+	@Autowired
+	private AccountManagement accountManagement;
+
 	//some Tests are dependent on data initializer
 	@Test
 	public void testGetFestivalById() throws Exception {
@@ -47,6 +50,7 @@ public class FestivalControllerTest {
 		Assertions.assertEquals("Festival1",((Festival)model.getAttribute("festival")).getName());
 	}
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testCreateFestival() throws Exception {
 		Model model = new ExtendedModelMap();
 		List<Integer> before = festivalManagement.findAll().stream().map(Festival::getId).toList();
@@ -77,15 +81,17 @@ public class FestivalControllerTest {
 		//Assertions.assertEquals(3,((Streamable<?>) model.getAttribute("festivals")).stream().count());
 	}
 	@Test
-	public void testUpdateDate(){
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
+	public void testUpdateFestival(){
 		Model model = new ExtendedModelMap();
-		String returnedView = festivalController.updateDate(1, "2020-01-02", "2020-01-08");
+		String returnedView = festivalController.updateFestival(1, "2020-01-02", "2020-01-08", "name", 1,null);
 		Assertions.assertEquals("redirect:/festival/edit/1", returnedView);
 		festivalController.getFestivalPlanById(1, model);
 		Assertions.assertEquals("2020-01-02", ((Festival)model.getAttribute("festival")).getStringOfStartDate());
 		Assertions.assertEquals("2020-01-08", ((Festival)model.getAttribute("festival")).getStringOfEndDate());
 	}
 	@Test
+	@WithMockUser(roles = {"FESTIVALLEITER"})
 	public void testMapData(){
 		Model model = new ExtendedModelMap();
 		MultipartFile file = new MockMultipartFile("test","a".getBytes());
@@ -119,6 +125,7 @@ public class FestivalControllerTest {
 	}
 
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testGetFestivalArea(){
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
@@ -130,11 +137,12 @@ public class FestivalControllerTest {
 		Assertions.assertEquals(festivalManagement.findById(1).findAreaById(id),((Area)model.getAttribute("area")));
 		Assertions.assertEquals(resourceManagement.findAll().stream().toList(),
 			((Streamable<Resource>)model.getAttribute("resources")).stream().toList());
-		Assertions.assertEquals(userAccountManagement.findAll().stream().toList(),
-			((Streamable<UserAccount>) model.getAttribute("users")).stream().toList());
+		Assertions.assertEquals(accountManagement.findAllFestivalUsers().stream().toList(),
+			((Streamable<FestivalUserAccount>) model.getAttribute("users")).stream().toList());
 	}
 
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testEditArea(){
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
@@ -149,6 +157,7 @@ public class FestivalControllerTest {
 	}
 
 	@Test
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testDeleteArea(){
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);

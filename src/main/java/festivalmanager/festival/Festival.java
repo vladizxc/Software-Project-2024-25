@@ -1,13 +1,11 @@
 package festivalmanager.festival;
 
 import festivalmanager.festival.area.Area;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import festivalmanager.festival.lager.Lager;
+import jakarta.persistence.*;
+
 import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
-import org.salespointframework.useraccount.UserAccount;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -27,13 +25,19 @@ public class Festival {
 	private String name;
 	private String mapPath;
 	private Integer locationId;
+	private Double dayTicketPrice;
+	private Double campTicketPrice;
 	private Boolean Sellable;
-	private UserAccount.UserAccountIdentifier leiterId;
+	private Long leiterId;
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Area> areaDesignation = new ArrayList<>();
 
 	@OneToMany(mappedBy = "festival", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Lineup> lineups = new ArrayList<>();
+
+	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+	private Lager lager;
+
 
 	/**
 	 * no arg constructor for entity
@@ -49,7 +53,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, UserAccount.UserAccountIdentifier leiterId) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
@@ -58,6 +62,9 @@ public class Festival {
 		this.locationId = locationId;
 		this.leiterId = leiterId;
 		this.Sellable = false;
+		this.dayTicketPrice = 0.0;
+		this.campTicketPrice = 0.0;
+		this.lager = new Lager(this.id, this);
 	}
 
 	/**
@@ -67,10 +74,18 @@ public class Festival {
 		return mapPath;
 	}
 
+	/**
+	 * add an area to the festival
+	 * @param area
+	 */
 	public void addArea(Area area) {
 		this.areaDesignation.add(area);
 	}
 
+	/**
+	 * remove an area from the festival
+	 * @param area
+	 */
 	public void removeArea(Area area) {
 		this.areaDesignation.remove(area);
 	}
@@ -79,15 +94,17 @@ public class Festival {
 		return this.areaDesignation;
 	}
 
-	public void updateArea(Area newArea) {
 
+	public Lager getLager(){
+		return this.lager;
 	}
+
 
 	public Integer getLocationId() {
 		return locationId;
 	}
 
-	public UserAccount.UserAccountIdentifier getLeiterId() {
+	public Long getLeiterId() {
 		return leiterId;
 	}
 
@@ -96,6 +113,12 @@ public class Festival {
 	}
 
 	public void setSellable(Boolean sellable) {
+		if (sellable &&
+			!this.areaDesignation
+				.stream()
+				.map(area -> area.countSecurity()*100 >= area.getCapacity())
+				.reduce(true, Boolean::logicalAnd)
+		) throw new IllegalArgumentException("nicht genug Sicherheitspersonal");
 		Sellable = sellable;
 	}
 
@@ -118,6 +141,14 @@ public class Festival {
 	 */
 	public void setStartDate(LocalDate startDate) {
 		this.startDate = startDate;
+	}
+
+	public void setDayTicketPrice(Double dayTicketPrice) {
+		this.dayTicketPrice = dayTicketPrice;
+	}
+
+	public void setCampTicketPrice(Double campTicketPrice) {
+		this.campTicketPrice = campTicketPrice;
 	}
 
 	/**
@@ -162,6 +193,14 @@ public class Festival {
 		return name;
 	}
 
+	public Double getDayTicketPrice() {
+		return dayTicketPrice.doubleValue();
+	}
+
+	public Double getCampTicketPrice() {
+		return campTicketPrice.doubleValue();
+	}
+
 	/**
 	 * deletes the file at the mapPath
 	 */
@@ -173,6 +212,12 @@ public class Festival {
 			}
 		} catch (IOException e) {}
 	}
+
+	/**
+	 * returns an area wirh the given id
+	 * @param id
+	 * @return area or null
+	 */
 	public Area findAreaById(UUID id){
 		return areaDesignation
 			.stream()
@@ -196,8 +241,28 @@ public class Festival {
 
 	public List<Lineup> getLineups(){return this.lineups;}
 
+	/**
+	 * removes a lineup
+	 * @param lineup
+	 */
 	public void removeLineup(Lineup lineup){
 		lineups.remove(lineup);
+	}
+
+	public long getCapacity(){
+		return areaDesignation.stream().mapToLong(Area::getCapacity).sum();
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setLocation(Integer location) {
+		this.locationId = location;
+	}
+
+	public void setLeiter(Long festivalLeiter) {
+		this.leiterId = festivalLeiter;
 	}
 }
 

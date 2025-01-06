@@ -2,6 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 </head>
 <body>
 <nav th:fragment="navigation">
@@ -16,6 +17,8 @@
         <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
            th:text="#{nav.stock}">Lager</a>
 
+        <a class="item" href="stage.html" th:href="@{/stage}" sec:authorize="hasRole('FESTIVALLEITER')" th:text="#{nav.stage}">Catering</a>
+
         <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.accountancy}">Umsatz</a>
 
@@ -26,7 +29,7 @@
         <a class="item" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>
 
         <a class="item" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
-           th:style="${hasUnreadMessages ? 'border-style: solid; border-color: red; border-width: 2px' : ''}">Messenger</a>
+           th:class="${hasUnreadMessages ? 'unread' : ''}">Messenger</a>
 
         <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
            th:text="#{nav.locations}">Lager</a>

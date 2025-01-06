@@ -1,27 +1,28 @@
 package festivalmanager.accounts;
 
 import jakarta.validation.Valid;
+import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-
-import java.util.Optional;
 
 @Controller
 public class AccountController {
 
 	private final UserAccountManagement userAccountManagement;
 	private final AccountManagement accountManagement;
-	private UserAccount.UserAccountIdentifier currentIdentifier;
 
 	/**
 	 * inititates the controller to manage accounts
@@ -38,7 +39,6 @@ public class AccountController {
 	 * @return "redirect:/cart" if the user is a caterer, "redirect:/default-dashboard" if
 	 * the user is logged in, "redirect:/login" if the user isn't logged in
 	 */
-
 	@GetMapping("/")
 	public String index() {
 
@@ -63,6 +63,11 @@ public class AccountController {
 		return "redirect:/default-dashboard";
 	}
 
+	/**
+	 * getmapping for the login Page
+	 * @param model
+	 * @return "redirect:/login"
+	 */
 	@GetMapping("/login")
 	public String getLoginPage(Model model){return "redirect:/login";}
 
@@ -71,7 +76,6 @@ public class AccountController {
 	 * @param model
 	 * @return "redirect:/manager-dashboard" if the user is a manager, "default_dashboard" if the user is not a manager
 	 */
-
 	@GetMapping("/default-dashboard")
 	public String homePage(Model model) {
 		return "default_dashboard";
@@ -83,7 +87,6 @@ public class AccountController {
 	 * @param model
 	 * @return "manager_dashboard"
 	 */
-
 	@GetMapping("/accounts")
 	@PreAuthorize("hasRole('MANAGER')")
 	public String managerDashboard(Authentication authentication, Model model) {
@@ -91,10 +94,10 @@ public class AccountController {
 		String username = authentication.getName();
 
 		model.addAttribute("message", "Hallo " + username);
-		model.addAttribute("accounts", userAccountManagement.findAll());
+		model.addAttribute("accounts", accountManagement.findAllFestivalUsers());
 		UserAccount manager = userAccountManagement.findByUsername("manager").orElse(null);
 
-		return "accounts";
+		return "accounts/accounts";
 	}
 
 	/**
@@ -102,26 +105,20 @@ public class AccountController {
 	 * @param userId
 	 * @return "redirect:/manager-dashboard
 	 */
-
 	@PostMapping("/account/{id}/remove")
 	@PreAuthorize("hasRole('MANAGER')")
-	String removeAccount(@PathVariable("id") UserAccount.UserAccountIdentifier userId) {
+	String removeAccount(@PathVariable("id") Long userId) {
 
-		Optional<UserAccount> optAccount = userAccountManagement.get(userId);
+		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
 
-		if(optAccount.get() == null){
-			//Fehler o.ä. ausgeben [WORK]
-			return "redirect:/accounts";
-		}
+		//wenn null -> fehler ausgeben
 
-		UserAccount account = optAccount.get();
-
-		if(account.hasRole(Role.of("MANAGER"))){
+		if(festivalUserAccount.getUserAccount().hasRole(Role.of("MANAGER"))){
 			//Fehler ausgeben [WORK]
 			return "redirect:/accounts";
 		}
 
-		userAccountManagement.delete(account);
+		accountManagement.delete(festivalUserAccount);
 
 		return "redirect:/accounts";
 	}
@@ -132,7 +129,6 @@ public class AccountController {
 	 * @param form
 	 * @return "register"
 	 */
-
 	@GetMapping("/account/register")
 	@PreAuthorize("hasRole('MANAGER')")
 	String showRegistrationForm(Model model, RegistrationForm form){
@@ -147,7 +143,6 @@ public class AccountController {
 	 * @param result
 	 * @return "register" if errors occure, "redirect:/" if the account was created
 	 */
-
 	@PostMapping("/account/register")
 	@PreAuthorize("hasRole('MANAGER')")
 	String handleRegistration(@Valid RegistrationForm form, Errors result){
@@ -155,7 +150,8 @@ public class AccountController {
 			return "accounts/register";
 		}
 
-		accountManagement.createUserAccount(form.getUsername(), form.getPassword(), form.getRole());
+		Money salaryPerDay = Money.of(form.getSalaryPerDay(), "EUR");
+		accountManagement.createFestivalUserAccount(form.getUsername(), form.getPassword(), form.getRole(), salaryPerDay);
 
 		return "redirect:/accounts";
 	}
@@ -167,15 +163,21 @@ public class AccountController {
 	 * @param userId
 	 * @return "edit_user"
 	 */
-
 	@GetMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
-	String showEditForm(Model model, EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId){
-		UserAccount account = userAccountManagement.get(userId).orElse(null);
+	String showEditForm(Model model, EditForm form, @PathVariable("id") Long userId){
+		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
+
+		if(festivalUserAccount == null){
+			//Fehler, dass account leer
+			return "redirect:/accounts";
+		}
+
 		model.addAttribute("editForm", form);
-		model.addAttribute("userName", account.getUsername());
-		System.out.println(userId + "userId");
-		currentIdentifier = userId;
+		model.addAttribute("userName", festivalUserAccount.getUserAccount().getUsername());
+		model.addAttribute("currentSalary", festivalUserAccount.getSalaryPerDayNumber().toString());
+		model.addAttribute("userId", festivalUserAccount.getId());
+
 		return "accounts/edit_user";
 	}
 
@@ -185,26 +187,43 @@ public class AccountController {
 	 * @param userId
 	 * @return "redirect:/manager-dashboard"
 	 */
-
 	@PostMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
-	String editUser(@Valid EditForm form, @PathVariable("id") UserAccount.UserAccountIdentifier userId) {
-		Optional<UserAccount> optAccount = userAccountManagement.get(currentIdentifier);
+	String editUser(@Valid EditForm form, @PathVariable("id") Long userId) {
 
-		if(optAccount.get() == null){
+		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
+
+		if(festivalUserAccount == null){
+			//Fehler ausgeben, dass Benutzer nicht existiert
 			return "redirect:/accounts";
 		}
-		UserAccount cAccount = optAccount.get();
 
 		if (!form.getUsername().isEmpty()) {
-			cAccount.setUsername(form.getUsername());
-			userAccountManagement.save(cAccount);
+			festivalUserAccount.getUserAccount().setUsername(form.getUsername());
+			accountManagement.save(festivalUserAccount);
 		}
-		if (!form.getPassword().isEmpty()){
-			userAccountManagement.changePassword(cAccount, Password.UnencryptedPassword.of(form.getPassword()));
+
+		if(!form.getPassword().isEmpty()){
+			userAccountManagement.changePassword(festivalUserAccount.getUserAccount(), Password.UnencryptedPassword.of(form.getPassword()));
 		}
-		currentIdentifier = null;
+
+		if(form.getSalaryPerDay() != null){
+			Money newSalary = Money.of(form.getSalaryPerDay(), "EUR");
+			festivalUserAccount.setSalaryPerDay(newSalary);
+			accountManagement.save(festivalUserAccount);
+		}
+
 		return "redirect:/accounts";
+	}
+
+	/**
+	 * handels any IllegalExceptions
+	 * @param ex
+	 * @return returns a message of this Exception
+	 */
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
 	}
 
 }

@@ -12,5 +12,4 @@ public interface LineupRepository extends CrudRepository<Lineup, Long> {
 	@NotNull
 	@Override
 	Streamable<Lineup> findAll();
-
 }

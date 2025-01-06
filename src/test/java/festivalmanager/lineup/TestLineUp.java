@@ -3,6 +3,7 @@ package festivalmanager.lineup;
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.lineup.Lineup;
+import festivalmanager.festival.stage.Stage;
 import org.salespointframework.time.Interval;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
@@ -21,7 +22,7 @@ public class TestLineUp {
 	@Autowired
 	Artist artist;
 	@Autowired
-
+	Stage stage;
 	@Test
 	public void testLineUp() {
 		LocalDate date = LocalDate.of(2024, 12, 25);
@@ -36,7 +37,7 @@ public class TestLineUp {
 		LocalTime timestart = LocalTime.of(15,30);
 		LocalDate dateend = LocalDate.of(2024, 12, 25);
 		LocalTime timeend = LocalTime.of(16,30);
-		lineup.addArtist(artist, LocalDateTime.of(datestart, timestart), LocalDateTime.of(dateend, timeend));
+		lineup.addArtist(artist, LocalDateTime.of(datestart, timestart), LocalDateTime.of(dateend, timeend), stage);
 		Assertions.assertEquals(1, lineup.getLineupEntries().size());
 		lineup.setName("TestName123");
 		Assertions.assertEquals("TestName123", lineup.getName());

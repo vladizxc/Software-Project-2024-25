@@ -5,7 +5,7 @@ target/
 
 # Un-ignore maven wrapper jar
 !/.mvn/wrapper/maven-wrapper.jar
-
+!/crosstesting/swt24w05-1.0.0.BUILD-SNAPSHOT.jar
 # Eclipse
 bin/
 .settings/

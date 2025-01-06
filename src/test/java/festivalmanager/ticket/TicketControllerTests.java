@@ -2,6 +2,8 @@ package festivalmanager.ticket;
 
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
+import festivalmanager.festival.area.Area;
+import festivalmanager.festival.ticket.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +14,6 @@ import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 import org.springframework.validation.DirectFieldBindingResult;
 import org.springframework.validation.Errors;
-import org.springframework.validation.FieldError;
 
 import java.util.Arrays;
 import java.util.UUID;
@@ -55,6 +56,8 @@ public class TicketControllerTests {
 	@Test
 	public void addTicketTest() {
 		Festival festival = festivalManagement.findAll().stream().findFirst().get();
+		festival.addArea(new Area("area", Area.AreaType.CATERING, 20, festival));
+		festivalManagement.updateFestival(festival);
 		Assertions.assertNotNull(festival);
 		Model model = new ExtendedModelMap();
 		TicketForm ticketForm = new TicketForm("name", festival.getStartDate().toString(), String.valueOf(festival.getId()));
@@ -62,16 +65,16 @@ public class TicketControllerTests {
 
 		String returnedView = ticketController.addTicket(ticketForm, result, model);
 
-		Ticket ticket = (Ticket) model.getAttribute("ticket");
-
-		Assertions.assertEquals("print", returnedView);
+		Assertions.assertTrue(returnedView.startsWith("redirect:/ticket-download/"));
+		Assertions.assertNotNull(ticketManagement.findById(UUID.fromString(Arrays.stream(returnedView.split("/")).toList().getLast())));
 		Assertions.assertFalse(result.hasErrors());
-		Assertions.assertEquals(ticket, ticketManagement.findById(ticket.getId()));
 	}
 
 	@Test
 	public void addTicketFailsWrongDate() {
 		Festival festival = festivalManagement.findAll().stream().findFirst().get();
+		festival.addArea(new Area("area", Area.AreaType.CATERING, 20, festival));
+		festivalManagement.updateFestival(festival);
 		Assertions.assertNotNull(festival);
 		Model model = new ExtendedModelMap();
 		TicketForm ticketForm = new TicketForm("name",
@@ -88,6 +91,8 @@ public class TicketControllerTests {
 	@Test
 	public void addTicketFailsInvalidDate() {
 		Festival festival = festivalManagement.findAll().stream().findFirst().get();
+		festival.addArea(new Area("area", Area.AreaType.CATERING, 20, festival));
+		festivalManagement.updateFestival(festival);
 		Assertions.assertNotNull(festival);
 		Model model = new ExtendedModelMap();
 		TicketForm ticketForm = new TicketForm("name",
