@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Controller
+@PreAuthorize("hasRole('CATERINGPERSONAL')|| hasRole('MANAGER')")
 @SessionAttributes("cart")
 public class CateringController {
 

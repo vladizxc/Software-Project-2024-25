@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -20,6 +21,7 @@ import java.util.UUID;
 
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = {"MANAGER","VERKAUFSMITARBEITER", "SICHERHEITSPERSONAL"})
 public class TicketControllerTests {
 	@Autowired
 	TicketController ticketController;

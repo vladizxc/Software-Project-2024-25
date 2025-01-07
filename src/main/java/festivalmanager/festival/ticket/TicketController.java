@@ -18,6 +18,7 @@ import java.time.format.DateTimeParseException;
 import java.util.UUID;
 
 @Controller
+
 public class TicketController {
 	private final TicketManagement ticketManagement;
 	private final FestivalManagement festivalManagement;

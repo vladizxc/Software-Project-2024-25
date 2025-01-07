@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import static org.salespointframework.core.Currencies.EURO;
 
 @Controller
-@PreAuthorize("hasRole('FESTIVALLEITER')")
+@PreAuthorize("hasRole('FESTIVALLEITER')|| hasRole('MANAGER')")
 public class LagerController {
 	private final LagerManagement lagerManagement;
 	private final InventoryService inventoryService;

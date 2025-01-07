@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 @Controller
-@PreAuthorize("hasRole('FESTIVALLEITER')")
+@PreAuthorize("hasRole('FESTIVALLEITER')|| hasRole('MANAGER')")
 public class StageController {
 	private final StageManagement stageManagement;
 
