@@ -127,7 +127,7 @@ public class LineupController {
 				return "redirect:/festival/edit/" + festivalId + "/lineups";
 			}
 		}
-		errors.rejectValue("date", "notInRange");
+		errors.rejectValue("date", "NotInRange");
 		return "lineup/festival/create_lineup";
 	}
 
