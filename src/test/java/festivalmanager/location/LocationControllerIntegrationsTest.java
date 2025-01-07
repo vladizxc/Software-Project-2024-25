@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 public class LocationControllerIntegrationsTest {
 
 	@Autowired
@@ -35,7 +36,7 @@ public class LocationControllerIntegrationsTest {
 	}
 
 	@Test
-	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testLocations_noLocations() throws Exception {
 
 		locationRepository.deleteAll();

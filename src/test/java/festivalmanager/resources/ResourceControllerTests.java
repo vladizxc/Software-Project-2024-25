@@ -18,6 +18,7 @@ import java.util.stream.Stream;
 
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 public class ResourceControllerTests {
 	@Autowired
 	private ResourceManagement resourceManagement;

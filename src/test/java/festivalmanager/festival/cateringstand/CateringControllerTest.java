@@ -27,6 +27,7 @@ import static org.salespointframework.core.Currencies.EURO;
 
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = {"MANAGER", "CATERING"})
 public class CateringControllerTest {
 
 	@Autowired
