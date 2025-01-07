@@ -411,7 +411,7 @@ public class FestivalController {
 		festival.addArea(area);
 		festivalManagement.updateFestival(festival);
 
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + area.getId();
 	}
 
 	/**
@@ -456,7 +456,7 @@ public class FestivalController {
 		area.setCapacity(capacity);
 		area.setType(Area.AreaType.valueOf(type));
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -478,7 +478,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.unassignUser(accountId);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -500,7 +500,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.assignUser(accountManagement.findById(user).orElse(null));
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -521,7 +521,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.addResource(resourceManagement.findById(resourceId));
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -548,7 +548,7 @@ public class FestivalController {
 		area.removeResource(resourceId);
 	}
 	festivalManagement.updateFestival(festival);
-	return "redirect:/festival/edit/areas/" + id;
+	return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -645,7 +645,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.setLegend(legend);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/"+ id;
+		return "redirect:/festival/edit/areas/"+ id + "/" + areaId;
 	}
 
 	/**
