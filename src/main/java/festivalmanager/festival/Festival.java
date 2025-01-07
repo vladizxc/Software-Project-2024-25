@@ -1,5 +1,6 @@
 package festivalmanager.festival;
 
+import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
 import festivalmanager.festival.lager.Lager;
 import jakarta.persistence.*;
@@ -87,6 +88,12 @@ public class Festival {
 	 * @param area
 	 */
 	public void removeArea(Area area) {
+		area.getAssignedUsers()
+			.stream()
+			.toList()
+			.stream()
+			.map(FestivalUserAccount::getId)
+			.forEach(area::unassignUser);
 		this.areaDesignation.remove(area);
 	}
 

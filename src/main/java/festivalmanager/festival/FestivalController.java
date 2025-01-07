@@ -427,6 +427,7 @@ public class FestivalController {
 	public String deleteArea(Model model, @RequestParam("id") int id, @RequestParam("areaId") UUID areaId){
 		Festival festival = festivalManagement.findById(id);
 		festival.removeArea(festival.findAreaById(areaId));
+		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/" + id;
 	}
 
