@@ -174,7 +174,7 @@ public class FestivalController {
 	 * @return "redirect:/festivalPlan/" + id
 	 */
 	@PostMapping("/festivalPlan/deleteMap")
-	@PreAuthorize("hasAnyRole('FESTIVALLEITER')")
+	@PreAuthorize("hasAnyRole('FESTIVALLEITER')|| hasRole('MANAGER')")
 	public String deleteMap(@RequestParam("id") int id) {
 		Festival festival = festivalManagement.findById(id);
 		if (festival != null) {
