@@ -17,7 +17,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.UUID;
 
-//TODO: pls fix
 @Controller
 public class TicketController {
 	private final TicketManagement ticketManagement;
@@ -166,6 +165,7 @@ public class TicketController {
 			Ticket ticket = ticketManagement.findById(id);
 			if(ticket != null){
 				model.addAttribute("ticket", ticket);
+				model.addAttribute("festival", festivalManagement.findById(ticket.getFestivalId()).getName());
 				ticketManagement.use(id);
 
 				return "print";
