@@ -1,0 +1,72 @@
+
+== Protokoll Gruppe 05
+
+Treffen am 25.11.2024
+
+Ort:      Online +
+Beginn:   09:30 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft
+
+*Nächstes Treffen:* +
+13.01.2025, 09:30 Uhr, Jante Bau/ Raumnummer: JAN/027/H
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher) 
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Jasper Günther
+- Vladislav Ulrich
+
+== Bemerkungen
+- 1sts Meeting nach Weihnachtspause
+- Vollständig online, da Christoph krank
+
+== Retrospektive des letzten Sprints
+- Crosstesting Report Blumenshop ist fertig 
+
+
+== Aktueller Stand
+
+--
+* *Morgen Crosstesting Report von Gruppe 07*
+** Crosstesting Learnings am besten diese Woche schon verarbeiten
+
+* *Zwischenpräsentation*
+** Zieltermin: 04.02.2025
+** Bis 31.01.2025 (23:59) Folien an Christoph schicken für Review
+
+
+* *Allgemeines*
+** Projekt Abgabe ist 17.01.2025 auf Github (main-branch)
+** am besten innerhalb der nächsten Woche Funktionalität beenden
+** ggf. das UI etwas überarbeiten, Funktionalität hat jedoch Priorität
+** Kundenwunsch bekommen: "Suchfeld für Profile"
+*** Suche nach Namen 
+*** keine Groß-/Kleinschreibung
+*** Suche innerhalb aller Profile und Rollen 
+
+--
+
+
+== Planung des nächsten Sprints +
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher   |Status
+|x|Anwendungsfunktionalität beenden|Alle Funktionen des Pflichtenhefts, sowie CI build, ... vollständig beenden  |zu verteilten|offen
+|x|Kundenwunsch|Kundenwunsch des Suchfeld für Profile in Anwendung implementieren  |zu verteilten|offen 
+|x|Crosstesting Report| Crosstesting Report von Gruppe 07 auswerten und ggf. Verbesserungen und Fehler reparieren|alle zusammen|offen 
+|x|Meeting für Aufgabenteilung|Termin für gemeinsames Meeting finden |alle| offen
+|x|Lernraum |Im Lernraum wegen Salespoint Issue nachfragen|alle (Gustav?)|offen 
+|===
+
