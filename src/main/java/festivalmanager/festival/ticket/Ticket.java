@@ -16,6 +16,7 @@ public class Ticket {
 	private LocalDate date;
 	private Integer festivalId;
 	private Boolean used;
+	private Double boughtPrice;
 
 	/**
 	 * no arg constructor for entity
@@ -29,13 +30,14 @@ public class Ticket {
 	 * @param date null when ticketType is CAMPING_TICKET
 	 * @param festivalId
 	 */
-	protected Ticket(String name, TicketType ticketType, LocalDate date, Integer festivalId) {
+	protected Ticket(String name, TicketType ticketType, LocalDate date, Integer festivalId, Double boughtPrice) {
 		this.id = UUID.randomUUID();
 		this.name = name;
 		this.ticketType = ticketType;
 		this.date = date;
 		this.festivalId = festivalId;
 		this.used = false;
+		this.boughtPrice = boughtPrice;
 	}
 
 	/**
@@ -66,6 +68,10 @@ public class Ticket {
 	}
 	public LocalDate getDate() {
 		return date;
+	}
+
+	public Double getBoughtPrice() {
+		return boughtPrice;
 	}
 
 	/**

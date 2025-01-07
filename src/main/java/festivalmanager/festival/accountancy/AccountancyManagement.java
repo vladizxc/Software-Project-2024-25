@@ -220,17 +220,13 @@ public class AccountancyManagement {
 	public Double[] getTotalTicketProfitOfFestival(Festival festival){
 
 		Streamable<Ticket> tickets = ticketManagement.findAll().filter(ticket -> ticket.getFestivalId() == festival.getId());
-		Integer dayTicketCount = 0;
-		Integer campTicketCount = 0;
-		for (Ticket ticket : tickets) {
-			if (ticket.getTicketType() == Ticket.TicketType.DAY_TICKET) {
-				dayTicketCount++;
-			} else {
-				campTicketCount++;
-			}
-		}
-		Double dayTicketProfit = (double )dayTicketCount * festival.getDayTicketPrice();
-		Double campTicketProfit = (double )campTicketCount * festival.getCampTicketPrice();
+
+		Double dayTicketProfit = tickets.filter(ticket -> ticket.getTicketType().equals(Ticket.TicketType.DAY_TICKET))
+			.map(Ticket::getBoughtPrice)
+			.stream().reduce(0., Double::sum);
+		Double campTicketProfit = tickets.filter(ticket -> ticket.getTicketType().equals(Ticket.TicketType.CAMPING_TICKET))
+			.map(Ticket::getBoughtPrice)
+			.stream().reduce(0., Double::sum);
 
 		return new Double[]{dayTicketProfit, campTicketProfit};
 	}
