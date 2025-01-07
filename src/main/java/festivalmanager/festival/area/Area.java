@@ -24,6 +24,7 @@ public class Area {
 		CATERING("CATERING"),
 		STAGE("STAGE"),
 		CAMPING("CAMPING"),
+		PARKING("PARKING"),
 		;
 
 		private final String typeName;
