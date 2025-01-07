@@ -136,7 +136,7 @@ public class CateringControllerTest {
 
 		String returnedView = controller.addFood(food.getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
+		Assertions.assertEquals(Quantity.of(6), cart.getQuantity(food.getId()));
 		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
@@ -234,7 +234,7 @@ public class CateringControllerTest {
 
 		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
+		Assertions.assertEquals(Quantity.of(6), cart.getQuantity(food.getId()));
 		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
