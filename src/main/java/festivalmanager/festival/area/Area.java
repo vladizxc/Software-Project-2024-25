@@ -87,7 +87,7 @@ public class Area {
 	 * @param user FestivalUserAccount
 	 */
 	public void assignUser(FestivalUserAccount user) {
-		assignedUsers.add(user);
+		if (!assignedUsers.contains(user)) assignedUsers.add(user);
 	}
     
 	/**
