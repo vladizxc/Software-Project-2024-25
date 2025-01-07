@@ -183,10 +183,6 @@ public class LagerController {
 	@PostMapping("/stock/{lagerId}/add/new")
 	String addNewProduct(Model model,@PathVariable("lagerId") Integer id,  @RequestParam("name") String name, @RequestParam("price") double price, @RequestParam("min") int min, @RequestParam("quantity") int quantity, @RequestParam("sellprice") double sellPrice) {
 		Assert.notNull(name, "Name must not be null");
-		if (price <= 0 || min <= 0 || quantity <= 0 || sellPrice <= 0) {
-			model.addAttribute("error", "Alle Werte müssen gültig sein.");
-			return "add-product";
-		}
 		lagerManagement.addNewProduct( id, name, price, min, quantity, sellPrice);
 		return "redirect:/stock/" + id;
 	}
