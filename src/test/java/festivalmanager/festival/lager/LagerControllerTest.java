@@ -187,9 +187,10 @@ public class LagerControllerTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 		inventoryService.createNewInventoryItem( food, Quantity.of(5));
+
 		Lager lager = lagerManagement.findLagerById(1);
 		//inventoryService.updateProductQuantity(food, 5);
-
+		lager.setPrice(food, Money.of(10, EURO));
 		String returnedView = controller.updateQuantity(food,1, 5);
 		Quantity result = lager.getProductQuantity(food);
 
