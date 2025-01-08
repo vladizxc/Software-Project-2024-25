@@ -174,7 +174,7 @@ public class FestivalController {
 	 * @return "redirect:/festivalPlan/" + id
 	 */
 	@PostMapping("/festivalPlan/deleteMap")
-	@PreAuthorize("hasAnyRole('FESTIVALLEITER')")
+	@PreAuthorize("hasAnyRole('FESTIVALLEITER')|| hasRole('MANAGER')")
 	public String deleteMap(@RequestParam("id") int id) {
 		Festival festival = festivalManagement.findById(id);
 		if (festival != null) {
@@ -411,7 +411,7 @@ public class FestivalController {
 		festival.addArea(area);
 		festivalManagement.updateFestival(festival);
 
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + area.getId();
 	}
 
 	/**
@@ -427,6 +427,7 @@ public class FestivalController {
 	public String deleteArea(Model model, @RequestParam("id") int id, @RequestParam("areaId") UUID areaId){
 		Festival festival = festivalManagement.findById(id);
 		festival.removeArea(festival.findAreaById(areaId));
+		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/" + id;
 	}
 
@@ -455,7 +456,7 @@ public class FestivalController {
 		area.setCapacity(capacity);
 		area.setType(Area.AreaType.valueOf(type));
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -477,7 +478,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.unassignUser(accountId);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -499,7 +500,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.assignUser(accountManagement.findById(user).orElse(null));
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -520,7 +521,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.addResource(resourceManagement.findById(resourceId));
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/" + id;
+		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -547,7 +548,7 @@ public class FestivalController {
 		area.removeResource(resourceId);
 	}
 	festivalManagement.updateFestival(festival);
-	return "redirect:/festival/edit/areas/" + id;
+	return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
 	/**
@@ -644,7 +645,7 @@ public class FestivalController {
 		Area area = festival.findAreaById(areaId);
 		area.setLegend(legend);
 		festivalManagement.updateFestival(festival);
-		return "redirect:/festival/edit/areas/"+ id;
+		return "redirect:/festival/edit/areas/"+ id + "/" + areaId;
 	}
 
 	/**

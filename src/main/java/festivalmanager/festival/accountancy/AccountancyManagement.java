@@ -4,10 +4,13 @@ import festivalmanager.accounts.AccountManagement;
 import festivalmanager.accounts.FestivalUserAccount;
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
+import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.Area;
 import festivalmanager.festival.area.AssignedResourceAmount;
+import festivalmanager.festival.lager.Lager;
 import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
+import festivalmanager.festival.lineup.LineupManagement;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
 import org.salespointframework.time.Interval;
@@ -27,10 +30,12 @@ public class AccountancyManagement {
 
 	private final TicketManagement ticketManagement;
 	AccountManagement accountManagement;
+	private final FestivalManagement festivalManagement;
 
-	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement) {
+	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement, FestivalManagement festivalManagement) {
 		this.accountManagement = accountManagement;
 		this.ticketManagement = ticketManagement;
+		this.festivalManagement = festivalManagement;
 	}
 
 	/**
@@ -229,6 +234,19 @@ public class AccountancyManagement {
 			.stream().reduce(0., Double::sum);
 
 		return new Double[]{dayTicketProfit, campTicketProfit};
+	}
+
+	public List<Festival> getFestivalsByLeiterId(){
+		Long leiterId = accountManagement.getAuthenticatedUserId();
+
+		List<Integer> allFestivalId = festivalManagement.findLagerIdsByLeiterId(leiterId);
+
+		List<Festival> allFestival = new ArrayList<>();
+		for(Integer id : allFestivalId){
+			Festival festival = festivalManagement.findById(id);
+			allFestival.add(festival);
+		}
+		return allFestival;
 	}
 
 }

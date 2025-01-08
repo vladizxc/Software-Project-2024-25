@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Title</title>
 </head>
 <body>
@@ -9,8 +10,8 @@
 <form method="post" role="form" class="ui form" id="form" th:action="@{/ticket-verification}" th:object="${verificationForm}">
     <input id="id" name="id" th:field="*{id}" th:errorclass = "fieldError" type="text" required="required"/>
     <button type="submit">Submit</button>
-    <a class="item" th:href="@{/ticket}"
-    >Ticket</a>
+
+    <div th:if="${#fields.hasErrors('id')}" th:errors="*{id}" style="color: red"><p>Ungültiges Ticket</p></div>
 </form>
 </body>
 </html>

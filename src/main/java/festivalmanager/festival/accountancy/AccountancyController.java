@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 @Controller
+@PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSTEAMMITGLIED')")
 public class AccountancyController {
 	private final Accountancy accountancy;
 	private final FestivalManagement festivalManagement;
@@ -49,7 +50,7 @@ public class AccountancyController {
 	 * @return "accountancy"
 	 */
 	@GetMapping("/accountancy")
-	@PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSTEAMMITGLIED')")
+
 	public String accountancy(Model model) {
 		Streamable<Festival> festivals = festivalManagement.findAll();
 		double revenue = 0;

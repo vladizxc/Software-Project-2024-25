@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 public class LocationControllerIntegrationsTest {
 
 	@Autowired
@@ -35,7 +36,7 @@ public class LocationControllerIntegrationsTest {
 	}
 
 	@Test
-	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
+	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testLocations_noLocations() throws Exception {
 
 		locationRepository.deleteAll();
@@ -53,14 +54,15 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testLocations_withLocations() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
+		Location location = new Location(secureRandomId, "Location", "123");
 		locationRepository.save(location);
 
 		Model model = new ExtendedModelMap();
 		String returnedView = locationController.locations(model);
 
 		Assertions.assertEquals("location", returnedView);
-		Assertions.assertEquals(1, locationRepository.count());
+		Assertions.assertEquals(6, locationRepository.count());
 		Assertions.assertTrue(model.containsAttribute("locations"));
 		Assertions.assertNotNull(location);
 		Assertions.assertFalse(model.containsAttribute("message"));
@@ -118,13 +120,14 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testEdit() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
+		Location location = new Location(secureRandomId, "Location", "123");
 		locationRepository.save(location);
 		Model model = new ExtendedModelMap();
 
 		String returnedView = locationController.edit(location, model);
 		Assertions.assertEquals("edit-location", returnedView);
-		Assertions.assertEquals(1, locationRepository.count());
+		Assertions.assertEquals(6, locationRepository.count());
 		Assertions.assertTrue(model.containsAttribute("selectedLocation"));
 	}
 
@@ -198,11 +201,12 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testDelete_validLocation() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
+		Location location = new Location(secureRandomId, "Location", "123");
 		locationRepository.save(location);
-		Assertions.assertEquals(1, locationRepository.count());
+		Assertions.assertEquals(6, locationRepository.count());
 		locationController.delete(location);
-		Assertions.assertEquals(0, locationRepository.count());
+		Assertions.assertEquals(5, locationRepository.count());
 	}
 
 	@Test

@@ -15,6 +15,7 @@ import javax.money.Monetary;
 import javax.money.MonetaryAmount;
 
 @Controller
+@PreAuthorize("hasRole('PLANUNGSTEAMMITGLIED')|| hasRole('MANAGER')")
 public class ResourceController {
 	private final ResourceManagement resourceManagement;
 

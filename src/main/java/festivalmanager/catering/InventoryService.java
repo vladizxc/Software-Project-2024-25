@@ -34,11 +34,18 @@ public class InventoryService {
 		return inventory.findByProduct(product).orElse(null);
 	}
 	public Streamable<UniqueInventoryItem> findAll() {
-		return inventory.findAll();
+		return inventory.findAll().filter(uniqueInventoryItem ->
+			!(uniqueInventoryItem.getProduct().getCategories().toList().contains("stage")
+				|| uniqueInventoryItem.getProduct().getCategories().toList().contains("toilet")
+				|| uniqueInventoryItem.getProduct().getCategories().toList().contains("catering")));
 	}
 	public Map<Product, Quantity> getAllProductsWithQuantities() {
 		Map<Product, Quantity> productQuantityMap = new HashMap<>();
-		inventory.findAll().forEach(item -> {
+		inventory.findAll().filter(uniqueInventoryItem ->
+			!(uniqueInventoryItem.getProduct().getCategories().toList().contains("stage")
+			|| uniqueInventoryItem.getProduct().getCategories().toList().contains("toilet")
+			|| uniqueInventoryItem.getProduct().getCategories().toList().contains("catering")))
+			.forEach(item -> {
 			productQuantityMap.put(item.getProduct(), item.getQuantity());
 		});
 		return productQuantityMap;

@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -25,7 +26,7 @@ import java.time.LocalTime;
 
 @SpringBootTest
 @Transactional
-
+@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 public class LineupControllerTest {
 	@Autowired
 	LineupController lineupController;

@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Controller
+@PreAuthorize("hasRole('CATERINGPERSONAL')|| hasRole('MANAGER')")
 @SessionAttributes("cart")
 public class CateringController {
 
@@ -103,7 +104,7 @@ public class CateringController {
 	@PostMapping("/cart/{cartId}/add")
 	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart, @PathVariable("cartId") Integer id) {
 		Assert.notNull(productId, "ProductId must not be null!");
-		int amount = number <= 0 || number > 5 ? 1 : number;
+		int amount = number <= 0 ? 1 : number;
 		Food food = catalogService.getProduct(productId).orElseThrow();
 		cart.addOrUpdateItem(food, Quantity.of(amount));
 		return "redirect:/cart/" + id;
@@ -127,7 +128,7 @@ public class CateringController {
 	 * @param cart
 	 * @return "redirect:/cart"
 	 */
-	@PostMapping("/cart/{cartid}/remove-all")
+	@PostMapping("/cart/{cartId}/remove-all")
 	String removeAllFood(@ModelAttribute Cart cart, @PathVariable("cartId") Integer id) {
 		cart.clear();
 		return "redirect:/cart/" + id;
@@ -143,7 +144,7 @@ public class CateringController {
 	@PostMapping("/cart/{cartId}/update")
 	String updateCart(@RequestParam("pid")String productId, long number,@ModelAttribute Cart cart, @PathVariable("cartId") Integer id){
 		Assert.notNull(productId, "ProductId must not be null!");
-		long amount = number < 0 || number > 5 ? 1 : number;
+		long amount = number < 0 ? 1 : number;
 
 		cart.getItem(productId).ifPresent(cartItem -> {
 			int amountInCart = cartItem.getQuantity().getAmount().intValue();
@@ -205,6 +206,7 @@ public class CateringController {
 		Lager lager = lagerManagement.findLagerById(id);
 		lager.syncWithInventory(inventoryService);
 		lager.setCateringRevenue(cateringTotal);
+		lagerManagement.getLagerRepository().save(lager);
 		lagerManagement.lowStock(id);
 		cateringTotal = 0;
 		return "redirect:/cart/" + id;
