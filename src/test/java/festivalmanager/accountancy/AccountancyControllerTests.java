@@ -8,12 +8,13 @@ import org.mockito.MockitoAnnotations;
 import org.salespointframework.accountancy.Accountancy;
 import org.salespointframework.accountancy.AccountancyEntry;
 import org.springframework.data.util.Streamable;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.Model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
-
+@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 class AccountancyControllerTests {
 	@Mock
 	private Accountancy mockAccountancy;

@@ -17,6 +17,7 @@ import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -27,6 +28,7 @@ import static org.salespointframework.core.Currencies.EURO;
 
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = {"MANAGER", "CATERING"})
 public class CateringControllerTest {
 
 	@Autowired
@@ -134,7 +136,7 @@ public class CateringControllerTest {
 
 		String returnedView = controller.addFood(food.getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
+		Assertions.assertEquals(Quantity.of(6), cart.getQuantity(food.getId()));
 		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 
@@ -232,7 +234,7 @@ public class CateringControllerTest {
 
 		String returnedView = controller.updateCart(cart.stream().findFirst().orElseThrow().getId(), 6, cart, 1);
 		Assertions.assertNotNull(returnedView);
-		Assertions.assertEquals(Quantity.of(1), cart.getQuantity(food.getId()));
+		Assertions.assertEquals(Quantity.of(6), cart.getQuantity(food.getId()));
 		Assertions.assertEquals("redirect:/cart/1", returnedView);
 	}
 

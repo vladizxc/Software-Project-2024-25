@@ -24,6 +24,7 @@ public class Area {
 		CATERING("CATERING"),
 		STAGE("STAGE"),
 		CAMPING("CAMPING"),
+		PARKING("PARKING"),
 		;
 
 		private final String typeName;
@@ -87,7 +88,7 @@ public class Area {
 	 * @param user FestivalUserAccount
 	 */
 	public void assignUser(FestivalUserAccount user) {
-		assignedUsers.add(user);
+		if (!assignedUsers.contains(user)) assignedUsers.add(user);
 	}
     
 	/**

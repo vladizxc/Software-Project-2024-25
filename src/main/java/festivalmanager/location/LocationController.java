@@ -60,8 +60,7 @@ public class LocationController {
 	String addNewLocation(@RequestParam("name") String name, @ModelAttribute("address") String address) {
 		Assert.notNull(name, "Name must not be null");
 		Assert.notNull(address, "Address must not be null");
-		SecureRandom secureRandom = new SecureRandom();
-		int secureRandomId = secureRandom.nextInt(1_000_000);
+		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
 		Location location = new Location(secureRandomId, name, address);
 		locationRepository.save(location);
 		return "redirect:/locations";

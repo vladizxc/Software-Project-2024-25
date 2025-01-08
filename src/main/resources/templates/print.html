@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Title</title>
 </head>
 <body>
-name: <div th:text="${ticket.name}">Error</div> <br>
-id: <div th:text="${ticket.id}"></div>
-type: <div th:text="${ticket.ticketType}"></div>
+NAME: <div th:text="${ticket.name}">Error</div>
+FESTIVAL: <div th:text="${festival}"></div>
+ID: <div th:text="${ticket.id}"></div>
+TICKETART: <div th:text="${ticket.ticketType}"></div>
 <div th:unless="${ticket.date == null}">date:</div> <div th:text="${ticket.date}"></div>
 </body>
 </html>

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     lang="de">
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
@@ -29,12 +30,12 @@
 
             <div class="form-section" style="margin-bottom: 20px;">
                 <label style="margin-right: 10px;">Minimum:</label>
-                <input type="number" name="min" placeholder="" step="1" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <input type="number" name="min" placeholder="" step="1" min="1" style="padding: 5px; margin-right: 10px;" required>
             </div>
 
             <div class="form-section" style="margin-bottom: 20px;">
                 <label style="margin-right: 10px;">vorhandener Bestand:</label>
-                <input type="number" name="quantity" placeholder="" step="1" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <input type="number" name="quantity" placeholder="" step="1" min="1" style="padding: 5px; margin-right: 10px;" required>
             </div>
 
             <div class="form-section" style="margin-bottom: 20px;">

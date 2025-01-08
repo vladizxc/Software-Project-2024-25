@@ -2,9 +2,7 @@ package festivalmanager.festival.stage;
 
 import com.mysema.commons.lang.Assert;
 import festivalmanager.festival.Festival;
-import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
-import festivalmanager.festival.lineup.LineupManagement;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;

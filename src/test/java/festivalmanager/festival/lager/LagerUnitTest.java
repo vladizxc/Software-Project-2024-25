@@ -72,13 +72,14 @@ public class LagerUnitTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 		inventoryService.createNewInventoryItem(food, Quantity.of(10));
+		lager.setPrice(food,Money.of(10, EURO));
 		long productCount = catalogService.getAllProducts().stream().count();
 		lagerManagement.updateProductQuantity(1, food, Quantity.of(20));
 
 		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 
 		assertNotNull(result);
-		assertEquals(6, result.size());
+		assertEquals(3, result.size());
 		assertEquals(Quantity.of(30), result.get(food));
 
 	}

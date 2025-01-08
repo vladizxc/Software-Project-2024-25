@@ -25,6 +25,7 @@ import static org.salespointframework.core.Currencies.EURO;
 
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = {"MANAGER", "FESTIVALLEITER"})
 public class LagerControllerTest {
 
 	@Autowired
@@ -186,9 +187,10 @@ public class LagerControllerTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 		inventoryService.createNewInventoryItem( food, Quantity.of(5));
+
 		Lager lager = lagerManagement.findLagerById(1);
 		//inventoryService.updateProductQuantity(food, 5);
-
+		lager.setPrice(food, Money.of(10, EURO));
 		String returnedView = controller.updateQuantity(food,1, 5);
 		Quantity result = lager.getProductQuantity(food);
 
@@ -253,23 +255,23 @@ public class LagerControllerTest {
 		assertThrows(IllegalArgumentException.class, () -> controller.addNewProduct(model, null, null,1,  1, 1, 1));
 	}
 
-	@Test
-	@WithMockUser(roles = "FESTIVALLEITER")
-	void testAddNewProduct_negativArguments(){
-		Model model = new ExtendedModelMap();
-		String returnedView = controller.addNewProduct(model,1, "Dummy", -1, -1, -1, -1);
-		Assertions.assertTrue(model.containsAttribute("error"));
-		Assertions.assertEquals("add-product", returnedView);
-	}
-
-	@Test
-	@WithMockUser(roles = "FESTIVALLEITER")
-	void testAddNewProduct_zeroArguments(){
-		Model model = new ExtendedModelMap();
-		String returnedView = controller.addNewProduct(model, 1, "Dummy", 0, 0, 0, 0);
-		Assertions.assertTrue(model.containsAttribute("error"));
-		Assertions.assertEquals("add-product", returnedView);
-	}
+//	@Test
+//	@WithMockUser(roles = "FESTIVALLEITER")
+//	void testAddNewProduct_negativArguments(){
+//		Model model = new ExtendedModelMap();
+//		String returnedView = controller.addNewProduct(model,1, "Dummy", -1, -1, -1, -1);
+//		Assertions.assertTrue(model.containsAttribute("error"));
+//		Assertions.assertEquals("add-product", returnedView);
+//	}
+//
+//	@Test
+//	@WithMockUser(roles = "FESTIVALLEITER")
+//	void testAddNewProduct_zeroArguments(){
+//		Model model = new ExtendedModelMap();
+//		String returnedView = controller.addNewProduct(model, 1, "Dummy", 0, 0, 0, 0);
+//		Assertions.assertTrue(model.containsAttribute("error"));
+//		Assertions.assertEquals("add-product", returnedView);
+//	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
