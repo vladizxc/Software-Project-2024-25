@@ -77,7 +77,7 @@ public class 	ArtistController {
 			}
 		}
 
-		//check if artistprice is 0 or below zero
+		//check if artistprice is 0 or below 0
 		if(price.isNegativeOrZero()){
 			throw new IllegalArgumentException("The artists price has to be greater than zero!");
 		}
