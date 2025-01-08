@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Festival Auswählen</title>
+</head>
+<body>
+<div class="header" style="padding: 20px; background-color: gray">
+    <div>Umsatz</div>
+</div>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<div style="padding: 20px;">
+    <h2>Festival auswählen</h2>
+    <table style = "width:50%">
+        <tr>
+            <th>Festival</th>
+            <th>Anzeigen</th>
+        </tr>
+        <tr th:each="festival : ${festival}">
+            <td th:text="${festival.getName()}">id</td>
+            <td>
+                <form th:action="@{catering_accountancy/{festivalId}(festivalId=${festival.getId()})}"><button>Anzeigen</button></form>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

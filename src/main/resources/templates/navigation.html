@@ -19,7 +19,10 @@
 
         <a class="item" href="stage.html" th:href="@{/stage}" sec:authorize="hasRole('FESTIVALLEITER')" th:text="#{nav.stage}">Catering</a>
 
-        <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')"
+        <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
+           th:text="#{nav.accountancy}">Umsatz</a>
+
+        <a class="item" href="catering-accountancy.html" th:href="@{/catering_accountancy}" sec:authorize="hasRole ('FESTIVALLEITER')"
            th:text="#{nav.accountancy}">Umsatz</a>
 
         <a class="item" href="/festival/edit" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Festivals</a>

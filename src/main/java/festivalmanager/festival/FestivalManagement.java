@@ -1,5 +1,6 @@
 package festivalmanager.festival;
 
+import festivalmanager.festival.lager.Lager;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -87,8 +88,8 @@ public class FestivalManagement {
 
 		Map<Long, List<Integer>> leiterFestivalMap = festivals.stream()
 			.collect(Collectors.groupingBy(
-				Festival::getLeiterId,  // Schlüssel: Leiter ID
-				Collectors.mapping(Festival::getId, Collectors.toList()) // Wert: Liste der Festival IDs
+				Festival::getLeiterId,
+				Collectors.mapping(Festival::getId, Collectors.toList())
 			));
 
 		return leiterFestivalMap;
