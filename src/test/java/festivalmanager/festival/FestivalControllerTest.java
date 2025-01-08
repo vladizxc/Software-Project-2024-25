@@ -127,10 +127,17 @@ public class FestivalControllerTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testGetFestivalArea(){
+		festivalManagement
+			.findById(1)
+			.getAreas()
+			.stream()
+			.toList()
+			.stream()
+			.forEach(festivalManagement.findById(1)::removeArea);
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
-		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
 		UUID id = festivalManagement.findById(1).getAreas().stream().findFirst().get().getId();
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1 + "/" + id, returnedView);
 		returnedView = festivalController.editArea(model,1, id);
 		Assertions.assertEquals("festival/festival_areas", returnedView);
 		Assertions.assertEquals(festivalManagement.findById(1), ((Festival)model.getAttribute("festival")));
@@ -144,12 +151,19 @@ public class FestivalControllerTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testEditArea(){
+		festivalManagement
+			.findById(1)
+			.getAreas()
+			.stream()
+			.toList()
+			.stream()
+			.forEach(festivalManagement.findById(1)::removeArea);
 		Model model = new ExtendedModelMap();
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
-		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
 		UUID id = festivalManagement.findById(1).getAreas().stream().findFirst().get().getId();
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1 + "/" + id, returnedView);
 		returnedView = festivalController.editArea(1,model, id, "newName", "CATERING", 23);
-		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1 + "/" + id, returnedView);
 		festivalController.editArea(model, 1, id);
 		Assertions.assertEquals("newName", ((Area)model.getAttribute("area")).getName());
 		Assertions.assertEquals("CATERING", ((Area)model.getAttribute("area")).getType().getTypeName());
@@ -160,9 +174,16 @@ public class FestivalControllerTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testDeleteArea(){
 		Model model = new ExtendedModelMap();
+		festivalManagement
+			.findById(1)
+			.getAreas()
+			.stream()
+			.toList()
+			.stream()
+			.forEach(festivalManagement.findById(1)::removeArea);
 		String returnedView = festivalController.createArea("Area1",model, 4, "STAGE", 1);
-		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
 		UUID id = festivalManagement.findById(1).getAreas().stream().findFirst().get().getId();
+		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1 + "/" + id, returnedView);
 		long before = festivalManagement.findById(1).getAreas().stream().count();
 		returnedView = festivalController.deleteArea(model, 1, id);
 		Assertions.assertEquals("redirect:/festival/edit/areas/" + 1, returnedView);
