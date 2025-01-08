@@ -34,7 +34,7 @@
         <br>
         <label for="price">Preis</label>
         <br>
-        <input type="number" name="price" id="price" step="0.01" th:value="${resource.stringOfPrice}"/>
+        <input type="number" name="price" id="price" step="0.01" th:value="${resource.getPrice().getNumber().doubleValue()}"/>
         <span id="currency-symbol">€</span>
         <br>
         <label for="quantity">verfügbare Menge</label>
