@@ -77,6 +77,11 @@ public class 	ArtistController {
 			}
 		}
 
+		//check if artistprice is 0 or below zero
+		if(price.isNegativeOrZero()){
+			throw new IllegalArgumentException("The artists price has to be greater than zero!");
+		}
+
 		artistManagement.createArtist(form.getName(), price);
 
 		return "redirect:/artists";
