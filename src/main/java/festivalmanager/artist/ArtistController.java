@@ -69,7 +69,7 @@ public class 	ArtistController {
 		Money price = Money.of(form.getPrice(), "EUR");
 
 		//check if name is unique
-		List<Artist> artists= artistManagement.findAll().stream().toList();
+		List<Artist> artists = artistManagement.findAll().stream().toList();
 
 		for(Artist artist : artists){
 			if(form.getName().equals(artist.getName())){
@@ -133,11 +133,23 @@ public class 	ArtistController {
 		}
 
 		if(!form.getName().isEmpty()){
+			//check if name is unique
+			List<Artist> artists = artistManagement.findAll().stream().toList();
+
+			for(Artist artist : artists){
+				if(form.getName().equals(artist.getName())){
+					throw new IllegalArgumentException("Artist with the name '" + form.getName() + "' already exists!");
+				}
+			}
 			artistManagement.changeArtistName(artistId, form.getName());
 		}
 
 		if(form.getPrice() != null){
 			Money price = Money.of(form.getPrice(), "EUR");
+			//check if artistprice is 0 or below 0
+			if(price.isNegativeOrZero()){
+				throw new IllegalArgumentException("The artists price has to be greater than zero!");
+			}
 			artistManagement.changeArtistPrice(artistId, price);
 		}
 
