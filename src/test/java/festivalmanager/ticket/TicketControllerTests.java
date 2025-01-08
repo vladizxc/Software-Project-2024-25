@@ -158,8 +158,7 @@ public class TicketControllerTests {
 
 	@Test
 	public void validateTicket() {
-
-		Ticket ticket = ticketManagement.createCampingTicket("name", 0, 0.);
+		Ticket ticket = ticketManagement.createCampingTicket("name", 2, 0.);
 
 		Model model = new ExtendedModelMap();
 		VerificationForm verificationForm = new VerificationForm(String.valueOf(ticket.getId()));
