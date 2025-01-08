@@ -43,6 +43,17 @@ public class FestivalManagement {
 		if (startDate.isAfter(endDate)) {
 			throw new IllegalArgumentException("start darf nicht nach ende sein");
 		}
+		if (festivalRepository
+				.findAll()
+				.filter(festival1 -> festival1.getLocationId().equals(locationId))
+				.stream()
+				.map(festival1 -> {var dates = festival1.getDates();
+				dates.retainAll(startDate.datesUntil(endDate).collect(Collectors.toCollection(ArrayList::new)));
+				return !dates.isEmpty();})
+				.reduce(false, (a, b) -> a || b)
+		) {
+			throw new IllegalArgumentException("Location zu angegebenem datum schon besetzt");
+		}
 		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId));
 
 	}
@@ -62,6 +73,18 @@ public class FestivalManagement {
 	public Festival updateFestival(Festival festival) {
 		if (festival.getStartDate().isAfter(festival.getEndDate())) {
 			throw new IllegalArgumentException("start darf nicht nach ende sein");
+		}
+		if (festivalRepository
+				.findAll()
+				.filter(festival1 -> ! (festival1.getId() == festival.getId()))
+				.filter(festival1 -> festival1.getLocationId().equals(festival.getLocationId()))
+				.stream()
+				.map(festival1 -> {var dates = festival1.getDates();
+				dates.retainAll(festival.getStartDate().datesUntil(festival.getEndDate()).collect(Collectors.toCollection(ArrayList::new)));
+				return !dates.isEmpty();})
+			.reduce(false, (a, b) -> a || b)
+		) {
+			throw new IllegalArgumentException("Location zu angegebenem datum schon besetzt");
 		}
 		return festivalRepository.save(festival);
 	}
