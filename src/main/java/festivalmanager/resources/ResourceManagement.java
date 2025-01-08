@@ -1,5 +1,6 @@
 package festivalmanager.resources;
 
+import org.javamoney.moneta.Money;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
@@ -49,8 +50,8 @@ public class ResourceManagement {
 	 * @param price
 	 * @return Resource
 	 */
-	public Resource newResource(String name, String category, MonetaryAmount price){
-		if (resourceCatalog
+	public Resource newResource(String name, String category, Money price){
+  if (resourceCatalog
 			.findAll()
 			.map(resource1 -> resource1.getName().equals(name))
 			.stream().reduce(false, (a, b) -> a || b)
@@ -92,8 +93,9 @@ public class ResourceManagement {
 	 * @param quantity
 	 * @return Resource
 	 */
-	public Resource editResource(Resource resource, String name, String category, MonetaryAmount price, Quantity quantity){
-		if (resourceCatalog
+
+	public Resource editResource(Resource resource, String name, String category, Money price, Quantity quantity){
+  if (resourceCatalog
 			.findAll()
 			.filter(resource1 -> !resource1.getId().equals(resource.getId()))
 			.map(resource1 -> resource1.getName().equals(name))

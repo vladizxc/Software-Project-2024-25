@@ -92,8 +92,6 @@ public class LagerManagement {
 	 */
 	public void updateProductQuantity(Integer id, Product product, Quantity newQuantity) {
 		Lager lager = findLagerById(id);
-//		Map<Product, Quantity> productQuantities = lager.getProductQuantityMap();
-
 //		if (!productQuantities.containsKey(product)) {
 //			productQuantities.put(product, Quantity.of(0));
 //		}
@@ -103,12 +101,12 @@ public class LagerManagement {
 
 		updateProductQuantityMap(id, inventoryService.getAllProductsWithQuantities());
 
-		//productQuantities.putAll(inventoryService.getAllProductsWithQuantities());
+
+		double priceOfProduct = lager.getPrice(product).getNumber().doubleValue();
+		int newQuantityAsInt = newQuantity.getAmount().intValue();
+		double expense = priceOfProduct * newQuantityAsInt;
+		lager.setLagerExpenses(expense);
 		lagerRepository.save(lager);
-//		double oldQuantityAsDouble = oldQuantity.getAmount().doubleValue();
-//		double newQuantityAsDouble = newQuantity.getAmount().doubleValue();
-//		double expense = newQuantityAsDouble - oldQuantityAsDouble;
-//		lager.setLagerExpenses(expense);
 	}
 
 	/**
@@ -336,6 +334,10 @@ public class LagerManagement {
 		inventory.findAll().forEach(item -> {
 			lager.getProductQuantityMap().put(item.getProduct(), item.getQuantity());
 		});
+	}
+
+	public LagerRepository getLagerRepository() {
+		return lagerRepository;
 	}
 }
 

@@ -1,5 +1,6 @@
 package festivalmanager.resources;
 
+import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.quantity.Quantity;
@@ -40,10 +41,7 @@ public class ResourceControllerTests {
 	public void testEditWithId(){
 		Model model = new ExtendedModelMap();
 		Resource resource = resourceManagement.newResource("name", "Stage",
-			Monetary.getDefaultAmountFactory()
-			.setCurrency(Monetary.getCurrency("EUR"))
-			.setNumber(43)
-			.create());
+			Money.of(43, Monetary.getCurrency("EUR")));
 		String returnedView = resourceController.edit(model, resource.getId());
 		Assertions.assertEquals("resources/resources_edit", returnedView);
 		Assertions.assertEquals("name",
@@ -89,10 +87,7 @@ public class ResourceControllerTests {
 	public void testEditPost(){
 		Model model = new ExtendedModelMap();
 		Resource resource = resourceManagement.newResource("name", "Stage",
-			Monetary.getDefaultAmountFactory()
-				.setCurrency(Monetary.getCurrency("EUR"))
-				.setNumber(43)
-				.create());
+			Money.of(43, Monetary.getCurrency("EUR")));
 		String returnedView = resourceController.edit(model,
 			resource.getId(),
 			"newname",
@@ -120,10 +115,7 @@ public class ResourceControllerTests {
 	public void testDelete(){
 		Model model = new ExtendedModelMap();
 		Resource resource = resourceManagement.newResource("name", "Stage",
-			Monetary.getDefaultAmountFactory()
-				.setCurrency(Monetary.getCurrency("EUR"))
-				.setNumber(43)
-				.create());
+			Money.of(43, Monetary.getCurrency("EUR")));
 		List<Resource> before = resourceManagement.findAll().stream().toList();
 		String returnedView = resourceController.delete(model, resource.getId());
 		List<Resource> after = resourceManagement.findAll().stream().toList();

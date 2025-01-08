@@ -1,5 +1,6 @@
 package festivalmanager.resources;
 
+import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -94,10 +95,11 @@ public class ResourceController {
 	public String create(@RequestParam("name") String name,
 						 @RequestParam("price") Double doubleOfPrice,
 						 @RequestParam("category") String category, Model model) {
-		MonetaryAmount price = Monetary.getDefaultAmountFactory()
-			.setCurrency(Monetary.getCurrency("EUR"))
-			.setNumber(doubleOfPrice)
-			.create();
+//		MonetaryAmount price = Monetary.getDefaultAmountFactory()
+//			.setCurrency(Monetary.getCurrency("EUR"))
+//			.setNumber(doubleOfPrice)
+//			.create();
+		Money price = Money.of(doubleOfPrice, Monetary.getCurrency("EUR"));
 		return "redirect:/resources/edit/"+resourceManagement.newResource(name, category, price).getId();
 	}
 
@@ -120,10 +122,11 @@ public class ResourceController {
 					   @RequestParam("category") String category,
 					   @RequestParam("quantity") long quantity) {
 		Resource resource = resourceManagement.findById(resourceId);
-		MonetaryAmount price = Monetary.getDefaultAmountFactory()
-			.setCurrency(Monetary.getCurrency("EUR"))
-			.setNumber(doubleOfPrice)
-			.create();
+//		MonetaryAmount price = Monetary.getDefaultAmountFactory()
+//			.setCurrency(Monetary.getCurrency("EUR"))
+//			.setNumber(doubleOfPrice)
+//			.create();
+		Money price = Money.of(doubleOfPrice, Monetary.getCurrency("EUR"));
 		resourceManagement.editResource(resource, name, category, price, Quantity.of(quantity));
 		return "redirect:/resources/edit/"+resource.getId();
 	}

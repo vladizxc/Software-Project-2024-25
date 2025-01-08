@@ -72,6 +72,7 @@ public class LagerUnitTest {
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 		inventoryService.createNewInventoryItem(food, Quantity.of(10));
+		lager.setPrice(food,Money.of(10, EURO));
 		long productCount = catalogService.getAllProducts().stream().count();
 		lagerManagement.updateProductQuantity(1, food, Quantity.of(20));
 
