@@ -206,6 +206,7 @@ public class CateringController {
 		Lager lager = lagerManagement.findLagerById(id);
 		lager.syncWithInventory(inventoryService);
 		lager.setCateringRevenue(cateringTotal);
+		lagerManagement.getLagerRepository().save(lager);
 		lagerManagement.lowStock(id);
 		cateringTotal = 0;
 		return "redirect:/cart/" + id;
