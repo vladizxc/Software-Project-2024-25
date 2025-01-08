@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.List;
+
 @Controller
 @PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSMITGLIED')")
 public class 	ArtistController {
@@ -65,6 +67,15 @@ public class 	ArtistController {
 		}
 
 		Money price = Money.of(form.getPrice(), "EUR");
+
+		//check if name is unique
+		List<Artist> artists= artistManagement.findAll().stream().toList();
+
+		for(Artist artist : artists){
+			if(form.getName().equals(artist.getName())){
+				throw new IllegalArgumentException("Artist with the name '" + form.getName() + "' already exists!");
+			}
+		}
 
 		artistManagement.createArtist(form.getName(), price);
 
