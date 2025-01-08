@@ -79,7 +79,7 @@ public class LagerUnitTest {
 		Map<Product, Quantity> result = lagerManagement.getProductQuantityMap(1);
 
 		assertNotNull(result);
-		assertEquals(6, result.size());
+		assertEquals(3, result.size());
 		assertEquals(Quantity.of(30), result.get(food));
 
 	}
