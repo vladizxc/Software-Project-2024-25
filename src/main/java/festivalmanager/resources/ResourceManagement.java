@@ -51,6 +51,13 @@ public class ResourceManagement {
 	 * @return Resource
 	 */
 	public Resource newResource(String name, String category, Money price){
+  if (resourceCatalog
+			.findAll()
+			.map(resource1 -> resource1.getName().equals(name))
+			.stream().reduce(false, (a, b) -> a || b)
+		) {
+			throw new IllegalArgumentException("name muss einzigartig sein");
+		}
 
 		Resource resource = new Resource(name, price);
 		resource.addCategory(category);
@@ -86,7 +93,16 @@ public class ResourceManagement {
 	 * @param quantity
 	 * @return Resource
 	 */
+
 	public Resource editResource(Resource resource, String name, String category, Money price, Quantity quantity){
+  if (resourceCatalog
+			.findAll()
+			.filter(resource1 -> !resource1.getId().equals(resource.getId()))
+			.map(resource1 -> resource1.getName().equals(name))
+			.stream().reduce(false, (a, b) -> a || b)
+		) {
+			throw new IllegalArgumentException("name muss einzigartig sein");
+		}
 		resource.setName(name);
 		resource.setPrice(price);
 		resource.removeCategory(resource.getCategory());
