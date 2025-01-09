@@ -13,7 +13,9 @@
 <a th:text="${message}">FEHLER</a>
 <form th:action="@{/account/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
 <br>
-<a>Manager</a>
+<div class="container">
+<div class="vertical-box">
+<h2>Manager</h2>
 <table style = "width:50%">
     <tr>
         <th>Benutzername</th>
@@ -33,7 +35,7 @@
     </tr>
 </table>
 <br>
-<a>Festivalleiter</a>
+<h2>Festivalleiter</h2>
 <table style = "width:50%">
     <tr>
         <th>Benutzername</th>
@@ -53,7 +55,7 @@
     </tr>
 </table>
 <br>
-<a>Planungsteam</a>
+<h2>Planungsteam</h2>
 <table style = "width:50%">
     <tr>
         <th>Benutzername</th>
@@ -73,7 +75,7 @@
     </tr>
 </table>
 <br>
-<a>Sicherheitspersonal</a>
+<h2>Sicherheitspersonal</h2>
 <table style = "width:50%">
     <tr>
         <th>Benutzername</th>
@@ -93,7 +95,7 @@
     </tr>
 </table>
 <br>
-<a>Verkaufsmitarbeiter</a>
+<h2>Verkaufsmitarbeiter</h2>
 <table style = "width:50%">
     <tr>
         <th>Benutzername</th>
@@ -113,7 +115,7 @@
     </tr>
 </table>
 <br>
-<a>Cateringpersonal</a>
+<h2>Cateringpersonal</h2>
 <table style = "width:50%">
     <tr>
         <th>Benutzername</th>
@@ -132,6 +134,34 @@
         </td>
     </tr>
 </table>
+</div>
+    <div class="vertical-box">
+        <form th:action="@{/account/search}" method="post">
+            <h2>Mitarbeiter suchen:</h2>
+            <input type="text" id="search" name="search"/>
+            <button type="submit">Suchen</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Benutzername</th>
+                <th>Gehalt/Tag</th>
+                <th>Benutzer bearbeiten</th>
+                <th>Benutzer löschen</th>
+            </tr>
+            <tr th:each="account : ${searchedUsers}">
+                <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                <td th:text="${account.getSalaryPerDay()}">salary</td>
+                <td>
+                    <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
 
 </body>
 </html>
