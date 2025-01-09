@@ -89,7 +89,8 @@ public class TicketController {
 			return "ticket";*/
 		}
 		if(ticketForm.getDate().equals("camping")) {
-			ticket = ticketManagement.createCampingTicket(ticketForm.getName(),festivalID);
+			Double price = festival.getCampTicketPrice();
+			ticket = ticketManagement.createCampingTicket(ticketForm.getName(),festivalID, price);
 		} else {
 			try {
 				LocalDate date = LocalDate.parse(ticketForm.getDate());
@@ -97,7 +98,8 @@ public class TicketController {
 					result.rejectValue("date", "NotInDateRange");
 					return "ticket";
 				}
-				ticket = ticketManagement.createDayTicket(ticketForm.getName(),festivalID, date);
+				Double price = festival.getDayTicketPrice();
+				ticket = ticketManagement.createDayTicket(ticketForm.getName(),festivalID, date, price);
 			} catch (DateTimeParseException e) {
 				result.rejectValue("date", "NotADate");
 				return "ticket";

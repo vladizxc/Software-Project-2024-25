@@ -23,16 +23,16 @@ public class TicketManagementIntegrationTests {
 	public void createsUsersTest() {
 		Assertions.assertEquals(ticketManagement.findAll().stream().count(), 0);
 
-		ticketManagement.createDayTicket("name", 0, LocalDate.EPOCH);
-		ticketManagement.createDayTicket("name", 0, LocalDate.EPOCH);
-		ticketManagement.createCampingTicket("name", 0);
+		ticketManagement.createDayTicket("name", 0, LocalDate.EPOCH, 0.);
+		ticketManagement.createDayTicket("name", 0, LocalDate.EPOCH, 0.);
+		ticketManagement.createCampingTicket("name", 0, 0.);
 
 		Assertions.assertEquals(ticketManagement.findAll().stream().count(), 3);
 	}
 
 	@Test
 	public void findTicketByIdTest() {
-		Ticket ticket = ticketManagement.createCampingTicket("name", 0);
+		Ticket ticket = ticketManagement.createCampingTicket("name", 0, 0.);
 
 		Assertions.assertSame(ticketManagement.findById(ticket.getId()), ticket);
 		Assertions.assertNull(ticketManagement.findById(UUID.randomUUID()));
@@ -40,9 +40,9 @@ public class TicketManagementIntegrationTests {
 
 	@Test
 	public void findTicketsByFestivalId() {
-		ticketManagement.createCampingTicket("name", 0);
-		ticketManagement.createCampingTicket("name", 0);
-		Ticket ticket = ticketManagement.createCampingTicket("name", 1);
+		ticketManagement.createCampingTicket("name", 0, 0.);
+		ticketManagement.createCampingTicket("name", 0, 0.);
+		Ticket ticket = ticketManagement.createCampingTicket("name", 1, 0.);
 
 		Assertions.assertEquals(ticketManagement.findByFestivalId(0).stream().count(), 2);
 		Assertions.assertSame(ticketManagement.findByFestivalId(ticket.getFestivalId()).stream().findFirst().orElse(null), ticket);

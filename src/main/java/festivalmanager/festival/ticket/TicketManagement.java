@@ -20,8 +20,8 @@ public class TicketManagement {
 	 * @param festivalId
 	 * @return camping ticket object that was created
 	 */
-	public Ticket createCampingTicket(String name, Integer festivalId) {
-		return ticketRepository.save(new Ticket(name, Ticket.TicketType.CAMPING_TICKET, null, festivalId));
+	public Ticket createCampingTicket(String name, Integer festivalId, Double boughtPrice) {
+		return ticketRepository.save(new Ticket(name, Ticket.TicketType.CAMPING_TICKET, null, festivalId, boughtPrice));
 	}
 
 	/**
@@ -31,8 +31,8 @@ public class TicketManagement {
 	 * @param date
 	 * @return day ticket object that was created
 	 */
-	public Ticket createDayTicket(String name, Integer festivalId, LocalDate date) {
-		return ticketRepository.save(new Ticket(name, Ticket.TicketType.DAY_TICKET, date, festivalId));
+	public Ticket createDayTicket(String name, Integer festivalId, LocalDate date, Double boughtPrice) {
+		return ticketRepository.save(new Ticket(name, Ticket.TicketType.DAY_TICKET, date, festivalId, boughtPrice));
 	}
 
 	/**
