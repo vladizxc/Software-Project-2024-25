@@ -181,7 +181,7 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/add")
-	public String handleLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form){
+	public String handleLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form, Errors errors){
 		model.addAttribute("lineupEntryForm", form);
 
 		Lineup lineup = lineupManagement.findById(lineupId);
@@ -191,6 +191,13 @@ public class LineupController {
 
 		LocalDateTime startDateTime = lineupDate.atTime(startTime);
 		LocalDateTime endDateTime = lineupDate.atTime(endTime);
+
+		//check if artist available
+
+		if(!artistManagement.findById(form.getArtistId()).isAvailable(startDateTime, endDateTime)){
+			errors.rejectValue("end", "ArtistNotAvailable");
+			return "lineup/festival/add_artist";
+		}
 
 		lineup.addArtist(artistManagement.findById(form.getArtistId()), startDateTime, endDateTime, stageManagement.findById(form.getStageId()));
 		lineupManagement.save(lineup);

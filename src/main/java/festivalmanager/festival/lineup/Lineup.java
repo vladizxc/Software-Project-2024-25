@@ -95,7 +95,7 @@ public class Lineup {
 		Interval interval = Interval.from(start).to(end);
 
 		//if artist doesnt have time -> Error
-		if(!artist.isAvailable(start, end)){throw new IllegalArgumentException("Artist not available during this period.");}
+		//if(!artist.isAvailable(start, end)){throw new IllegalArgumentException("Artist not available during this period.");}
 
 		//if its not the same day -> Error
 		if(!isSameDay(interval)){throw new IllegalArgumentException("Time Interval excceeds the Lineup Date.");}

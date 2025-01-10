@@ -12,10 +12,15 @@
 <form method="post" th:action="@{/artist/create}" th:object="${registrationForm}">
 
     <label for="name">Künstlername:</label>
-    <input type="text" id="name" th:field="*{name}" required/><br/>
+    <input type="text" id="name" th:field="*{name}" required th:errorclass="fieldError">
+    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red"><p>Name bereits vergeben!</p></div>
+    <br/>
 
     <label for="price">Preis:</label>
-    <input type="text" id="price" th:field="*{price}" required/><br/>
+    <input type="text" id="price" th:field="*{price}" required th:errorclass="fieldError"/>
+    <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red"><p>Preis kann nicht 0 oder negativ sein!</p></div>
+    <br/>
+
 
     <button type="submit">Neuen Künstler hinzufügen</button>
 </form>

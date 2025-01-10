@@ -77,10 +77,6 @@ public class Artist extends Product {
 	 */
 	public void assign(LocalDateTime start, LocalDateTime end){
 
-		if(!this.isAvailable(start, end)){
-			throw new IllegalArgumentException("Artist is not avaiable during this time Interval!");
-		}
-
 		Interval interval = Interval.from(start).to(end);
 		bookingPeriods.add(interval);
 	}
