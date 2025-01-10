@@ -90,13 +90,21 @@ public class LagerController {
 	 * @return "redirect:/stock/edit/" + selectedProduct.getId()
 	 */
 	@PostMapping("/stock/{lagerId}/edit/{product}/change-price")
-	String changePrice(@PathVariable("lagerId") Integer id, @PathVariable("product") Product selectedProduct, @RequestParam("price") double price) {
+	String changePrice(@PathVariable("lagerId") Integer id, @PathVariable("product") Product selectedProduct, @RequestParam("price") double price, Model model) {
 		Assert.notNull(selectedProduct, "Product must not be null");
-		if(price <= 0) {
-			throw new IllegalArgumentException("Price must be greater than zero");
+		try{
+			lagerManagement.updateProductPrice(id, selectedProduct, (Money.of(price, EURO)));
+			return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
+		} catch (IllegalArgumentException e) {
+			model.addAttribute("stock", lagerManagement.findLagerById(id));
+			model.addAttribute("selectedproduct", selectedProduct);
+			model.addAttribute("error", e.getMessage());
+		} catch (Exception e) {
+			model.addAttribute("stock", lagerManagement.findLagerById(id));
+			model.addAttribute("selectedproduct", selectedProduct);
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
 		}
-		lagerManagement.updateProductPrice(id, selectedProduct, (Money.of(price, EURO)));
-		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
+		return "edit-lager";
 	}
 
 	/**
@@ -106,14 +114,22 @@ public class LagerController {
 	 * @return "redirect:/stock/edit/" + selectedProduct.getId()
 	 */
 	@PostMapping("/stock/{lagerId}/edit/{product}/change-min")
-	String changeMinimum(@PathVariable("product") Product selectedProduct,@PathVariable("lagerId") Integer id, @RequestParam("number") int number){
+	String changeMinimum(@PathVariable("product") Product selectedProduct,@PathVariable("lagerId") Integer id, @RequestParam("number") int number, Model model) {
 		Assert.notNull(selectedProduct, "Product must not be null");
-		if(number <= 0) {
-			throw new IllegalArgumentException("Number must be greater than zero");
+		try{
+			lagerManagement.updateMinQuantity(id, selectedProduct, Quantity.of(number));
+			lagerManagement.lowStock(id);
+			return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
+		} catch (IllegalArgumentException e) {
+			model.addAttribute("stock", lagerManagement.findLagerById(id));
+			model.addAttribute("selectedproduct", selectedProduct);
+			model.addAttribute("error", e.getMessage());
+		} catch (Exception e) {
+			model.addAttribute("stock", lagerManagement.findLagerById(id));
+			model.addAttribute("selectedproduct", selectedProduct);
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
 		}
-		lagerManagement.updateMinQuantity(id, selectedProduct, Quantity.of(number));
-		lagerManagement.lowStock(id);
-		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
+		return "edit-lager";
 	}
 
 	/**
@@ -123,13 +139,21 @@ public class LagerController {
 	 * @return "redirect:/stock/{id}/edit/" + selectedProduct.getId()
 	 */
 	@PostMapping("/stock/{lagerId}/edit/{product}/change-quantity")
-	String updateQuantity(@PathVariable("product") Product selectedProduct,@PathVariable("lagerId") Integer id, @RequestParam("number") int number) {
+	String updateQuantity(@PathVariable("product") Product selectedProduct,@PathVariable("lagerId") Integer id, @RequestParam("number") int number, Model model) {
 		Assert.notNull(selectedProduct, "Product must not be null");
-		if(number <= 0) {
-			throw new IllegalArgumentException("Number must be greater than zero");
+		try{
+			lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
+			return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
+		}  catch (IllegalArgumentException e) {
+			model.addAttribute("stock", lagerManagement.findLagerById(id));
+			model.addAttribute("selectedproduct", selectedProduct);
+			model.addAttribute("error", e.getMessage());
+		} catch (Exception e) {
+			model.addAttribute("stock", lagerManagement.findLagerById(id));
+			model.addAttribute("selectedproduct", selectedProduct);
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
 		}
-		lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
-		return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
+		return "edit-lager";
 	}
 
 	/**
@@ -139,10 +163,13 @@ public class LagerController {
 	 * @return "redirect:/stock/edit/" + selectedProduct.getId()
 	 */
 	@PostMapping("/stock/{lagerId}/edit/{product}/change-sellprice")
-	String changeSellPrice(@PathVariable("product") Food selectedProduct, @RequestParam("price") double price, @PathVariable("lagerId") Integer id) {
+	String changeSellPrice(@PathVariable("product") Food selectedProduct, @RequestParam("price") double price, @PathVariable("lagerId") Integer id, Model model) {
 		Assert.notNull(selectedProduct, "Product must not be null");
-		if(price <= 0) {
-			throw new IllegalArgumentException("Price must be greater than zero");
+		if(price <= 0 ) {
+			model.addAttribute("stock", lagerManagement.findLagerById(id));
+			model.addAttribute("selectedproduct", selectedProduct);
+			model.addAttribute("error", "Der Preis darf nicht negativ oder 0 sein!");
+			return "edit-lager";
 		}
 		selectedProduct.setPrice(Money.of(price, EURO));
 		catalogService.saveProduct(selectedProduct);
@@ -183,8 +210,15 @@ public class LagerController {
 	@PostMapping("/stock/{lagerId}/add/new")
 	String addNewProduct(Model model,@PathVariable("lagerId") Integer id,  @RequestParam("name") String name, @RequestParam("price") double price, @RequestParam("min") int min, @RequestParam("quantity") int quantity, @RequestParam("sellprice") double sellPrice) {
 		Assert.notNull(name, "Name must not be null");
-		lagerManagement.addNewProduct( id, name, price, min, quantity, sellPrice);
-		return "redirect:/stock/" + id;
+		try {
+			lagerManagement.addNewProduct(id, name, price, min, quantity, sellPrice);
+			return "redirect:/stock/" + id;
+		} catch (IllegalArgumentException e) {
+			model.addAttribute("error", e.getMessage());
+		} catch (Exception e) {
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+		}
+		return "add-product";
 	}
 
 	/**

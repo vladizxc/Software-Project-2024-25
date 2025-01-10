@@ -42,7 +42,6 @@ public class LagerControllerTest {
 	@BeforeEach
 	void setUp() {
 		Lager lager = lagerManagement.findLagerById(1);
-
 	}
 
 	@Test
@@ -95,32 +94,46 @@ public class LagerControllerTest {
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangePrice_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.changePrice(1, null, 10));
+		assertThrows(IllegalArgumentException.class, () -> controller.changePrice(1, null, 10, new ExtendedModelMap()));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangePrice_negativePrice() {
-		assertThrows(IllegalArgumentException.class, () -> controller.changePrice(1, new Food("Dummy", Money.of(10, EURO)), -1));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.changePrice(1,
+			new Food("Dummy", Money.of(10, EURO)), -1.0, model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Der Preis muss größer als 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangePrice_priceIsZero() {
-		assertThrows(IllegalArgumentException.class, () -> controller.changePrice(1, new Food("Dummy", Money.of(10, EURO)), 0));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.changePrice(1, new Food("Dummy", Money.of(10, EURO)), 0.0, model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Der Preis muss größer als 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangePrice_validArguments() {
+		Model model = new ExtendedModelMap();
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
-		controller.changePrice(1, food, 5);
+		controller.changePrice(1, food, 5, model);
 		Lager lager = lagerManagement.findLagerById(1);
 		Assertions.assertTrue(lagerManagement.getPrices(1).containsKey(food));
 		assertEquals(Money.of(5, EURO), lagerManagement.getPrice(lager.getId(), food));
 
-		String returnedView = controller.changePrice(1, food, 5);
+		String returnedView = controller.changePrice(1, food, 5, model);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView);
 	}
@@ -128,35 +141,48 @@ public class LagerControllerTest {
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeMinimum_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.changeMinimum( null, 1, 10));
+		assertThrows(IllegalArgumentException.class, () -> controller.changeMinimum( null, 1, 10, new ExtendedModelMap()));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeMinimum_negativeMinimum() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		assertThrows(IllegalArgumentException.class, () -> controller.changeMinimum(food, 1, -1));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.changeMinimum(
+			new Food("Dummy", Money.of(10, EURO)), 1, -1,  model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Die Anzahl muss größer als 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeMinimum_minimumIsZero() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		assertThrows(IllegalArgumentException.class, () -> controller.changeMinimum(food,1, 0));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.changeMinimum(
+			new Food("Dummy", Money.of(10, EURO)), 1, 0,  model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Die Anzahl muss größer als 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeMinimum_validArguments() {
+		Model model = new ExtendedModelMap();
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 		inventoryService.updateProductQuantity(food, 5);
-		controller.changeMinimum(food,1, 5);
+		controller.changeMinimum(food,1, 5, model);
 		Lager lager = lagerManagement.findLagerById(1);
 		Assertions.assertTrue(lagerManagement.getMinStockLevels(1).containsKey(food));
 		Assertions.assertEquals(Quantity.of(5), lager.getMinQuantity(food));
 
-		String returnedView = controller.changeMinimum(food,1, 5);
+		String returnedView = controller.changeMinimum(food,1, 5, model);
 		Assertions.assertNotNull(returnedView);
 		Assertions.assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView);
 	}
@@ -164,26 +190,39 @@ public class LagerControllerTest {
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testUpdateQuantity_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.updateQuantity(null,1, 10));
+		assertThrows(IllegalArgumentException.class, () -> controller.updateQuantity(null,1, 10, new ExtendedModelMap()));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testUpdateQuantity_negativeQuantity() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		assertThrows(IllegalArgumentException.class, () -> controller.updateQuantity(food, 1, -1));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.updateQuantity(
+			new Food("Dummy", Money.of(10, EURO)), 1, -1,  model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Die Anzahl muss größer als 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testUpdateQuantity_QuantityIsZero() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		assertThrows(IllegalArgumentException.class, () -> controller.updateQuantity(food, 1, 0));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.updateQuantity(
+			new Food("Dummy", Money.of(10, EURO)), 1, 0,  model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Die Anzahl muss größer als 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testUpdateQuantity_validArguments() {
+		Model model = new ExtendedModelMap();
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 		inventoryService.createNewInventoryItem( food, Quantity.of(5));
@@ -191,7 +230,7 @@ public class LagerControllerTest {
 		Lager lager = lagerManagement.findLagerById(1);
 		//inventoryService.updateProductQuantity(food, 5);
 		lager.setPrice(food, Money.of(10, EURO));
-		String returnedView = controller.updateQuantity(food,1, 5);
+		String returnedView = controller.updateQuantity(food,1, 5, model);
 		Quantity result = lager.getProductQuantity(food);
 
 		Assertions.assertEquals(Quantity.of(10), result);
@@ -202,30 +241,43 @@ public class LagerControllerTest {
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeSellPrice_productIsNull() {
-		assertThrows(IllegalArgumentException.class, () -> controller.changeSellPrice(null, 10, 1));
+		assertThrows(IllegalArgumentException.class, () -> controller.changeSellPrice(null, 10, 1, new ExtendedModelMap()));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeSellPrice_negativeSellPrice() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		assertThrows(IllegalArgumentException.class, () -> controller.changeSellPrice(food, -1, 1));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.changeSellPrice(
+			new Food("Dummy", Money.of(10, EURO)), -1, 1,  model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Der Preis darf nicht negativ oder 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeSellPrice_priceIsZero() {
-		Food food = new Food("Dummy", Money.of(10, EURO));
-		assertThrows(IllegalArgumentException.class, () -> controller.changeSellPrice(food, 0, 1));
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.changeSellPrice(
+			new Food("Dummy", Money.of(10, EURO)), 0, 1,  model);
+
+		Assertions.assertEquals("edit-lager", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Der Preis darf nicht negativ oder 0 sein!", model.getAttribute("error"));
 	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")
 	void testChangeSellPrice_validArguments() {
+		Model model = new ExtendedModelMap();
 		Food food = new Food("Dummy", Money.of(10, EURO));
 		catalogService.saveProduct(food);
 
-		String returnedView = controller.changeSellPrice(food, 5, 1);
+		String returnedView = controller.changeSellPrice(food, 5, 1, new ExtendedModelMap());
 		Money result = (Money) catalogService.getProduct(food.getId()).orElseThrow().getPrice();
 		Assertions.assertEquals(Money.of(5, EURO), result);
 		assertEquals("redirect:/stock/1/edit/" + food.getId(), returnedView);
@@ -255,23 +307,101 @@ public class LagerControllerTest {
 		assertThrows(IllegalArgumentException.class, () -> controller.addNewProduct(model, null, null,1,  1, 1, 1));
 	}
 
-//	@Test
-//	@WithMockUser(roles = "FESTIVALLEITER")
-//	void testAddNewProduct_negativArguments(){
-//		Model model = new ExtendedModelMap();
-//		String returnedView = controller.addNewProduct(model,1, "Dummy", -1, -1, -1, -1);
-//		Assertions.assertTrue(model.containsAttribute("error"));
-//		Assertions.assertEquals("add-product", returnedView);
-//	}
-//
-//	@Test
-//	@WithMockUser(roles = "FESTIVALLEITER")
-//	void testAddNewProduct_zeroArguments(){
-//		Model model = new ExtendedModelMap();
-//		String returnedView = controller.addNewProduct(model, 1, "Dummy", 0, 0, 0, 0);
-//		Assertions.assertTrue(model.containsAttribute("error"));
-//		Assertions.assertEquals("add-product", returnedView);
-//	}
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_negativePrice(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", -1, 1, 1, 1);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_ZeroPrice(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", 0, 1, 1, 1);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_negativeMin(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", 1, -1, 1, 1);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_ZeroMin(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", 1, 0, 1, 1);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_negativeQuantity(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", 1, 1, -1, 1);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_ZeroQuantity(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", 1, 1, 0, 1);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_negativeSellPrice(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", 1, 1, 1, -1);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
+
+	@Test
+	@WithMockUser(roles = "FESTIVALLEITER")
+	void testAddNewProduct_ZeroSellPrice(){
+		ExtendedModelMap model = new ExtendedModelMap();
+		String view = controller.addNewProduct(model, 1, "Dummy", 1, 1, 1, 0);
+
+		Assertions.assertEquals("add-product", view);
+
+		Assertions.assertTrue(model.containsAttribute("error"));
+		Assertions.assertEquals("Werte dürfen nicht negativ oder kleiner als 0 sein!", model.getAttribute("error"));
+	}
 
 	@Test
 	@WithMockUser(roles = "FESTIVALLEITER")

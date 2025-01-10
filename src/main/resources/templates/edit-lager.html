@@ -19,7 +19,7 @@
             <label style="display: block; margin-bottom: 5px;">Preis: <span th:text="${stock.getPrice(selectedproduct)}">0.30€</span></label>
             <label style="margin-right: 10px;">neuer Preis:</label>
             <form class="ui-form" th:action="@{/stock/{lagerId}/edit/{productId}/change-price(lagerId=${lagerId},productId=${product.id})}" method="post">
-                <input type="number" name="price" placeholder="€" step="0.01" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <input type="number" name="price" placeholder="€" step="0.01" min="0.01" style="padding: 5px; margin-right: 10px;" required>
                 <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
             </form>
         </div>
@@ -27,14 +27,14 @@
             <label style="display: block; margin-bottom: 5px;">Minimum: <span th:text="${stock.getMinQuantity(selectedproduct)}">3</span></label>
             <label style="margin-right: 10px;">neues Minimum:</label>
             <form class="ui-form" th:action="@{/stock/{lagerId}/edit/{productId}/change-min(lagerId=${lagerId},productId=${product.id})}" method="post">
-                <input type="number" name="number" placeholder="" step="1" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <input type="number" name="number" placeholder="" step="1" min="1" style="padding: 5px; margin-right: 10px;" required>
                 <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
             </form>
         </div>
         <div class="form-section" style="margin-bottom: 20px;">
             <label style="display: block; margin-bottom: 5px;">Nachbestellen Anzahl:</label>
             <form class="ui-form" th:action="@{/stock/{lagerId}/edit/{productId}/change-quantity(lagerId=${lagerId},productId=${product.id})}" method="post">
-                <input type="number" name="number" placeholder="" step="1" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <input type="number" name="number" placeholder="" step="1" min="1" style="padding: 5px; margin-right: 10px;" required>
                 <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
             </form>
         </div>
@@ -42,9 +42,12 @@
             <label style="display: block; margin-bottom: 5px;">Verkaufspreis: <span th:text="${selectedproduct.getPrice()}">4.99€</span></label>
             <label style="margin-right: 10px;">neuer Preis:</label>
             <form class="ui-form" th:action="@{/stock/{lagerId}/edit/{productId}/change-sellprice(lagerId=${lagerId},productId=${product.id})}" method="post">
-                <input type="number" name="price" placeholder="" step="0.01" min="0" style="padding: 5px; margin-right: 10px;" required>
+                <input type="number" name="price" placeholder="" step="0.01" min="0.01" style="padding: 5px; margin-right: 10px;" required>
                 <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
             </form>
+        </div>
+        <div th:if="${error != null}" style="color: red;">
+            <p th:text="${error}"></p>
         </div>
         <form class="ui-form" th:action="@{/stock/{lagerId}/edit/{productId}/back(lagerId=${lagerId},productId=${product.id})}" method="post">
             <button style="padding: 5px 10px; cursor: pointer;">zum Lager</button>
