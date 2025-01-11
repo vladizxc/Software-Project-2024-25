@@ -9,7 +9,7 @@
 <nav th:insert="~{navigation :: navigation}"></nav>
 <form method="post" role="form" class="ui form" id="form" th:action="@{/ticket-verification}" th:object="${verificationForm}">
     <input id="id" name="id" th:field="*{id}" th:errorclass = "fieldError" type="text" required="required"/>
-    <button type="submit">Submit</button>
+    <button type="submit">Verifizieren</button>
 
     <div th:if="${#fields.hasErrors('id')}" th:errors="*{id}" style="color: red"><p>Ungültiges Ticket</p></div>
 </form>

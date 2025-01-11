@@ -11,33 +11,33 @@
 <div class="vertical-box">
     <span th:text="${festival.name}">name</span>
     <a th:href="@{/festival/edit/{id}(id=${festival.id})}">
-        <button>back to festival</button>
+        <button>Zurück zum Festival</button>
     </a>
     <a th:href="@{/festival/areas/create/{id}(id=${festival.id})}">
-        <button>create new area</button>
+        <button>Neuen Bereich erstellen</button>
     </a>
     <div class="horizontal-box" th:each="unpickedArea:${festival.areas}">
         <span th:text="${unpickedArea.name != '' ? unpickedArea.name : 'empty name'}">empty name</span>
         <br>
         <a th:href="@{/festival/edit/areas/{id}/{areaId}(id=${festival.id}, areaId=${unpickedArea.id})}">
-            <button>edit</button>
+            <button>Bearbeiten</button>
         </a>
         <form action="/festival/areas/delete" method="post" enctype="multipart/form-data">
             <input type="hidden" name="id" th:value="${festival.id}">
             <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">delete</button>
+            <button type="submit">Löschen</button>
         </form>
         <form action="/festival/areas/close" method="post" enctype="multipart/form-data"
               th:if="${unpickedArea.closed == false}">
             <input type="hidden" name="id" th:value="${festival.id}">
             <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">close</button>
+            <button type="submit">Privat stellen</button>
         </form>
         <form action="/festival/areas/open" method="post" enctype="multipart/form-data"
               th:if="${unpickedArea.closed == true}">
             <input type="hidden" name="id" th:value="${festival.id}">
             <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">open</button>
+            <button type="submit">Öffentlich stellen</button>
         </form>
     </div>
 
@@ -54,17 +54,17 @@
         <label for="type">Typ</label>
         <br>
         <select id="type" name="type" th:field="${area.type}">
-            <option value="CAMPING">camping Bereich</option>
-            <option value="STAGE">stage Bereich</option>
-            <option value="CATERING">catering Bereich</option>
-            <option value="PARKING">park Bereich</option>
+            <option value="CAMPING">Camping-Bereich</option>
+            <option value="STAGE">Bühnen-Bereich</option>
+            <option value="CATERING">Catering-Bereich</option>
+            <option value="PARKING">Park-Bereich</option>
         </select>
         <br>
         <label for="capacity">Kapazität</label>
         <br>
         <input type="number" id="capacity" name="capacity" th:value="${area.capacity}" step="1">
         <br>
-        <button type="submit"> Bearbeiten</button>
+        <button type="submit">Bearbeiten</button>
     </form>
 </div>
 
@@ -78,7 +78,7 @@
             <input type="hidden" name="id" th:value="${festival.id}">
             <input type="hidden" name="areaId" th:value="${area.id}">
             <input type="hidden" name="accountId" th:value="${assignedAccount.id}">
-            <button type="submit">delete</button>
+            <button type="submit">Löschen</button>
         </form>
     </div>
     <form class="horizontal-box" action="/festival/areas/assign" method="post" enctype="multipart/form-data">
@@ -90,7 +90,7 @@
                     th:value="${user.getId()}">User1
             </option>
         </select>
-        <button type="submit">assign</button>
+        <button type="submit">Zuweisen</button>
     </form>
 
 </div>
@@ -106,7 +106,7 @@
             <input type="hidden" name="resourceId" th:value="${assignedResource.id}">
             <label for="quantity">Menge</label>
             <input type="number" id="quantity" name="quantity" th:value="${assignedResource.amount}" step="1">
-            <button type="submit">change</button>
+            <button type="submit">Ändern</button>
         </form>
     </div>
     <form class="horizontal-box" action="/festival/areas/add_resource" method="post" enctype="multipart/form-data">
@@ -117,7 +117,7 @@
                     th:value="${resource.id}">Ressource
             </option>
         </select>
-        <button type="submit">assign</button>
+        <button type="submit">Zuweisen</button>
     </form>
 
 </div>
@@ -128,7 +128,7 @@
         <label for="legend">Legende</label>
         <br>
         <textarea id="legend" th:field="${area.legend}" wrap="off" name="legend" th:errorclass="is-invalid" class="form-control" required="required"></textarea>
-        <button type="submit">upload</button>
+        <button type="submit">Hochladen</button>
     </form>
 </div>
 </div>

@@ -27,12 +27,12 @@
 <form method="post" role="form" th:action="@{${'/chat/user/' + accountId}}" th:object="${messageForm}" th:unless="${accountId == null}">
     <textarea th:field="*{content}" th:errorclass="fieldError" required="required"></textarea>
     <input name="id" th:value="${accountId}" type="hidden">
-    <button type="submit">Submit</button>
+    <button type="submit">Absenden</button>
 </form>
 <form method="post" role="form" th:action="@{${'/chat/group/' + groupName}}" th:object="${groupMessageForm}" th:unless="${groupName == null}">
     <textarea th:field="*{content}" th:errorclass="fieldError" required="required"></textarea>
     <input name="group" th:value="${groupName}" type="hidden">
-    <button type="submit">Submit</button>
+    <button type="submit">Absenden</button>
 </form>
 </div>
 </div>
