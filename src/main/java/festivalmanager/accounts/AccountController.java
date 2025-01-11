@@ -6,23 +6,15 @@ import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
-
-
 import org.springframework.data.util.Streamable;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-
-import org.springframework.validation.Errors;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -149,7 +141,7 @@ public class AccountController {
 			accountManagement.createFestivalUserAccount(form.getUsername(), form.getPassword(), form.getRole(), salaryPerDay);
 		}catch(java.lang.IllegalArgumentException e){
 			//name ist schon vergeben
-			model.addAttribute("error", e.getMessage());
+			model.addAttribute("error", "Benutzername ist bereits vergeben!");
 			addModelAttributesRegister(model, form);
 			return "accounts/register";
 		}catch(Exception e){
@@ -222,7 +214,7 @@ public class AccountController {
 
 			if(!accountManagement.findByUsername(form.getUsername()).equals(null)){
 				addModelAttributesEdit(model, form, festivalUserAccount);
-				model.addAttribute("error", "Es existiert bereits ein Benutzer mit diesem Namen!");
+				model.addAttribute("error", "Benutzername ist bereits vergeben!");
 				return "accounts/edit_user";
 			}
 
