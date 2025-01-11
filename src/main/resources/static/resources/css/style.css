@@ -1,22 +1,24 @@
 /* CSS RESET */
 
-* {
-	margin: 0;
-	padding: 0;
-}
+/** {*/
+/*	margin: 0;*/
+/*	padding: 0;*/
+/*}*/
 
 body {
-	margin: 0 auto;
-	width: 940px;
+	/*margin: 0 auto;*/
+	/*width: 940px;*/
 	font: 13px/22px Helvetica, Arial, sans-serif;
 	background: #f0f0f0;
+    color: black;
+    min-width: 320px;
 }
 
-h1 {
-	font-size: 3em;
-	line-height: 3.2em;
-	text-align:center;
-}
+/*h1 {*/
+/*	font-size: 3em;*/
+/*	line-height: 3.2em;*/
+/*	text-align:center;*/
+/*}*/
 
 img {
     width: 600px;
@@ -75,4 +77,205 @@ textarea {
 
 .message_box{
     width:1000px;
+}
+/* HEADER */
+.header {
+    padding: 20px;
+    background-color: white;
+    color: black;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 2px solid darkgray;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header div {
+    margin: 0;
+}
+/* HEADER*/
+
+/* PAGE WITH CHOICE */
+.choice-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 60%;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.choice-container h2 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+.choice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.choice-table th, .choice-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.choice-table th {
+    background-color: #f2f2f2;
+    color: #555;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.choice-table td {
+    color: #333;
+}
+
+.view-button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.dropdown-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-dropdown {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #333;
+    min-width: 200px;
+    appearance: none;
+}
+/* PAGE WITH CHOICE */
+
+/* EDIT-PAGES and ADD-PAGES */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    margin-top: 20px;
+}
+
+.details {
+    border: 1px solid #000;
+    padding: 20px;
+    background-color: #fff;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.details h4 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    text-align: center;
+    color: #333;
+}
+
+.form-section {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-section label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-section input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.error-message p {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.primary-button, .secondary-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: auto;
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+.primary-button {
+    background-color: #007bff;
+    color: white;
+}
+
+
+.secondary-button {
+    background-color: #6c757d;
+    color: white;
+}
+
+.delete-button{
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+/* EDIT-PAGES and ADD-PAGES */
+
+/* CATERING */
+.catering-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.menu, .cart {
+    width: 48%;
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.menu h3, .cart h3 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
 }
