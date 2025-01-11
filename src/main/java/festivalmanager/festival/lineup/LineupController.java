@@ -192,28 +192,63 @@ public class LineupController {
 		LocalDateTime startDateTime = lineupDate.atTime(startTime);
 		LocalDateTime endDateTime = lineupDate.atTime(endTime);
 
-		//check if artist available
+		Festival festival = festivalManagement.findById(festivalId);
 
+		Interval interval = Interval.from(startDateTime).to(endDateTime);
+
+		//check if artist available
 		if(!artistManagement.findById(form.getArtistId()).isAvailable(startDateTime, endDateTime)){
 			errors.rejectValue("end", "ArtistNotAvailable");
 
-			Festival festival = festivalManagement.findById(festivalId);
-			model.addAttribute("lineupEntryForm", form);
-			model.addAttribute("festivalId", festivalId);
-			model.addAttribute("festivalName", "Festival: " + festival.getName());
-
-			model.addAttribute("artists", artistManagement.findAll());
-			model.addAttribute("lineup", lineup);
-			model.addAttribute("lineupForm", form);
-
-			model.addAttribute("stages", stageManagement.findAll());
-
-			return "lineup/festival/add_artist";
+			return addAllAddArtistAttributes(model, form, festival, lineup);
 		}
 
+		//check that it's the same day
+		if(!lineup.isSameDay(interval)){
+			errors.rejectValue("end", "LineupDayExceeded");
+
+			return addAllAddArtistAttributes(model, form, festival, lineup);
+		}
+
+		//check if time interval is already taken in lineup
+		if(lineup.isAlreadyTaken(interval)){
+			errors.rejectValue("end", "LineupIntervalAlreadyTaken");
+
+			return addAllAddArtistAttributes(model, form, festival, lineup);
+		}
+
+		//check if artist is already scheduled during interval <- useless?
+		if(lineup.isArtistAlreadyScheduled(artistManagement.findById(form.getArtistId()), interval)){
+			errors.rejectValue("end", "ArtistAlreadyScheduled");
+
+			return addAllAddArtistAttributes(model, form, festival, lineup);
+		}
+
+		//check if stage is occupied
+		if(lineup.isStageOccupied(stageManagement.findById(form.getStageId()), interval)){
+			errors.rejectValue("end", "StageAlreadyOccupied");
+
+			return addAllAddArtistAttributes(model, form, festival, lineup);
+		}
+
+		//if no errors -> add artist to lineup
 		lineup.addArtist(artistManagement.findById(form.getArtistId()), startDateTime, endDateTime, stageManagement.findById(form.getStageId()));
 		lineupManagement.save(lineup);
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
+	}
+
+	public String addAllAddArtistAttributes(Model model, LineupEntryForm form, Festival festival, Lineup lineup){
+		model.addAttribute("lineupEntryForm", form);
+		model.addAttribute("festivalId", festival.getId());
+		model.addAttribute("festivalName", "Festival: " + festival.getName());
+
+		model.addAttribute("artists", artistManagement.findAll());
+		model.addAttribute("lineup", lineup);
+		model.addAttribute("lineupForm", form);
+
+		model.addAttribute("stages", stageManagement.findAll());
+
+		return "lineup/festival/add_artist";
 	}
 
 	/**
@@ -295,111 +330,4 @@ public class LineupController {
 	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
 		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
 	}
-	//generell
-	/*
-	@GetMapping("/lineups")
-	public String showLineups(Model model){
-		model.addAttribute("lineups", lineupManagement.findAll());
-		return "lineup/lineups";
-	}
-
-	@GetMapping("/lineup/create")
-	public String showCreateLineup(@Valid LineupForm form, Model model){
-		return "lineup/create_lineup";
-	}
-
-	@PostMapping("/lineup/create")
-	public String handleCreateLineup(@Valid LineupForm form, Model model){
-		Lineup lineup = new Lineup(form.getDate(), form.getName());
-		lineupRepository.save(lineup);
-
-		return "redirect:/lineups";
-	}
-
-	@PostMapping("/lineup/{id}/remove")
-	public String removeLineup(@PathVariable("id") Long id, Model model){
-		lineupManagement.removeLineup(id);
-		return "redirect:/lineups";
-	}
-
-	@GetMapping("/lineup/{id}")
-	public String showLineup(@PathVariable("id") Long id, Model model){
-		Lineup lineup = lineupManagement.findById(id);
-		//model.addAttribute("artistLineup", lineup.getArtistLineup());
-		model.addAttribute("artistLineup", lineup.getLineupEntries());
-		model.addAttribute("name", "Lineup-Name: " + lineup.getName());
-		model.addAttribute("date", "Datum: " + lineup.getDate());
-		model.addAttribute("lineupid", "ID: " + lineup.getId());
-		model.addAttribute("lineup", lineup);
-
-		return "lineup/show_lineup";
-	}
-
-	@GetMapping("/lineup/{id}/add")
-	public String showLineupAdd(@PathVariable Long id, Model model, @Valid LineupEntryForm form){
-		model.addAttribute("lineupEntryForm", form);
-
-		Lineup lineup = lineupManagement.findById(id);
-		model.addAttribute("artists", artistManagement.findAll());
-		model.addAttribute("lineup", lineup);
-		model.addAttribute("lineupForm", form);
-		return "lineup/add_artist";
-	}
-
-	@PostMapping("/lineup/{id}/add")
-	public String handleLineupAdd(@PathVariable Long id, Model model, @Valid LineupEntryForm form){
-		model.addAttribute("lineupEntryForm", form);
-
-		Lineup lineup = lineupManagement.findById(id);
-		LocalDate lineupDate = lineup.getDate();
-		LocalTime startTime = form.getStart();
-		LocalTime endTime = form.getEnd();
-
-		LocalDateTime startDateTime = lineupDate.atTime(startTime);
-		LocalDateTime endDateTime = lineupDate.atTime(endTime);
-
-		lineup.addArtist(artistManagement.findById(form.getArtistId()), startDateTime, endDateTime);
-		lineupManagement.save(lineup);
-		return "redirect:/lineup/" + id;
-	}
-
-	@GetMapping("lineup/{id}/change-name")
-	public String showLineupChangeName(@PathVariable Long id, Model model, @Valid EditForm form){
-		model.addAttribute("editForm", form);
-		Lineup lineup = lineupManagement.findById(id);
-		model.addAttribute("lineupId", lineup.getId());
-
-		return "lineup/change_lineup_name";
-	}
-
-	@PostMapping("lineup/{id}/change-name")
-	public String handleLineupChangeName(@PathVariable Long id, Model model, @Valid EditForm form){
-		Lineup lineup = lineupManagement.findById(id);
-		lineup.setName(form.getName());
-		lineupRepository.save(lineup);
-
-		return "redirect:/lineup/" + id;
-	}
-
-	@PostMapping("/lineup/{lineupId}/remove/{lineupEntryId}")
-	public String removeLineupEntry(@PathVariable Long lineupId, @PathVariable Long lineupEntryId, Model model){
-		Lineup lineup = lineupManagement.findById(lineupId);
-		LineupEntry lineupEntryToRemove = null;
-
-		for(LineupEntry entry : lineup.getLineupEntries()){
-			if(entry.getId().equals(lineupEntryId)){
-				lineupEntryToRemove = entry;
-			}
-		}
-
-		if(lineupEntryToRemove == null){throw new IllegalArgumentException("LineupEntry not found.");}
-
-		lineup.getLineupEntries().remove(lineupEntryToRemove);
-
-		lineupRepository.save(lineup);
-
-		return "redirect:/lineup/" + lineupId;
-	}
-
-	 */
 }

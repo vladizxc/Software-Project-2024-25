@@ -27,11 +27,6 @@ public class Lineup {
 	private String name;
 	private LocalDate date;
 
-	/*
-	@ElementCollection
-	private Map<Artist, Interval> artistLineup = new HashMap<>();
-	*/
-
 	@OneToMany(mappedBy = "lineup", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<LineupEntry> lineupEntries = new ArrayList<>();
 
@@ -77,8 +72,6 @@ public class Lineup {
 	 */
 	public LocalDate getDate(){return this.date;}
 
-	//public Map<Artist, Interval> getArtistLineup(){return this.artistLineup;}
-
 	/**
 	 * getter for all the entries in the specific lineup
 	 * @return a List with all entries for a single lineup
@@ -94,30 +87,8 @@ public class Lineup {
 	public void addArtist(Artist artist, LocalDateTime start, LocalDateTime end, Stage stage){
 		Interval interval = Interval.from(start).to(end);
 
-		//if artist doesnt have time -> Error
-		//if(!artist.isAvailable(start, end)){throw new IllegalArgumentException("Artist not available during this period.");}
-
-		//if its not the same day -> Error
-		if(!isSameDay(interval)){throw new IllegalArgumentException("Time Interval excceeds the Lineup Date.");}
-
-		//if interval is already taken in the lineup -> Error
-		//if(isAlreadyTaken(interval)){throw new IllegalArgumentException("Time Interval already Taken in Lineup.");}
-
 		//assign him to the given time
 		artist.assign(start, end);
-
-		//add him to the map
-		//artistLineup.put(artist, interval);
-
-		//if artist is already scheduled -> Error
-		if (isArtistAlreadyScheduled(artist, interval)) {
-			throw new IllegalArgumentException("Artist is already scheduled during this period.");
-		}
-
-		//only one artist can be during a period on a stage -> Error
-		if (isStageOccupied(stage, interval)) {
-			throw new IllegalArgumentException("Stage is already occupied during this period.");
-		}
 
 		//add him to the list
 		LineupEntry lineupEntry = new LineupEntry(this, artist, interval, stage);
@@ -125,7 +96,7 @@ public class Lineup {
 	}
 
 	/**
-	 * check if its the same day
+	 * check if it's the same day
 	 * @param interval
 	 * @return the status, if the two days are the same day
 	 */
@@ -142,19 +113,6 @@ public class Lineup {
 	 * @return true if the interval is already taken in the lineup, false if not
 	 */
 	public boolean isAlreadyTaken(Interval interval){
-
-		/*
-		for(Map.Entry<Artist, Interval> entry : artistLineup.entrySet()){
-			Interval value = entry.getValue();
-
-			if(value.overlaps(interval)){
-				return true;
-			}
-		}
-
-		return false;
-
-		 */
 
 		for(LineupEntry lineupEntry : lineupEntries){
 			Interval value = lineupEntry.getInterval();
@@ -190,7 +148,9 @@ public class Lineup {
 	 * @return true if yes, false if not
 	 */
 	public boolean isStageOccupied(Stage stage, Interval interval) {
-		for (LineupEntry lineupEntry : lineupEntries) {
+		List<LineupEntry> stageLineupEntries =  stage.getLineupEntries().stream().toList();
+
+		for (LineupEntry lineupEntry : stageLineupEntries) {
 			if (lineupEntry.getStage().equals(stage) && lineupEntry.getInterval().overlaps(interval)) {
 				return true;
 			}
