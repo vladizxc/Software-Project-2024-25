@@ -218,8 +218,10 @@ textarea {
 
 .error-message p {
     color: red;
-    font-size: 0.9rem;
+    font-size: 1.3rem;
     margin-top: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
 }
 
 .primary-button, .secondary-button {
@@ -278,4 +280,98 @@ textarea {
     text-align: center;
     font-size: 1.5rem;
     margin-bottom: 20px;
+}
+
+.succses-message{
+    color: green;
+    font-size: 1.3rem;
+    margin-top: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+/* CATERING */
+
+/* ACCOUNTS */
+.accounts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.account-box {
+    border: 1px solid #ddd;
+    padding: 15px;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px; /* Rounded corners */
+}
+
+.message{
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: black;
+    margin-top: 10px;
+}
+
+/* ACCOUNTANCY */
+.info-box {
+    background-color: #f8f9fa; /* Light background */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.info-box h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.accountancy {
+    background-color: #e0f7fa; /* Light blue background */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+
+.accountancy h3 {
+    font-size: 1.8rem;
+    color: #00796b; /* Dark greenish-blue */
+    margin-bottom: 15px;
+}
+
+.accountancy a {
+    font-size: 1.4rem;
+    color: #d32f2f; /* Red for expenditure */
+    font-weight: bold;
+}
+
+.accountancy a.green {
+    color: #388e3c; /* Green for profits */
+}
+
+/* ACCOUNTANCY */
+
+
+.container-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки одинаковой ширины */
+    gap: 20px; /* Расстояние между блоками */
+    padding: 20px;
+}
+
+.box {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.wide-box {
+    grid-column: span 3;
 }

@@ -16,23 +16,30 @@
 <div class="header">
     <div>Benutzer bearbeiten</div>
 </div>
-<form th:action="@{/accounts}"><button>Zurück</button></form>
 
-<form method="post" th:action="@{/account/{id}/edit(id=${userId})}" th:object="${editForm}">
+<div class="container">
+    <div class="details">
+        <form method="post" th:action="@{/account/{id}/edit(id=${userId})}" th:object="${editForm}">
 
-    <label for="username">Benutzername:</label>
-    <input type="text" id="username" th:field="*{username}" th:placeholder="${userName}"/><br/>
+            <div class="form-section">
+                <label for="username">Benutzername:</label>
+                <input type="text" id="username" th:field="*{username}" th:placeholder="${userName}"/>
+            </div>
 
-    <label for="password">Passwort:</label>
-    <input type="text" id="password" th:field="*{password}"/><br/>
+            <div class="form-section">
+                <label for="password">Passwort:</label>
+                <input type="text" id="password" th:field="*{password}"/>
+            </div>
 
-    <label for="salaryPerDay">Gehalt/Tag:</label>
-    <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" th:placeholder="${currentSalary}"/><br/>
+            <div class="form-section">
+                <label for="salaryPerDay">Gehalt/Tag:</label>
+                <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" th:placeholder="${currentSalary}"/><br/>
+            </div>
 
-    <button type="submit">Daten ändern</button>
-
-</form>
-
-
+            <button class="primary-button" type="submit">Daten ändern</button>
+        </form>
+        <form th:action="@{/accounts}"><button class="secondary-button">Zurück</button></form>
+    </div>
+</div>
 </body>
 </html>

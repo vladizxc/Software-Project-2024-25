@@ -17,132 +17,133 @@
 <div class="header">
     <div>Umsatz</div>
 </div>
+<div class="container">
+    <div class="info-box">
+        <h2 th:text="'Festivalname: ' + ${festival.getName()}"></h2>
+        <br>
+        <h2 th:text="'Festival Duration in Days: ' + ${festivalDuration}"></h2>
+        <br>
+    </div>
+    <div class="accounts-container">
+        <div class="account-box">
+            <h2>Mitarbeiter</h2>
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Gehalt/Tag</th>
+                    <th>Gesamtgehalt für das Festival</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="employee : ${employees}">
+                    <td th:text="${employee.getUserAccount().getUsername()}">0.00</td>
+                    <td th:text="${employee.getSalaryPerDayNumber()}">0.00</td>
+                    <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
+                </tr>
+                </tbody>
+                <a>Gesamtausgaben Mitarbeiter: </a>
+                <a th:text="${totalSalary}" style="color: red"></a>
+            </table>
+        </div>
 
-<h2 th:text="'Festivalname: ' + ${festival.getName()}"></h2>
-<br>
-<h2 th:text="'Festival Duration in Days: ' + ${festivalDuration}"></h2>
-<br>
-<h2>Mitarbeiter</h2>
-<th:block>
-    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
-        <thead>
-        <tr th:border="1">
-            <th>Name</th>
-            <th>Gehalt/Tag</th>
-            <th>Gesamtgehalt für das Festival</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="employee : ${employees}">
-            <td th:text="${employee.getUserAccount().getUsername()}">0.00</td>
-            <td th:text="${employee.getSalaryPerDayNumber()}">0.00</td>
-            <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
-        </tr>
-        </tbody>
-    </table>
-</th:block>
-<a>Gesamtausgaben Mitarbeiter: </a>
-<a th:text="${totalSalary}" style="color: red"></a>
-<br/><br/>
-<h2>Ticket-Verkauf</h2>
-<th:block>
-    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
-        <thead>
-        <tr th:border="1">
-            <th>Ticket-Typ</th>
-            <th>Stückzahl</th>
-            <th>Profit</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td>Camping-Ticket</td>
-            <td th:text="${campTicketCount}">0.0</td>
-            <td th:text="${campTicketProfit}">0.0</td>
-        </tr>
-        <tr>
-            <td>Tages-Ticket</td>
-            <td th:text="${dayTicketCount}">0.0</td>
-            <td th:text="${dayTicketProfit}">0.0</td>
-        </tr>
-        </tbody>
-    </table>
-</th:block>
-<a>Gesamtprofit Tickets</a>
-<a th:text="${ticketProfit}" style="color: green"></a>
-<br><br>
-<h2>Mietobjekte</h2>
-<th:block>
-    <table style="border: solid 1px black; border-collapse: collapse;">
-        <thead>
-        <tr th:border="1">
-            <th>Name</th>
-            <th>Menge</th>
-            <th>Preis/Einheit</th>
-            <th>Gesamtpreis</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="resourceAmount : ${resources}">
-            <td th:text="${resourceAmount.getResource().getName()}">0.00</td>
-            <td th:text="${resourceAmount.getAmount()}">0.00</td>
-            <td th:text="${resourceAmount.getResource().getPrice()}">0.00</td>
-            <td th:text="${resourceAmount.getResource().getPrice().getNumber().doubleValue() * resourceAmount.getAmount().doubleValue()}">0.00</td>
-        </tr>
-        </tbody>
-    </table>
-</th:block>
-<a>Gesamtausgaben Mietobjekte: </a>
-<a th:text="${totalPriceResources}" style="color: red"></a></th:block>
-<br><br>
-<h2>Künstler</h2>
-<th:block>
-    <table style="border: solid 1px black; border-collapse: collapse;">
-        <thead>
-        <tr th:border="1">
-            <th>Name</th>
-            <th>Preis/Stunde</th>
-            <th>Zeit in h</th>
-            <th>Gesamtpreis</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="artist : ${artists}">
-            <td th:text="${artist.getKey().getName()}">0.00</td>
-            <td th:text="${artist.getKey().getPrice()}">0.00</td>
-            <td th:text="${artist.getValue()}">0.00</td>
-            <td th:text="${artist.getValue() * artist.getKey().getPrice().getNumber().doubleValue}">0.00</td>
-        </tr>
-        </tbody>
-    </table>
-</th:block>
-<a>Gesamtausgaben Künstler: </a>
-<a th:text="${totalArtistPrice}" style="color: red"></a></th:block>
-<br>
-<br/>
-<h2>Catering</h2>
-<th:block>
-    <table style="border: solid 1px black; border-collapse: collapse; width: 50%; text-align: left">
-        <thead>
-        <tr th:border="1">
-            <th>Einnahmen</th>
-            <th>Ausgaben</th>
-            <th>Profit</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td th:text="${totalRevenueCatering}">0.00</td>
-            <td th:text="${totalExpenseCatering}">0.00</td>
-            <td th:text="${totalProfitCatering}">0.00</td>
-        </tr>
-        </tbody>
-    </table>
-</th:block>
-<br>
-<th:block>
-    <div>
+        <div class="account-box">
+            <h2>Ticket-Verkauf</h2>
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Ticket-Typ</th>
+                    <th>Stückzahl</th>
+                    <th>Profit</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Camping-Ticket</td>
+                    <td th:text="${campTicketCount}">0.0</td>
+                    <td th:text="${campTicketProfit}">0.0</td>
+                </tr>
+                <tr>
+                    <td>Tages-Ticket</td>
+                    <td th:text="${dayTicketCount}">0.0</td>
+                    <td th:text="${dayTicketProfit}">0.0</td>
+                </tr>
+                </tbody>
+            </table>
+            <a>Gesamtprofit Tickets</a>
+            <a th:text="${ticketProfit}" style="color: green"></a>
+        </div>
+
+        <div class="account-box">
+            <h2>Mietobjekte</h2>
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Menge</th>
+                    <th>Preis/Einheit</th>
+                    <th>Gesamtpreis</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="resourceAmount : ${resources}">
+                    <td th:text="${resourceAmount.getResource().getName()}">0.00</td>
+                    <td th:text="${resourceAmount.getAmount()}">0.00</td>
+                    <td th:text="${resourceAmount.getResource().getPrice()}">0.00</td>
+                    <td th:text="${resourceAmount.getResource().getPrice().getNumber().doubleValue() * resourceAmount.getAmount().doubleValue()}">0.00</td>
+                </tr>
+                </tbody>
+            </table>
+            <a>Gesamtausgaben Mietobjekte: </a>
+            <a th:text="${totalPriceResources}" style="color: red"></a></th:block>
+        </div>
+
+        <div class="account-box">
+            <h2>Künstler</h2>
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Preis/Stunde</th>
+                    <th>Zeit in h</th>
+                    <th>Gesamtpreis</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="artist : ${artists}">
+                    <td th:text="${artist.getKey().getName()}">0.00</td>
+                    <td th:text="${artist.getKey().getPrice()}">0.00</td>
+                    <td th:text="${artist.getValue()}">0.00</td>
+                    <td th:text="${artist.getValue() * artist.getKey().getPrice().getNumber().doubleValue}">0.00</td>
+                </tr>
+                </tbody>
+            </table>
+            <a>Gesamtausgaben Künstler: </a>
+            <a th:text="${totalArtistPrice}" style="color: red"></a>
+        </div>
+
+        <div class="account-box">
+            <h2>Catering</h2>
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Einnahmen</th>
+                    <th>Ausgaben</th>
+                    <th>Profit</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td th:text="${totalRevenueCatering}">0.00</td>
+                    <td th:text="${totalExpenseCatering}">0.00</td>
+                    <td th:text="${totalProfitCatering}">0.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="accountancy">
         <h3>Gesamtausgaben:</h3>
         <a th:text="${totalSpendings}" style="color: red"></a>
         <br/>
@@ -151,8 +152,6 @@
         <h3>Umsatz:</h3>
         <a th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')"></a>
     </div>
-
-</th:block>
-
+</div>
 </body>
 </html>

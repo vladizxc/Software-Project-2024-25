@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<!--    <link rel="stylesheet" th:href="@{/resources/css/style.css}">-->
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Festivals</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -13,104 +13,140 @@
 <script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
 
 <nav th:insert="~{navigation :: navigation}"></nav>
-<div class="container">
-<div class="vertical-box">
-<div th:each="fest: ${festivals}">
-    <a th:href="@{/festival/edit/{id}(id=${fest.id})}"
-       th:class="${festival != null &&fest.id == festival.id} ? 'current' : 'btn'">
-        <button th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</button>
-    </a>
-</div>
-    <a href="/festival/create" >
-        <button> festival erstellen</button>
-    </a>
-</div>
-<div class="vertical-box" th:if="${festival != null}">
-<form th:if="${festival != null}" th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
-    <button>Lineups ansehen</button>
-</form>
-<a th:href="@{/festival/edit/areas/{id}(id=${festival.id})}">
-    <button>Bereiche bearbeiten</button>
-</a>
-<div th:if="${festival != null}">
-    <form th:action="@{/festival/edit/toggleSellability}" method="post">
-        <input type="hidden" name="id" th:value="${festival.id}">
-        <button type="submit" th:unless="${festival.sellable}">Verfügbar machen</button>
-        <button type="submit" th:if="${festival.sellable}">Verkauf sperren</button>
-    </form>
-</div>
-</div>
-<div class="vertical-box" th:if="${festival != null}">
-    <h2>Karte</h2>
-    <div class="container">
-        <div class="vertical-box">
-            <div class="img">
-                <img th:src="@{${'/'+festival.mapPath}}" alt="Festival Plan Image"/>
-            </div>
-            <div class="forms">
-                <h2>upload photo</h2>
-                <form action="/festival/edit/upload" method="post" enctype="multipart/form-data">
-                    <input type="file" name="file">
-                    <input type="hidden" name="id" th:value="${festival.id}">
-                    <button type="submit">upload</button>
-                </form>
-                <form method="POST" action="/festival/edit/deleteMap" oncanplaythrough="">
-                    <input type="hidden" name="id" th:value="${festival.id}">
-                    <button type="submit">delete</button>
-                </form>
-            </div>
-        </div>
-        <div class="vertical-box">
-            <h3>Legende</h3>
-            <div th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
-                <h4 th:text="${area.name}"></h4>
-                <pre th:text="${area.legend}"></pre>
-            </div>
-        </div>
-    </div>
+<div class="header">
+    <div>Festivals</div>
 </div>
 
-<div th:if="${festival != null}" class="vertical-box">
-    <form th:action="@{/festival/update_festival}" method="post">
-        <label for="name">Name</label>
+<div class="container-grid">
+    <div class="box">
+        <table class="choice-table">
+            <thead>
+            <tr>
+                <th>Festival</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fest: ${festivals}">
+                <td>
+                    <a th:href="@{/festival/edit/{id}(id=${fest.id})}"
+                       th:class="${festival != null &&fest.id == festival.id} ? 'current' : 'btn'">
+                        <button class="primary-button" th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</button>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
         <br>
-        <input id="name" type="text" name="name" th:value="${festival.name}">
-        <br>
-        <p>Zeitraum</p>
-        <input type="hidden" name="id" th:value="${festival.id}">
-        <label for="startDate">from:</label>
-        <input type="date" id="startDate" name="start" th:value="${festival.stringOfStartDate}" required/>
-        <br>
-        <label for="endDate">to:</label>
-        <input type="date" id="endDate" name="end" th:value="${festival.stringOfEndDate}" required/>
-        <br>
-        <label for="location">Choose an option:</label>
-        <br>
-        <select id="location" name="locationId" th:field="${festival.locationId}">
-            <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
-        </select>
-        <br>
-        <label for="Leiter">Festivalleiter</label>
-        <br>
-        <select name="leiterId" id="Leiter" th:field="${festival.leiterId}">
-            <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().username}">name</option>
-        </select>
-        <br>
-        <button type="submit">aktualisieren</button>
-    </form>
-</div>
-    <div class="vertical-box" th:if="${festival != null}">
-        <h3>Ticketpreise festlegen</h3>
-        <form action="/festival/edit/ticketPrice" method="post">
-            Tagesticket-Preise <br/>
-            <input type="text" id="dayticketPrice" name="dayticketPrice" th:placeholder="${dayTicketPrice}"/><br/><br/>
-            Campingticket-Preise <br/>
-            <input type="text" id="campticketPrice" name="campticketPrice" th:placeholder="${campTicketPrice}" /><br/>
-            Währung: Euro<br/>
-            <button type="submit">Preis ändern</button>
-            <input type="hidden" name="id" th:value="${festival.id}">
-        </form>
+        <a href="/festival/create" >
+            <button class="primary-button"> festival erstellen</button>
+        </a>
     </div>
-</div>
+    <div class="box" th:if="${festival != null}">
+        <h2>Festival Bearbeiten</h2>
+        <div class="details" >
+            <form th:action="@{/festival/update_festival}" method="post">
+                <div class="form-section">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" name="name" th:value="${festival.name}">
+                </div>
+                <div class="form-section">
+                    <p>Zeitraum</p>
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <label for="startDate">from:</label>
+                    <input type="date" id="startDate" name="start" th:value="${festival.stringOfStartDate}" required/>
+                    <label for="endDate">to:</label>
+                    <input type="date" id="endDate" name="end" th:value="${festival.stringOfEndDate}" required/>
+                </div>
+                <div class="form-section">
+                    <label for="location">Choose an option:</label>
+                    <select id="location" name="locationId" th:field="${festival.locationId}" class="custom-dropdown">
+                        <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
+                    </select>
+                </div>
+                <div class="form-section">
+                    <label for="Leiter">Festivalleiter</label>
+                    <select name="leiterId" id="Leiter" th:field="${festival.leiterId}" class="custom-dropdown">
+                        <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().username}">name</option>
+                    </select>
+                    <button class="primary-button" type="submit">aktualisieren</button>
+                </div>
+            </form>
+        </div>
+    </div>
+        <div class="box" th:if="${festival != null}">
+                <div class="details" >
+                <h3>Ticketpreise festlegen</h3>
+
+                <form action="/festival/edit/ticketPrice" method="post">
+                    <div class="form-section">
+                        <label>Tagesticket-Preise</label>
+                        <input type="text" id="dayticketPrice" name="dayticketPrice" th:placeholder="${dayTicketPrice}"/><br/><br/>
+                    </div>
+                    <div class="form-section">
+                        <label>Campingticket-Preise</label>
+                        <input type="text" id="campticketPrice" name="campticketPrice" th:placeholder="${campTicketPrice}" /><br/>
+                        <label>Währung: Euro</label>
+                        <button class="primary-button" type="submit">Preis ändern</button>
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                    </div>
+                </form>
+                </div>
+            <div class="details">
+                <form th:if="${festival != null}" th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
+                    <button class="primary-button">Lineups ansehen</button>
+                </form>
+                <a th:href="@{/festival/edit/areas/{id}(id=${festival.id})}">
+                    <button class="primary-button">Bereiche bearbeiten</button>
+                </a>
+                <div th:if="${festival != null}">
+                    <form th:action="@{/festival/edit/toggleSellability}" method="post">
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                        <button class="primary-button" type="submit" th:unless="${festival.sellable}">Verfügbar machen</button>
+                        <button class="primary-button" type="submit" th:if="${festival.sellable}">Verkauf sperren</button>
+                    </form>
+                </div>
+            </div>
+         </div>
+    <div class="box wide-box" th:if="${festival != null}">
+        <h2>Karte</h2>
+        <div class="container">
+            <div class="choice-container">
+                <div class="img">
+                    <img th:src="@{${'/'+festival.mapPath}}" alt="Festival Plan Image"/>
+                </div>
+                <div class="container">
+                    <h2>Bild Hochladen</h2>
+                    <form action="/festival/edit/upload" method="post" enctype="multipart/form-data">
+                        <div class="form-section">
+                            <input type="file" name="file">
+                            <input type="hidden" name="id" th:value="${festival.id}">
+                            <button class="primary-button" type="submit">Hochladen</button>
+                        </div>
+                    </form>
+                    <br>
+                    <form method="POST" action="/festival/edit/deleteMap" oncanplaythrough="">
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                        <button class="delete-button" type="submit">löschen</button>
+                    </form>
+                </div>
+            </div>
+            <div class="choice-container">
+                <h3>Legende</h3>
+                <table class="choice-table">
+                    <tbody>
+                    <tr th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
+                        <td th:text="${area.name}"></td>
+                        <td th:text="${area.legend}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div >
+                    <h4 ></h4>
+                    <pre ></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
 </body>
 </html>

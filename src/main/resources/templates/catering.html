@@ -93,10 +93,10 @@
         </div>
         <div>
             <span th:text="${cart.getPrice()}">5.99€</span>
-            <div th:if="${error}">
+            <div class="error-message" th:if="${error}">
                 <p th:text="${error}">Fehler</p>
             </div>
-            <div th:if="${success}">
+            <div class="succses-message" th:if="${success}">
                 <p th:text="${success}">Ihre Bestellung war erfolgreich!</p>
             </div>
             <form th:action="@{/cart/{cartId}/buy(cartId=${cartId})}" method="post">
