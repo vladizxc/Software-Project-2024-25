@@ -78,27 +78,27 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_nameIsNull() throws Exception {
-		Executable executable = () -> {locationController.addNewLocation(null, "123");};
+		Executable executable = () -> {locationController.addNewLocation(null, "123", new ExtendedModelMap());};
 		assertThrows(IllegalArgumentException.class, executable, "Name must not be null");
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_addressIsNull() throws Exception {
-		Executable executable = () -> {locationController.addNewLocation("name", null);};
+		Executable executable = () -> {locationController.addNewLocation("name", null, new ExtendedModelMap());};
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_argumentsValid() throws Exception {
-		locationController.addNewLocation("name", "123");
+		locationController.addNewLocation("name", "123", new ExtendedModelMap());
 		Assertions.assertNotNull(locationRepository);
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_view() throws Exception {
-		String returnedView = locationController.addNewLocation("name", "123");
+		String returnedView = locationController.addNewLocation("name", "123", new ExtendedModelMap());
 		Assertions.assertEquals("redirect:/locations", returnedView);
 	}
 
@@ -134,14 +134,14 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeName_locationIsNull() throws Exception {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeName(null, "123");});
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeName(null, "123", new ExtendedModelMap());});
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeName_nameIsNull() throws Exception {
 		Location location = new Location(1, "Location", "123");
-		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeName(location, null);});
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeName(location, null, new ExtendedModelMap());});
 	}
 
 	@Test
@@ -150,7 +150,7 @@ public class LocationControllerIntegrationsTest {
 		Location location = new Location(1, "Location", "123");
 		locationRepository.save(location);
 
-		locationController.changeName(location, "newName");
+		locationController.changeName(location, "newName", new ExtendedModelMap());
 		Assertions.assertEquals("newName", location.getName());
 	}
 
@@ -158,7 +158,7 @@ public class LocationControllerIntegrationsTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeName_view() throws Exception {
 		Location location = new Location(1, "Location", "123");
-		String returnedView = locationController.changeName(location, "newName");
+		String returnedView = locationController.changeName(location, "newName", new ExtendedModelMap());
 		Assertions.assertEquals("redirect:/locations/edit/" + location.getId(), returnedView);
 	}
 

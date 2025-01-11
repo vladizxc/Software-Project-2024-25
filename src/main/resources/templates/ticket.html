@@ -11,7 +11,7 @@
     <select th:field="*{festivalId}" required="required">
         <option th:each = " festival : ${festivalList}" th:text = '${festival.name}' th:value = '${festival.id}'></option>
     </select>
-    <button type="submit">Submit</button>
+    <button type="submit">Erstellen</button>
 </form>
 <form method="post" role="form" class="ui form" th:action="@{/ticket}" th:object="${ticketForm}" th:unless = '${festival == null}'>
     <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/>

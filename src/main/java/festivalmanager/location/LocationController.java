@@ -4,6 +4,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,6 +12,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.SecureRandom;
+import java.util.HashSet;
+import java.util.Set;
 
 @Controller
 @PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
@@ -52,16 +55,30 @@ public class LocationController {
 
 	/**
 	 * method to add new location with
-	 * @param name name
+	 * @param newName name
 	 * @param address address
 	 * @return "redirect:/locations"
 	 */
 	@PostMapping("/locations/add/new")
-	String addNewLocation(@RequestParam("name") String name, @ModelAttribute("address") String address) {
-		Assert.notNull(name, "Name must not be null");
+	String addNewLocation(@RequestParam("name") String newName, @ModelAttribute("address") String address, Model model) {
+		Assert.notNull(newName, "Name must not be null");
 		Assert.notNull(address, "Address must not be null");
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		Location location = new Location(secureRandomId, name, address);
+		Set<String> names = new HashSet<>();
+		for (Location location : locationRepository.findAll()) {
+			names.add(location.getName());
+		}
+		boolean found = false;
+		for (String name : names){
+			if  (name.equals(newName)){
+				found = true;
+			}
+		}
+		if (found) {
+			model.addAttribute("error", "Der Name ist schon vergeben!");
+			return "add-location";
+		}
+		Location location = new Location(secureRandomId, newName, address);
 		locationRepository.save(location);
 		return "redirect:/locations";
 	}
@@ -91,14 +108,29 @@ public class LocationController {
 	/**
 	 * method to change the name of the selected location
 	 * @param selectedLocation location
-	 * @param name new name
+	 * @param newName new name
 	 * @return "redirect:/locations/edit/" + selectedLocation.getId()
 	 */
 	@PostMapping("/locations/edit/{location}/change-name")
-	String changeName(@PathVariable("location") Location selectedLocation, @RequestParam("name") String name) {
+	String changeName(@PathVariable("location") Location selectedLocation, @RequestParam("name") String newName, Model model) {
 		Assert.notNull(selectedLocation, "Location must not be null");
-		Assert.notNull(name, "Name must not be null");
-		selectedLocation.setName(name);
+		Assert.notNull(newName, "Name must not be null");
+		Set<String> names = new HashSet<>();
+		for (Location location : locationRepository.findAll()) {
+			names.add(location.getName());
+		}
+		boolean found = false;
+		for (String name : names){
+			if  (name.equals(newName)){
+				found = true;
+			}
+		}
+		if (found) {
+			model.addAttribute("selectedLocation", selectedLocation);
+			model.addAttribute("error", "Der Name ist schon vergeben!");
+			return "edit-location";
+		}
+		selectedLocation.setName(newName);
 		locationRepository.save(selectedLocation);
 		return "redirect:/locations/edit/" + selectedLocation.getId();
 	}

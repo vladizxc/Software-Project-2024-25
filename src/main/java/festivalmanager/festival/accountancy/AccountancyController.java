@@ -163,18 +163,11 @@ public class AccountancyController {
 
 		Streamable<Ticket> tickets = ticketManagement.findAll().filter(ticket -> ticket.getFestivalId() == festivalId);
 		model.addAttribute("tickets", tickets);
-		Integer dayTicketCount = 0;
-		Integer campTicketCount = 0;
+		long dayTicketCount = tickets.filter(ticket -> ticket.getTicketType().equals(Ticket.TicketType.DAY_TICKET)).stream().count();
+		long campTicketCount = tickets.filter(ticket -> ticket.getTicketType().equals(Ticket.TicketType.CAMPING_TICKET)).stream().count();;
 
-		for (Ticket ticket : tickets) {
-			if (ticket.getTicketType() == Ticket.TicketType.DAY_TICKET) {
-				dayTicketCount++;
-			} else {
-				campTicketCount++;
-			}
-		}
-		Double dayTicketProfit = dayTicketCount * festival.getDayTicketPrice().doubleValue();
-		Double campTicketProfit = campTicketCount * festival.getCampTicketPrice().doubleValue();
+		Double dayTicketProfit = accountancyManagement.getTotalTicketProfitOfFestival(festival)[0];
+		Double campTicketProfit = accountancyManagement.getTotalTicketProfitOfFestival(festival)[1];
 		Double ticketProfit = (dayTicketProfit) + (campTicketProfit);
 		model.addAttribute("ticketProfit", ticketProfit);
 		model.addAttribute("dayTicketProfit", dayTicketProfit);

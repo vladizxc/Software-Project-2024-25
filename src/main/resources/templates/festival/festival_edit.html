@@ -42,7 +42,7 @@
                 <img th:src="@{${'/'+festival.mapPath}}" alt="Festival Plan Image"/>
             </div>
             <div class="forms">
-                <h2>upload photo</h2>
+                <h2>Foto hochladen</h2>
                 <form action="/festival/edit/upload" method="post" enctype="multipart/form-data">
                     <input type="file" name="file">
                     <input type="hidden" name="id" th:value="${festival.id}">
@@ -50,7 +50,7 @@
                 </form>
                 <form method="POST" action="/festival/edit/deleteMap" oncanplaythrough="">
                     <input type="hidden" name="id" th:value="${festival.id}">
-                    <button type="submit">delete</button>
+                    <button type="submit">Löschen</button>
                 </form>
             </div>
         </div>
@@ -78,7 +78,7 @@
         <label for="endDate">to:</label>
         <input type="date" id="endDate" name="end" th:value="${festival.stringOfEndDate}" required/>
         <br>
-        <label for="location">Choose an option:</label>
+        <label for="location">Location auswählen</label>
         <br>
         <select id="location" name="locationId" th:field="${festival.locationId}">
             <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
@@ -90,7 +90,7 @@
             <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().username}">name</option>
         </select>
         <br>
-        <button type="submit">aktualisieren</button>
+        <button type="submit">Aktualisieren</button>
     </form>
 </div>
     <div class="vertical-box" th:if="${festival != null}">

@@ -1,5 +1,6 @@
 package festivalmanager.resources;
 
+import org.javamoney.moneta.Money;
 import org.salespointframework.core.DataInitializer;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -18,20 +19,11 @@ public class ResourceDataInitializer implements DataInitializer {
 	@Override
 	@Transactional
 	public void initialize() {
-		MonetaryAmount price = Monetary.getDefaultAmountFactory()
-			.setCurrency(Monetary.getCurrency("EUR"))
-			.setNumber(430)
-			.create();
+		Money price = Money.of(430, Monetary.getCurrency("EUR"));
 		resourceManagement.newResource("Stage1", "stage", price);
-		price = Monetary.getDefaultAmountFactory()
-			.setCurrency(Monetary.getCurrency("EUR"))
-			.setNumber(80)
-			.create();
+		price = Money.of(80, Monetary.getCurrency("EUR"));
 		resourceManagement.newResource("Toilet1", "toilet", price);
-		price = Monetary.getDefaultAmountFactory()
-			.setCurrency(Monetary.getCurrency("EUR"))
-			.setNumber(80)
-			.create();
+		price = Money.of(80, Monetary.getCurrency("EUR"));
 		resourceManagement.newResource("CrêpeStand", "catering", price);
 	}
 }

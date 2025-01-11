@@ -12,4 +12,6 @@ public interface LocationRepository extends CrudRepository<Location, Integer> {
 	@Override
 	Streamable<Location> findAll();
 	SecureRandom secureRandom = new SecureRandom();
+
+	boolean existsLocationByName(String name);
 }

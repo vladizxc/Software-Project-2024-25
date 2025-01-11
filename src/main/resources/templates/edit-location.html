@@ -20,6 +20,9 @@
             <form class="ui-form" th:action="@{/locations/edit/{locationId}/change-name(locationId=${location.id})}" method="post">
                 <input type="text" name="name" placeholder="" style="padding: 5px; margin-right: 10px;" required>
                 <button style="padding: 5px 10px; cursor: pointer;">ändern</button>
+                <div th:if="${error != null}" style="color: red;">
+                    <p th:text="${error}"></p>
+                </div>
             </form>
         </div>
         <div class="form-section" style="margin-bottom: 20px;">
@@ -38,4 +41,5 @@
         </form>
     </div>
 </div>
+</body>
 </html>

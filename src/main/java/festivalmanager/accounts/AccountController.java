@@ -6,13 +6,27 @@ import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+
+
+import org.springframework.data.util.Streamable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import org.springframework.validation.Errors;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Controller
 public class AccountController {
@@ -172,6 +186,26 @@ public class AccountController {
 		return "accounts/edit_user";
 	}
 
+	@PostMapping("/account/search")
+	@PreAuthorize("hasRole('MANAGER')")
+	String searchUsers(@RequestParam("search") String search, Model model){
+		System.out.println(search);
+		Streamable<FestivalUserAccount> users = accountManagement.findAllFestivalUsers();
+		List<FestivalUserAccount> searchedUsers	= new ArrayList<>();
+		for (FestivalUserAccount festivalUserAccount : users) {
+			String name = festivalUserAccount.getUserAccount().getUsername();
+			if (name.contains(search)) {
+				searchedUsers.add(accountManagement.findByUsername(name));
+			}
+		}
+		model.addAttribute("searchedUsers", searchedUsers);
+		model.addAttribute("accounts", accountManagement.findAllFestivalUsers());
+		System.out.println(searchedUsers.stream());
+		System.out.println(accountManagement.findAllFestivalUsers() + "hallo");
+ 		return "accounts/accounts";
+	}
+
+
 	/**
 	 * edits the user with the given parameters, can be just one value or both
 	 * @param form
@@ -261,5 +295,6 @@ public class AccountController {
 		model.addAttribute("roles", AccountManagement.UserRole.values());
 		model.addAttribute("registrationForm", form);
 	}
+
 
 }

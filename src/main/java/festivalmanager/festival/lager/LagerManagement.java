@@ -95,6 +95,9 @@ public class LagerManagement {
 //		if (!productQuantities.containsKey(product)) {
 //			productQuantities.put(product, Quantity.of(0));
 //		}
+		if(newQuantity.isZeroOrNegative()) {
+			throw new IllegalArgumentException("Die Anzahl muss größer als 0 sein!");
+		}
 		inventoryService.getInventory().findByProduct(product).ifPresent(item -> {
 			item.increaseQuantity(newQuantity);
 			inventoryService.getInventory().save(item);});
@@ -151,7 +154,9 @@ public class LagerManagement {
 	public void updateProductPrice(Integer id, Product product, Money newPrice) {
 		Lager lager = findLagerById(id);
 		Map<Product, Money> prices = lager.getPrices();
-
+		if(newPrice.isLessThanOrEqualTo(Money.of(0, EURO))) {
+			throw new IllegalArgumentException("Der Preis muss größer als 0 sein!");
+		}
 		if (!prices.containsKey(product)) {
 			prices.put(product, Money.of(0.30, EURO));
 		}
@@ -189,10 +194,10 @@ public class LagerManagement {
 
 	public void addNewProduct(Integer id, String name, double price, int min, int quantity, double sellPrice) {
 		if (name == null || name.isEmpty()) {
-			throw new IllegalArgumentException("Name cannot be null or empty");
+			throw new IllegalArgumentException("Name darf nicht leer sein!");
 		}
 		if (price <= 0 || min <= 0 || quantity <= 0 || sellPrice <= 0) {
-			throw new IllegalArgumentException("arguments cannot be null or negative");
+			throw new IllegalArgumentException("Werte dürfen nicht negativ oder kleiner als 0 sein!");
 		}
 		Lager lager = findLagerById(id);
 		Food food = new Food(name, Money.of(sellPrice, EURO));
@@ -211,6 +216,9 @@ public class LagerManagement {
 	public void updateMinQuantity(Integer id, Product product, Quantity minQuantity) {
 		Assert.notNull(product, "Product cannot be null");
 		Assert.notNull(minQuantity, "Quantity cannot be null");
+		if(minQuantity.isZeroOrNegative()) {
+			throw new IllegalArgumentException("Die Anzahl muss größer als 0 sein!");
+		}
 		Lager lager = findLagerById(id);
 		Map<Product, Quantity> minStockLevels = lager.getMinStockLevels();
 		if (!minStockLevels.containsKey(product)) {

@@ -20,6 +20,9 @@
             <div class="form-section" style="margin-bottom: 20px;">
                 <label style="margin-right: 10px;">Name:</label>
                 <input type="text" name="name" placeholder="z.B. Location1" style="padding: 5px; margin-right: 10px;" required>
+                <div th:if="${error != null}" style="color: red;">
+                    <p th:text="${error}"></p>
+                </div>
             </div>
 
             <div class="form-section" style="margin-bottom: 20px;">
