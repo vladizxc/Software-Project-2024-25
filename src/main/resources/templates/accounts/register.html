@@ -26,6 +26,9 @@
     <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" required/><br/>
 
     <button type="submit">Neuen Benutzer anlegen</button>
+    <div th:if="${error != null}" class="error-message">
+        <p style="color:red" th:text="${error}"></p>
+    </div>
 </form>
 
 </body>
