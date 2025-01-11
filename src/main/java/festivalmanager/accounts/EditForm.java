@@ -1,7 +1,5 @@
 package festivalmanager.accounts;
 
-import org.javamoney.moneta.Money;
-
 public class EditForm extends UserForm {
 
 	/**

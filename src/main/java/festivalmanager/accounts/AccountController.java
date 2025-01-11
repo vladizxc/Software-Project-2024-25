@@ -1,25 +1,18 @@
 package festivalmanager.accounts;
 
 import jakarta.validation.Valid;
-import org.hibernate.engine.jdbc.spi.SqlExceptionHelper;
 import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.Errors;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-
-import java.util.List;
 
 @Controller
 public class AccountController {
@@ -44,25 +37,6 @@ public class AccountController {
 	 */
 	@GetMapping("/")
 	public String index() {
-
-		/*
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication(); //gets current authentificationinstance
-
-		if (auth != null && auth.isAuthenticated()	//checks if user is authenticated
-			&& !auth.getAuthorities().stream()
-			.anyMatch(authentication -> authentication.getAuthority().equals("ROLE_ANONYMOUS"))) {		//checks if user is anonymous
-
-			if (auth.getAuthorities().stream().anyMatch(role -> role.getAuthority().equals("ROLE_CATERINGPERSONAL"))) {
-				return "redirect:/cart";
-			}
-
-			// user is logged in
-			return "redirect:/default-dashboard";
-		} else {
-			// user is not logged in
-			return "redirect:/login";
-		}
-		 */
 		return "redirect:/default-dashboard";
 	}
 
@@ -287,17 +261,5 @@ public class AccountController {
 		model.addAttribute("roles", AccountManagement.UserRole.values());
 		model.addAttribute("registrationForm", form);
 	}
-
-	/**
-	 * handels any IllegalExceptions
-	 * @param ex
-	 * @return returns a message of this Exception
-	 */
-	/*
-	@ExceptionHandler(IllegalArgumentException.class)
-	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
-		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-	}
-	 */
 
 }

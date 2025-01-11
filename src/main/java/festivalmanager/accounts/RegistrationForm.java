@@ -2,7 +2,6 @@ package festivalmanager.accounts;
 
 import jakarta.validation.constraints.NotEmpty;
 import festivalmanager.accounts.AccountManagement.UserRole;
-import org.javamoney.moneta.Money;
 
 public class RegistrationForm extends UserForm{
 	/**
