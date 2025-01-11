@@ -31,13 +31,13 @@
               th:if="${unpickedArea.closed == false}">
             <input type="hidden" name="id" th:value="${festival.id}">
             <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">Privat stellen</button>
+            <button type="submit">Sperren</button>
         </form>
         <form action="/festival/areas/open" method="post" enctype="multipart/form-data"
               th:if="${unpickedArea.closed == true}">
             <input type="hidden" name="id" th:value="${festival.id}">
             <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">Öffentlich stellen</button>
+            <button type="submit">Entsperren</button>
         </form>
     </div>
 
