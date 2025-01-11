@@ -6,18 +6,27 @@ import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+
+
 import org.springframework.data.util.Streamable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+
 
 @Controller
 public class AccountController {
@@ -42,25 +51,6 @@ public class AccountController {
 	 */
 	@GetMapping("/")
 	public String index() {
-
-		/*
-		Authentication auth = SecurityContextHolder.getContext().getAuthentication(); //gets current authentificationinstance
-
-		if (auth != null && auth.isAuthenticated()	//checks if user is authenticated
-			&& !auth.getAuthorities().stream()
-			.anyMatch(authentication -> authentication.getAuthority().equals("ROLE_ANONYMOUS"))) {		//checks if user is anonymous
-
-			if (auth.getAuthorities().stream().anyMatch(role -> role.getAuthority().equals("ROLE_CATERINGPERSONAL"))) {
-				return "redirect:/cart";
-			}
-
-			// user is logged in
-			return "redirect:/default-dashboard";
-		} else {
-			// user is not logged in
-			return "redirect:/login";
-		}
-		 */
 		return "redirect:/default-dashboard";
 	}
 
@@ -141,18 +131,32 @@ public class AccountController {
 	/**
 	 * handles the process of creating a user with given parameters
 	 * @param form
-	 * @param result
 	 * @return "register" if errors occure, "redirect:/" if the account was created
 	 */
 	@PostMapping("/account/register")
 	@PreAuthorize("hasRole('MANAGER')")
-	String handleRegistration(@Valid RegistrationForm form, Errors result){
-		if(result.hasErrors()){
+	String handleRegistration(@Valid RegistrationForm form, Model model){
+
+		Money salaryPerDay = Money.of(form.getSalaryPerDay(), "EUR");
+
+		if(form.getSalaryPerDay().doubleValue() <= 0){
+			model.addAttribute("error", "Das Gehalt darf nicht 0 oder negativ sein!");
+			addModelAttributesRegister(model, form);
 			return "accounts/register";
 		}
 
-		Money salaryPerDay = Money.of(form.getSalaryPerDay(), "EUR");
-		accountManagement.createFestivalUserAccount(form.getUsername(), form.getPassword(), form.getRole(), salaryPerDay);
+		try {
+			accountManagement.createFestivalUserAccount(form.getUsername(), form.getPassword(), form.getRole(), salaryPerDay);
+		}catch(java.lang.IllegalArgumentException e){
+			//name ist schon vergeben
+			model.addAttribute("error", e.getMessage());
+			addModelAttributesRegister(model, form);
+			return "accounts/register";
+		}catch(Exception e){
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+			addModelAttributesRegister(model, form);
+			return "accounts/register";
+		}
 
 		return "redirect:/accounts";
 	}
@@ -210,41 +214,86 @@ public class AccountController {
 	 */
 	@PostMapping("/account/{id}/edit")
 	@PreAuthorize("hasRole('MANAGER')")
-	String editUser(@Valid EditForm form, @PathVariable("id") Long userId) {
+	String editUser(@Valid EditForm form, @PathVariable("id") Long userId, Model model) {
 
 		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
 
-		if(festivalUserAccount == null){
-			//Fehler ausgeben, dass Benutzer nicht existiert
-			return "redirect:/accounts";
-		}
-
 		if (!form.getUsername().isEmpty()) {
-			festivalUserAccount.getUserAccount().setUsername(form.getUsername());
+
+			if(!accountManagement.findByUsername(form.getUsername()).equals(null)){
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				model.addAttribute("error", "Es existiert bereits ein Benutzer mit diesem Namen!");
+				return "accounts/edit_user";
+			}
+
+			try {
+				festivalUserAccount.getUserAccount().setUsername(form.getUsername());
+			}catch(java.lang.IllegalArgumentException e){
+				model.addAttribute("error", e.getMessage());
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				return "accounts/edit_user";
+			}catch(Exception e){
+				model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				return "accounts/edit_user";
+			}
+
 			accountManagement.save(festivalUserAccount);
 		}
 
 		if(!form.getPassword().isEmpty()){
-			userAccountManagement.changePassword(festivalUserAccount.getUserAccount(), Password.UnencryptedPassword.of(form.getPassword()));
+
+			try {
+				userAccountManagement.changePassword(festivalUserAccount.getUserAccount(), Password.UnencryptedPassword.of(form.getPassword()));
+			}catch(java.lang.IllegalArgumentException e){
+				model.addAttribute("error", e.getMessage());
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				return "accounts/edit_user";
+			}catch(Exception e){
+				model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				return "accounts/edit_user";
+			}
 		}
 
 		if(form.getSalaryPerDay() != null){
 			Money newSalary = Money.of(form.getSalaryPerDay(), "EUR");
-			festivalUserAccount.setSalaryPerDay(newSalary);
+
+			//check if input is zero or negative
+			if(form.getSalaryPerDay().doubleValue() <= 0){
+				model.addAttribute("error", "Das Gehalt darf nicht 0 oder negativ sein!");
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				return "accounts/edit_user";
+			}
+
+			try {
+				festivalUserAccount.setSalaryPerDay(newSalary);
+			}catch(java.lang.IllegalArgumentException e){
+				model.addAttribute("error", e.getMessage());
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				return "accounts/edit_user";
+			}catch(Exception e){
+				model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+				addModelAttributesEdit(model, form, festivalUserAccount);
+				return "accounts/edit_user";
+			}
+
 			accountManagement.save(festivalUserAccount);
 		}
 
 		return "redirect:/accounts";
 	}
 
-	/**
-	 * handels any IllegalExceptions
-	 * @param ex
-	 * @return returns a message of this Exception
-	 */
-	@ExceptionHandler(IllegalArgumentException.class)
-	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
-		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+	private void addModelAttributesEdit(Model model, EditForm form, FestivalUserAccount festivalUserAccount){
+		model.addAttribute("editForm", form);
+		model.addAttribute("userName", festivalUserAccount.getUserAccount().getUsername());
+		model.addAttribute("currentSalary", festivalUserAccount.getSalaryPerDayNumber().toString());
+		model.addAttribute("userId", festivalUserAccount.getId());
+	}
+
+	private void addModelAttributesRegister(Model model, RegistrationForm form){
+		model.addAttribute("roles", AccountManagement.UserRole.values());
+		model.addAttribute("registrationForm", form);
 	}
 
 

@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.List;
+
 @Controller
 @PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSMITGLIED')")
 public class 	ArtistController {
@@ -55,16 +57,30 @@ public class 	ArtistController {
 	 * postmapping for the creation of an artist
 	 * @param form
 	 * @param model
-	 * @param result
+	 * @param errors
 	 * @return "create_artist" if it throws any errors, "redirect:/artists" if its successful
 	 */
 	@PostMapping("/artist/create")
-	public String handleCreateArtist(@Valid RegistrationForm form, Model model, Errors result){
-		if(result.hasErrors()){
-			return "create_artist";
-		}
+	public String handleCreateArtist(@Valid RegistrationForm form, Model model, Errors errors){
+
 
 		Money price = Money.of(form.getPrice(), "EUR");
+
+		//check if name is unique
+		List<Artist> artists = artistManagement.findAll().stream().toList();
+
+		for(Artist artist : artists){
+			if(form.getName().equals(artist.getName())){
+				errors.rejectValue("name", "ArtistNameAlreadyExists");
+				return "artist/create_artist";
+			}
+		}
+
+		//check if artistprice is 0 or below 0
+		if(price.isNegativeOrZero()){
+			errors.rejectValue("price", "ArtistPriceZeroOrLower");
+			return "artist/create_artist";
+		}
 
 		artistManagement.createArtist(form.getName(), price);
 
@@ -106,22 +122,32 @@ public class 	ArtistController {
 	 * @param form
 	 * @param artistId
 	 * @param model
-	 * @param result
+	 * @param errors
 	 * @return "edit_artist" if it throws any errors, "redirect:/artists" if it was successful
 	 */
 	@PostMapping("/artist/{id}/edit")
-	public String handleEditArtist(@Valid EditForm form, @PathVariable("id") Product.ProductIdentifier artistId, Model model, Errors result){
-
-		if(result.hasErrors()){
-			return "edit_artist";
-		}
+	public String handleEditArtist(@Valid EditForm form, @PathVariable("id") Product.ProductIdentifier artistId, Model model, Errors errors){
 
 		if(!form.getName().isEmpty()){
+			//check if name is unique
+			List<Artist> artists = artistManagement.findAll().stream().toList();
+
+			for(Artist artist : artists){
+				if(form.getName().equals(artist.getName())){
+					errors.rejectValue("name", "ArtistNameAlreadyExists");
+					return "artist/edit_artist";
+				}
+			}
 			artistManagement.changeArtistName(artistId, form.getName());
 		}
 
 		if(form.getPrice() != null){
 			Money price = Money.of(form.getPrice(), "EUR");
+			//check if artistprice is 0 or below 0
+			if(price.isNegativeOrZero()){
+				errors.rejectValue("price", "ArtistPriceZeroOrLower");
+				return "artist/edit_artist";
+			}
 			artistManagement.changeArtistPrice(artistId, price);
 		}
 
