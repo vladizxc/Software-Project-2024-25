@@ -196,6 +196,18 @@ public class LineupController {
 
 		if(!artistManagement.findById(form.getArtistId()).isAvailable(startDateTime, endDateTime)){
 			errors.rejectValue("end", "ArtistNotAvailable");
+
+			Festival festival = festivalManagement.findById(festivalId);
+			model.addAttribute("lineupEntryForm", form);
+			model.addAttribute("festivalId", festivalId);
+			model.addAttribute("festivalName", "Festival: " + festival.getName());
+
+			model.addAttribute("artists", artistManagement.findAll());
+			model.addAttribute("lineup", lineup);
+			model.addAttribute("lineupForm", form);
+
+			model.addAttribute("stages", stageManagement.findAll());
+
 			return "lineup/festival/add_artist";
 		}
 
