@@ -111,7 +111,7 @@
 
                 <li class="nav-item">
                     <a class="nav-link active" aria-current="page" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
-                       th:class="${hasUnreadMessages ? 'unread' : ''}">Messenger</a>
+                       th:class="${hasUnreadMessages ? 'nav-link active text-danger' : 'nav-link active'}">Messenger</a>
                 </li>
 
                 <li class="nav-item">
