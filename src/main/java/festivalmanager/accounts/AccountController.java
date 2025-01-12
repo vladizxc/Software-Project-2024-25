@@ -6,23 +6,15 @@ import org.salespointframework.useraccount.Password;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
-
-
 import org.springframework.data.util.Streamable;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-
-import org.springframework.validation.Errors;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -98,15 +90,17 @@ public class AccountController {
 	 */
 	@PostMapping("/account/{id}/remove")
 	@PreAuthorize("hasRole('MANAGER')")
-	String removeAccount(@PathVariable("id") Long userId) {
+	String removeAccount(@PathVariable("id") Long userId, Authentication authentication, Model model) {
 
 		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
+		String username = authentication.getName();
 
-		//wenn null -> fehler ausgeben
-
-		if(festivalUserAccount.getUserAccount().hasRole(Role.of("MANAGER"))){
-			//Fehler ausgeben [WORK]
-			return "redirect:/accounts";
+		//check if user is active user (if so -> don't let him delete)
+		if(username.equals(festivalUserAccount.getUserAccount().getUsername())){
+			model.addAttribute("error", "Eigenen Acccount löschen nicht möglich! Frage einen anderen Manager.");
+			model.addAttribute("message", "Hallo " + username);
+			model.addAttribute("accounts", accountManagement.findAllFestivalUsers());
+			return "accounts/accounts";
 		}
 
 		accountManagement.delete(festivalUserAccount);
