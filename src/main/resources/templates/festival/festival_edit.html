@@ -31,6 +31,7 @@
         <input type="hidden" name="id" th:value="${festival.id}">
         <button type="submit" th:unless="${festival.sellable}">Verfügbar machen</button>
         <button type="submit" th:if="${festival.sellable}">Verkauf sperren</button>
+        <div class="red_error" th:text="${sellable_error}" th:unless="${sellable_error == null}"></div>
     </form>
 </div>
 </div>
@@ -91,6 +92,7 @@
         </select>
         <br>
         <button type="submit">Aktualisieren</button>
+        <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
     </form>
 </div>
     <div class="vertical-box" th:if="${festival != null}">
@@ -103,6 +105,7 @@
             Währung: Euro<br/>
             <button type="submit">Preis ändern</button>
             <input type="hidden" name="id" th:value="${festival.id}">
+            <div class="red_error" th:text="${price_error}" th:unless="${price_error == null}"></div>
         </form>
     </div>
 </div>

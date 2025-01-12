@@ -65,6 +65,7 @@
         <input type="number" id="capacity" name="capacity" th:value="${area.capacity}" step="1">
         <br>
         <button type="submit">Bearbeiten</button>
+        <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
     </form>
 </div>
 
@@ -81,6 +82,7 @@
             <button type="submit">Löschen</button>
         </form>
     </div>
+    <div class="red_error" th:text="${unassign_error}" th:unless="${unassign_error == null}"></div>
     <form class="horizontal-box" action="/festival/areas/assign" method="post" enctype="multipart/form-data">
         <input type="hidden" name="id" th:value="${festival.id}">
         <input type="hidden" name="areaId" th:value="${area.id}">

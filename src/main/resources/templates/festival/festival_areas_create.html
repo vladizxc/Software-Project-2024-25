@@ -26,6 +26,7 @@
         <option value="PARKING">Park-Bereich</option>
     </select>
     <button type="submit">Erstellen</button>
+    <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
 </form>
 </body>
 </html>

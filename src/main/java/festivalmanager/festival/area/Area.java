@@ -71,6 +71,10 @@ public class Area {
 	public Area(String name, AreaType type, Integer capacity, Festival festival) {
 		if (festival.getSellable() && capacity!=0)
 			throw new IllegalArgumentException("hinzufügen von Bereichen mit Kapazität zu Festivals die Verkauft werden nicht möglich");
+		if (capacity <0)
+			throw new IllegalArgumentException("Kapazität kann nicht negativ sein");
+		if(name.isEmpty())
+			throw new IllegalArgumentException("Keine Name angegeben");
 		this.name = name;
 		this.type = type;
 		this.capacity = capacity;
@@ -154,6 +158,8 @@ public class Area {
 		return name;
 	}
 	public void setName(String name) {
+		if (name.isEmpty())
+			throw new IllegalArgumentException("Keine Name angegeben");
 		this.name = name;
 	}
 	public AreaType getType() {
@@ -168,6 +174,8 @@ public class Area {
 	public void setCapacity(Integer capacity) {
 		if (festival.getSellable() && capacity > 100*this.countSecurity())
 			throw new IllegalArgumentException("Kapazität kann bei verkaufbaren festivals nicht über sicherheitsdeckung erhöht werden");
+		if (capacity <0)
+			throw new IllegalArgumentException("Kapazität kann nicht negativ sein");
 		this.capacity = capacity;
 	}
 	public List<AssignedResourceAmount> getResources() {

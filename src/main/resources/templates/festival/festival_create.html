@@ -27,6 +27,7 @@
         <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().getUsername()}">name</option>
     </select>
     <button type="submit"> Erstellen </button>
+    <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
 </form>
 </body>
 </html>
