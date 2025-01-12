@@ -160,15 +160,17 @@ public class MessengerController {
 	@PreAuthorize("isAuthenticated()")
 	String sendMessage(Model model, @LoggedIn Optional<UserAccount> userAccount, @Valid MessageForm messageForm, Errors results) {
 		if(results.hasFieldErrors("id")) {
+			//no soft fail because chat can't be rendered
 			return "redirect:/messenger";
 		}
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
 		UserAccount target = userAccountManagement.get(UserAccount.UserAccountIdentifier.of(messageForm.id())).orElse(null);
 		if(target == null) {
+			//no soft fail because chat can't be rendered
 			return "redirect:/messenger";
 		}
 		if(!Messenger.allowedToMessage(userAccount.get(), target)) {
-			results.rejectValue("id", "unauthorized");
+			results.rejectValue("id", "Unauthorized");
 		}
 		if(!results.hasErrors()) {
 			Messenger.SendMessageResponse response =  messenger.sendUserMessage(messageForm.content(), target, userAccount.get());
@@ -199,12 +201,14 @@ public class MessengerController {
 							@Valid GroupMessageForm groupMessageForm,
 							Errors results) {
 		if(results.hasFieldErrors("group")) {
+			//no soft fail because chat can't be rendered
 			return "redirect:/messenger";
 		}
 		AccountManagement.UserRole group;
 		try {
 			group = AccountManagement.UserRole.valueOf(groupMessageForm.group);
 		} catch (IllegalArgumentException e) {
+			//no soft fail because chat can't be rendered
 			return "redirect:/messenger";
 		}
 		Assert.isTrue(userAccount.isPresent(), "user account must exist");
