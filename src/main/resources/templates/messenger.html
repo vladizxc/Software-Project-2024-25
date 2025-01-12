@@ -12,6 +12,10 @@
 <script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
 
 <nav th:insert="~{navigation :: navigation}"></nav>
+<div class="header">
+    <div>Chats</div>
+</div>
+<div class="choice-container"></div>
 <div class="container">
 <div th:each="chat : ${chats}" style="border-style: solid; border-color: black; border-width: 2px">
     <a  th:href="@{${'/chat/' + chat.getLink()}}">

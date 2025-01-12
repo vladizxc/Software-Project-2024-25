@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns="http://www.w3.org/1999/html">
 <head>
-<!--    <link rel="stylesheet" href="/resources/css/style.css">-->
+    <link rel="stylesheet" href="/resources/css/style.css">
     <title>Lineup hinzufügen</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,22 +14,38 @@
 <script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
 
 <nav th:insert="~{navigation :: navigation}"></nav>
-<form th:action="@{/festival/edit/{id}/lineups(id=${festivalId})}"><button>Zurück</button></form>
-<h1>Lineup hinzufügen</h1>
-<h2 th:text="${festivalName}">Festivalname</h2>
+<div class="header">
+    <div>Lineup Hinzufügen</div>
+</div>
+
+<div class="info-box-centred">
+    <h2 th:text="${festivalName}">Festivalname</h2>
+</div>
+<div class="container">
+
+    <div class="details">
+        <form method="post" th:action="@{/festival/edit/{id}/lineup/create(id=${festivalId})}" th:object="${lineupForm}">
+
+            <div class="form-section">
+                <label for="name">Lineup-Name:</label>
+                <input type="text" id="name" th:field="*{name}" required>
+            </div>
+
+            <div class="form-section">
+                <label for="date">Datum:</label>
+                <input type="date" id="date" th:field="*{date}" required th:errorclass="fieldError"><br>
+                <button class="primary-button" type="submit">Neues Lineup hinzufügen</button>
+            </div>
+
+            <div th:if="${#fields.hasErrors('date')}" th:errors="*{date}" style="color: red"><p>Ungültiges Datum</p></div>
+
+        </form>
+        <form th:action="@{/festival/edit/{id}/lineups(id=${festivalId})}"><button class="secondary-button">Zurück</button></form>
+    </div>
+</div>
+
 <br>
-<form method="post" th:action="@{/festival/edit/{id}/lineup/create(id=${festivalId})}" th:object="${lineupForm}">
 
-    <label for="name">Lineup-Name:</label>
-    <input type="text" id="name" th:field="*{name}" required>
-
-    <label for="date">Datum:</label>
-    <input type="date" id="date" th:field="*{date}" required th:errorclass="fieldError">
-
-    <button type="submit">Neues Lineup hinzufügen</button>
-
-    <div th:if="${#fields.hasErrors('date')}" th:errors="*{date}" style="color: red"><p>Ungültiges Datum</p></div>
-</form>
 
 </body>
 </html>

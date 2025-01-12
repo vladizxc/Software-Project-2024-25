@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lineup</title>
-<!--    <link rel="stylesheet" href="/resources/css/style.css">-->
+    <link rel="stylesheet" href="/resources/css/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
@@ -14,39 +14,46 @@
 <script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
 
 <nav th:insert="~{navigation :: navigation}"></nav>
-<h1 th:text="${name}">Lineup Name</h1>
-<h1 th:text="${date}">Lineup Datum</h1>
+<div class="header">
+    <div>Lineup-Info</div>
+</div>
 
-<h2 th:text="${festivalName}">Festivalname</h2>
-<br>
-
-<form th:action="@{/festival/edit/{id}/lineups(id=${lineup.getFestival().getId()})}">
-    <button>Lineups ansehen</button>
-</form>
-
-<form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/change-name(festivalId=${festivalId}, lineupId=${lineup.getId()})}"><button>Lineup Name ändern</button></form>
-<table style = "width:50%">
-    <tr>
-        <th>Name</th>
-        <th>Von</th>
-        <th>Bis</th>
-        <th>Dauer</th>
-        <th>Preis</th>
-        <th>Bühne</th>
-        <th>Löschen</th>
-    </tr>
-    <tr th:each="entry : ${artistLineup}">
-        <td th:text="${entry.getArtist().getName()}">name</td>
-        <td th:text ="${entry.getInterval().getStart()}">start</td>
-        <td th:text ="${entry.getInterval().getEnd()}">ende</td>
-        <td th:text ="${entry.getInterval().getDuration()}">dauer</td>
-        <td th:text ="${entry.getArtist().getPrice()}">preis</td>
-        <td th:text ="${entry.getStage().getName()}">bühne</td>
-        <td>
-            <form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/remove/{lineupEntryId}(festivalId=${festivalId}, lineupId=${lineup.getId()}, lineupEntryId=${entry.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
-<form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/add(festivalId=${festivalId}, lineupId=${lineup.getId()})}"><button>Auftritt hinzufügen</button></form>
+<div class="choice-container">
+    <div class="info-box">
+        <h1 th:text="${festivalName}">Festivalname</h1>
+        <h2 th:text="${name}">Lineup Name</h2>
+        <h2 th:text="${date}">Lineup Datum</h2>
+    </div>
+    <form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/change-name(festivalId=${festivalId}, lineupId=${lineup.getId()})}"><button class="primary-button">Lineup Name ändern</button></form>
+    <br>
+    <table class="choice-table">
+        <tr>
+            <th>Name</th>
+            <th>Von</th>
+            <th>Bis</th>
+            <th>Dauer</th>
+            <th>Preis</th>
+            <th>Bühne</th>
+            <th>Löschen</th>
+        </tr>
+        <tr th:each="entry : ${artistLineup}">
+            <td th:text="${entry.getArtist().getName()}">name</td>
+            <td th:text ="${entry.getInterval().getStart()}">start</td>
+            <td th:text ="${entry.getInterval().getEnd()}">ende</td>
+            <td th:text ="${entry.getInterval().getDuration()}">dauer</td>
+            <td th:text ="${entry.getArtist().getPrice()}">preis</td>
+            <td th:text ="${entry.getStage().getName()}">bühne</td>
+            <td>
+                <form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/remove/{lineupEntryId}(festivalId=${festivalId}, lineupId=${lineup.getId()}, lineupEntryId=${entry.getId()})}"><button class="delete-button">Löschen</button></form>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/add(festivalId=${festivalId}, lineupId=${lineup.getId()})}"><button class="primary-button">Auftritt hinzufügen</button></form>
+    <br>
+    <form th:action="@{/festival/edit/{id}/lineups(id=${lineup.getFestival().getId()})}">
+        <button class="secondary-button">Zurück</button>
+    </form>
+</div>
 </body>
 </html>
