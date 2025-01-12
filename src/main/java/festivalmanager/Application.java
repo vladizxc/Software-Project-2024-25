@@ -15,10 +15,8 @@
  */
 package festivalmanager;
 
-import festivalmanager.festival.messenger.Messenger;
-import festivalmanager.festival.messenger.UnreadNotificationInterceptor;
+import festivalmanager.festival.InterceptorHelper;
 import org.salespointframework.EnableSalespoint;
-import org.salespointframework.useraccount.AuthenticationManagement;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -61,20 +59,16 @@ public class Application {
 
 	@Configuration
 	static class MessengerInterceptorConfiguration implements WebMvcConfigurer {
-		private final Messenger messenger;
-		private final AuthenticationManagement authenticationManagement;
+		private final InterceptorHelper interceptorHelper;
 
-		public MessengerInterceptorConfiguration(Messenger messenger, AuthenticationManagement authenticationManagement) {
-			Assert.notNull(messenger, "messenger must not be null");
-			Assert.notNull(authenticationManagement, "authentication management must not be null");
-
-			this.messenger = messenger;
-			this.authenticationManagement = authenticationManagement;
+		public MessengerInterceptorConfiguration(InterceptorHelper interceptorHelper) {
+			Assert.notNull(interceptorHelper, "interceptorHelper must not be null");
+			this.interceptorHelper = interceptorHelper;
 		}
 
 		@Override
 		public void addInterceptors(InterceptorRegistry registry) {
-			registry.addInterceptor(new UnreadNotificationInterceptor(messenger, authenticationManagement));
+			interceptorHelper.addInterceptors(registry);
 		}
 	}
 }
