@@ -6,49 +6,44 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Locations</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
-
-<nav th:insert="~{navigation :: navigation}"></nav>
-
-<div class="header">
-    <div>Locations</div>
+<div class="header" style="padding: 20px; background-color: gray">
+    <div>Location</div>
 </div>
-
-<div class="choice-container">
-    <div class="message" th:if="${message}" style="color: black; margin-bottom: 10px;">
-        <p th:text="${message}">Message</p>
+<nav th:insert="~{navigation :: navigation}"></nav>
+<div class="container" style="padding: 20px;">
+    <div class="locations" style="border: 1px solid #000; padding: 20px; width: 50%; margin-left: 20px;">
+        <h4 style="margin-top: 0;">Verfügbare Locations</h4>
+        <div class="inventory-table" style="border: 1px solid #000; padding: 10px; width: 96%;">
+            <div th:if="${message}" style="color: black; margin-bottom: 10px;">
+                <p th:text="${message}">Message</p>
+            </div>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th style="padding: 8px; border-bottom: 1px solid #ddd;",>Location</th>
+                    <th style="padding: 8px; border-bottom: 1px solid #ddd;", >Adresse</th>
+                    <th style="padding: 8px; border-bottom: 1px solid #ddd;">Bearbeiten</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="location : ${locations}">
+                    <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${location.getName()}">Location1</td>
+                    <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${location.getAddress()}">Altmarkt</td>
+                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">
+                        <a th:href="@{/locations/edit/{locationId}(locationId=${location.id})}">
+                            <input type="hidden" name="pid" th:value="${location.getId()}"/>
+                            <button class="button" style="padding: 5px 10px; cursor: pointer;">Bearbeiten</button>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <form class="ui-form" th:action="@{/locations/add}" method="post">
+                <button style="padding: 5px 10px; cursor: pointer;">Hinzufügen</button>
+            </form>
     </div>
-    <table class="choice-table">
-        <thead>
-        <tr>
-            <th>Location</th>
-            <th>Adresse</th>
-            <th>Bearbeiten</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="location : ${locations}">
-            <td th:text="${location.getName()}">Location1</td>
-            <td th:text="${location.getAddress()}">Altmarkt</td>
-            <td>
-                <a th:href="@{/locations/edit/{locationId}(locationId=${location.id})}">
-                    <input type="hidden" name="pid" th:value="${location.getId()}"/>
-                    <button class="primary-button">Bearbeiten</button>
-                </a>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-    <br>
-    <form class="ui-form" th:action="@{/locations/add}" method="post">
-        <button class="primary-button">Hinzufügen</button>
-    </form>
 </div>
 </body>
 </html>
