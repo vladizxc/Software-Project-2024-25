@@ -1,9 +1,11 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
+import festivalmanager.festival.Festival;
+import festivalmanager.festival.FestivalManagement;
+import festivalmanager.festival.area.Area;
 import jakarta.validation.Valid;
 import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.Password;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.util.Streamable;
@@ -25,15 +27,17 @@ public class AccountController {
 
 	private final UserAccountManagement userAccountManagement;
 	private final AccountManagement accountManagement;
+	private final FestivalManagement festivalManagement;
 
 	/**
 	 * inititates the controller to manage accounts
 	 * @param userAccountManagement
 	 * @param accountManagement
 	 */
-	public AccountController(UserAccountManagement userAccountManagement, AccountManagement accountManagement) {
+	public AccountController(UserAccountManagement userAccountManagement, AccountManagement accountManagement, FestivalManagement festivalManagement) {
 		this.userAccountManagement = userAccountManagement;
 		this.accountManagement = accountManagement;
+		this.festivalManagement = festivalManagement;
 	}
 
 	/**
@@ -94,6 +98,32 @@ public class AccountController {
 
 		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
 		String username = authentication.getName();
+
+		//check if user is assigned to a festival
+		List<Festival> festivals = festivalManagement.findAll().stream().toList();
+
+		for(Festival festival : festivals) {
+
+			//check if user is an assigned festivalleiter
+			if (festival.getLeiterId().equals(festivalUserAccount.getId())) {
+				model.addAttribute("error", "Löschen nicht möglich! Mitarbeiter ist einem Festival zugeordnet.");
+				model.addAttribute("message", "Hallo " + username);
+				model.addAttribute("accounts", accountManagement.findAllFestivalUsers());
+				return "accounts/accounts";
+			}
+
+			List<Area> areas = festival.getAreas();
+
+			for (Area area : areas) {
+				if (area.getAssignedUsers().contains(festivalUserAccount)) {
+					model.addAttribute("error", "Löschen nicht möglich! Mitarbeiter ist einem Festival zugeordnet.");
+					model.addAttribute("message", "Hallo " + username);
+					model.addAttribute("accounts", accountManagement.findAllFestivalUsers());
+					return "accounts/accounts";
+				}
+			}
+
+		}
 
 		//check if user is active user (if so -> don't let him delete)
 		if(username.equals(festivalUserAccount.getUserAccount().getUsername())){

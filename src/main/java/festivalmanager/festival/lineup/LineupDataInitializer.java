@@ -1,6 +1,5 @@
 package festivalmanager.festival.lineup;
 
-import festivalmanager.accounts.AccountManagement;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import festivalmanager.location.Location;

@@ -1,4 +1,4 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
 import org.jetbrains.annotations.NotNull;
 import org.salespointframework.useraccount.UserAccount;

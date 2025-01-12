@@ -1,6 +1,6 @@
-package festivalmanager.messenger;
+package festivalmanager.festival.messenger;
 
-import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.accounts.AccountManagement;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;

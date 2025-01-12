@@ -1,6 +1,6 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
-import festivalmanager.accounts.AccountManagement.UserRole;
+import festivalmanager.festival.accounts.AccountManagement.UserRole;
 
 public class UserForm {
 

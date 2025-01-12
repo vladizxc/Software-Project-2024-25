@@ -1,13 +1,12 @@
 package festivalmanager.festival;
 
-import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.accounts.AccountManagement;
 import festivalmanager.festival.area.Area;
 import festivalmanager.location.LocationRepository;
 import festivalmanager.resources.ResourceManagement;
 import jakarta.validation.Valid;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;

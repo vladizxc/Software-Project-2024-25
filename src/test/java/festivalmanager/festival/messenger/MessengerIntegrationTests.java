@@ -1,6 +1,9 @@
-package festivalmanager.messenger;
+package festivalmanager.festival.messenger;
 
-import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.accounts.AccountManagement;
+import festivalmanager.festival.messenger.Message;
+import festivalmanager.festival.messenger.Messenger;
+import festivalmanager.festival.messenger.UiSender;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.Password;

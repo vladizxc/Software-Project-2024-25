@@ -1,6 +1,6 @@
-package festivalmanager.messenger;
+package festivalmanager.festival.messenger;
 
-import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.accounts.AccountManagement;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import org.salespointframework.useraccount.UserAccount;
