@@ -21,6 +21,9 @@
     <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" th:placeholder="${currentSalary}"/><br/>
 
     <button type="submit">Daten ändern</button>
+    <div th:if="${error != null}" class="error-message">
+        <p style="color:red" th:text="${error}"></p>
+    </div>
 
 </form>
 

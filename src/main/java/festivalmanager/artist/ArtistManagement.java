@@ -88,15 +88,7 @@ public class ArtistManagement {
 	 * @return the artist if he exists or throws a NullPointerException
 	 */
 	public Artist findById(Product.ProductIdentifier id){
-		Optional<Artist> optionalArtist = artistCatalog.findById(id);
-
-		if(optionalArtist.get() == null){
-			//Fehler o.ä. ausgeben [WORK]
-			throw new NullPointerException("No Artist with this ID");
-		}
-		Artist artist = optionalArtist.get();
-
-		return artist;
+		return artistCatalog.findById(id).orElse(null);
 	}
 
 }

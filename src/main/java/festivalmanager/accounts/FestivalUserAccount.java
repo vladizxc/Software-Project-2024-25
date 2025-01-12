@@ -13,7 +13,7 @@ public class FestivalUserAccount{
 
 	private Money salaryPerDay;
 
-	@OneToOne
+	@OneToOne(cascade = CascadeType.REMOVE)
 	private UserAccount userAccount;
 
 	/**

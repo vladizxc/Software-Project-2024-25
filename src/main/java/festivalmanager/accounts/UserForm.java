@@ -1,7 +1,6 @@
 package festivalmanager.accounts;
 
 import festivalmanager.accounts.AccountManagement.UserRole;
-import org.javamoney.moneta.Money;
 
 public class UserForm {
 
