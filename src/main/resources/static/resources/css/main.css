@@ -1,0 +1,33 @@
+html {
+    font-size: 16px;
+}
+body {
+    font-family: "Roboto", serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    min-width: 320px;
+    background-color: white;
+}
+img {
+    width: 600px;
+    height: 500px;
+    object-fit: cover;
+}
+section {
+    padding: 50px 0;
+}
+
+a{
+    color: #111;
+}
+
+a:hover{
+    color: #555;
+}
+
+.navbar.navbar-expand-lg.bg-body-tertiary.navbar-nav.nav-link{
+    color: #111 !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+}
