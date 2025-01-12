@@ -90,15 +90,17 @@ public class AccountController {
 	 */
 	@PostMapping("/account/{id}/remove")
 	@PreAuthorize("hasRole('MANAGER')")
-	String removeAccount(@PathVariable("id") Long userId) {
+	String removeAccount(@PathVariable("id") Long userId, Authentication authentication, Model model) {
 
 		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
+		String username = authentication.getName();
 
-		//wenn null -> fehler ausgeben
-
-		if(festivalUserAccount.getUserAccount().hasRole(Role.of("MANAGER"))){
-			//Fehler ausgeben [WORK]
-			return "redirect:/accounts";
+		//check if user is active user (if so -> don't let him delete)
+		if(username.equals(festivalUserAccount.getUserAccount().getUsername())){
+			model.addAttribute("error", "Eigenen Acccount löschen nicht möglich! Frage einen anderen Manager.");
+			model.addAttribute("message", "Hallo " + username);
+			model.addAttribute("accounts", accountManagement.findAllFestivalUsers());
+			return "accounts/accounts";
 		}
 
 		accountManagement.delete(festivalUserAccount);

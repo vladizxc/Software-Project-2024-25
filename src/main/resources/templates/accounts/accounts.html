@@ -13,6 +13,9 @@
 <a th:text="${message}">FEHLER</a>
 <form th:action="@{/account/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
 <br>
+<div th:if="${error != null}" class="error-message">
+    <p style="color:red" th:text="${error}"></p>
+</div>
 <div class="container">
 <div class="vertical-box">
 <h2>Manager</h2>
