@@ -1,13 +1,12 @@
 package festivalmanager.festival;
 
-import festivalmanager.accounts.AccountManagement;
-import festivalmanager.accounts.FestivalUserAccount;
+import festivalmanager.festival.accounts.AccountManagement;
+import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
 import festivalmanager.location.Location;
 import festivalmanager.location.LocationRepository;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Component;
 import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;

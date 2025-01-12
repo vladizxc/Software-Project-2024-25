@@ -1,4 +1,4 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
 public class EditForm extends UserForm {
 

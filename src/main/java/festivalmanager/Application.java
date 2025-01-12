@@ -15,8 +15,8 @@
  */
 package festivalmanager;
 
-import festivalmanager.messenger.Messenger;
-import festivalmanager.messenger.UnreadNotificationInterceptor;
+import festivalmanager.festival.messenger.Messenger;
+import festivalmanager.festival.messenger.UnreadNotificationInterceptor;
 import org.salespointframework.EnableSalespoint;
 import org.salespointframework.useraccount.AuthenticationManagement;
 import org.springframework.boot.SpringApplication;

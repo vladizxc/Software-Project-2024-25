@@ -1,4 +1,4 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
 import jakarta.persistence.*;
 import org.javamoney.moneta.Money;

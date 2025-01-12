@@ -1,4 +1,4 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
 import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.Password;

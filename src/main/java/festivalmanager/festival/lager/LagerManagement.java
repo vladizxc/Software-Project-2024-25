@@ -1,7 +1,7 @@
 package festivalmanager.festival.lager;
 
 
-import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.accounts.AccountManagement;
 import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;

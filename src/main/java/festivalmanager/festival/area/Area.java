@@ -1,6 +1,6 @@
 package festivalmanager.festival.area;
 
-import festivalmanager.accounts.FestivalUserAccount;
+import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.Festival;
 import festivalmanager.resources.Resource;
 import jakarta.persistence.CascadeType;

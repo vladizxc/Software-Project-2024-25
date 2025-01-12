@@ -1,6 +1,6 @@
 package festivalmanager.festival;
 
-import festivalmanager.accounts.FestivalUserAccount;
+import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
 import festivalmanager.festival.lager.Lager;
 import jakarta.persistence.*;
