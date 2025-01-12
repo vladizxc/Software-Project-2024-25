@@ -160,6 +160,11 @@ public class ResourceController {
 			addModelAttributes(model, resourceId);
 			return "resources/resources_edit";
 		}
+		if (quantity < 0) {
+			model.addAttribute("QuantityError", "Die verfügbare Menge muss größer als 0 sein");
+			addModelAttributes(model, resourceId);
+			return "resources/resources_edit";
+		}
 		Money price = Money.of(doubleOfPrice, Monetary.getCurrency("EUR"));
 		resourceManagement.editResource(resource, name, category, price, Quantity.of(quantity));
 		return "redirect:/resources/edit/"+resource.getId();
