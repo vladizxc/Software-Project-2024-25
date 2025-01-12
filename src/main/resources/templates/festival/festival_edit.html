@@ -132,14 +132,10 @@
             </div>
             <div class="choice-container">
                 <h3>Legende</h3>
-                <table class="choice-table">
-                    <tbody>
-                    <tr th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
-                        <td th:text="${area.name}"></td>
-                        <td th:text="${area.legend}"></td>
-                    </tr>
-                    </tbody>
-                </table>
+                <div th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
+                    <h4 th:text="${area.name}"></h4>
+                    <pre th:text="${area.legend}"></pre>
+                </div>
             </div>
         </div>
     </div>
