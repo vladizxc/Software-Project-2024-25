@@ -5,7 +5,7 @@
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <title>Title</title>
+    <title>Ticket erstellen</title>
 </head>
 <body>
 
@@ -14,7 +14,7 @@
 
 <nav th:insert="~{navigation :: navigation}"></nav>
 <div class="header">
-    <div>Ticket-Erstellen</div>
+    <div>Ticket Erstellen</div>
 </div>
 <div class="container">
     <div class="details">
@@ -23,14 +23,13 @@
                 <select th:field="*{festivalId}" required="required" class="custom-dropdown">
                     <option th:each = " festival : ${festivalList}" th:text = '${festival.name}' th:value = '${festival.id}'></option>
                 </select>
-                <button class="primary-button" type="submit">Erstellen</button>
+                <button class="primary-button" type="submit">Auswählen</button>
             </div>
         </form>
         <form method="post" role="form" class="ui form" th:action="@{/ticket}" th:object="${ticketForm}" th:unless = '${festival == null}'>
             <div class="form-section">
                 <label>Name:</label>
                 <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/>
-                <!-- TODO: add actual dates of the festival -->
             </div>
 
             <div class="form-section">
@@ -41,10 +40,6 @@
                 <input th:field = '*{festivalId}' type="hidden" required="required" th:value = '${festival.id}'/>
                 <button class="primary-button" type="submit">Erstellen</button>
             </div>
-<!--            <a class="item" th:href="@{/ticket-verification}">Ticket Einlesen</a>-->
-        </form>
-        <form th:action="@{/ticket-verification}" method="get">
-            <button class="primary-button">Ticket Einlesen</button>
         </form>
     </div>
 </div>
