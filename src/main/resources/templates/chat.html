@@ -53,8 +53,35 @@
                     <input name="id" th:value="${accountId}" type="hidden">
                     <button type="submit" class="send-button">Senden</button>
                 </form>
+                <form method="post" role="form" th:action="@{${'/chat/group/' + groupName}}" th:object="${groupMessageForm}" th:unless="${groupName == null}">
+                    <textarea th:field="*{content}" class="message-input" th:errorclass="fieldError" required="required"></textarea>
+                    <input name="group" th:value="${groupName}" type="hidden">
+                    <button class="send-button" type="submit">Senden</button>
+                </form>
             </div>
         </div>
     </div>
+
+
+
+<!--<div class="vertical-box" th:unless="${chatName == null}">-->
+<!--    <h2 th:unless="${chatName == null}" th:text="${chatName}"></h2>-->
+<!--    <div class="scrollable_box message_box">-->
+<!--        <div th:each="message : ${messages}" th:class="${!message.read ? 'unread horizontal-box' : 'horizontal-box'}">-->
+<!--            <h4 th:text="${message.senderName}"></h4><br>-->
+<!--            <pre th:text="${message.content}"></pre>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <form method="post" role="form" th:action="@{${'/chat/user/' + accountId}}" th:object="${messageForm}" th:unless="${accountId == null}">-->
+<!--        <textarea th:field="*{content}" th:errorclass="fieldError" required="required"></textarea>-->
+<!--        <input name="id" th:value="${accountId}" type="hidden">-->
+<!--        <button type="submit">Submit</button>-->
+<!--    </form>-->
+<!--    <form method="post" role="form" th:action="@{${'/chat/group/' + groupName}}" th:object="${groupMessageForm}" th:unless="${groupName == null}">-->
+<!--        <textarea th:field="*{content}" th:errorclass="fieldError" required="required"></textarea>-->
+<!--        <input name="group" th:value="${groupName}" type="hidden">-->
+<!--        <button type="submit">Submit</button>-->
+<!--    </form>-->
+<!--</div>-->
 </body>
 </html>
