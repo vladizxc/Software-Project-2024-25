@@ -6,146 +6,165 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accounts</title>
     <link rel="stylesheet" href="/resources/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
 <nav th:insert="~{navigation :: navigation}"></nav>
-<h1>Accounts</h1>
-<a th:text="${message}">FEHLER</a>
-<form th:action="@{/account/register}"><button sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
-<br>
-<div th:if="${error != null}" class="error-message">
-    <p style="color:red" th:text="${error}"></p>
+<div class="header">
+    <div>Accounts</div>
 </div>
-<div class="container">
-<div class="vertical-box">
-<h2>Manager</h2>
-<table style = "width:50%">
-    <tr>
-        <th>Benutzername</th>
-        <th>Gehalt/Tag</th>
-        <th>Benutzer bearbeiten</th>
-        <th>Benutzer löschen</th>
-    </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('MANAGER')}">
-        <td th:text="${account.getUserAccount().getUsername()}">name</td>
-        <td th:text="${account.getSalaryPerDay()}">salary</td>
-        <td>
-            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
-        </td>
-        <td>
-            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
-<br>
-<h2>Festivalleiter</h2>
-<table style = "width:50%">
-    <tr>
-        <th>Benutzername</th>
-        <th>Gehalt/Tag</th>
-        <th>Benutzer bearbeiten</th>
-        <th>Benutzer löschen</th>
-    </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('FESTIVALLEITER')}">
-        <td th:text="${account.getUserAccount().getUsername()}">name</td>
-        <td th:text="${account.getSalaryPerDay()}">salary</td>
-        <td>
-            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
-        </td>
-        <td>
-            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
-<br>
-<h2>Planungsteam</h2>
-<table style = "width:50%">
-    <tr>
-        <th>Benutzername</th>
-        <th>Gehalt/Tag</th>
-        <th>Benutzer bearbeiten</th>
-        <th>Benutzer löschen</th>
-    </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('PLANUNGSTEAMMITGLIED')}">
-        <td th:text="${account.getUserAccount().getUsername()}">name</td>
-        <td th:text="${account.getSalaryPerDay()}">salary</td>
-        <td>
-            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
-        </td>
-        <td>
-            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
-<br>
-<h2>Sicherheitspersonal</h2>
-<table style = "width:50%">
-    <tr>
-        <th>Benutzername</th>
-        <th>Gehalt/Tag</th>
-        <th>Benutzer bearbeiten</th>
-        <th>Benutzer löschen</th>
-    </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('SICHERHEITSPERSONAL')}">
-        <td th:text="${account.getUserAccount().getUsername()}">name</td>
-        <td th:text="${account.getSalaryPerDay()}">salary</td>
-        <td>
-            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
-        </td>
-        <td>
-            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
-<br>
-<h2>Verkaufsmitarbeiter</h2>
-<table style = "width:50%">
-    <tr>
-        <th>Benutzername</th>
-        <th>Gehalt/Tag</th>
-        <th>Benutzer bearbeiten</th>
-        <th>Benutzer löschen</th>
-    </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('VERKAUFSMITARBEITER')}">
-        <td th:text="${account.getUserAccount().getUsername()}">name</td>
-        <td th:text="${account.getSalaryPerDay()}">salary</td>
-        <td>
-            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
-        </td>
-        <td>
-            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
-<br>
-<h2>Cateringpersonal</h2>
-<table style = "width:50%">
-    <tr>
-        <th>Benutzername</th>
-        <th>Gehalt/Tag</th>
-        <th>Benutzer bearbeiten</th>
-        <th>Benutzer löschen</th>
-    </tr>
-    <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('CATERINGPERSONAL')}">
-        <td th:text="${account.getUserAccount().getUsername()}">name</td>
-        <td th:text="${account.getSalaryPerDay()}">salary</td>
-        <td>
-            <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
-        </td>
-        <td>
-            <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
+<div class="message">
+    <a th:text="${message}">FEHLER</a>
 </div>
-    <div class="vertical-box">
+<div style="display: flex; gap: 20px; padding: 20px;">
+    <form th:action="@{/account/register}"><button class="primary-button" sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
+</div>
+
+<div class="accounts-container">
+    <div class="account-box">
+        <h2>Manager</h2>
+        <table class="choice-table">
+            <tr>
+                <th>Benutzername</th>
+                <th>Gehalt/Tag</th>
+                <th>Benutzer bearbeiten</th>
+                <th>Benutzer löschen</th>
+            </tr>
+            <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('MANAGER')}">
+                <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                <td th:text="${account.getSalaryPerDay()}">salary</td>
+                <td>
+                    <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button class="delete-button">Löschen</button></form>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="account-box">
+        <h2>Festivalleiter</h2>
+        <table class="choice-table">
+            <tr>
+                <th>Benutzername</th>
+                <th>Gehalt/Tag</th>
+                <th>Benutzer bearbeiten</th>
+                <th>Benutzer löschen</th>
+            </tr>
+            <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('FESTIVALLEITER')}">
+                <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                <td th:text="${account.getSalaryPerDay()}">salary</td>
+                <td>
+                    <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button class="delete-button">Löschen</button></form>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="account-box">
+        <h2>Planungsteam</h2>
+        <table class="choice-table">
+            <tr>
+                <th>Benutzername</th>
+                <th>Gehalt/Tag</th>
+                <th>Benutzer bearbeiten</th>
+                <th>Benutzer löschen</th>
+            </tr>
+            <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('PLANUNGSTEAMMITGLIED')}">
+                <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                <td th:text="${account.getSalaryPerDay()}">salary</td>
+                <td>
+                    <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button class="delete-button">Löschen</button></form>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="account-box">
+        <h2>Sicherheitspersonal</h2>
+        <table class="choice-table">
+            <tr>
+                <th>Benutzername</th>
+                <th>Gehalt/Tag</th>
+                <th>Benutzer bearbeiten</th>
+                <th>Benutzer löschen</th>
+            </tr>
+            <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('SICHERHEITSPERSONAL')}">
+                <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                <td th:text="${account.getSalaryPerDay()}">salary</td>
+                <td>
+                    <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button class="delete-button">Löschen</button></form>
+                </td>
+            </tr>
+        </table>
+
+        <div class="account-box">
+            <h2>Verkaufsmitarbeiter</h2>
+            <table class="choice-table">
+                <tr>
+                    <th>Benutzername</th>
+                    <th>Gehalt/Tag</th>
+                    <th>Benutzer bearbeiten</th>
+                    <th>Benutzer löschen</th>
+                </tr>
+                <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('VERKAUFSMITARBEITER')}">
+                    <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                    <td th:text="${account.getSalaryPerDay()}">salary</td>
+                    <td>
+                        <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
+                    </td>
+                    <td>
+                        <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button class="delete-button">Löschen</button></form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="account-box">
+            <h2>Cateringpersonal</h2>
+            <table class="choice-table">
+                <tr>
+                    <th>Benutzername</th>
+                    <th>Gehalt/Tag</th>
+                    <th>Benutzer bearbeiten</th>
+                    <th>Benutzer löschen</th>
+                </tr>
+                <tr th:each="account : ${accounts}" th:if="${account.getUserAccount().hasRole('CATERINGPERSONAL')}">
+                    <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                    <td th:text="${account.getSalaryPerDay()}">salary</td>
+                    <td>
+                        <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
+                    </td>
+                    <td>
+                        <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button class="delete-button">Löschen</button></form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+</div>
+    <div class="account-box">
         <form th:action="@{/account/search}" method="post">
             <h2>Mitarbeiter suchen:</h2>
             <input type="text" id="search" name="search"/>
-            <button type="submit">Suchen</button>
+            <button class="primary-button" type="submit">Suchen</button>
         </form>
 
-        <table>
+        <table class="choice-table">
             <tr>
                 <th>Benutzername</th>
                 <th>Gehalt/Tag</th>
@@ -156,10 +175,10 @@
                 <td th:text="${account.getUserAccount().getUsername()}">name</td>
                 <td th:text="${account.getSalaryPerDay()}">salary</td>
                 <td>
-                    <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button>Bearbeiten</button></form>
+                    <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
                 </td>
                 <td>
-                    <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button>Löschen</button></form>
+                    <form method="post" th:action="@{/account/{id}/remove(id=${account.getId()})}"><button class="delete-button">Löschen</button></form>
                 </td>
             </tr>
         </table>

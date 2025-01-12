@@ -6,29 +6,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artists</title>
     <link rel="stylesheet" href="/resources/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
 <nav th:insert="~{navigation :: navigation}"></nav>
-<h1>Künstler</h1>
-<form th:action="@{/artist/create}"><button>Künstler anlegen</button></form>
-<table style = "width:50%">
-    <tr>
-        <th>Name</th>
-        <th>Preis</th>
-        <th>Bearbeiten</th>
-        <th>Löschen</th>
-    </tr>
-    <tr th:each="artist : ${artists}">
-        <td th:text="${artist.getName()}">name</td>
-        <td th:text="${artist.getPrice()}">kosten</td>
-        <td>
-            <form th:action="@{/artist/{id}/edit(id=${artist.getId()})}"><button>Bearbeiten</button></form>
-        </td>
-        <td>
-            <form method="post" th:action="@{artist/{id}/remove(id=${artist.getId()})}"><button>Löschen</button></form>
-        </td>
-    </tr>
-</table>
+<div class="header">
+    <div>Künstler</div>
+</div>
+
+<div class="choice-container">
+    <table class="choice-table">
+        <tr>
+            <th>Name</th>
+            <th>Preis</th>
+            <th>Bearbeiten</th>
+            <th>Löschen</th>
+        </tr>
+        <tr th:each="artist : ${artists}">
+            <td th:text="${artist.getName()}">name</td>
+            <td th:text="${artist.getPrice()}">kosten</td>
+            <td>
+                <form th:action="@{/artist/{id}/edit(id=${artist.getId()})}"><button class="view-button">Bearbeiten</button></form>
+            </td>
+            <td>
+                <form method="post" th:action="@{artist/{id}/remove(id=${artist.getId()})}"><button class="delete-button">Löschen</button></form>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <form th:action="@{/artist/create}"><button class="primary-button">Künstler anlegen</button></form>
+</div>
 
 </body>
 </html>

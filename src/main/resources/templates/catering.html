@@ -6,101 +6,106 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Kasse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
-<div class="header" style="padding: 20px; background-color: gray">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
+<nav th:insert="~{navigation :: navigation}"></nav>
+
+<div class="header">
     <div>Kasse</div>
 </div>
-<nav th:insert="~{navigation :: navigation}"></nav>
-<div class="container" style="display: flex; margin: 20px">
-        <div class="menu" style="border: 1px solid #000; padding: 10px; margin:5px; flex:2">
-            <div>
-                <h3>Menü</h3>
-            </div>
-            <div class="menu-item" style="display: flex; margin-bottom: 10px; justify-content: space-between">
-                <table class="ui celled table" style="width: 100%; border-collapse: collapse; text-align: left;">
-                    <thead>
-                    <tr style="background-color: #f2f2f2;">
-                        <th style="padding: 8px; border-bottom: 1px solid #ddd;">Name</th>
-                        <th style="padding: 8px; border-bottom: 1px solid #ddd;">Preis</th>
-                        <th style="padding: 8px; border-bottom: 1px solid #ddd;">Verfügbar</th>
-                        <th style="padding: 8px; border-bottom: 1px solid #ddd;">Hinzufügen</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="product : ${catalog}">
-                        <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getName()}">Bratwurst</td>
-                        <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getPrice()}">4.99€</td>
-                        <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${productsQuantities.get(product)}">10</td>
-                        <td style="padding: 8px; border-bottom: 1px solid #ddd;">
-                            <form class="ui form" th:action="@{/cart/{cartId}/add(cartId=${cartId})}" method="post">
-                                <input type="hidden" name="pid" th:value="${product.getId()}"/>
-                                <input id="number" type="number" name="number" min="1" max="100" step="1" value="1">
-                                <button class="button" style="padding: 5px 10px; cursor: pointer;">Hinzufügen</button>
-                            </form>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
 
-    <div class="cart" style="border: 1px solid #000000; padding: 10px; margin: 5px; flex:2">
-        <div>
-            <h3>Einkaufswagen</h3>
-        </div>
-        <div class="cart-item" style="display: flex; margin-bottom: 10px; justify-content: space-between">
-            <table class="ui celled table" style="width: 100%; border-collapse: collapse; text-align: left;">
+<div class="catering-container">
+    <div class="menu">
+        <h3>Menü</h3>
+        <div class="menu-item">
+            <table class="choice-table table">
                 <thead>
-                <tr style="background-color: #f2f2f2;">
-                    <th style="padding: 8px; border-bottom: 1px solid #ddd;">Name</th>
-                    <th style="padding: 8px; border-bottom: 1px solid #ddd;">Anzahl</th>
-                    <th style="padding: 8px; border-bottom: 1px solid #ddd;">Anzahl verändern</th>
-                    <th style="padding: 8px; border-bottom: 1px solid #ddd;">Preis</th>
-                    <th style="padding: 8px; border-bottom: 1px solid #ddd;">Entfernen</th>
+                <tr>
+                    <th>Name</th>
+                    <th>Preis</th>
+                    <th>Verfügbar</th>
+                    <th>Hinzufügen</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="item : ${cart}">
-                    <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${item.getProductName()}">Bratwurst</td>
-                    <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${item.getQuantity()}">1</td>
+                <tr th:each="product : ${catalog}">
+                    <td th:text="${product.getName()}">Bratwurst</td>
+                    <td th:text="${product.getPrice()}">4.99€</td>
+                    <td th:text="${productsQuantities.get(product)}">10</td>
                     <td>
-                        <form th:action="@{/cart/{cartId}/update(cartId=${cartId})}" method="post">
-                            <input type="hidden" name="pid" th:value="${item.id}" />
-                            <input type="number" name="number" th:value="${item.quantity.amount}" min="0" max="100" />
-                            <button type="submit" class="ui button">Aktualisieren</button>
-                        </form>
-                    </td>
-                    <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${item.getPrice()}">4.99€</td>
-                    <td>
-                        <form action="#" th:action="@{/cart/{cartId}/remove(cartId=${cartId})}" method="post">
-                            <input type="hidden" name="pid" th:value="${item.id}" />
-                            <button type="submit" class="ui button">Entfernen</button>
+                        <form class="ui form" th:action="@{/cart/{cartId}/add(cartId=${cartId})}" method="post">
+                            <input type="hidden" name="pid" th:value="${product.getId()}"/>
+                            <input type="number" name="number" min="1" max="100" step="1" value="1">
+                            <button class="primary-button">Hinzufügen</button>
                         </form>
                     </td>
                 </tr>
                 </tbody>
             </table>
         </div>
-         <div>
-             <form action="#" th:action="@{/cart/{cartId}/remove-all(cartId=${cartId})}" method="post">
-                 <button type="submit" class="ui button">Leeren</button>
-             </form>
-         </div>
-            <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 1.2em;" th:text="${cart.getPrice()}">5.99€</span>
-                <div th:if="${error}" style="color: red; margin-bottom: 10px;">
-                    <p th:text="${error}">Fehler</p>
-                </div>
-                <div th:if="${success}" style="color: green; margin-bottom: 10px;">
-                    <p th:text="${success}">Ihre Bestellung war erfolgreich!</p>
-                </div>
-                <form th:action="@{/cart/{cartId}/buy(cartId=${cartId})}" method="post">
-                    <button class="confirm-button" style="padding: 10px; background-color: #ddd; border: none; cursor: pointer;">bestätigen</button>
-                </form>
-            </div>
+    </div>
+
+    <div class="cart">
+        <h3>Einkaufswagen</h3>
+        <div class="cart-item">
+            <table class="choice-table table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Anzahl</th>
+                    <th>Anzahl verändern</th>
+                    <th>Preis</th>
+                    <th>Entfernen</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${cart}">
+                    <td th:text="${item.getProductName()}">Bratwurst</td>
+                    <td th:text="${item.getQuantity()}">1</td>
+                    <td>
+                        <form th:action="@{/cart/{cartId}/update(cartId=${cartId})}" method="post">
+                            <input type="hidden" name="pid" th:value="${item.id}" />
+                            <input type="number" name="number" th:value="${item.quantity.amount}" min="0" max="100" />
+                            <button class="primary-button">Aktualisieren</button>
+                        </form>
+                    </td>
+                    <td th:text="${item.getPrice()}">4.99€</td>
+                    <td>
+                        <form action="#" th:action="@{/cart/{cartId}/remove(cartId=${cartId})}" method="post">
+                            <input type="hidden" name="pid" th:value="${item.id}" />
+                            <button class="delete-button">Entfernen</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
         </div>
+        <div>
+            <form action="#" th:action="@{/cart/{cartId}/remove-all(cartId=${cartId})}" method="post">
+                <button class="delete-button">Leeren</button>
+            </form>
+        </div>
+        <div>
+            <span th:text="${cart.getPrice()}">5.99€</span>
+            <div class="error-message" th:if="${error}">
+                <p th:text="${error}">Fehler</p>
+            </div>
+            <div class="succses-message" th:if="${success}">
+                <p th:text="${success}">Ihre Bestellung war erfolgreich!</p>
+            </div>
+            <form th:action="@{/cart/{cartId}/buy(cartId=${cartId})}" method="post">
+                <button class="primary-button">Bestätigen</button>
+            </form>
+        </div>
+    </div>
 </div>
+
 
 </body>
 </html>

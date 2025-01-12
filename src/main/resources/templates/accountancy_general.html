@@ -3,52 +3,71 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Accountancy</title>
     <link rel="stylesheet" href="/resources/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
     <nav th:insert="~{navigation :: navigation}"></nav>
 
-    <h1>Gesamtumsatz</h1>
-    <br>
-    <br>
+<div class="header">
+    <div>Gesamtumsatz</div>
+</div>
+<div class="accounts-container">
+    <div class="accountancy">
+        <h2>Ticket-Verkauf</h2>
+        <h3>Tagestickets:</h3>
+        <a style="color: green" th:text="${totalProfitDayTickets}"></a><br>
+        <h3>Campingtickets:</h3>
+        <a style="color: green" th:text="${totalProfitCampTickets}"></a><br>
+        <h3>Gesamt-Ticket-Umsatz:</h3>
+        <a style="color: green" th:text="${totalProfitTickets}"></a>
+    </div>
 
-    <h2>Ticket-Verkauf</h2>
-    <h3>Tagestickets:</h3>
-    <a style="color: green" th:text="${totalProfitDayTickets}"></a><br>
-    <h3>Campingtickets:</h3>
-    <a style="color: green" th:text="${totalProfitCampTickets}"></a><br>
-    <h3>Gesamt-Ticket-Umsatz:</h3>
-    <a style="color: green" th:text="${totalProfitTickets}"></a><br>
-    <br>
+    <div class="accountancy">
+        <h2>Gesamt-Mitarbeiterkosten</h2>
+        <a th:text="${totalSalaryOfEmployees}" style="color: red"></a>
+    </div>
 
-    <h2>Gesamt-Mitarbeiterkosten</h2>
-    <a th:text="${totalSalaryOfEmployees}" style="color: red"></a>
-    <br>
+    <div class="accountancy">
+        <h2>Gesamtausgaben Mietobjekte</h2>
+        <a th:text="${totalPriceOfResources}" style="color: red"></a>
+    </div>
 
-    <h2>Gesamtausgaben Mietobjekte</h2>
-    <a th:text="${totalPriceOfResources}" style="color: red"></a>
-    <br>
+    <div class="accountancy">
+        <h2>Gesamtausgaben Künstler</h2>
+        <a th:text="${totalPriceOfArtists}" style="color: red"></a>
+    </div>
 
-    <h2>Gesamtausgaben Künstler</h2>
-    <a th:text="${totalPriceOfArtists}" style="color: red"></a>
-    <br>
-    <h2>Catering</h2>
-    <h3>Gesamt-Cateringausgaben</h3>
-    <a th:text="${totalExpenseCatering}" style="color: red"></a>
-    <br>
-    <h3>Gesamt-Cateringeinnahmen</h3>
-    <a th:text="${totalRevenueCatering}" style="color: red"></a>
-    <br>
-    <h3>Gesamt-Cateringprofit</h3>
-    <a th:text="${totalProfitCatering}" style="color: red"></a>
-    <br>
-    <br>
+    <div class="accountancy">
+        <h2>Catering</h2>
+        <h3>Gesamt-Cateringausgaben</h3>
+        <a th:text="${totalExpenseCatering}" style="color: red"></a>
+        <h3>Gesamt-Cateringeinnahmen</h3>
+        <a th:text="${totalRevenueCatering}" style="color: red"></a>
+        <br>
+        <h3>Gesamt-Cateringprofit</h3>
+        <a th:text="${totalProfitCatering}" style="color: red"></a>
+    </div>
 
-    <table style="border: solid 1px black; border-collapse: collapse;">
+    <div class="accountancy">
+        <h2>Gesamtausgaben Künstler</h2>
+        <a th:text="${totalPriceOfArtists}" style="color: red"></a>
+    </div>
+
+    <div class="accountancy">
+        <h2>Gesamtausgaben Künstler</h2>
+        <a th:text="${totalPriceOfArtists}" style="color: red"></a>
+    </div>
+    <table class="choice-table">
         <thead>
-        <tr th:border="1">
+        <tr>
             <th>Gesamteinnahmen</th>
             <th>Gesamtausgaben</th>
             <th>Gesamtgewinn/-verlust</th>
@@ -62,5 +81,6 @@
         </tr>
         </tbody>
     </table>
+</div>
 </body>
 </html>
