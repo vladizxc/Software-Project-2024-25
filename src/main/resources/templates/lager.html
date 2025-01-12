@@ -5,46 +5,53 @@
 <head>
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-<div class="header" style="padding: 20px; background-color: gray">
+
+<nav th:insert="~{navigation :: navigation}"></nav>
+
+<div class="header">
     <div>Lager</div>
 </div>
-<nav th:insert="~{navigation :: navigation}"></nav>
-<div class="container" style="display: flex; padding: 20px;">
 
-    <div class="inventory-table" style="border: 1px solid #000; padding: 10px; width: 96%;">
-        <table style="width: 100%; border-collapse: collapse;">
+<div class="choice-container">
+
+    <div class="choice-table" >
+        <table class="choice-table">
             <thead>
-            <tr style="background-color: #f2f2f2;">
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;",>Objekt</th>
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;", >Bestand</th>
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Minimum</th>
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Preis</th>
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Verkaufspreis</th>
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Bearbeiten</th>
+            <tr>
+                <th>Objekt</th>
+                <th>Bestand</th>
+                <th>Minimum</th>
+                <th>Preis</th>
+                <th>Verkaufspreis</th>
+                <th>Bearbeiten</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="product : ${catalog}">
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getName()}">Bratwurst</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${quantity.containsKey(product) ? quantity.get(product).amount : 'Nicht verügbar'}">10</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getMinQuantity(lagerId,product)}">3</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${service.getPrice(lagerId,product)}">0.30€</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;" th:text="${product.getPrice()}">4.99€</td>
-                <td style="padding: 8px; border-bottom: 1px solid #ddd;">
+                <td th:text="${product.getName()}">Bratwurst</td>
+                <td th:text="${quantity.containsKey(product) ? quantity.get(product).amount : 'Nicht verügbar'}">10</td>
+                <td th:text="${service.getMinQuantity(lagerId,product)}">3</td>
+                <td th:text="${service.getPrice(lagerId,product)}">0.30€</td>
+                <td th:text="${product.getPrice()}">4.99€</td>
+                <td>
                     <a th:href="@{/stock/{lagerId}/edit/{productId}(lagerId=${lagerId},productId=${product.id})}">
                         <input type="hidden" name="pid" th:value="${product.getId()}"/>
-                        <button class="button" style="padding: 5px 10px; cursor: pointer;">Bearbeiten</button>
+                        <button class="view-button">Bearbeiten</button>
                     </a>
                 </td>
             </tr>
             </tbody>
         </table>
-        <form class="ui-form" th:action="@{/stock/{lagerId}/add(lagerId=${lagerId})}" method="get">
-            <button style="padding: 5px 10px; cursor: pointer;">Hinzufügen</button>
+        <br>
+        <form th:action="@{/stock/{lagerId}/add(lagerId=${lagerId})}" method="get">
+            <button class="view-button">Hinzufügen</button>
         </form>
     </div>
 </div>
