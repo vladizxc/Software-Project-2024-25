@@ -24,7 +24,8 @@
                 <input id="id" name="id" th:field="*{id}" th:errorclass = "fieldError" type="text" required="required"/>
                 <button class="primary-button" type="submit">Verifizieren</button>
             </div>
-            <div class="error-message" th:if="${#fields.hasErrors('id')}" th:errors="*{id}" style="color: red"><p>Ungültiges Ticket</p></div>
+            <div class="error-message" th:if="${#fields.hasErrors('id')}" th:errors="*{id}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase;
+    font-weight: bold;"><p>Ungültiges Ticket</p></div>
         </form>
     </div>
 </div>

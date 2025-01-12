@@ -14,15 +14,15 @@
 
 <nav th:insert="~{navigation :: navigation}"></nav>
 <div class="header">
-    <div>Ressourcen</div>
+    <div>Mietobjekte</div>
 </div>
 <div class="catering-container">
     <div class="menu">
-        <h2>Ressource auswählen</h2>
+        <h2>Mietobjekt auswählen</h2>
         <table class="choice-table">
             <thead>
             <tr>
-                <th>Ressource</th>
+                <th>Mietobjekt</th>
             </tr>
             </thead>
             <tbody>
@@ -36,7 +36,7 @@
             </tbody>
         </table>
         <form th:action="@{/resources/create}" method="get">
-            <button class="primary-button">neue Ressource erstellen</button>
+            <button class="primary-button">neues Mietobjekt erstellen</button>
         </form>
     </div>
 
@@ -80,11 +80,6 @@
         </div>
     </div>
     </div>
-
-
-<!--<a href="/resources/create" >neue Resource erstellen</a>-->
-
-
 </body>
 
 </html>

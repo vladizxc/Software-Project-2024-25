@@ -25,13 +25,13 @@
             <div class="form-section">
                 <label for="name">Künstlername:</label>
                 <input type="text" id="name" th:field="*{name}" required/>
-                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red"><p>Name bereits vergeben!</p></div>
+                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Name bereits vergeben!</p></div>
             </div>
 
             <div class="form-section">
                 <label for="price">Preis:</label>
                 <input type="number" id="price" th:field="*{price}" required/>
-                <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red"><p>Preis kann nicht 0 oder negativ sein!</p></div>
+                <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Preis kann nicht 0 oder negativ sein!</p></div>
             </div>
 
             <button class="primary-button">Hinzufügen</button>

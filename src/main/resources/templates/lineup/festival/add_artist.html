@@ -35,7 +35,7 @@
 
     <label for="end">Endzeit:</label>
     <input type="time" id="end" th:field="*{end}" required th:errorclass="fieldError">
-    <div th:if="${#fields.hasErrors('end')}" th:errors="*{end}" style="color: red"><p>Künstler nicht verfügbar in diesem Zeitraum!</p></div>
+    <div th:if="${#fields.hasErrors('end')}" th:errors="*{end}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Künstler nicht verfügbar in diesem Zeitraum!</p></div>
 
             <div class="form-section">
                 <label for="stage">Bühne:</label>

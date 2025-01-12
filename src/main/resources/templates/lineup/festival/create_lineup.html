@@ -37,7 +37,7 @@
                 <button class="primary-button" type="submit">Neues Lineup hinzufügen</button>
             </div>
 
-            <div th:if="${#fields.hasErrors('date')}" th:errors="*{date}" style="color: red"><p>Ungültiges Datum</p></div>
+            <div th:if="${#fields.hasErrors('date')}" th:errors="*{date}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Ungültiges Datum</p></div>
 
         </form>
         <form th:action="@{/festival/edit/{id}/lineups(id=${festivalId})}"><button class="secondary-button">Zurück</button></form>

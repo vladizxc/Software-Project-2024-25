@@ -22,10 +22,10 @@
         <form class="ui-form" method="post" th:action="@{/artist/{id}/edit(id=${artistId})}" th:object="${editForm}">
             <label for="name">Künstlername:</label>
             <input type="text" id="name" th:field="*{name}" th:placeholder="${currentName}"/><br>
-            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red"><p>Name bereits vergeben!</p></div>
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Name bereits vergeben!</p></div>
             <label for="price">Preis:</label>
             <input type="number" id="price" th:field="*{price}" th:placeholder="${currentPrice}"/><br>
-            <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red"><p>Preis kann nicht 0 oder negativ sein!</p></div>
+            <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Preis kann nicht 0 oder negativ sein!</p></div>
             <button class="primary-button">Daten ändern</button>
         </form>
         <div>
