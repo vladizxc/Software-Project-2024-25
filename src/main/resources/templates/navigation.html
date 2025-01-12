@@ -11,7 +11,7 @@
 <body>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
 
 <!-- old nav-bar-->
 
@@ -132,11 +132,11 @@
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" sec:authorize="!isAuthenticated()" th:href="@{/login}"><i class="fa-regular fa-user"></i></a>
+                    <a class="nav-link active" aria-current="page" sec:authorize="!isAuthenticated()" th:href="@{/login}">Login</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" sec:authorize="isAuthenticated()" th:href="@{/logout}" method="post"><i class="fa-solid fa-right-from-bracket"></i></a>
+                    <a class="nav-link active" aria-current="page" sec:authorize="isAuthenticated()" th:href="@{/logout}" method="post">Logout</a>
                 </li>
 
             </ul>

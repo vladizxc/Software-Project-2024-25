@@ -72,34 +72,22 @@
                 </div>
                 <div class="choice-container">
                     <h3>Legende</h3>
-                    <table class="choice-table">
-                        <thead>
-                        <tr>
-                            <th>Bereich</th>
-                            <th>Sperren/Entsperren</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
-                            <td th:text="${area.name}"></td>
-                            <td>
-                                <form action="/festivalPlan/areas/close" sec:authorize="hasRole('FESTIVALLEITER')" method="post" enctype="multipart/form-data"
-                                      th:if="${area.closed == false}">
-                                    <input type="hidden" name="id" th:value="${festival.id}">
-                                    <input type="hidden" name="areaId" th:value="${area.id}">
-                                    <button class="primary-button" type="submit">Sperren</button>
-                                </form>
-                                <form action="/festivalPlan/areas/open" sec:authorize="hasRole('FESTIVALLEITER')" method="post" enctype="multipart/form-data"
-                                      th:if="${area.closed == true}">
-                                    <input type="hidden" name="id" th:value="${festival.id}">
-                                    <input type="hidden" name="areaId" th:value="${area.id}">
-                                    <button class="open-button" type="submit">Entsperren</button>
-                                </form>
-                                <pre th:text="${area.legend}"></pre>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                    <div th:each="area:${areas}" th:class="${area.closed ? 'closed' : ''}">
+                        <h4 th:text="${area.name}"></h4>
+                        <form action="/festivalPlan/areas/close" sec:authorize="hasRole('FESTIVALLEITER')" method="post" enctype="multipart/form-data"
+                              th:if="${area.closed == false}">
+                            <input type="hidden" name="id" th:value="${festival.id}">
+                            <input type="hidden" name="areaId" th:value="${area.id}">
+                            <button class="delete-button" type="submit">Sperren</button>
+                        </form>
+                        <form action="/festivalPlan/areas/open" sec:authorize="hasRole('FESTIVALLEITER')" method="post" enctype="multipart/form-data"
+                              th:if="${area.closed == true}">
+                            <input type="hidden" name="id" th:value="${festival.id}">
+                            <input type="hidden" name="areaId" th:value="${area.id}">
+                            <button class="open-button" type="submit">Entsperren</button>
+                        </form>
+                        <pre th:text="${area.legend}"></pre>
+                    </div>
                 </div>
 
             </div>
