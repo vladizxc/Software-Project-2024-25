@@ -38,6 +38,9 @@
                 <input type="number" name="price" id="price" step="0.01" />
                 <span id="currency-symbol">€</span>
             </div>
+            <div style="color: red;  font-size: 1.3rem;  margin-top: 10px; text-transform: uppercase; font-weight: bold;" th:text="${PriceLessThanZero}" th:unless="${PriceLessThanZero == null}"></div>
+            <div style="color: red;  font-size: 1.3rem;  margin-top: 10px; text-transform: uppercase; font-weight: bold;" th:text="*{NameIsEmpty}" th:unless="${NameIsEmpty == null}"></div>
+            <div style="color: red;  font-size: 1.3rem;  margin-top: 10px; text-transform: uppercase; font-weight: bold;" th:text="*{NameExists}" th:unless="${NameExists == null}"></div>
             <button class="primary-button" type="submit"> Erstellen </button>
         </form>
     </div>

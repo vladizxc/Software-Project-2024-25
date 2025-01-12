@@ -1,5 +1,6 @@
 package festivalmanager.resources;
 
+import jakarta.validation.constraints.NotEmpty;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Quantity;
@@ -70,6 +71,12 @@ public class ResourceController {
 		return "resources/resources_edit";
 	}
 
+	public void addModelAttributes(Model model, @PathVariable Resource.ProductIdentifier id) {
+		model.addAttribute("quantity", resourceManagement.getQuantity(id));
+		model.addAttribute("resources",resourceManagement.findAll());
+		model.addAttribute("resource",resourceManagement.findById(id));
+	}
+
 	/**
 	 * gets create resource dialogue
 	 * @maps "/resources/create"
@@ -92,13 +99,21 @@ public class ResourceController {
 	 */
 	@PostMapping("/resources/create")
 	@PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
-	public String create(@RequestParam("name") String name,
+	public String create(@RequestParam("name") String name ,
 						 @RequestParam("price") Double doubleOfPrice,
 						 @RequestParam("category") String category, Model model) {
-//		MonetaryAmount price = Monetary.getDefaultAmountFactory()
-//			.setCurrency(Monetary.getCurrency("EUR"))
-//			.setNumber(doubleOfPrice)
-//			.create();
+		if (doubleOfPrice <= 0) {
+			model.addAttribute("PriceLessThanZero", "Preis muss größer als Null sein");
+			return "resources/resources_create";
+		}
+		if (name == null || name.isEmpty()) {
+			model.addAttribute("NameIsEmpty", "Der Name darf nicht leer sein");
+			return "resources/resources_create";
+		}
+		if (resourceManagement.findAll().map(Resource::getName).stream().anyMatch(name::equals)) {
+			model.addAttribute("NameExists", "Der Name existiert bereits");
+			return "resources/resources_create";
+		}
 		Money price = Money.of(doubleOfPrice, Monetary.getCurrency("EUR"));
 		return "redirect:/resources/edit/"+resourceManagement.newResource(name, category, price).getId();
 	}
@@ -126,6 +141,25 @@ public class ResourceController {
 //			.setCurrency(Monetary.getCurrency("EUR"))
 //			.setNumber(doubleOfPrice)
 //			.create();
+		if (doubleOfPrice <= 0) {
+			model.addAttribute("PriceLessThanZeroEdit", "Preis muss größer als Null sein");
+			addModelAttributes(model, resourceId);
+			return "resources/resources_edit";
+		}
+		if (name == null || name.isEmpty()) {
+			model.addAttribute("NameIsEmptyEdit", "Der Name darf nicht leer sein");
+			addModelAttributes(model, resourceId);
+			return "resources/resources_edit";
+		}
+		if (resourceManagement.findAll()
+			.filter(resource1 -> !resource1.equals(resource))
+			.map(Resource::getName)
+			.stream()
+			.anyMatch(name::equals)) {
+			model.addAttribute("NameExistsEdit", "Der Name existiert bereits");
+			addModelAttributes(model, resourceId);
+			return "resources/resources_edit";
+		}
 		Money price = Money.of(doubleOfPrice, Monetary.getCurrency("EUR"));
 		resourceManagement.editResource(resource, name, category, price, Quantity.of(quantity));
 		return "redirect:/resources/edit/"+resource.getId();

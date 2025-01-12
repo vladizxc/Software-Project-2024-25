@@ -68,6 +68,9 @@
                             <label for="quantity">verfügbare Menge</label>
                             <input type="number" name="quantity" id="quantity" th:value="${quantity.amount}" step="1">
                         </div>
+                        <div class="red_error" th:text="${PriceLessThanZeroEdit}" th:unless="${PriceLessThanZeroEdit == null}"></div>
+                        <div class="red_error" th:text="${NameIsEmptyEdit}" th:unless="${NameIsEmptyEdit == null}"></div>
+                        <div class="red_error" th:text="${NameExistsEdit}" th:unless="${NameExistsEdit == null}"></div>
                         <button class="primary-button" type="submit"> Bearbeiten </button>
                     </form>
                     <form method="POST" action="/resources/delete" oncanplaythrough="">

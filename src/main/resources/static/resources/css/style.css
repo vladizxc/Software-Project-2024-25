@@ -554,3 +554,10 @@ textarea {
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
+.red_error{
+    color: red;
+    font-size: 1.3rem;
+    margin-top: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
