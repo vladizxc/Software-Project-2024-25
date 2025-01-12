@@ -18,6 +18,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -52,9 +53,10 @@ public class FestivalControllerTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testCreateFestival() throws Exception {
+		Errors result = Mockito.mock(Errors.class);
 		Model model = new ExtendedModelMap();
 		List<Integer> before = festivalManagement.findAll().stream().map(Festival::getId).toList();
-		String returnedView = festivalController.createFestival("","2020-02-02","2020-02-05",1, null);
+		String returnedView = festivalController.createFestival(new FestivalCreateForm("","2020-02-02","2020-02-05", 1L, null),result,model);
 		List<Festival> after = festivalManagement.findAll().stream().filter(f->!before.contains(f.getId())).toList();
 		festivalController.getFestivalEditor(model,1);
 		Assertions.assertEquals(1, after.size());
@@ -67,7 +69,9 @@ public class FestivalControllerTest {
 	@Test
 	public void testGetFestivalCreator(){
 		Model model = new ExtendedModelMap();
-		String returnedView = festivalController.getFestivalCreator(model);
+
+		FestivalCreateForm festivalCreateForm = Mockito.mock(FestivalCreateForm.class);
+		String returnedView = festivalController.getFestivalCreator(model, festivalCreateForm);
 		Assertions.assertEquals("festival/festival_create", returnedView);
 	}
 	@Test

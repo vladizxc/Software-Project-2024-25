@@ -8,22 +8,22 @@
 </head>
 <body>
 <nav th:insert="~{navigation :: navigation}"></nav>
-<form class="vertical-box" action="/festival/create" method="post" enctype="multipart/form-data">
+<form class="vertical-box" role="form" th:action="@{/festival/create}" method="post" th:object="${festivalCreateForm}">
     <h1>Neues Festival</h1>
     <br>
     <label for="date">Zeitraum</label>
-    <input type="date" name="date" id="date">
+    <input type="date" name="date" id="date" th:field="*{startDate}">
     -
-    <input type="date" name ="date2">
+    <input type="date" name ="date2" th:field="*{endDate}">
     <br>
     <label for="name">Name</label>
-    <input id="name" type="text" name="name">
+    <input id="name" type="text" name="name" th:field="*{name}">
     <label for="location">Location auswählen:</label>
-    <select id="location" name="locations">
+    <select id="location" name="locations" th:field="*{location}">
         <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
     </select>
     <label for="Leiter">Festivalleiter</label>
-    <select name="Festivalleiter" id="Leiter">
+    <select name="Festivalleiter" id="Leiter" th:field="*{festivalLeiter}">
         <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().getUsername()}">name</option>
     </select>
     <button type="submit"> Erstellen </button>

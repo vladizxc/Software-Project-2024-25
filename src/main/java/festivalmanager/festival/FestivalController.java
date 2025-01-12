@@ -14,6 +14,7 @@ import org.springframework.data.util.Streamable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -91,7 +92,7 @@ public class FestivalController {
 	 * @return "festival/festival_create"
 	 */
 	@GetMapping("/festival/create")
-	public String getFestivalCreator(Model model) {
+	public String getFestivalCreator(Model model, FestivalCreateForm festivalCreateForm) {
 		model.addAttribute("leiter",
 			accountManagement
 				.findAllFestivalUsers()
@@ -148,23 +149,20 @@ public class FestivalController {
 	/**
 	 * creates a new festival
 	 * @maps "/festival/create"
-	 * @param name
-	 * @param startDate String
-	 * @param endDate String
-	 * @param location Integer
-	 * @param festivalLeiter UserAccount.UserAccountIdentifier
+	 * @param festivalCreateForm String startDate, String endDate, String name, Long location, Integer festivalLeiter
 	 * @return "redirect:edit/"+newId
 	 */
 	@PostMapping("/festival/create")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
-	public String createFestival(@RequestParam("name") String name,
-								 @RequestParam("date") String startDate,
-								 @RequestParam("date2") String endDate,
-								 @RequestParam("locations") Integer location,
-								 @RequestParam("Festivalleiter") Long festivalLeiter) {
-		LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
-		LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
-		return "redirect:edit/" + festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, name, location, festivalLeiter).getId();
+	//TODO: soft errors
+	public String createFestival(@Valid FestivalCreateForm festivalCreateForm, Errors result, Model model) {
+		LocalDate localDateOfStartDate = LocalDate.parse(festivalCreateForm.getStartDate(), formatter);
+		LocalDate localDateOfEndDate = LocalDate.parse(festivalCreateForm.getEndDate(), formatter);
+
+		Festival festival = festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, festivalCreateForm.getName(), festivalCreateForm.getLocation(), festivalCreateForm.getFestivalLeiter());
+		return "redirect:edit/" + festival.getId();
+
+
 	}
 
 	/**
@@ -211,6 +209,7 @@ public class FestivalController {
 	 */
 	@PostMapping("/festival/update_festival")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String updateFestival(@RequestParam("id") int id,
 							 @RequestParam("start") String startDate,
 							 @RequestParam("end") String endDate,
@@ -278,6 +277,7 @@ public class FestivalController {
 	}
 
 	@PostMapping("festival/edit/ticketPrice")
+	//TODO: form
 	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Double dayTicketPrice,
 										  @RequestParam(value = "campticketPrice", required = false) Double campTicketPrice,
 										  @RequestParam("id") int id,
@@ -400,6 +400,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/areas/create")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String createArea(@RequestParam("name") String name, Model model,
 							 @RequestParam("capacity") Integer capacity,
 							 @RequestParam("type") String type,
@@ -444,6 +445,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/areas/edit")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String editArea(@RequestParam("id") int id, Model model,
 						   @RequestParam("areaId") UUID areaId,
 						   @RequestParam("name") String name,
@@ -470,6 +472,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/areas/unassign")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String unassignUser(@RequestParam("id") int id, Model model,
 							   @RequestParam("areaId") UUID areaId,
 							   @RequestParam("accountId")Long accountId) {
@@ -492,6 +495,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/areas/assign")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String assignUser(@RequestParam("id") int id, Model model,
 							 @RequestParam("areaId") UUID areaId,
 							 @RequestParam("user")Long user) {
@@ -513,6 +517,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/areas/add_resource")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String addResource(@RequestParam("id") int id, Model model,
 							  @RequestParam("areaId") UUID areaId,
 							  @RequestParam("resourceId") Product.ProductIdentifier resourceId) {
@@ -536,6 +541,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/areas/edit_quantity")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String editQuantity(@RequestParam("id") int id, Model model,
 							   @RequestParam("areaId") UUID areaId,
 							   @RequestParam("resourceId") UUID resourceId,
@@ -638,6 +644,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/areas/upload_legend")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form
 	public String uploadLegend(@RequestParam("id") int id, Model model,
 							   @RequestParam("areaId") UUID areaId,
 							   @RequestParam("legend") String legend){
@@ -656,6 +663,7 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/edit/toggleSellability")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
+	//TODO: form?
 	public String toggleSellability(@RequestParam("id") int id){
 		Festival festival = festivalManagement.findById(id);
 		festival.setSellable(!festival.getSellable());
