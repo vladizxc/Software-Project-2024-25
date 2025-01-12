@@ -41,7 +41,7 @@
 
 <!--        <a class="item" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>-->
 
-<!--        <a class="item" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"-->
+<!--        <a class="item" href="chat.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"-->
 <!--           th:class="${hasUnreadMessages ? 'unread' : ''}">Messenger</a>-->
 
 <!--        <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"-->
@@ -110,7 +110,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
+                    <a class="nav-link active" aria-current="page" href="chat.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
                        th:class="${hasUnreadMessages ? 'nav-link active text-danger' : 'nav-link active'}">Messenger</a>
                 </li>
 
