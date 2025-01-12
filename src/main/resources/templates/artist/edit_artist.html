@@ -17,7 +17,7 @@
     <br/>
 
     <label for="price">Preis:</label>
-    <input type="text" id="price" th:field="*{price}" th:placeholder="${currentPrice}" th:errorclass="fieldError"/>
+    <input type="number" id="price" th:field="*{price}" th:placeholder="${currentPrice}" th:errorclass="fieldError"/>
     <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red"><p>Preis kann nicht 0 oder negativ sein!</p></div>
     <br/>
 

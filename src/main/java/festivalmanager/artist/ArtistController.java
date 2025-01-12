@@ -72,6 +72,7 @@ public class 	ArtistController {
 		for(Artist artist : artists){
 			if(form.getName().equals(artist.getName())){
 				errors.rejectValue("name", "ArtistNameAlreadyExists");
+				model.addAttribute("registrationForm", form);
 				return "artist/create_artist";
 			}
 		}
@@ -79,6 +80,7 @@ public class 	ArtistController {
 		//check if artistprice is 0 or below 0
 		if(price.isNegativeOrZero()){
 			errors.rejectValue("price", "ArtistPriceZeroOrLower");
+			model.addAttribute("registrationForm", form);
 			return "artist/create_artist";
 		}
 
@@ -135,6 +137,7 @@ public class 	ArtistController {
 			for(Artist artist : artists){
 				if(form.getName().equals(artist.getName())){
 					errors.rejectValue("name", "ArtistNameAlreadyExists");
+					addArtistAttributes(model, form, artistId);
 					return "artist/edit_artist";
 				}
 			}
@@ -146,12 +149,22 @@ public class 	ArtistController {
 			//check if artistprice is 0 or below 0
 			if(price.isNegativeOrZero()){
 				errors.rejectValue("price", "ArtistPriceZeroOrLower");
+				addArtistAttributes(model, form, artistId);
 				return "artist/edit_artist";
 			}
 			artistManagement.changeArtistPrice(artistId, price);
 		}
 
 		return "redirect:/artists";
+	}
+
+	public void addArtistAttributes(Model model, EditForm form, Product.ProductIdentifier artistId){
+		Artist artist = artistManagement.findById(artistId);
+
+		model.addAttribute("editForm", form);
+		model.addAttribute("artistId", artistId);
+		model.addAttribute("currentName", artist.getName());
+		model.addAttribute("currentPrice", artist.getPrice());
 	}
 
 	/**

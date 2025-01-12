@@ -1,9 +1,6 @@
 package festivalmanager.accounts;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.UserAccount;
 
@@ -16,7 +13,7 @@ public class FestivalUserAccount{
 
 	private Money salaryPerDay;
 
-	@OneToOne
+	@OneToOne(cascade = CascadeType.REMOVE)
 	private UserAccount userAccount;
 
 	/**
