@@ -38,7 +38,7 @@
         </table>
         <br>
         <a href="/festival/create" >
-            <button class="primary-button"> festival erstellen</button>
+            <button class="primary-button"> Festival erstellen</button>
         </a>
     </div>
     <div class="box" th:if="${festival != null}">
@@ -58,7 +58,7 @@
                     <input type="date" id="endDate" name="end" th:value="${festival.stringOfEndDate}" required/>
                 </div>
                 <div class="form-section">
-                    <label for="location">Choose an option:</label>
+                    <label for="location">Location auswählen</label>
                     <select id="location" name="locationId" th:field="${festival.locationId}" class="custom-dropdown">
                         <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
                     </select>
@@ -68,7 +68,7 @@
                     <select name="leiterId" id="Leiter" th:field="${festival.leiterId}" class="custom-dropdown">
                         <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().username}">name</option>
                     </select>
-                    <button class="primary-button" type="submit">aktualisieren</button>
+                    <button class="primary-button" type="submit">Aktualisieren</button>
                 </div>
             </form>
         </div>
@@ -126,7 +126,7 @@
                     <br>
                     <form method="POST" action="/festival/edit/deleteMap" oncanplaythrough="">
                         <input type="hidden" name="id" th:value="${festival.id}">
-                        <button class="delete-button" type="submit">löschen</button>
+                        <button class="delete-button" type="submit">Löschen</button>
                     </form>
                 </div>
             </div>
@@ -140,5 +140,6 @@
         </div>
     </div>
     </div>
+</div>
 </body>
 </html>

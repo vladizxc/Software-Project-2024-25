@@ -108,9 +108,9 @@
                             </thead>
                             <tbody>
                             <tr th:each="entry : ${lineup.getLineupEntries()}">
-                                <td th:text="${entry.getArtist().getName()}">Artist Name</td>
-                                <td th:text ="${entry.getInterval().getStart()}">Start Time</td>
-                                <td th:text ="${entry.getInterval().getEnd()}">End Time</td>
+                                <td th:text="${entry.getArtist().getName()}">Künstlername</td>
+                                <td th:text ="${entry.getInterval().getStart()}">Beginn</td>
+                                <td th:text ="${entry.getInterval().getEnd()}">Ende</td>
                             </tr>
                             </tbody>
                         </table>

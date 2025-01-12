@@ -21,6 +21,9 @@
 <div class="message">
     <a th:text="${message}">FEHLER</a>
 </div>
+<div th:if="${error != null}" class="error-message">
+    <p style="color:red" th:text="${error}"></p>
+</div>
 <div style="display: flex; gap: 20px; padding: 20px;">
     <form th:action="@{/account/register}"><button class="primary-button" sec:authorize="hasRole('MANAGER')">Nutzer anlegen</button></form>
 </div>

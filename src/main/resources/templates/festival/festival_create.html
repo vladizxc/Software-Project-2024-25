@@ -20,7 +20,7 @@
 <div class="container">
     <div class="details">
         <form action="/festival/create" method="post" enctype="multipart/form-data">
-            <h1>neues Festival</h1>
+            <h1>Neues Festival</h1>
             <div class="form-section">
                 <label for="date">Zeitraum</label>
                 <input type="date" name="date" id="date">
@@ -32,7 +32,7 @@
                 <input id="name" type="text" name="name">
             </div>
             <div class="form-section">
-                <label for="location">Choose an option:</label>
+                <label for="location">Location auswählen:</label>
                 <select id="location" name="locations" class="custom-dropdown">
                     <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
                 </select>

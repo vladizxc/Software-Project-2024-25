@@ -14,7 +14,7 @@
 
 <nav th:insert="~{navigation :: navigation}"></nav>
 <div class="header">
-    <div>neuen Benutzer Anlegen</div>
+    <div>Neuen Benutzer Anlegen</div>
 </div>
 
 <div class="container">
@@ -39,10 +39,13 @@
 
             <div class="form-section">
                 <label for="salaryPerDay">Gehalt/Tag:</label>
-                <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" required/><br/>
+                <input type="number" id="salaryPerDay" th:field="*{salaryPerDay}" required/><br/>
             </div>
 
             <button class="primary-button" type="submit">Neuen Benutzer anlegen</button>
+            <div th:if="${error != null}" class="error-message">
+                <p style="color:red" th:text="${error}"></p>
+            </div>
         </form>
         <form th:action="@{/accounts}"><button class="secondary-button">Zurück</button></form>
     </div>

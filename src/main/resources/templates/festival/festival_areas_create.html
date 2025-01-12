@@ -18,7 +18,7 @@
 </div>
 <div class="container">
     <div class="details">
-        <h2 th:text="${'Festival: ' + festival.name}">name</h2>
+        <h2 th:text="${'Festival: ' + festival.name}">Name</h2>
         <form action="/festival/areas/create" method="post" enctype="multipart/form-data">
             <div class="form-section">
                 <input type="hidden" name="id" th:value="${festival.id}">
@@ -30,12 +30,12 @@
                 <input id="name" type="text" name="name">
             </div>
            <div class="form-section">
-               <label for="type">Wähle den Typ:</label>
+               <label for="type">Wähle den Bereichtyp:</label>
                <select id="type" name="type" class="custom-dropdown">
-                   <option value="CAMPING">camping Bereich</option>
-                   <option value="STAGE">stage Bereich</option>
-                   <option value="CATERING">catering Bereich</option>
-                   <option value="PARKING">park Bereich</option>
+                   <option value="CAMPING">Camping-Bereich</option>
+                   <option value="STAGE">Bühnen-Bereich</option>
+                   <option value="CATERING">Catering-Bereich</option>
+                   <option value="PARKING">Park-Bereich</option>
                </select>
                <button class="primary-button" type="submit"> Erstellen </button>
            </div>

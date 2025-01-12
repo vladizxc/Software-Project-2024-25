@@ -50,13 +50,17 @@
 
                 <form method="post" class="message-form" role="form" th:action="@{${'/chat/user/' + accountId}}" th:object="${messageForm}" th:unless="${accountId == null}">
                     <textarea th:field="*{content}" class="message-input" required="required" placeholder="text"></textarea>
+                    <div th:if="${#fields.hasErrors('content')}" th:errors="*{content}" style="color: red"></div>
                     <input name="id" th:value="${accountId}" type="hidden">
-                    <button type="submit" class="send-button">Senden</button>
+                    <div th:if="${#fields.hasErrors('id')}" th:errors="*{id}" style="color: red"></div>
+                    <button type="submit" class="send-button">Absenden</button>
                 </form>
                 <form method="post" role="form" th:action="@{${'/chat/group/' + groupName}}" th:object="${groupMessageForm}" th:unless="${groupName == null}">
                     <textarea th:field="*{content}" class="message-input" th:errorclass="fieldError" required="required"></textarea>
+                    <div th:if="${#fields.hasErrors('content')}" th:errors="*{content}" style="color: red"></div>
                     <input name="group" th:value="${groupName}" type="hidden">
-                    <button class="send-button" type="submit">Senden</button>
+                    <div th:if="${#fields.hasErrors('group')}" th:errors="*{groupName}" style="color: red"></div>
+                    <button class="send-button" type="submit">Absenden</button>
                 </form>
             </div>
         </div>

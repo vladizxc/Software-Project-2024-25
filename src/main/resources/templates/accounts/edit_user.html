@@ -37,6 +37,9 @@
             </div>
 
             <button class="primary-button" type="submit">Daten ändern</button>
+            <div th:if="${error != null}" class="error-message">
+                <p style="color:red" th:text="${error}"></p>
+            </div>
         </form>
         <form th:action="@{/accounts}"><button class="secondary-button">Zurück</button></form>
     </div>

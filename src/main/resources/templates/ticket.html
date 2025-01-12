@@ -23,7 +23,7 @@
                 <select th:field="*{festivalId}" required="required" class="custom-dropdown">
                     <option th:each = " festival : ${festivalList}" th:text = '${festival.name}' th:value = '${festival.id}'></option>
                 </select>
-                <button class="primary-button" type="submit">Submit</button>
+                <button class="primary-button" type="submit">Erstellen</button>
             </div>
         </form>
         <form method="post" role="form" class="ui form" th:action="@{/ticket}" th:object="${ticketForm}" th:unless = '${festival == null}'>
@@ -39,7 +39,7 @@
                     <option th:each = ' date : ${festival.getDates()} ' th:value = '${date}' th:text = '${date}'></option>
                 </select>
                 <input th:field = '*{festivalId}' type="hidden" required="required" th:value = '${festival.id}'/>
-                <button class="primary-button" type="submit">Submit</button>
+                <button class="primary-button" type="submit">Erstellen</button>
             </div>
 <!--            <a class="item" th:href="@{/ticket-verification}">Ticket Einlesen</a>-->
         </form>
