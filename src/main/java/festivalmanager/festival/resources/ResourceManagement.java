@@ -1,4 +1,4 @@
-package festivalmanager.resources;
+package festivalmanager.festival.resources;
 
 import org.javamoney.moneta.Money;
 import org.salespointframework.inventory.UniqueInventory;
@@ -7,8 +7,6 @@ import org.salespointframework.quantity.Quantity;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.money.MonetaryAmount;
 
 @Service
 @Transactional

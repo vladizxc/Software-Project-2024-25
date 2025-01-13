@@ -1,4 +1,4 @@
-package festivalmanager.resources;
+package festivalmanager.festival.resources;
 
 import org.javamoney.moneta.Money;
 import org.salespointframework.core.DataInitializer;
@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.money.Monetary;
-import javax.money.MonetaryAmount;
 
 @Component
 @Order(10)

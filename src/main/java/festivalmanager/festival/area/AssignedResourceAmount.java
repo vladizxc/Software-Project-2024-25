@@ -1,6 +1,6 @@
 package festivalmanager.festival.area;
 
-import festivalmanager.resources.Resource;
+import festivalmanager.festival.resources.Resource;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
