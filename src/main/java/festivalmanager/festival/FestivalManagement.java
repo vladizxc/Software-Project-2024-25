@@ -39,7 +39,7 @@ public class FestivalManagement {
 	 * @param name
 	 * @return new Festival
 	 */
-	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) throws IllegalArgumentException {
+	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId, Double dayTicketPrice, Double campTicketPrice) throws IllegalArgumentException {
 		nextId++;
 		if (startDate.isAfter(endDate)) {
 			throw new IllegalArgumentException("start darf nicht nach ende sein");
@@ -55,7 +55,7 @@ public class FestivalManagement {
 		) {
 			throw new IllegalArgumentException("Location zu angegebenem datum schon besetzt");
 		}
-		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId));
+		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId, dayTicketPrice, campTicketPrice));
 
 	}
 

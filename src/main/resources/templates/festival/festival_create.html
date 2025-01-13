@@ -23,9 +23,9 @@
             <h1>Neues Festival</h1>
             <div class="form-section">
                 <label for="date">Zeitraum</label>
-                <input type="date" name="date" id="date">
+                <input type="date" name="startDate" id="date">
                 -
-                <input type="date" name ="date2">
+                <input type="date" name ="endDate">
             </div>
             <div class="form-section">
                 <label for="name">Name</label>
@@ -33,13 +33,13 @@
             </div>
             <div class="form-section">
                 <label for="location">Location auswählen:</label>
-                <select id="location" name="locations" class="custom-dropdown">
+                <select id="location" name="location" class="custom-dropdown">
                     <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
                 </select>
             </div>
             <div class="form-section">
                 <label for="Leiter">Festivalleiter</label>
-                <select name="Festivalleiter" id="Leiter" class="custom-dropdown">
+                <select name="festivalLeiter" id="Leiter" class="custom-dropdown">
                     <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().getUsername()}">name</option>
                 </select>
                 <button class="primary-button" type="submit"> Erstellen </button>
