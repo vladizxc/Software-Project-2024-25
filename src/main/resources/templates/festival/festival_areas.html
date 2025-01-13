@@ -94,6 +94,7 @@
                     <input type="number" id="capacity" name="capacity" th:value="${area.capacity}" step="1">
                     <button class="primary-button" type="submit"> Bearbeiten</button>
                 </div>
+                <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
             </form>
         </div>
     </div>
@@ -120,6 +121,7 @@
                     </form>
                 </td>
             </tr>
+            <div class="red_error" th:text="${unassign_error}" th:unless="${unassign_error == null}"></div>
             </tbody>
         </table>
         <div class="details">

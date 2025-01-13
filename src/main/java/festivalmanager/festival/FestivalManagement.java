@@ -39,7 +39,7 @@ public class FestivalManagement {
 	 * @param name
 	 * @return new Festival
 	 */
-	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
+	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) throws IllegalArgumentException {
 		nextId++;
 		if (startDate.isAfter(endDate)) {
 			throw new IllegalArgumentException("start darf nicht nach ende sein");

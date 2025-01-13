@@ -17,6 +17,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -51,22 +52,25 @@ public class FestivalControllerTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testCreateFestival() throws Exception {
+		Errors result = Mockito.mock(Errors.class);
 		Model model = new ExtendedModelMap();
 		List<Integer> before = festivalManagement.findAll().stream().map(Festival::getId).toList();
-		String returnedView = festivalController.createFestival("","2020-02-02","2020-02-05",1, null);
+		String returnedView = festivalController.createFestival(new FestivalCreateForm("a","2020-02-02","2020-02-05", 1L, 5),result,model);
 		List<Festival> after = festivalManagement.findAll().stream().filter(f->!before.contains(f.getId())).toList();
 		festivalController.getFestivalEditor(model,1);
 		Assertions.assertEquals(1, after.size());
 		Festival festival = after.get(0);
 		Assertions.assertEquals("redirect:edit/"+festival.getId(), returnedView);
-		Assertions.assertEquals("",festival.getName());
+		Assertions.assertEquals("a",festival.getName());
 		Assertions.assertEquals("2020-02-02", festival.getStringOfStartDate());
 		Assertions.assertEquals("2020-02-05", festival.getStringOfEndDate());
 	}
 	@Test
 	public void testGetFestivalCreator(){
 		Model model = new ExtendedModelMap();
-		String returnedView = festivalController.getFestivalCreator(model);
+
+		FestivalCreateForm festivalCreateForm = Mockito.mock(FestivalCreateForm.class);
+		String returnedView = festivalController.getFestivalCreator(model, festivalCreateForm);
 		Assertions.assertEquals("festival/festival_create", returnedView);
 	}
 	@Test
@@ -83,7 +87,7 @@ public class FestivalControllerTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testUpdateFestival(){
 		Model model = new ExtendedModelMap();
-		String returnedView = festivalController.updateFestival(1, "2020-01-02", "2020-01-08", "name", 1,null);
+		String returnedView = festivalController.updateFestival(1, "2020-01-02", "2020-01-08", "name", 1,null, model);
 		Assertions.assertEquals("redirect:/festival/edit/1", returnedView);
 		festivalController.getFestivalPlanById(1, model);
 		Assertions.assertEquals("2020-01-02", ((Festival)model.getAttribute("festival")).getStringOfStartDate());

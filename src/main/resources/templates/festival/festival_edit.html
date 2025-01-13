@@ -71,6 +71,7 @@
                     <button class="primary-button" type="submit">Aktualisieren</button>
                 </div>
             </form>
+            <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
         </div>
     </div>
         <div class="box" th:if="${festival != null}">
@@ -90,6 +91,7 @@
                         <input type="hidden" name="id" th:value="${festival.id}">
                     </div>
                 </form>
+                    <div class="red_error" th:text="${price_error}" th:unless="${price_error == null}"></div>
                 </div>
             <div class="details">
                 <form th:if="${festival != null}" th:action="@{/festival/edit/{id}/lineups(id=${festival.getId()})}">
@@ -104,6 +106,7 @@
                         <button class="primary-button" type="submit" th:unless="${festival.sellable}">Verfügbar machen</button>
                         <button class="primary-button" type="submit" th:if="${festival.sellable}">Verkauf sperren</button>
                     </form>
+                    <div class="red_error" th:text="${sellable_error}" th:unless="${sellable_error == null}"></div>
                 </div>
             </div>
          </div>

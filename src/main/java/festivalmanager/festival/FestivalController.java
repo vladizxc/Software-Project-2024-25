@@ -13,6 +13,7 @@ import org.springframework.data.util.Streamable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -90,7 +91,7 @@ public class FestivalController {
 	 * @return "festival/festival_create"
 	 */
 	@GetMapping("/festival/create")
-	public String getFestivalCreator(Model model) {
+	public String getFestivalCreator(Model model, FestivalCreateForm festivalCreateForm) {
 		model.addAttribute("leiter",
 			accountManagement
 				.findAllFestivalUsers()
@@ -147,23 +148,35 @@ public class FestivalController {
 	/**
 	 * creates a new festival
 	 * @maps "/festival/create"
-	 * @param name
-	 * @param startDate String
-	 * @param endDate String
-	 * @param location Integer
-	 * @param festivalLeiter UserAccount.UserAccountIdentifier
+	 * @param festivalCreateForm String startDate, String endDate, String name, Long location, Integer festivalLeiter
 	 * @return "redirect:edit/"+newId
 	 */
 	@PostMapping("/festival/create")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
-	public String createFestival(@RequestParam("name") String name,
-								 @RequestParam("date") String startDate,
-								 @RequestParam("date2") String endDate,
-								 @RequestParam("locations") Integer location,
-								 @RequestParam("Festivalleiter") Long festivalLeiter) {
-		LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
-		LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
-		return "redirect:edit/" + festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, name, location, festivalLeiter).getId();
+	public String createFestival(@Valid FestivalCreateForm festivalCreateForm, Errors result, Model model) {
+		try{
+			LocalDate test1 = LocalDate.parse(festivalCreateForm.getStartDate(), formatter);
+			LocalDate test2 = LocalDate.parse(festivalCreateForm.getEndDate(), formatter);
+		}catch (Exception e){
+			model.addAttribute("error","bitte valides Datum eingeben");
+			return getFestivalCreator(model, festivalCreateForm);
+		}
+		if (festivalCreateForm.getName().isEmpty()) {
+			model.addAttribute("error","bitte Namen eingeben");
+			return getFestivalCreator(model, festivalCreateForm);
+		}
+		LocalDate localDateOfStartDate = LocalDate.parse(festivalCreateForm.getStartDate(), formatter);
+		LocalDate localDateOfEndDate = LocalDate.parse(festivalCreateForm.getEndDate(), formatter);
+		try {
+			Festival festival = festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, festivalCreateForm.getName(), festivalCreateForm.getLocation(), festivalCreateForm.getFestivalLeiter());
+			return "redirect:edit/" + festival.getId();
+		} catch (IllegalArgumentException e){
+			model.addAttribute("error", e.getMessage());
+			return getFestivalCreator(model, festivalCreateForm);
+		}
+
+
+
 	}
 
 	/**
@@ -215,8 +228,20 @@ public class FestivalController {
 							 @RequestParam("end") String endDate,
 							 @RequestParam("name") String name,
 							 @RequestParam("locationId") Integer location,
-							 @RequestParam("leiterId") Long festivalLeiter) {
+							 @RequestParam("leiterId") Long festivalLeiter
+								,Model model) {
 		Festival festival = festivalManagement.findById(id);
+		try{
+			LocalDate test1 = LocalDate.parse(startDate, formatter);
+			LocalDate test2 = LocalDate.parse(endDate, formatter);
+		}catch (Exception e){
+			model.addAttribute("error","bitte valides Datum eingeben");
+			return getFestivalEditor(model, id);
+		}
+		if (name.isEmpty()) {
+			model.addAttribute("error","bitte Namen eingeben");
+			return getFestivalEditor(model, id);
+		}
 		if (festival != null) {
 			LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
 			LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
@@ -225,7 +250,12 @@ public class FestivalController {
 			festival.setName(name);
 			festival.setLocation(location);
 			festival.setLeiter(festivalLeiter);
+			try {
 			festivalManagement.updateFestival(festival);
+			} catch (IllegalArgumentException e) {
+				model.addAttribute("error", e.getMessage());
+				return getFestivalEditor(model, id);
+			}
 		}
 		return "redirect:/festival/edit/" + id;
 	}
@@ -288,14 +318,22 @@ public class FestivalController {
 	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Double dayTicketPrice,
 										  @RequestParam(value = "campticketPrice", required = false) Double campTicketPrice,
 										  @RequestParam("id") int id,
-										  RedirectAttributes redirectAttributes) {
+										  RedirectAttributes redirectAttributes,
+										  Model model) {
 		Festival festival = festivalManagement.findById(id);
-
 		if (dayTicketPrice != null) {
+			if (dayTicketPrice<=0){
+				model.addAttribute("price_error","Preis muss über 0 sein");
+				return getFestivalEditor(model, id);
+			}
 			festival.setDayTicketPrice(dayTicketPrice);
 			redirectAttributes.addFlashAttribute("dayTicketPrice", dayTicketPrice);
 		}
 		if (campTicketPrice != null) {
+			if (campTicketPrice<=0){
+				model.addAttribute("price_error","Preis muss über 0 sein");
+				return getFestivalEditor(model, id);
+			}
 			festival.setCampTicketPrice(campTicketPrice);
 			redirectAttributes.addFlashAttribute("campTicketPrice", campTicketPrice);
 		}
@@ -413,12 +451,15 @@ public class FestivalController {
 							 @RequestParam("id") int id) {
 		Festival festival = festivalManagement.findById(id);
 		model.addAttribute("festival", festival);
-		@Valid
-		Area area = new Area(name, Area.AreaType.valueOf(type), capacity,festival);
-		festival.addArea(area);
-		festivalManagement.updateFestival(festival);
-
-		return "redirect:/festival/edit/areas/" + id + "/" + area.getId();
+		try {
+			Area area = new Area(name, Area.AreaType.valueOf(type), capacity, festival);
+			festival.addArea(area);
+			festivalManagement.updateFestival(festival);
+			return "redirect:/festival/edit/areas/" + id + "/" + area.getId();
+		} catch(Exception e){
+			model.addAttribute("error", e.getMessage());
+			return getAreaCreator(model,id);
+		}
 	}
 
 	/**
@@ -457,12 +498,16 @@ public class FestivalController {
 						   @RequestParam("type") String type,
 						   @RequestParam("capacity") Integer capacity) {
 		Festival festival = festivalManagement.findById(id);
-		@Valid
-		Area area = festival.findAreaById(areaId);
-		area.setName(name);
-		area.setCapacity(capacity);
-		area.setType(Area.AreaType.valueOf(type));
-		festivalManagement.updateFestival(festival);
+		try {
+			Area area = festival.findAreaById(areaId);
+			area.setName(name);
+			area.setCapacity(capacity);
+			area.setType(Area.AreaType.valueOf(type));
+			festivalManagement.updateFestival(festival);
+		} catch(Exception e){
+			model.addAttribute("error", e.getMessage());
+			return editArea(model,id,areaId);
+		}
 		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
@@ -481,9 +526,13 @@ public class FestivalController {
 							   @RequestParam("areaId") UUID areaId,
 							   @RequestParam("accountId")Long accountId) {
 		Festival festival = festivalManagement.findById(id);
-		@Valid
 		Area area = festival.findAreaById(areaId);
-		area.unassignUser(accountId);
+		try{
+			area.unassignUser(accountId);
+		}catch(Exception e){
+			model.addAttribute("unassign_error", e.getMessage());
+			return editArea(model,id,areaId);
+		}
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
@@ -663,9 +712,14 @@ public class FestivalController {
 	 */
 	@PostMapping("festival/edit/toggleSellability")
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
-	public String toggleSellability(@RequestParam("id") int id){
+	public String toggleSellability(@RequestParam("id") int id, Model model){
 		Festival festival = festivalManagement.findById(id);
-		festival.setSellable(!festival.getSellable());
+		try {
+			festival.setSellable(!festival.getSellable());
+		}catch(Exception e){
+			model.addAttribute("sellable_error", e.getMessage());
+			return getFestivalEditor(model, id);
+		}
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/" + id;
 	}
