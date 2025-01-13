@@ -51,14 +51,14 @@ public class LineupControllerTest {
 	}
 	@Test
 	public void testShowLineupsOfFestival(){
-		Festival festival = new Festival(1,LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1", 1, null);
+		Festival festival = new Festival(1,LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1", 1, null, 10.0, 10.0);
 		Model model = new ExtendedModelMap();
 		String returnedView = lineupController.showLineupsOfFestival(festival.getId(), model);
 		Assertions.assertEquals("lineup/festival/lineups_festival", returnedView);
 	}
 	@Test
 	public void testShowLineupOfFestival(){
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		Model model = new ExtendedModelMap();
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		String returnedView = lineupController.showLineupOfFestival(festival.getId(), lineup.getId(), model);
@@ -68,7 +68,7 @@ public class LineupControllerTest {
 	public void testShowCreateLineupOfFestival(){
 		Model model = new ExtendedModelMap();
 		LineupForm form = new LineupForm(LocalDate.parse("2020-02-02"), "lineupform");
- 		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+ 		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		String returnedView = lineupController.showCreateLineupOfFestival(festival.getId(), form, model);
 		Assertions.assertEquals("lineup/festival/create_lineup", returnedView);
 	}
@@ -77,14 +77,14 @@ public class LineupControllerTest {
 		Model model = new ExtendedModelMap();
 		LineupForm form = new LineupForm(LocalDate.parse("2020-02-02"), "lineupform");
 		Errors result = new DirectFieldBindingResult(form, "lineupForm");
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		String returnedView = lineupController.handleCreateLineupOfFestival(festival.getId(), form, result, model);
 		Assertions.assertEquals("redirect:/festival/edit/" + festival.getId() + "/lineups", returnedView);
 	}
 	@Test
 	public void testRemoveLineupOfFestival(){
 		Model model = new ExtendedModelMap();
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		String returnedView = lineupController.removeLineupOfFestival(festival.getId(),lineup.getId() ,model);
 		Assertions.assertEquals("redirect:/festival/edit/" + festival.getId() + "/lineups", returnedView);
@@ -92,7 +92,7 @@ public class LineupControllerTest {
 	@Test
 	public void testShowLineupAddOfFestival(){
 		Model model = new ExtendedModelMap();
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		Artist artist = artistManagement.createArtist("LeBron James", Money.of(5000, "USD"));
 		Stage stage = stageManagement.createStage(Long.valueOf(1), "Bühne1", festival);
@@ -103,7 +103,7 @@ public class LineupControllerTest {
 	@Test
 	public void testHandleLineupAddOFFestival(){
 		Model model = new ExtendedModelMap();
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		Artist artist = artistManagement.createArtist("LeBron James", Money.of(5000, "USD"));
 		Stage stage = stageManagement.createStage(Long.valueOf(1), "Bühne1", festival);
@@ -114,7 +114,7 @@ public class LineupControllerTest {
 	@Test
 	public void testShowLineupChangeNameOfFestival(){
 		Model model = new ExtendedModelMap();
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		EditForm form = new EditForm("EditForm", 4000);
 		String returnedView = lineupController.showLineupChangeNameOfFestival(festival.getId(),lineup.getId() ,model, form);
@@ -123,7 +123,7 @@ public class LineupControllerTest {
 	@Test
 	public void testHandleLineupChangeNameOfFestival(){
 		Model model = new ExtendedModelMap();
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-03-02"), "festival123", 1, null, 10.0, 10.0);
 		Lineup lineup = lineupManagement.createLineup(festival, LocalDate.parse("2020-02-02"), "lineup1");
 		EditForm form = new EditForm("EditForm", 4000);
 		String returnedView = lineupController.handleLineupChangeNameOfFestival(festival.getId(),lineup.getId() ,model, form);

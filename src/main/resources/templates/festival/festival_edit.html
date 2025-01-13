@@ -131,6 +131,7 @@
                         <input type="hidden" name="id" th:value="${festival.id}">
                         <button class="delete-button" type="submit">Löschen</button>
                     </form>
+                    <div class="red_error" th:text="${PriceNotSet}" th:unless="${PriceNotSet == null}"></div>
                 </div>
             </div>
             <div class="choice-container">

@@ -54,7 +54,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId, Double dayTicketPrice, Double campTicketPrice) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
@@ -63,8 +63,8 @@ public class Festival {
 		this.locationId = locationId;
 		this.leiterId = leiterId;
 		this.Sellable = false;
-		this.dayTicketPrice = 0.0;
-		this.campTicketPrice = 0.0;
+		this.dayTicketPrice = dayTicketPrice;
+		this.campTicketPrice = campTicketPrice;
 		this.lager = new Lager(this.id, this);
 	}
 
@@ -126,6 +126,7 @@ public class Festival {
 				.map(area -> area.countSecurity()*100 >= area.getCapacity())
 				.reduce(true, Boolean::logicalAnd)
 		) throw new IllegalArgumentException("nicht genug Sicherheitspersonal");
+		if (dayTicketPrice <= 0.0 && campTicketPrice <= 0.0) {throw new IllegalArgumentException("Ticketpreis noch nicht festgelegt");}
 		Sellable = sellable;
 	}
 
