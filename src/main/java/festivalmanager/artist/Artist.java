@@ -50,25 +50,8 @@ public class Artist extends Product {
 				return false;
 			}
 		}
-
 		return true;
-
 	}
-
-	/*
-	public boolean isAvailableRelative(LocalDateTime start, TemporalAmount amount){
-		Interval interval = Interval.from(start).withLength(amount);
-
-		for (Interval i : bookingPeriods){
-			if(i.overlaps(interval)){
-				return false;
-			}
-		}
-
-		return true;
-
-	}
-	*/
 
 	/**
 	 * assign an interval to an artist in which he is booked
@@ -80,17 +63,4 @@ public class Artist extends Product {
 		Interval interval = Interval.from(start).to(end);
 		bookingPeriods.add(interval);
 	}
-
-	/*
-	public void assignRelative(LocalDateTime start, TemporalAmount amount){
-
-		if(this.isAvailableRelative(start, amount)){
-			throw new IllegalArgumentException("Artist is not avaiable during this time Interval!");
-		}
-
-		Interval interval = Interval.from(start).withLength(amount);
-		bookingPeriods.add(interval);
-	}
-	*/
-
 }

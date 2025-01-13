@@ -17,9 +17,4 @@ public class Resource extends Product {
 	public String getCategory() {
 		return this.getCategories().stream().findFirst().orElse(null);
 	}
-//	public String getStringOfPrice(){
-//		return this.getPrice().getNumber().toString();
-//	}
-
-
 }

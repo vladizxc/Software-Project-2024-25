@@ -211,38 +211,6 @@ public class CateringController {
 		cateringTotal = 0;
 		return "redirect:/cart/" + id;
 	}
-//	@GetMapping("/select_lager_festival")
-//	public String showFestivalForm(Model model, CateringController.FestivalCartSubmitForm festivalCartSubmitForm) {
-//		model.addAttribute("festivalCartSubmitForm", festivalCartSubmitForm);
-//		model.addAttribute("festivalList", festivalManagement.findAll());
-//		return "catering";
-//	}
-//	@PostMapping("/select_lager_festival")
-//	public String selectFestival(Model model, @Valid CateringController.FestivalCartSubmitForm festivalCartSubmitForm, Errors result) {
-//		model.addAttribute("festivalList", festivalManagement.findAll());
-//		model.addAttribute("festivalCartSubmitForm",festivalCartSubmitForm);
-//
-//		if (result.hasErrors()) {
-//			return "catering";
-//		}
-//		int festivalID;
-//
-//		try {
-//			festivalID = Integer.parseInt(festivalCartSubmitForm.festivalId());
-//		} catch (NumberFormatException e) {
-//			result.rejectValue("festivalId", "NotAId");
-//			return "catering";
-//		}
-//
-//		Festival festival = festivalManagement.findById(festivalID);
-//		if (festival == null) {
-//			result.rejectValue("festivalId", "NotFound");
-//			return "catering";
-//		}
-//		model.addAttribute("festival", festival);
-//		return "catering";
-//	}
-//	public record FestivalCartSubmitForm(@NotEmpty String festivalId) {}
 }
 
 
