@@ -83,6 +83,9 @@ public class ResourceManagement {
 	public Quantity getQuantity(Resource.ProductIdentifier id){
 		return inventory.findByProductIdentifier(id).orElse(null).getQuantity();
 	}
+	public Quantity getQuantity(Resource resource){
+		return inventory.findByProductIdentifier(resource.getId()).orElse(null).getQuantity();
+	}
 
 	/**
 	 * edits a resource in the repository

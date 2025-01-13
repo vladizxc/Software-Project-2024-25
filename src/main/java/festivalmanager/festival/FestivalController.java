@@ -22,6 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -575,6 +576,34 @@ public class FestivalController {
 		Festival festival = festivalManagement.findById(id);
 		@Valid
 		Area area = festival.findAreaById(areaId);
+		if(
+			new BigDecimal(
+				festivalManagement.findAll().map(
+						fest -> fest.getAreas().stream()
+							.filter(area1 -> !area1.getId().equals(areaId))
+							.map(
+								area1 -> area1.getResources().stream()
+									.filter(aRA -> aRA.getResource().getId().equals(resourceId))
+									.map(aRA -> aRA.getAmount())
+									.reduce(0, Integer::sum)
+							)
+							.reduce(0, Integer::sum)
+					)
+					.stream().reduce(0, Integer::sum)
+					+1
+			)
+				.compareTo(
+					resourceManagement.getQuantity(
+							resourceManagement.findById(
+								resourceId
+							)
+						)
+						.getAmount()
+				) > 0
+		){
+			model.addAttribute("resource_error","verfügbare Menge von Mietobjekt schon in nutzung");
+			return editArea(model,id,areaId);
+		}
 		area.addResource(resourceManagement.findById(resourceId));
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
@@ -599,6 +628,37 @@ public class FestivalController {
 	Festival festival = festivalManagement.findById(id);
 	Area area = festival.findAreaById(areaId);
 	if(quantity>0) {
+		if(
+			new BigDecimal(
+				festivalManagement.findAll().map(
+					fest -> fest.getAreas().stream()
+						.filter(area1 -> !area1.getId().equals(areaId))
+						.map(
+							area1 -> area1.getResources().stream()
+								.filter(aRA -> aRA.getId().equals(resourceId))
+								.map(aRA -> aRA.getAmount())
+								.reduce(0, Integer::sum)
+						)
+						.reduce(0, Integer::sum)
+				)
+				.stream().reduce(0, Integer::sum)
+				+quantity
+			)
+			.compareTo(
+				resourceManagement.getQuantity(
+					resourceManagement.findById(
+						area.getResources().stream()
+							.filter(aRA -> aRA.getId().equals(resourceId))
+							.map(aRA -> aRA.getResource().getId())
+							.findFirst().orElse(null)
+					)
+				)
+				.getAmount()
+			) > 0
+		){
+		model.addAttribute("quantity_error","gewünschte Menge nicht verfügbar");
+		return editArea(model,id,areaId);
+		}
 		area.changeResourceAmount(resourceId, quantity);
 	}else{
 		area.removeResource(resourceId);
