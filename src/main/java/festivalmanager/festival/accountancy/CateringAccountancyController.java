@@ -32,12 +32,23 @@ public class CateringAccountancyController {
 		this.accountancyManagement = accountancyManagement;
 	}
 
+	/**
+	 * getmapping for the catering-accountancy
+	 * @param model
+	 * @return "catering-accountancy"
+	 */
 	@GetMapping("/catering_accountancy")
 	public String cateringAccountancy(Model model) {
 		model.addAttribute("festival", accountancyManagement.getFestivalsByLeiterId());
 		return "catering-accountancy";
 	}
 
+	/**
+	 * getmapping to display the catering accountancy correcte, adding model Attributes
+	 * @param festivalId
+	 * @param model
+	 * @return "show-catering-accountancy"
+	 */
 	@GetMapping("/catering_accountancy/{festivalId}")
 	public String showAccountancy(@PathVariable int festivalId, Model model) {
 		//------FESTIVAL-INFO-----

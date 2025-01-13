@@ -276,6 +276,14 @@ public class FestivalController {
 		return "redirect:/festivalPlan/" + id;
 	}
 
+	/**
+	 * edits the price of the festivaltickets
+	 * @param dayTicketPrice
+	 * @param campTicketPrice
+	 * @param id
+	 * @param redirectAttributes
+	 * @return "redirect:/festival/edit/" + id
+	 */
 	@PostMapping("festival/edit/ticketPrice")
 	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Double dayTicketPrice,
 										  @RequestParam(value = "campticketPrice", required = false) Double campTicketPrice,

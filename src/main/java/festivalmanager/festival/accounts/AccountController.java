@@ -308,6 +308,12 @@ public class AccountController {
 		return "redirect:/accounts";
 	}
 
+	/**
+	 * function to prevent repeating code for the softfails
+	 * @param model
+	 * @param form
+	 * @param festivalUserAccount
+	 */
 	private void addModelAttributesEdit(Model model, EditForm form, FestivalUserAccount festivalUserAccount){
 		model.addAttribute("editForm", form);
 		model.addAttribute("userName", festivalUserAccount.getUserAccount().getUsername());
@@ -315,6 +321,11 @@ public class AccountController {
 		model.addAttribute("userId", festivalUserAccount.getId());
 	}
 
+	/**
+	 * function to prevent repeating code for the softfails
+	 * @param model
+	 * @param form
+	 */
 	private void addModelAttributesRegister(Model model, RegistrationForm form){
 		model.addAttribute("roles", AccountManagement.UserRole.values());
 		model.addAttribute("registrationForm", form);

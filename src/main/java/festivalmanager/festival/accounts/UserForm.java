@@ -45,5 +45,9 @@ public class UserForm {
 		return this.role;
 	}
 
+	/**
+	 * getter for the salary for the day
+	 * @return salaryPerDay
+	 */
 	public Number getSalaryPerDay(){ return this.salaryPerDay; }
 }

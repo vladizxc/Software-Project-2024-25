@@ -237,6 +237,14 @@ public class LineupController {
 		return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId;
 	}
 
+	/**
+	 * adds all the modelattributes for the artist
+	 * @param model
+	 * @param form
+	 * @param festival
+	 * @param lineup
+	 * @return "lineup/festival/add_artist"
+	 */
 	public String addAllAddArtistAttributes(Model model, LineupEntryForm form, Festival festival, Lineup lineup){
 		model.addAttribute("lineupEntryForm", form);
 		model.addAttribute("festivalId", festival.getId());

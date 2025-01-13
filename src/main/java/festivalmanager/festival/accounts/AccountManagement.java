@@ -72,6 +72,14 @@ public class AccountManagement{
 		this.festivalUserRepository = festivalUserRepository;
 	}
 
+	/**
+	 * creates and saves a new festivaluseraccount in the userAccountManagement and the festivalUserRepository
+	 * @param username
+	 * @param password
+	 * @param userRole
+	 * @param salaryPerDay
+	 * @return festivalUserRepository
+	 */
 	public FestivalUserAccount createFestivalUserAccount(String username, String password, UserRole userRole, Money salaryPerDay){
 		Password.UnencryptedPassword unencryptedPassword = Password.UnencryptedPassword.of(password);
 
@@ -84,23 +92,49 @@ public class AccountManagement{
 		return festivalUserRepository.save(festivalUserAccount);
 	}
 
+	/**
+	 * finds all festivalUsers in the festivalUserRepository
+	 * @return all festival Users
+	 */
 	public Streamable<FestivalUserAccount> findAllFestivalUsers(){ return festivalUserRepository.findAll(); }
 
+	/**
+	 * finds a User by his Username
+	 * @param username
+	 * @return festivalUser
+	 */
 	public FestivalUserAccount findByUsername(String username){
 		return festivalUserRepository.findByUserAccountUsername(username);
 	}
 
+	/**
+	 * deletes festivalUser in the festivalUserRepository
+	 * @param festivalUserAccount
+	 */
 	public void delete(FestivalUserAccount festivalUserAccount){
 		festivalUserRepository.delete(festivalUserAccount);
 	}
 
+	/**
+	 * saves a FestivalUserAccount in the festivalUserRepository
+	 * @param festivalUserAccount
+	 * @return status of save
+	 */
 	public FestivalUserAccount save(FestivalUserAccount festivalUserAccount){
 		return festivalUserRepository.save(festivalUserAccount);
 	}
 
+	/**
+	 * finds FestivalUserAccount by given id
+	 * @param id
+	 * @return Optional<FestivalUserAccount>
+	 */
 	public Optional<FestivalUserAccount> findById(Long id){ return festivalUserRepository.findById(id); }
 
-
+	/**
+	 * get Authenticated User
+	 * @return useraccount if correct, Long.valueOf(-1) if not
+	 */
 	public Long getAuthenticatedUserId() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		if (authentication != null && authentication.isAuthenticated()) {

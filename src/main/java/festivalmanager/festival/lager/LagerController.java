@@ -37,10 +37,7 @@ public class LagerController {
 		this.lagerManagement = lagerManagement;
 		this.inventoryService = inventoryService;
 		this.catalogService = catalogService;
-
-
 	}
-
 	/**
 	 *
 	 * @param model model

@@ -46,6 +46,12 @@ public class TicketController {
 		return "ticket";
 	}
 
+	/**
+	 * downloads the printed ticket in a pdf
+	 * @param httpServletResponse
+	 * @param ticketId
+	 * @throws IOException
+	 */
 	@GetMapping("/ticket-download/{id}")
 	public void ticketDownload(HttpServletResponse httpServletResponse, @PathVariable("id") UUID ticketId) throws IOException {
 		httpServletResponse.setContentType(MimeTypeUtils.APPLICATION_OCTET_STREAM.getType());
