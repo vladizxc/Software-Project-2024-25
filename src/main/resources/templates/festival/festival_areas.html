@@ -4,134 +4,201 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Festivals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
 <nav th:insert="~{navigation :: navigation}"></nav>
-<div class="container">
-<div class="vertical-box">
-    <span th:text="${festival.name}">name</span>
-    <a th:href="@{/festival/edit/{id}(id=${festival.id})}">
-        <button>Zurück zum Festival</button>
-    </a>
+<div class="header">
+    <div>Bereiche</div>
+</div>
+
+<div class="choice-container">
+    <h2 th:text="${festival.name}">Name</h2>
+    <table class="choice-table">
+        <thead>
+            <tr>
+                <th>Bereich</th>
+                <th>Bearbeiten</th>
+                <th>Löschen</th>
+                <th>Schließen</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="unpickedArea:${festival.areas}">
+                <td th:text="${unpickedArea.name != '' ? unpickedArea.name : 'empty name'}">Name</td>
+                <td>
+                    <a th:href="@{/festival/edit/areas/{id}/{areaId}(id=${festival.id}, areaId=${unpickedArea.id})}">
+                    <button class="primary-button">edit</button>
+                </a>
+                </td>
+                <td>
+                    <form action="/festival/areas/delete" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                        <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
+                        <button class="delete-button" type="submit">Löschen</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/festival/areas/close" method="post" enctype="multipart/form-data"
+                          th:if="${unpickedArea.closed == false}">
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                        <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
+                        <button class="delete-button" type="submit">Schließen</button>
+                    </form>
+                    <form action="/festival/areas/open" method="post" enctype="multipart/form-data"
+                          th:if="${unpickedArea.closed == true}">
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                        <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
+                        <button class="open-button" type="submit">open</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
     <a th:href="@{/festival/areas/create/{id}(id=${festival.id})}">
-        <button>Neuen Bereich erstellen</button>
+        <button class="primary-button">Bereich erstellen</button>
     </a>
-    <div class="horizontal-box" th:each="unpickedArea:${festival.areas}">
-        <span th:text="${unpickedArea.name != '' ? unpickedArea.name : 'empty name'}">empty name</span>
-        <br>
-        <a th:href="@{/festival/edit/areas/{id}/{areaId}(id=${festival.id}, areaId=${unpickedArea.id})}">
-            <button>Bearbeiten</button>
-        </a>
-        <form action="/festival/areas/delete" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="id" th:value="${festival.id}">
-            <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">Löschen</button>
-        </form>
-        <form action="/festival/areas/close" method="post" enctype="multipart/form-data"
-              th:if="${unpickedArea.closed == false}">
-            <input type="hidden" name="id" th:value="${festival.id}">
-            <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">Sperren</button>
-        </form>
-        <form action="/festival/areas/open" method="post" enctype="multipart/form-data"
-              th:if="${unpickedArea.closed == true}">
-            <input type="hidden" name="id" th:value="${festival.id}">
-            <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-            <button type="submit">Entsperren</button>
-        </form>
+    <br>
+    <a th:href="@{/festival/edit/{id}(id=${festival.id})}">
+        <button class="secondary-button">Zurück zum Festival</button>
+    </a>
+
+<div class="container-grid-2">
+    <div class="box" th:unless="${area == null}">
+        <h2>Bearbeiten</h2>
+        <div class="details">
+            <form method="post" action="/festival/areas/edit" enctype="multipart/form-data">
+                <div class="form-section">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <input type="hidden" name="areaId" th:value="${area.id}">
+                    <label for="name">Name</label>
+                    <input type="name" name="name" th:value="${area.name}" id="name">
+                </div>
+                <div class="form-section">
+                    <label for="type">Typ</label>
+                    <select class="custom-dropdown" id="type" name="type" th:field="${area.type}">
+                        <option value="CAMPING">Camping-Bereich</option>
+                        <option value="STAGE">Bühnen-Bereich</option>
+                        <option value="CATERING">Catering-Bereich</option>
+                        <option value="PARKING">Park-Bereich</option>
+                    </select>
+                </div>
+                <div class="form-section">
+                    <label for="capacity">Kapazität</label>
+                    <input type="number" id="capacity" name="capacity" th:value="${area.capacity}" step="1">
+                    <button class="primary-button" type="submit"> Bearbeiten</button>
+                </div>
+                <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
+            </form>
+        </div>
     </div>
-
-</div>
-
-<div class="vertical-box" th:unless="${area == null}">
-    <form method="post" action="/festival/areas/edit" enctype="multipart/form-data">
-        <input type="hidden" name="id" th:value="${festival.id}">
-        <input type="hidden" name="areaId" th:value="${area.id}">
-        <label for="name">Name</label>
-        <br>
-        <input type="name" name="name" th:value="${area.name}" id="name">
-        <br>
-        <label for="type">Typ</label>
-        <br>
-        <select id="type" name="type" th:field="${area.type}">
-            <option value="CAMPING">Camping-Bereich</option>
-            <option value="STAGE">Bühnen-Bereich</option>
-            <option value="CATERING">Catering-Bereich</option>
-            <option value="PARKING">Park-Bereich</option>
-        </select>
-        <br>
-        <label for="capacity">Kapazität</label>
-        <br>
-        <input type="number" id="capacity" name="capacity" th:value="${area.capacity}" step="1">
-        <br>
-        <button type="submit">Bearbeiten</button>
-        <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
-    </form>
-</div>
-
-<div class="vertical-box" th:unless="${area == null}">
-    <div class="horizontal-box" th:each="assignedAccount:${area.assignedUsers}">
-        <span th:text="${assignedAccount.getUserAccount().getUsername() != '' ? assignedAccount.getUserAccount().getUsername() : 'empty name'}">empty name</span>
-        <br>
-        <span th:text="${assignedAccount.getUserAccount().getRoles().stream().findFirst().orElse(null).toString()}">no roles</span>
-        <br>
-        <form action="/festival/areas/unassign" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="id" th:value="${festival.id}">
-            <input type="hidden" name="areaId" th:value="${area.id}">
-            <input type="hidden" name="accountId" th:value="${assignedAccount.id}">
-            <button type="submit">Löschen</button>
-        </form>
+    <div class="box" th:unless="${area == null}">
+        <h2>Personal</h2>
+        <table class="choice-table">
+            <thead>
+            <tr>
+                <th>Personal</th>
+                <th>Rolle</th>
+                <th>Löschen</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="assignedAccount:${area.assignedUsers}">
+                <td th:text="${assignedAccount.getUserAccount().getUsername() != '' ? assignedAccount.getUserAccount().getUsername() : 'empty name'}">Personal</td>
+                <td th:text="${assignedAccount.getUserAccount().getRoles().stream().findFirst().orElse(null).toString()}">Role</td>
+                <td>
+                    <form action="/festival/areas/unassign" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                        <input type="hidden" name="areaId" th:value="${area.id}">
+                        <input type="hidden" name="accountId" th:value="${assignedAccount.id}">
+                        <button class="delete-button" type="submit">Löschen</button>
+                    </form>
+                </td>
+            </tr>
+            <div class="red_error" th:text="${unassign_error}" th:unless="${unassign_error == null}"></div>
+            </tbody>
+        </table>
+        <div class="details">
+            <h2>Personal Zuweisen</h2>
+            <form action="/festival/areas/assign" method="post" enctype="multipart/form-data">
+                <div class="form-section">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <input type="hidden" name="areaId" th:value="${area.id}">
+                    <select id="user" name="user" class="custom-dropdown">
+                        <option th:each="user:${users}"
+                                th:text="|${user.getUserAccount().getUsername()} - ${user.getUserAccount().getRoles().stream().findFirst().get().toString()}|"
+                                th:value="${user.getId()}">User1
+                        </option>
+                    </select>
+                    <button class="primary-button" type="submit">Zuweisen</button>
+                </div>
+            </form>
+        </div>
     </div>
-    <div class="red_error" th:text="${unassign_error}" th:unless="${unassign_error == null}"></div>
-    <form class="horizontal-box" action="/festival/areas/assign" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="id" th:value="${festival.id}">
-        <input type="hidden" name="areaId" th:value="${area.id}">
-        <select id="user" name="user">
-            <option th:each="user:${users}"
-                    th:text="|${user.getUserAccount().getUsername()} - ${user.getUserAccount().getRoles().stream().findFirst().get().toString()}|"
-                    th:value="${user.getId()}">User1
-            </option>
-        </select>
-        <button type="submit">Zuweisen</button>
-    </form>
-
-</div>
-<div class="vertical-box" th:unless="${area == null}">
-    <div class="horizontal-box" th:each="assignedResource:${area.resources}">
-        <span th:text="${assignedResource.resource.name != '' ? assignedResource.resource.name : 'empty name'}">empty name</span>
-        <br>
-        <span th:text="${assignedResource.resource.category}">error</span>
-        <br>
-        <form action="/festival/areas/edit_quantity" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="id" th:value="${festival.id}">
-            <input type="hidden" name="areaId" th:value="${area.id}">
-            <input type="hidden" name="resourceId" th:value="${assignedResource.id}">
-            <label for="quantity">Menge</label>
-            <input type="number" id="quantity" name="quantity" th:value="${assignedResource.amount}" step="1">
-            <button type="submit">Ändern</button>
-        </form>
+    <div class="box" th:unless="${area == null}">
+        <h2>Ressourcen</h2>
+        <table class="choice-table">
+            <thead>
+            <tr>
+                <th>Ressource</th>
+                <th>Typ</th>
+                <th>Menge</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="assignedResource:${area.resources}">
+                <td th:text="${assignedResource.resource.name != '' ? assignedResource.resource.name : 'empty name'}">Ressource</td>
+                <td th:text="${assignedResource.resource.category}">Typ</td>
+                <td>
+                    <form action="/festival/areas/edit_quantity" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="id" th:value="${festival.id}">
+                        <input type="hidden" name="areaId" th:value="${area.id}">
+                        <input type="hidden" name="resourceId" th:value="${assignedResource.id}">
+                        <label for="quantity"></label>
+                        <input type="number" id="quantity" name="quantity" th:value="${assignedResource.amount}" step="1">
+                        <button class="primary-button" type="submit">Ändern</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="details">
+            <h2>Ressource Zuweisen</h2>
+            <form action="/festival/areas/add_resource" method="post" enctype="multipart/form-data">
+                <div class="form-section">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <input type="hidden" name="areaId" th:value="${area.id}">
+                    <select id="resourceId" name="resourceId" class="custom-dropdown">
+                        <option th:each="resource:${resources}" th:text="|${resource.name} - ${resource.category}|"
+                                th:value="${resource.id}">Ressource
+                        </option>
+                    </select>
+                    <button class="primary-button" type="submit">Zuweisen</button>
+                </div>
+            </form>
+        </div>
     </div>
-    <form class="horizontal-box" action="/festival/areas/add_resource" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="id" th:value="${festival.id}">
-        <input type="hidden" name="areaId" th:value="${area.id}">
-        <select id="resourceId" name="resourceId">
-            <option th:each="resource:${resources}" th:text="|${resource.name} - ${resource.category}|"
-                    th:value="${resource.id}">Ressource
-            </option>
-        </select>
-        <button type="submit">Zuweisen</button>
-    </form>
-
-</div>
-<div class="vertical-box" th:unless="${area == null}">
-    <form action="/festival/areas/upload_legend" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="id" th:value="${festival.id}">
-        <input type="hidden" name="areaId" th:value="${area.id}">
-        <label for="legend">Legende</label>
-        <br>
-        <textarea id="legend" th:field="${area.legend}" wrap="off" name="legend" th:errorclass="is-invalid" class="form-control" required="required"></textarea>
-        <button type="submit">Hochladen</button>
-    </form>
+    <div class="box" th:unless="${area == null}">
+        <h2>Legende</h2>
+        <div class="details">
+            <form action="/festival/areas/upload_legend" method="post" enctype="multipart/form-data">
+                <div class="form-section">
+                    <input type="hidden" name="id" th:value="${festival.id}">
+                    <input type="hidden" name="areaId" th:value="${area.id}">
+                    <label for="legend"></label>
+                    <br>
+                    <textarea id="legend" th:field="${area.legend}" wrap="off" name="legend" th:errorclass="is-invalid" class="form-control" required="required"></textarea>
+                    <button class="primary-button" type="submit">Hochladen</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 </div>
 </body>

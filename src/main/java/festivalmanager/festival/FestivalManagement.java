@@ -106,6 +106,10 @@ public class FestivalManagement {
 		return festivalRepository.findAll().filter(Festival::getSellable);
 	}
 
+	/**
+	 * creates a map with every festivalleiter with his festival
+	 * @return map with festivalleiter - festival
+	 */
 	public Map<Long, List<Integer>> mapLeiterToFestivals() {
 		List<Festival> festivals = festivalRepository.findAll().toList();
 
@@ -118,12 +122,21 @@ public class FestivalManagement {
 		return leiterFestivalMap;
 	}
 
+	/**
+	 * finds lager,which belong to festivalleiter and his festival
+	 * @param leiterId
+	 * @return list
+	 */
 	public List<Integer> findLagerIdsByLeiterId(Long leiterId) {
 		Map<Long, List<Integer>> leiterFestivalMap = mapLeiterToFestivals();
 		return leiterFestivalMap.get(leiterId);
 	}
 
-
+	/**
+	 * getter for the capacity of a festival
+	 * @param id
+	 * @return
+	 */
 	public long getCapacityOfId(Integer id){
 		return festivalRepository.findById(id).get().getCapacity();
 	}

@@ -3,30 +3,54 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns="http://www.w3.org/1999/html">
 <head>
     <link rel="stylesheet" href="/resources/css/style.css">
-    <title>Register User</title>
+    <title>Nutzer registrieren</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
 <nav th:insert="~{navigation :: navigation}"></nav>
-<form th:action="@{/accounts}"><button>Zurück</button></form>
-<h1>Neuen Benutzer anlegen</h1>
-<form method="post" th:action="@{/account/register}" th:object="${registrationForm}">
+<div class="header">
+    <div>Neuen Benutzer Anlegen</div>
+</div>
 
-    <label for="username">Benutzername:</label>
-    <input type="text" id="username" th:field="*{username}" required/><br/>
+<div class="container">
+    <div class="details">
+        <form method="post" th:action="@{/account/register}" th:object="${registrationForm}">
+            <div class="form-section">
+                <label for="username">Benutzername:</label>
+                <input type="text" id="username" th:field="*{username}" required/><br/>
+            </div>
 
-    <label for="password">Passwort:</label>
-    <input type="text" id="password" th:field="*{password}" required/><br/>
+            <div class="form-section">
+                <label for="password">Passwort:</label>
+                <input type="text" id="password" th:field="*{password}" required/><br/>
+            </div>
 
-    <label for="role">Rolle:</label>
-    <select id="role" th:field="*{role}">
-        <option th:each="role : ${roles}" th:value="${role.toRole()}" th:text="${role.getRoleName()}"></option>
-    </select>
+            <div class="form-section">
+                <label for="role">Rolle:</label>
+                <select class="custom-dropdown" id="role" th:field="*{role}">
+                    <option th:each="role : ${roles}" th:value="${role.toRole()}" th:text="${role.getRoleName()}"></option>
+                </select>
+            </div>
 
-    <label for="salaryPerDay">Gehalt/Tag:</label>
-    <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" required/><br/>
+            <div class="form-section">
+                <label for="salaryPerDay">Gehalt/Tag:</label>
+                <input type="number" id="salaryPerDay" th:field="*{salaryPerDay}" required/><br/>
+            </div>
 
-    <button type="submit">Neuen Benutzer anlegen</button>
-</form>
+            <button class="primary-button" type="submit">Neuen Benutzer anlegen</button>
+            <div th:if="${error != null}" class="error-message">
+                <p style="color:red" th:text="${error}"></p>
+            </div>
+        </form>
+        <form th:action="@{/accounts}"><button class="secondary-button">Zurück</button></form>
+    </div>
+</div>
+
 
 </body>
 </html>

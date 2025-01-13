@@ -1,21 +1,12 @@
 package festivalmanager.stage;
 
-import festivalmanager.accounts.AccountManagement;
-import festivalmanager.artist.Artist;
-import festivalmanager.festival.Festival;
+import festivalmanager.festival.accounts.AccountManagement;
 import festivalmanager.festival.FestivalManagement;
-import festivalmanager.festival.lineup.Lineup;
-import festivalmanager.festival.lineup.LineupEntry;
 import festivalmanager.festival.lineup.LineupManagement;
-import festivalmanager.festival.stage.Stage;
 import festivalmanager.festival.stage.StageController;
 import festivalmanager.festival.stage.StageManagement;
-import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
@@ -24,12 +15,8 @@ import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.salespointframework.core.Currencies.EURO;
 
 @SpringBootTest
 @Transactional

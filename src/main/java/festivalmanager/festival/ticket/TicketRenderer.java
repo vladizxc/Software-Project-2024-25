@@ -20,6 +20,11 @@ class TicketRenderer {
 		this.festivalManagement = festivalManagement;
 	}
 
+	/**
+	 * renders the ticket in a pdf
+	 * @param outputStream
+	 * @param ticket
+	 */
 	protected void renderTicket(OutputStream outputStream, Ticket ticket) {
 		Context context = new Context();
 		context.setVariable("ticket", ticket);

@@ -6,21 +6,27 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Lineup für die Bühne</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
-<div class="header" style="padding: 20px; background-color: gray">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
+<nav th:insert="~{navigation :: navigation}"></nav>
+
+<div class="header">
     <div>Lineup für die Bühne</div>
 </div>
-<nav th:insert="~{navigation :: navigation}"></nav>
-<div class="container" style="display: flex; padding: 20px;">
 
-    <div class="inventory-table" style="border: 1px solid #000; padding: 10px; width: 96%;">
-        <table style="width: 100%; border-collapse: collapse;">
+<div class="choice-container">
+        <table class="choice-table">
             <thead>
-            <tr style="background-color: #f2f2f2;">
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Artist</th>
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Start</th>
-                <th style="padding: 8px; border-bottom: 1px solid #ddd;">Ende</th>
+            <tr>
+                <th>Artist</th>
+                <th>Start</th>
+                <th>Ende</th>
             </tr>
             </thead>
             <tbody>
@@ -31,7 +37,6 @@
             </tr>
             </tbody>
         </table>
-    </div>
 </div>
 </body>
 </html>

@@ -1,6 +1,6 @@
 package festivalmanager.festival.accountancy;
 
-import festivalmanager.accounts.FestivalUserAccount;
+import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;

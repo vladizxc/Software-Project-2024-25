@@ -1,53 +1,146 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="de">
 <head>
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
-<nav th:fragment="navigation">
-    <div class="ui menu">
 
-        <a class="item" th:href="@{/default-dashboard}">Dashboard</a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-        <a class="item" th:href="@{/artists}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')">Artists</a>
 
-        <a class="item" th:href="@{/accounts}" sec:authorize="hasRole('MANAGER')">Accounts</a>
+<!-- old nav-bar-->
 
-        <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
-           th:text="#{nav.stock}">Lager</a>
+<!--<nav th:fragment="navigation">-->
+<!--    <div class="ui menu">-->
 
-        <a class="item" href="stage.html" th:href="@{/stage}" sec:authorize="hasRole('FESTIVALLEITER')" th:text="#{nav.stage}">Catering</a>
+<!--        <a class="item" th:href="@{/default-dashboard}">Dashboard</a>-->
 
-        <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
-           th:text="#{nav.accountancy}">Umsatz</a>
+<!--        <a class="item" th:href="@{/artists}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')">Artists</a>-->
 
-        <a class="item" href="catering-accountancy.html" th:href="@{/catering_accountancy}" sec:authorize="hasRole ('FESTIVALLEITER')"
-           th:text="#{nav.accountancy}">Umsatz</a>
+<!--        <a class="item" th:href="@{/accounts}" sec:authorize="hasRole('MANAGER')">Accounts</a>-->
 
-        <a class="item" href="/festival/edit" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Festivals</a>
+<!--        <a class="item" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"-->
+<!--           th:text="#{nav.stock}">Lager</a>-->
 
-        <a class="item" href="/resources" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Mietobjekte</a>
+<!--        <a class="item" href="stage.html" th:href="@{/stage}" sec:authorize="hasRole('FESTIVALLEITER')" th:text="#{nav.stage}">Catering</a>-->
 
-        <a class="item" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>
+<!--        <a class="item" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"-->
+<!--           th:text="#{nav.accountancy}">Umsatz</a>-->
 
-        <a class="item" href="messenger.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
-           th:class="${hasUnreadMessages ? 'unread' : ''}">Messenger</a>
+<!--        <a class="item" href="catering-accountancy.html" th:href="@{/catering_accountancy}" sec:authorize="hasRole ('FESTIVALLEITER')"-->
+<!--           th:text="#{nav.accountancy}">Umsatz</a>-->
 
-        <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
-           th:text="#{nav.locations}">Lager</a>
+<!--        <a class="item" href="/festival/edit" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Festivals</a>-->
 
-        <a class="item" href="ticket.html" th:href="@{/ticket}" sec:authorize="hasRole('VERKAUFSMITARBEITER')">Ticket-erstellen</a>
+<!--        <a class="item" href="/resources" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Mietobjekte</a>-->
 
-        <a class="item" href="ticket-verification.html" th:href="@{/ticket-verification}" sec:authorize="hasRole('SICHERHEITSPERSONAL')">Ticket-Verifizierung</a>
+<!--        <a class="item" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>-->
 
-        <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}">
-            <button class="ui-button" th:text="#{nav.login}">Login</button>
-        </form>
+<!--        <a class="item" href="chat.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"-->
+<!--           th:class="${hasUnreadMessages ? 'unread' : ''}">Messenger</a>-->
 
-        <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
-            <button type="submit" class="ui-button" th:text="#{nav.logout}">Logout</button>
-        </form>
+<!--        <a class="item" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"-->
+<!--           th:text="#{nav.locations}">Lager</a>-->
+
+<!--        <a class="item" href="ticket.html" th:href="@{/ticket}" sec:authorize="hasRole('VERKAUFSMITARBEITER')">Ticket-erstellen</a>-->
+
+<!--        <a class="item" href="ticket-verification.html" th:href="@{/ticket-verification}" sec:authorize="hasRole('SICHERHEITSPERSONAL')">Ticket-Verifizierung</a>-->
+
+<!--        <form class="item" sec:authorize="!isAuthenticated()" th:action="@{/login}">-->
+<!--            <button class="ui-button" th:text="#{nav.login}">Login</button>-->
+<!--        </form>-->
+
+<!--        <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">-->
+<!--            <button type="submit" class="ui-button" th:text="#{nav.logout}">Logout</button>-->
+<!--        </form>-->
+<!--    </div>-->
+<!--</nav>-->
+<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark" th:fragment="navigation">
+    <div class="container-fluid">
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/default-dashboard}">Default-Dashboard</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/artists}" sec:authorize="hasAnyRole('MANAGER', 'FESTIVALLEITER', 'PLANUNGSTEAMMITGLIED')">Künstler</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/accounts}" sec:authorize="hasRole('MANAGER')">Accountsverwaltung</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="stock.html" th:href="@{/stock}" sec:authorize="hasRole('FESTIVALLEITER')"
+                       th:text="#{nav.stock}">Lager</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="stage.html" th:href="@{/stage}" sec:authorize="hasRole('FESTIVALLEITER')" th:text="#{nav.stage}">Bühnen</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="accountancy.html" th:href="@{/accountancy}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
+                       th:text="#{nav.accountancy}">Umsatz</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/festival/edit" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Festivals</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="catering-accountancy.html" th:href="@{/catering_accountancy}" sec:authorize="hasRole ('FESTIVALLEITER')"
+                       th:text="#{nav.accountancy}">Umsatz</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/resources" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">Mietobjekte</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="catering.html" th:href="@{/cart}" sec:authorize="hasRole('CATERINGPERSONAL')" th:text="#{nav.catering}">Catering</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="chat.html" th:href="@{/messenger}" sec:authorize="isAuthenticated()" th:text="#{nav.messenger}"
+                       th:class="${hasUnreadMessages ? 'nav-link active text-danger' : 'nav-link active'}">Messenger</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="location.html" th:href="@{/locations}" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')"
+                       th:text="#{nav.locations}">Locations</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="ticket.html" th:href="@{/ticket}" sec:authorize="hasRole('VERKAUFSMITARBEITER')">Ticket-erstellen</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="ticket-verification.html" th:href="@{/ticket-verification}" sec:authorize="hasRole('SICHERHEITSPERSONAL')">Ticket-Verifizierung</a>
+                </li>
+
+            </ul>
+
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" sec:authorize="!isAuthenticated()" th:href="@{/login}">Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" sec:authorize="isAuthenticated()" th:href="@{/logout}" method="post">Logout</a>
+                </li>
+
+            </ul>
+        </div>
     </div>
 </nav>
 </body>

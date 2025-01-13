@@ -1,4 +1,4 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
 import jakarta.persistence.*;
 import org.javamoney.moneta.Money;
@@ -13,7 +13,7 @@ public class FestivalUserAccount{
 
 	private Money salaryPerDay;
 
-	@OneToOne
+	@OneToOne(cascade = CascadeType.REMOVE)
 	private UserAccount userAccount;
 
 	/**

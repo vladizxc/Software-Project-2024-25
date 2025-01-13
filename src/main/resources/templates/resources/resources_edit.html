@@ -4,46 +4,86 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Festivals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
 <nav th:insert="~{navigation :: navigation}"></nav>
-<div th:each="resour: ${resources}" th:if="${resources != null}">
-    <a th:href="@{/resources/edit/{id}(id=${resour.id})}">
-        <span th:text="${resour.name != '' ? resour.name : 'empty name'}">empty name</span>
-    </a>
+<div class="header">
+    <div>Mietobjekte</div>
 </div>
-<a href="/resources/create" >neue Resource erstellen</a>
-<div th:if="${resource != null}">
-    <form method="POST" action="/resources/delete" oncanplaythrough="">
-        <input type="hidden" name="id" th:value="${resource.id}">
-        <button type="submit">delete</button>
-    </form>
-    <form class="vertical-box" method="POST" action="/resources/edit" enctype="multipart/form-data">
-        <input type="hidden" name="id" th:value="${resource.id}">
-        <label for="name">Name</label>
-        <br>
-        <input type="name" name="name" th:value="${resource.name}"id="name">
-        <br>
-        <label for="category">Typ wählen</label>
-        <br>
-        <select id="category" name="category" th:field="${resource.category}">
-            <option value="stage">Bühne</option>
-            <option value="toilet">Toilette</option>
-            <option value="catering">Catering Stand</option>
-        </select>
-        <br>
-        <label for="price">Preis</label>
-        <br>
-        <input type="number" name="price" id="price" step="0.01" th:value="${resource.getPrice().getNumber().doubleValue()}"/>
-        <span id="currency-symbol">€</span>
-        <br>
-        <label for="quantity">verfügbare Menge</label>
-        <br>
-        <input type="number" name="quantity" id="quantity" th:value="${quantity.amount}" step="1">
-        <br>
-        <button type="submit"> Bearbeiten </button>
-    </form>
-</div>
+<div class="catering-container">
+    <div class="menu">
+        <h2>Mietobjekt auswählen</h2>
+        <table class="choice-table">
+            <thead>
+            <tr>
+                <th>Mietobjekt</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="resour: ${resources}" th:if="${resources != null}">
+                <td>
+                    <a th:href="@{/resources/edit/{id}(id=${resour.id})}">
+                        <span th:text="${resour.name != '' ? resour.name : 'empty name'}">empty name</span>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <form th:action="@{/resources/create}" method="get">
+            <button class="primary-button">neues Mietobjekt erstellen</button>
+        </form>
+    </div>
+
+    <div class="cart">
+        <div th:if="${resource != null}">
+
+            <div class="container">
+                <div class="details">
+                    <form method="POST" action="/resources/edit" enctype="multipart/form-data">
+                        <div class="form-section">
+                            <input type="hidden" name="id" th:value="${resource.id}">
+                            <label for="name">Name</label>
+                            <input type="name" name="name" th:value="${resource.name}"id="name">
+                        </div>
+                        <div class="form-section">
+                            <label for="category">Typ wählen</label>
+                            <select id="category" name="category" th:field="${resource.category}" class="custom-dropdown">
+                                <option value="stage">Bühne</option>
+                                <option value="toilet">Toilette</option>
+                                <option value="catering">Catering Stand</option>
+                            </select>
+                        </div>
+                        <div class="form-section">
+                            <label for="price">Preis</label>
+                            <input type="number" name="price" id="price" step="0.01" th:value="${resource.getPrice().getNumber().doubleValue()}"/>
+                            <span id="currency-symbol">€</span>
+                        </div>
+                        <div class="form-section">
+                            <label for="quantity">verfügbare Menge</label>
+                            <input type="number" name="quantity" id="quantity" th:value="${quantity.amount}" step="1">
+                        </div>
+                        <div class="red_error" th:text="${PriceLessThanZeroEdit}" th:unless="${PriceLessThanZeroEdit == null}"></div>
+                        <div class="red_error" th:text="${NameIsEmptyEdit}" th:unless="${NameIsEmptyEdit == null}"></div>
+                        <div class="red_error" th:text="${NameExistsEdit}" th:unless="${NameExistsEdit == null}"></div>
+                        <div class="red_error" th:text="${QuantityError}" th:unless="${QuantityError == null}"></div>
+                        <button class="primary-button" type="submit"> Bearbeiten </button>
+                    </form>
+                    <form method="POST" action="/resources/delete" oncanplaythrough="">
+                        <input type="hidden" name="id" th:value="${resource.id}">
+                        <button class="delete-button" type="submit">Löschen</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
 </body>
 
 </html>

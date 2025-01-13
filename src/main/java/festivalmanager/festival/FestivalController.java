@@ -1,13 +1,12 @@
 package festivalmanager.festival;
 
-import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.accounts.AccountManagement;
 import festivalmanager.festival.area.Area;
 import festivalmanager.location.LocationRepository;
 import festivalmanager.resources.ResourceManagement;
 import jakarta.validation.Valid;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.useraccount.Role;
-import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
@@ -307,6 +306,14 @@ public class FestivalController {
 		return "redirect:/festivalPlan/" + id;
 	}
 
+	/**
+	 * edits the price of the festivaltickets
+	 * @param dayTicketPrice
+	 * @param campTicketPrice
+	 * @param id
+	 * @param redirectAttributes
+	 * @return "redirect:/festival/edit/" + id
+	 */
 	@PostMapping("festival/edit/ticketPrice")
 	public String editFestivalTicketPrice(@RequestParam(value = "dayticketPrice", required = false) Double dayTicketPrice,
 										  @RequestParam(value = "campticketPrice", required = false) Double campTicketPrice,

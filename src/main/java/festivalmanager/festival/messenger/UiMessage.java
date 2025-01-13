@@ -1,11 +1,8 @@
-package festivalmanager.messenger;
+package festivalmanager.festival.messenger;
 
-import festivalmanager.accounts.AccountManagement;
 import org.salespointframework.useraccount.UserAccount;
 
 import java.time.LocalTime;
-import java.util.Optional;
-import java.util.UUID;
 
 public class UiMessage {
 	private String content;

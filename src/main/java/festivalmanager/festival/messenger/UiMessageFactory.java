@@ -1,4 +1,4 @@
-package festivalmanager.messenger;
+package festivalmanager.festival.messenger;
 
 import org.salespointframework.useraccount.UserAccount;
 

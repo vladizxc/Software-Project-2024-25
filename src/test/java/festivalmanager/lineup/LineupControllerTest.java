@@ -108,7 +108,7 @@ public class LineupControllerTest {
 		Artist artist = artistManagement.createArtist("LeBron James", Money.of(5000, "USD"));
 		Stage stage = stageManagement.createStage(Long.valueOf(1), "Bühne1", festival);
 		LineupEntryForm form = new LineupEntryForm(artist.getId(), LocalTime.of(15,15,15), LocalTime.of(16,15,15), stage.getId());
-		String returnedView = lineupController.handleLineupAddOfFestival(festival.getId(),lineup.getId() ,model, form);
+		String returnedView = lineupController.handleLineupAddOfFestival(festival.getId(),lineup.getId() ,model, form, null);
 		Assertions.assertEquals("redirect:/festival/edit/" + festival.getId() + "/lineup/" + lineup.getId(), returnedView);
 	}
 	@Test

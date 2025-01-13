@@ -1,4 +1,4 @@
-package festivalmanager.messenger;
+package festivalmanager.festival.messenger;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

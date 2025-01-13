@@ -1,7 +1,7 @@
 package festivalmanager.festival.lager;
 
 
-import festivalmanager.accounts.AccountManagement;
+import festivalmanager.festival.accounts.AccountManagement;
 import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
@@ -66,11 +66,23 @@ public class LagerManagement {
 		return lagerRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Lager not found!"));
 	}
 
+	/**
+	 * initializes the lager
+	 * @param id
+	 */
 	public void initializeLager(Integer id) {
 		Lager lager = findLagerById(id);
 		lagerRepository.save(lager);
 	}
 
+	/**
+	 * adds a product to the lager
+	 * @param id
+	 * @param product
+	 * @param quantity
+	 * @param price
+	 * @param minStock
+	 */
 	public void addProductToLager(Integer id, Product product, Quantity quantity, Money price, Quantity minStock) {
 		Lager lager = findLagerById(id);
 		lager.getProductQuantityMap().put(product, quantity);
@@ -79,6 +91,11 @@ public class LagerManagement {
 		lagerRepository.save(lager);
 	}
 
+	/**
+	 * updates the productQuantity
+	 * @param id
+	 * @param productQuantities
+	 */
 	public void updateProductQuantityMap(Integer id, Map<Product, Quantity> productQuantities) {
 		Lager lager = findLagerById(id);
 		lager.getProductQuantityMap().putAll(productQuantities);

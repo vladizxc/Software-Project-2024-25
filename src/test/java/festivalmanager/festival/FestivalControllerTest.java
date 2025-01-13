@@ -1,14 +1,13 @@
 package festivalmanager.festival;
 
-import festivalmanager.accounts.AccountManagement;
-import festivalmanager.accounts.FestivalUserAccount;
+import festivalmanager.festival.accounts.AccountManagement;
+import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
 import festivalmanager.resources.Resource;
 import festivalmanager.resources.ResourceManagement;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

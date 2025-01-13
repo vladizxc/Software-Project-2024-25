@@ -1,16 +1,14 @@
 package festivalmanager.festival.accountancy;
 
-import festivalmanager.accounts.AccountManagement;
-import festivalmanager.accounts.FestivalUserAccount;
+import festivalmanager.festival.accounts.AccountManagement;
+import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.artist.Artist;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.Area;
 import festivalmanager.festival.area.AssignedResourceAmount;
-import festivalmanager.festival.lager.Lager;
 import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
-import festivalmanager.festival.lineup.LineupManagement;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
 import org.salespointframework.time.Interval;

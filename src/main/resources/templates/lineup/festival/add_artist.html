@@ -3,32 +3,51 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns="http://www.w3.org/1999/html">
 <head>
     <link rel="stylesheet" href="/resources/css/style.css">
-    <title>Add Act to Lineup</title>
+    <title>Act zu Lineup hinzufügen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/ac03403012.js" crossorigin="anonymous"></script>
+
 <nav th:insert="~{navigation :: navigation}"></nav>
-<form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}(festivalId=${festivalId}, lineupId=${lineupId})}"><button>Zurück</button></form>
-<h1>Neuen Act zum Lineup hinzufügen</h1>
-<h2 th:text="${festivalName}">Festivalname</h2>
-<br>
-<form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/add(festivalId=${festivalId}, lineupId=${lineup.getId()})}" th:object="${lineupEntryForm}">
+<div class="header">
+    <div>Neuen Act zum Lineup Hinzufügen</div>
+</div>
+<div class="info-box-centred">
+    <h2 th:text="${festivalName}">Festivalname</h2>
+</div>
+<div class="container">
+    <div class="details">
+        <form method="post" th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}/add(festivalId=${festivalId}, lineupId=${lineup.getId()})}" th:object="${lineupEntryForm}">
+            <div class="form-section">
+                <label for="name">Künstler:</label>
+                <select id="name" th:field="*{artistId}" class="custom-dropdown">
+                    <option th:each="artist : ${artists}" th:value="${artist.getId()}" th:text="${artist.getName()}"></option>
+                </select>
+            </div>
 
-    <label for="name">Künstler:</label>
-    <select id="name" th:field="*{artistId}">
-        <option th:each="artist : ${artists}" th:value="${artist.getId()}" th:text="${artist.getName()}"></option>
-    </select>
-
-    <label for="start">Startzeit:</label>
-    <input type="time" id="start" th:field="*{start}" required>
+            <div class="form-section">
+                <label for="start">Startzeit:</label>
+                <input type="time" id="start" th:field="*{start}" required>
 
     <label for="end">Endzeit:</label>
-    <input type="time" id="end" th:field="*{end}" required>
+    <input type="time" id="end" th:field="*{end}" required th:errorclass="fieldError">
+    <div th:if="${#fields.hasErrors('end')}" th:errors="*{end}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Künstler nicht verfügbar in diesem Zeitraum!</p></div>
 
-    <label for="stage">Bühne:</label>
-    <select id="stage" th:field="*{stageId}">
-        <option th:each="stage : ${stages}" th:value="${stage.getId()}" th:text="${stage.getName()}"></option>
-    </select>
-    <button type="submit">Neuen Act hinzufügen</button>
-</form>
+            <div class="form-section">
+                <label for="stage">Bühne:</label>
+                <select id="stage" th:field="*{stageId}" class="custom-dropdown">
+                    <option th:each="stage : ${stages}" th:value="${stage.getId()}" th:text="${stage.getName()}"></option>
+                </select>
+                <br>
+                <button class="primary-button" type="submit">Neuen Act hinzufügen</button>
+            </div>
+        </form>
+        <form th:action="@{/festival/edit/{festivalId}/lineup/{lineupId}(festivalId=${festivalId}, lineupId=${lineupId})}"><button class="secondary-button">Zurück</button></form>
+    </div>
+</div>
 </body>
 </html>

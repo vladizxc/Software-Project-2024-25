@@ -1,14 +1,14 @@
 package festivalmanager.festival.lager;
 
-import festivalmanager.accounts.AccountManagement;
-import festivalmanager.messenger.Messenger;
+import festivalmanager.festival.accounts.AccountManagement;
+import festivalmanager.festival.messenger.Messenger;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
 /**
  * part of the Observer Pattern (Concrete Subscriber)
  */
-import static festivalmanager.accounts.AccountManagement.UserRole.FESTIVALLEITER;
+import static festivalmanager.festival.accounts.AccountManagement.UserRole.FESTIVALLEITER;
 @Component
 public class Watcher implements LagerWatcher {
 

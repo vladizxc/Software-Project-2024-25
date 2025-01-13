@@ -1,7 +1,6 @@
-package festivalmanager.accounts;
+package festivalmanager.festival.accounts;
 
-import festivalmanager.accounts.AccountManagement.UserRole;
-import org.javamoney.moneta.Money;
+import festivalmanager.festival.accounts.AccountManagement.UserRole;
 
 public class UserForm {
 
@@ -46,5 +45,9 @@ public class UserForm {
 		return this.role;
 	}
 
+	/**
+	 * getter for the salary for the day
+	 * @return salaryPerDay
+	 */
 	public Number getSalaryPerDay(){ return this.salaryPerDay; }
 }
