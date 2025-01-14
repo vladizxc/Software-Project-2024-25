@@ -23,6 +23,8 @@
                 <select th:field="*{festivalId}" required="required" class="custom-dropdown">
                     <option th:each = " festival : ${festivalList}" th:text = '${festival.name}' th:value = '${festival.id}'></option>
                 </select>
+                <div class="error-message" th:if="${#fields.hasErrors('festivalId')}" th:errors="*{festivalId}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase;
+    font-weight: bold;"><p></p></div>
                 <button class="primary-button" type="submit">Auswählen</button>
             </div>
         </form>
@@ -39,7 +41,8 @@
                 </select>
                 <input th:field = '*{festivalId}' type="hidden" required="required" th:value = '${festival.id}'/>
                 <button class="primary-button" type="submit">Erstellen</button>
-                <div style="color: red;  font-size: 1.3rem;  margin-top: 10px; text-transform: uppercase; font-weight: bold;" th:text="*{CapacityTooLow}" th:unless="${CapacityTooLow == null}"></div>
+                <div class="error-message" th:if="${#fields.hasErrors('festivalId')}" th:errors="*{festivalId}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase;
+    font-weight: bold;"><p></p></div>
             </div>
         </form>
     </div>

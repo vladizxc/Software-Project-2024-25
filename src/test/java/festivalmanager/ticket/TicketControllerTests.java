@@ -65,7 +65,7 @@ public class TicketControllerTests {
 		TicketForm ticketForm = new TicketForm("name", festival.getStartDate().toString(), String.valueOf(festival.getId()));
 		Errors result = new DirectFieldBindingResult(ticketForm, "ticketForm");
 
-		String returnedView = ticketController.addTicket(ticketForm, result, model);
+		String returnedView = ticketController.addTicket(ticketForm, result, model, null);
 
 		Assertions.assertTrue(returnedView.startsWith("redirect:/ticket-download/"));
 		Assertions.assertNotNull(ticketManagement.findById(UUID.fromString(Arrays.stream(returnedView.split("/")).toList().getLast())));
@@ -84,7 +84,7 @@ public class TicketControllerTests {
 			String.valueOf(festival.getId()));
 		Errors result = new DirectFieldBindingResult(ticketForm, "ticketForm");
 
-		String returnedView = ticketController.addTicket(ticketForm, result, model);
+		String returnedView = ticketController.addTicket(ticketForm, result, model, null);
 
 		Assertions.assertEquals("NotInDateRange.ticketForm.date", result.getFieldError("date").getCodes()[0]);
 		Assertions.assertEquals("ticket", returnedView);
@@ -102,7 +102,7 @@ public class TicketControllerTests {
 			String.valueOf(festival.getId()));
 		Errors result = new DirectFieldBindingResult(ticketForm, "ticketForm");
 
-		String returnedView = ticketController.addTicket(ticketForm, result, model);
+		String returnedView = ticketController.addTicket(ticketForm, result, model, null);
 
 		Assertions.assertEquals("NotADate.ticketForm.date", result.getFieldError("date").getCodes()[0]);
 		Assertions.assertEquals("ticket", returnedView);
@@ -114,7 +114,7 @@ public class TicketControllerTests {
 		TicketForm ticketForm = new TicketForm("name", "2024-01-01", "invalid id");
 		Errors result = new DirectFieldBindingResult(ticketForm, "ticketForm");
 
-		String returnedView = ticketController.addTicket(ticketForm, result, model);
+		String returnedView = ticketController.addTicket(ticketForm, result, model, null);
 
 		Assertions.assertEquals("NotAId.ticketForm.festivalId", result.getFieldError("festivalId").getCodes()[0]);
 		Assertions.assertEquals("ticket", returnedView);
@@ -129,7 +129,7 @@ public class TicketControllerTests {
 		TicketForm ticketForm = new TicketForm("name", "2024-01-01", String.valueOf(wrongId));
 		Errors result = new DirectFieldBindingResult(ticketForm, "ticketForm");
 
-		String returnedView = ticketController.addTicket(ticketForm, result, model);
+		String returnedView = ticketController.addTicket(ticketForm, result, model, null);
 
 		Assertions.assertEquals("FestivalNotFound.ticketForm.festivalId", result.getFieldError("festivalId").getCodes()[0]);
 		Assertions.assertEquals("ticket", returnedView);
