@@ -165,8 +165,9 @@ public class Area {
 		return name;
 	}
 	public void setName(String name) {
-		if (name.isEmpty())
+		if (name.isEmpty()) {
 			throw new IllegalArgumentException("Keine Name angegeben");
+		}
 		this.name = name;
 	}
 	public AreaType getType() {
