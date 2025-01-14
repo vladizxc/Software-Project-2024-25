@@ -27,12 +27,37 @@ class AccountDataInitializer implements DataInitializer {
 	@Transactional
 	public void initialize() {
 
-		accountManagement.createFestivalUserAccount("manager", "123", AccountManagement.UserRole.MANAGER, Money.of(500, "EUR"));
-		accountManagement.createFestivalUserAccount("leiter", "123", AccountManagement.UserRole.FESTIVALLEITER, Money.of(500, "EUR"));
-		accountManagement.createFestivalUserAccount("planung", "123", AccountManagement.UserRole.PLANUNGSTEAMMITGLIED, Money.of(500, "EUR"));
-		accountManagement.createFestivalUserAccount("sicherheit", "123", AccountManagement.UserRole.SICHERHEITSPERSONAL, Money.of(500, "EUR"));
-		accountManagement.createFestivalUserAccount("verkauf", "123", AccountManagement.UserRole.VERKAUFSMITARBEITER, Money.of(500, "EUR"));
-		accountManagement.createFestivalUserAccount("catering", "123", AccountManagement.UserRole.CATERINGPERSONAL, Money.of(500, "EUR"));
+		accountManagement.createFestivalUserAccount(
+			"manager",
+			"123",
+			AccountManagement.UserRole.MANAGER,
+			Money.of(500, "EUR"));
+		accountManagement.createFestivalUserAccount(
+			"leiter",
+			"123",
+			AccountManagement.UserRole.FESTIVALLEITER,
+			Money.of(500, "EUR"));
+		accountManagement.createFestivalUserAccount(
+			"planung",
+			"123",
+			AccountManagement.UserRole.PLANUNGSTEAMMITGLIED,
+			Money.of(500, "EUR"));
+		accountManagement.createFestivalUserAccount(
+			"sicherheit",
+			"123",
+			AccountManagement.UserRole.SICHERHEITSPERSONAL,
+			Money.of(500, "EUR"));
+		accountManagement.createFestivalUserAccount(
+			"verkauf",
+			"123",
+			AccountManagement.UserRole.VERKAUFSMITARBEITER,
+			Money.of(500, "EUR"));
+		accountManagement.createFestivalUserAccount(
+			"catering",
+			"123",
+			AccountManagement.UserRole.CATERINGPERSONAL,
+			Money.of(500, "EUR"));
+
 		System.out.println(accountManagement.findAllFestivalUsers());
 	}
 }

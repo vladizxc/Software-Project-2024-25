@@ -36,7 +36,11 @@ public class AccountancyController {
 	 * constructor for the AccountancyController
 	 * @param accountancy
 	 */
-	public AccountancyController(Accountancy accountancy, FestivalManagement festivalManagement, TicketManagement ticketManagement, AccountancyManagement accountancyManagement, LagerManagement lagerManagement) {
+	public AccountancyController(Accountancy accountancy,
+								 FestivalManagement festivalManagement,
+								 TicketManagement ticketManagement,
+								 AccountancyManagement accountancyManagement,
+								 LagerManagement lagerManagement) {
 		this.accountancy = accountancy;
 		this.festivalManagement = festivalManagement;
 		this.ticketManagement = ticketManagement;

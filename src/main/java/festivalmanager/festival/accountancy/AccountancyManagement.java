@@ -30,7 +30,9 @@ public class AccountancyManagement {
 	AccountManagement accountManagement;
 	private final FestivalManagement festivalManagement;
 
-	public AccountancyManagement(AccountManagement accountManagement, TicketManagement ticketManagement, FestivalManagement festivalManagement) {
+	public AccountancyManagement(AccountManagement accountManagement,
+								 TicketManagement ticketManagement,
+								 FestivalManagement festivalManagement) {
 		this.accountManagement = accountManagement;
 		this.ticketManagement = ticketManagement;
 		this.festivalManagement = festivalManagement;

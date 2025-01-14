@@ -41,7 +41,10 @@ public class LineupController {
 	 * @param artistManagement
 	 * @param festivalManagement
 	 */
-	public LineupController(LineupManagement lineupManagement, ArtistManagement artistManagement, FestivalManagement festivalManagement, StageManagement stageManagement) {
+	public LineupController(LineupManagement lineupManagement,
+							ArtistManagement artistManagement,
+							FestivalManagement festivalManagement,
+							StageManagement stageManagement) {
 		this.lineupManagement = lineupManagement;
 		this.artistManagement = artistManagement;
 		this.festivalManagement = festivalManagement;
@@ -76,7 +79,9 @@ public class LineupController {
 	 * @return "lineup/festival/show_lineup
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}")
-	public String showLineupOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") Long lineupId, Model model){
+	public String showLineupOfFestival(@PathVariable("festivalId") int festivalId,
+									   @PathVariable("lineupId") Long lineupId,
+									   Model model){
 		//Festival festival = festivalManagement.findById(festivalId);
 		Lineup lineup = lineupManagement.findById(lineupId);
 		//model.addAttribute("artistLineup", lineup.getArtistLineup());
@@ -99,7 +104,9 @@ public class LineupController {
 	 * @return "lineup/festival/create_lineup"
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/create")
-	public String showCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Model model){
+	public String showCreateLineupOfFestival(@PathVariable("festivalId") int festivalId,
+											 @Valid LineupForm form,
+											 Model model){
 		Festival festival = festivalManagement.findById(festivalId);
 		model.addAttribute("festivalId", festivalId);
 		model.addAttribute("festivalName", "Festival: " + festival.getName());
@@ -114,7 +121,10 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineups"
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/create")
-	public String handleCreateLineupOfFestival(@PathVariable("festivalId") int festivalId, @Valid LineupForm form, Errors errors, Model model){
+	public String handleCreateLineupOfFestival(@PathVariable("festivalId") int festivalId,
+											   @Valid LineupForm form,
+											   Errors errors,
+											   Model model){
 		if (errors.hasErrors()) {
 			return "lineup/festival/lineups_festival";
 		}
@@ -141,7 +151,9 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineups"
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/remove")
-	public String removeLineupOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") Long lineupId, Model model){
+	public String removeLineupOfFestival(@PathVariable("festivalId") int festivalId,
+										 @PathVariable("lineupId") Long lineupId,
+										 Model model){
 		Lineup lineup = lineupManagement.findById(lineupId);
 		lineupManagement.removeLineup(lineupId);
 		Festival festival = festivalManagement.findById(festivalId);
@@ -158,7 +170,10 @@ public class LineupController {
 	 * @return "/lineup/festival/add_artist"
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/add")
-	public String showLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form){
+	public String showLineupAddOfFestival(@PathVariable("festivalId") int festivalId,
+										  @PathVariable("lineupId") long lineupId,
+										  Model model,
+										  @Valid LineupEntryForm form){
 		Festival festival = festivalManagement.findById(festivalId);
 		model.addAttribute("lineupEntryForm", form);
 		model.addAttribute("festivalId", festivalId);
@@ -181,7 +196,11 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/add")
-	public String handleLineupAddOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, @Valid LineupEntryForm form, Errors errors){
+	public String handleLineupAddOfFestival(@PathVariable("festivalId") int festivalId,
+											@PathVariable("lineupId") long lineupId,
+											Model model,
+											@Valid LineupEntryForm form,
+											Errors errors){
 		model.addAttribute("lineupEntryForm", form);
 
 		Lineup lineup = lineupManagement.findById(lineupId);
@@ -268,7 +287,10 @@ public class LineupController {
 	 * @return "lineup/festival/change_lineup_name"
 	 */
 	@GetMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
-	public String showLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, festivalmanager.artist.EditForm form){
+	public String showLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId,
+												 @PathVariable("lineupId") long lineupId,
+												 Model model,
+												 festivalmanager.artist.EditForm form){
 		Festival festival = festivalManagement.findById(festivalId);
 		model.addAttribute("editForm", form);
 		model.addAttribute("festivalId", festivalId);
@@ -288,7 +310,10 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/change-name")
-	public String handleLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable("lineupId") long lineupId, Model model, EditForm form){
+	public String handleLineupChangeNameOfFestival(@PathVariable("festivalId") int festivalId,
+												   @PathVariable("lineupId") long lineupId,
+												   Model model,
+												   EditForm form){
 		Lineup lineup = lineupManagement.findById(lineupId);
 		lineup.setName(form.getName());
 		lineupManagement.save(lineup);
@@ -305,7 +330,10 @@ public class LineupController {
 	 * @return "redirect:/festival/edit/" + festivalId + "/lineup/" + lineupId
 	 */
 	@PostMapping("/festival/edit/{festivalId}/lineup/{lineupId}/remove/{lineupEntryId}")
-	public String removeLineupEntryOfFestival(@PathVariable("festivalId") int festivalId, @PathVariable Long lineupId, @PathVariable Long lineupEntryId, Model model){
+	public String removeLineupEntryOfFestival(@PathVariable("festivalId") int festivalId,
+											  @PathVariable Long lineupId,
+											  @PathVariable Long lineupEntryId,
+											  Model model){
 
 		model.addAttribute("festivalId", festivalId);
 		model.addAttribute("lineupId", lineupId);
@@ -321,7 +349,9 @@ public class LineupController {
 			}
 		}
 
-		if(lineupEntryToRemove == null){throw new IllegalArgumentException("LineupEntry not found.");}
+		if(lineupEntryToRemove == null){
+			throw new IllegalArgumentException("LineupEntry not found.");
+		}
 
 		lineup.getLineupEntries().remove(lineupEntryToRemove);
 		lineupManagement.save(lineup);

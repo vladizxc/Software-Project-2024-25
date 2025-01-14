@@ -34,7 +34,9 @@ public class AccountController {
 	 * @param userAccountManagement
 	 * @param accountManagement
 	 */
-	public AccountController(UserAccountManagement userAccountManagement, AccountManagement accountManagement, FestivalManagement festivalManagement) {
+	public AccountController(UserAccountManagement userAccountManagement,
+							 AccountManagement accountManagement,
+							 FestivalManagement festivalManagement) {
 		this.userAccountManagement = userAccountManagement;
 		this.accountManagement = accountManagement;
 		this.festivalManagement = festivalManagement;

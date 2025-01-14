@@ -108,7 +108,9 @@ public class 	ArtistController {
 	 * @return "artist/edit_artist"
 	 */
 	@GetMapping("/artist/{id}/edit")
-	public String showEditArtist(@PathVariable("id") Product.ProductIdentifier artistId, Model model, @Valid EditForm form){
+	public String showEditArtist(@PathVariable("id") Product.ProductIdentifier artistId,
+								 Model model,
+								 @Valid EditForm form){
 		model.addAttribute("editForm", form);
 		model.addAttribute("artistId", artistId);
 
@@ -128,7 +130,10 @@ public class 	ArtistController {
 	 * @return "edit_artist" if it throws any errors, "redirect:/artists" if it was successful
 	 */
 	@PostMapping("/artist/{id}/edit")
-	public String handleEditArtist(@Valid EditForm form, @PathVariable("id") Product.ProductIdentifier artistId, Model model, Errors errors){
+	public String handleEditArtist(@Valid EditForm form,
+								   @PathVariable("id") Product.ProductIdentifier artistId,
+								   Model model,
+								   Errors errors){
 
 		if(!form.getName().isEmpty()){
 			//check if name is unique
@@ -158,6 +163,12 @@ public class 	ArtistController {
 		return "redirect:/artists";
 	}
 
+	/**
+	 * helper method to add Modelattributes
+	 * @param model
+	 * @param form
+	 * @param artistId
+	 */
 	public void addArtistAttributes(Model model, EditForm form, Product.ProductIdentifier artistId){
 		Artist artist = artistManagement.findById(artistId);
 

@@ -64,7 +64,8 @@ public class AccountManagement{
 	 * constructor for the AccountManagement with userAccountManagement and the accountRepository
 	 * @param userAccountManagement
 	 */
-	public AccountManagement(UserAccountManagement userAccountManagement, FestivalUserRepository festivalUserRepository){
+	public AccountManagement(UserAccountManagement userAccountManagement,
+							 FestivalUserRepository festivalUserRepository){
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
 		Assert.notNull(festivalUserRepository, "festivalUserRepository must not be null!");
 
@@ -87,7 +88,9 @@ public class AccountManagement{
 
 		FestivalUserAccount festivalUserAccount = new FestivalUserAccount(userAccount, salaryPerDay);
 
-		System.out.println("Benutzer " + username + " wurde erfolgreich mit der Rolle " + userRole.getRoleName() + " erstellt.");
+		System.out.println("Benutzer " + username
+			+ " wurde erfolgreich mit der Rolle "
+			+ userRole.getRoleName() + " erstellt.");
 
 		return festivalUserRepository.save(festivalUserAccount);
 	}

@@ -23,7 +23,9 @@ public class LineupDataInitializer implements DataInitializer {
 	 * @param lineupManagement
 	 * @param festivalManagement
 	 */
-	public LineupDataInitializer(LineupManagement lineupManagement, FestivalManagement festivalManagement, LocationRepository locationRepository) {
+	public LineupDataInitializer(LineupManagement lineupManagement,
+								 FestivalManagement festivalManagement,
+								 LocationRepository locationRepository) {
 		this.lineupManagement = lineupManagement;
 		this.festivalManagement = festivalManagement;
 		this.locationRepository = locationRepository;
@@ -43,10 +45,26 @@ public class LineupDataInitializer implements DataInitializer {
 
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
 		locationRepository.save(new Location(secureRandomId, "location4", "adress"));
-		Festival testfestival = festivalManagement.newFestival(date1, dateEnd, "test", secureRandomId, Long.valueOf(2), 10.0, 10.0);
+		Festival testfestival = festivalManagement.newFestival(
+			date1,
+			dateEnd,
+			"test",
+			secureRandomId,
+			Long.valueOf(2),
+			10.0,
+			10.0);
+
+
 		secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
 		locationRepository.save(new Location(secureRandomId, "location5", "adress"));
-		Festival testfestival2 = festivalManagement.newFestival(date1, dateEnd, "test2", secureRandomId, Long.valueOf(2),10.0, 10.0);
+		Festival testfestival2 = festivalManagement.newFestival(
+			date1,
+			dateEnd,
+			"test2",
+			secureRandomId,
+			Long.valueOf(2),
+			10.0,
+			10.0);
 
 		Lineup lineup1 = lineupManagement.createLineup(testfestival, date1, "Lineup1");
 		Lineup lineup2 = lineupManagement.createLineup(testfestival, date1, "Lineup2");
