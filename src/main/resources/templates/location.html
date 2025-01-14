@@ -29,6 +29,7 @@
         <tr>
             <th>Location</th>
             <th>Adresse</th>
+            <th>Kapazität</th>
             <th>Bearbeiten</th>
         </tr>
         </thead>
@@ -36,6 +37,7 @@
         <tr th:each="location : ${locations}">
             <td th:text="${location.getName()}">Location1</td>
             <td th:text="${location.getAddress()}">Altmarkt</td>
+            <td th:text="${location.getCapacity()}">5000</td>
             <td>
                 <a th:href="@{/locations/edit/{locationId}(locationId=${location.id})}">
                     <input type="hidden" name="pid" th:value="${location.getId()}"/>

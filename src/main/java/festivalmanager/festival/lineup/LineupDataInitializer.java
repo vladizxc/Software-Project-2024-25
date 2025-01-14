@@ -44,7 +44,7 @@ public class LineupDataInitializer implements DataInitializer {
 		LocalDate date2 = LocalDate.of(2025, 10, 05);
 
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		locationRepository.save(new Location(secureRandomId, "location4", "adress"));
+		locationRepository.save(new Location(secureRandomId, "location4", "adress", 6000));
 		Festival testfestival = festivalManagement.newFestival(
 			date1,
 			dateEnd,
@@ -56,7 +56,7 @@ public class LineupDataInitializer implements DataInitializer {
 
 
 		secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		locationRepository.save(new Location(secureRandomId, "location5", "adress"));
+		locationRepository.save(new Location(secureRandomId, "location5", "adress", 6000));
 		Festival testfestival2 = festivalManagement.newFestival(
 			date1,
 			dateEnd,

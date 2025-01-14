@@ -9,6 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.MimeTypeUtils;
+import org.springframework.validation.DirectFieldBindingResult;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -72,7 +73,7 @@ public class TicketController {
 	 */
 	@PreAuthorize("hasRole('VERKAUFSMITARBEITER')")
 	@PostMapping("/ticket")
-	public String addTicket(@Valid TicketForm ticketForm, Errors result, Model model) {
+	public String addTicket(@Valid TicketForm ticketForm, Errors result, Model model, FestivalSubmitForm	festivalSubmitForm) {
 		if (result.hasErrors()) {
 			return "ticket";
 		}
@@ -94,9 +95,13 @@ public class TicketController {
 			return "ticket";
 		}
 		if (ticketManagement.findByFestivalId(festivalID).stream().count() >= festivalManagement.getCapacityOfId(festivalID)){
-			throw new IllegalArgumentException("Kapazität zu niedrig");
-			/* result.rejectValue("festivalId", "CapacityExceeded");
-			return "ticket";*/
+//			throw new IllegalArgumentException("Kapazität zu niedrig");
+//			model.addAttribute("", "Keine Tickets mehr verfügbar");
+//			return ticket(model, ticketForm, new FestivalSubmitForm(festivalID.toString()));
+			FestivalSubmitForm festivalSubmitForm2 = new FestivalSubmitForm(ticketForm.getFestivalId());
+			Errors result2 = new DirectFieldBindingResult(festivalSubmitForm, "festivalSubmitForm");
+			result.rejectValue("festivalId", "CapacityExceeded");
+			return selectFestival(model, festivalSubmitForm2, ticketForm, result2);
 		}
 		if(ticketForm.getDate().equals("camping")) {
 			Double price = festival.getCampTicketPrice();

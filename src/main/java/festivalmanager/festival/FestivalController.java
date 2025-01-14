@@ -2,6 +2,7 @@ package festivalmanager.festival;
 
 import festivalmanager.festival.accounts.AccountManagement;
 import festivalmanager.festival.area.Area;
+import festivalmanager.location.Location;
 import festivalmanager.location.LocationRepository;
 import festivalmanager.festival.resources.ResourceManagement;
 import jakarta.validation.Valid;
@@ -774,7 +775,9 @@ public class FestivalController {
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String toggleSellability(@RequestParam("id") int id, Model model){
 		Festival festival = festivalManagement.findById(id);
+		Location location = locationRepository.findById(festival.getLocationId()).orElse(null);
 		try {
+			if (festival.getCapacity() > location.getCapacity()) {throw new IllegalArgumentException("Festivalgröße überschreitet Locationkapazität");}
 			festival.setSellable(!festival.getSellable());
 		}catch(Exception e){
 			model.addAttribute("sellable_error", e.getMessage());

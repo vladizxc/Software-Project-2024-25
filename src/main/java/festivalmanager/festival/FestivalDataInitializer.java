@@ -35,7 +35,7 @@ class FestivalDataInitializer implements DataInitializer {
 	@Transactional
 	public void initialize() {
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		locationRepository.save(new Location(secureRandomId, "location1", "adress"));
+		locationRepository.save(new Location(secureRandomId, "location1", "adress", 5000));
 		Long leiterId = accountManagement.findAllFestivalUsers().stream().filter(account -> account.getUserAccount().getRoles().toList().contains(Role.of("FESTIVALLEITER"))).findFirst().orElse(null).getId();
 		FestivalUserAccount security = accountManagement.findAllFestivalUsers().stream().filter(account -> account.getUserAccount().getRoles().toList().contains(Role.of("SICHERHEITSPERSONAL"))).findFirst().orElseThrow();
 		festivalManagement.resetId();
@@ -45,7 +45,7 @@ class FestivalDataInitializer implements DataInitializer {
 		festival1.addArea(area1);
 		festivalManagement.updateFestival(festival1);
 		secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		locationRepository.save(new Location(secureRandomId, "location2", "adress"));
+		locationRepository.save(new Location(secureRandomId, "location2", "adress", 5000));
 		Festival festival2 = festivalManagement.newFestival(LocalDate.parse("2020-01-02"), LocalDate.parse("2020-01-08"),"Festival2",secureRandomId, leiterId, 100.0, 200.0);
 		Area area2 = new Area("Area1", Area.AreaType.CAMPING, 100, festival2);
 		area2.assignUser(security);
@@ -53,7 +53,7 @@ class FestivalDataInitializer implements DataInitializer {
 		festival2.setSellable(true);
 		festivalManagement.updateFestival(festival2);
 		secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		locationRepository.save(new Location(secureRandomId, "location3", "adress"));
+		locationRepository.save(new Location(secureRandomId, "location3", "adress", 5000));
 		Festival festival3 = festivalManagement.newFestival(LocalDate.parse("2020-03-02"), LocalDate.parse("2020-03-02"),"Festival3",secureRandomId, leiterId, 200.0, 300.0);
 		Area area3 = new Area("Area1", Area.AreaType.STAGE, 1, festival3);
 		area3.assignUser(security);

@@ -7,15 +7,25 @@ import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.area.Area;
 import festivalmanager.festival.area.AssignedResourceAmount;
+import festivalmanager.festival.lager.Lager;
+import festivalmanager.festival.lager.LagerManagement;
+import festivalmanager.festival.lager.LagerManagement;
 import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
+import festivalmanager.festival.lineup.LineupManagement;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
 import org.salespointframework.time.Interval;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.money.MonetaryAmount;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,13 +39,16 @@ public class AccountancyManagement {
 	private final TicketManagement ticketManagement;
 	AccountManagement accountManagement;
 	private final FestivalManagement festivalManagement;
+	private final LagerManagement lagerManagement;
 
 	public AccountancyManagement(AccountManagement accountManagement,
 								 TicketManagement ticketManagement,
-								 FestivalManagement festivalManagement) {
+								 FestivalManagement festivalManagement,
+								 LagerManagement lagerManagement) {
 		this.accountManagement = accountManagement;
 		this.ticketManagement = ticketManagement;
 		this.festivalManagement = festivalManagement;
+		this.lagerManagement = lagerManagement;
 	}
 
 	/**
@@ -166,7 +179,7 @@ public class AccountancyManagement {
 	 * @return Map<Artist, Double> artists
 	 */
 	public Map<Artist, Double> getAllArtistsOfFestival(Festival festival){
-
+		//time has to be rounded
 		Map<Artist, Double> artists = new HashMap<>();
 
 		//get all lineups of that festival
@@ -248,5 +261,153 @@ public class AccountancyManagement {
 		}
 		return allFestival;
 	}
+
+	public List<String> getEmployeeNamesOfFestival(Festival festival){
+		List<FestivalUserAccount> employees = getEmployeesOfFestival(festival);
+		List<String> employeeNames = new ArrayList<>();
+		for(FestivalUserAccount employee : employees){
+			String name = employee.getUserAccount().getUsername();
+			employeeNames.add(name);
+		}
+		return employeeNames;
+	}
+
+	public List<Double> employeesSalaries(Festival festival){
+		List<Double> salaries = new ArrayList<>();
+		for (FestivalUserAccount employye : this.getEmployeesOfFestival(festival)){
+			salaries.add(employye.getSalaryPerDayNumber().doubleValue());
+		}
+		return salaries;
+	}
+
+	public List<Double> employeesFestivalSalaries(Festival festival){
+		List<Double> festivalSalaries = new ArrayList<>();
+		Long festivalDuration = this.getFestivalDurationInDays(festival);
+		for(FestivalUserAccount employee : this.getEmployeesOfFestival(festival)){
+			festivalSalaries.add(employee.getSalaryPerDayNumber().doubleValue() * festivalDuration);
+		}
+		return festivalSalaries;
+	}
+
+	public List<String> resourcesNames(Festival festival){
+		List<String> resourceNames = new ArrayList<>();
+		for (AssignedResourceAmount resource : this.getResourcesOfFestival(festival)){
+			resourceNames.add(resource.getResource().getName());
+		}
+		return resourceNames;
+	}
+
+	public List<Double> resourcesCosts(Festival festival){
+		List<Double> resourcesCosts = new ArrayList<>();
+		for (AssignedResourceAmount resource : this.getResourcesOfFestival(festival)){
+			resourcesCosts.add(resource.getResource().getPrice().getNumber().doubleValue());
+		}
+		return resourcesCosts;
+	}
+
+	public List<Double> resourcesFestivalCosts(Festival festival){
+		List<Double> resourcesCostsOfFestival = new ArrayList<>();
+		for (AssignedResourceAmount resource : this.getResourcesOfFestival(festival)){
+			Double resourceCost = resource.getResource().getPrice().getNumber().doubleValue() * resource.getAmount().doubleValue();
+			resourcesCostsOfFestival.add(resourceCost);
+		}
+		return resourcesCostsOfFestival;
+	}
+
+	public List<String> artistsNames(Festival festival){
+		List<String> artistNames = new ArrayList<>();
+		for (Artist artist : getAllArtistsOfFestival(festival).keySet()){
+			artistNames.add(artist.getName());
+		}
+		return artistNames;
+	}
+
+	public List<Double> artistsCosts(Festival festival){
+		List<Double> artistsCosts = new ArrayList<>();
+		for (Artist artist : getAllArtistsOfFestival(festival).keySet()){
+			Double artistCost = artist.getPrice().getNumber().doubleValue();
+			artistsCosts.add(artistCost);
+		}
+		return artistsCosts;
+	}
+
+	public List<Double> artistsFestivalCosts(Festival festival){
+		List<Double> artistsCostsOfFestival = new ArrayList<>();
+		for (Artist artist : getAllArtistsOfFestival(festival).keySet()){
+			Double artistCost = getAllArtistsOfFestival(festival).get(artist);
+			//should be rounded but doesnt work
+			BigDecimal bd = new BigDecimal(artistCost).setScale(2, RoundingMode.HALF_UP);
+			double roundedCost = bd.doubleValue();
+			artistsCostsOfFestival.add(roundedCost);
+		}
+		return artistsCostsOfFestival;
+	}
+
+	public Map<Product, Integer> allSoldProducts(Festival festival){
+		Lager lager = festival.getLager();
+		return lager.getSoldProducts();
+	}
+
+	public List<String> allProductsNames(Festival festival){
+		List<String> productNames = new ArrayList<>();
+		for (Product product : this.allSoldProducts(festival).keySet()){
+			productNames.add(product.getName());
+		}
+		return productNames;
+	}
+
+	public List<Double> productPrices(Festival festival){
+		List<Double> productCosts = new ArrayList<>();
+		for (Product product : this.allSoldProducts(festival).keySet()){
+			Double productCost = product.getPrice().getNumber().doubleValue();
+			productCosts.add(productCost);
+		}
+		return productCosts;
+	}
+
+	public List<Double> productsCosts(Festival festival){
+		List<Double> productsCosts = new ArrayList<>();
+		for (Product product : this.allSoldProducts(festival).keySet()){
+			int amount = this.allSoldProducts(festival).get(product);
+			double price = product.getPrice().getNumber().doubleValue();
+			productsCosts.add(amount * price);
+		}
+		return productsCosts;
+	}
+
+	public Map<Product, Integer> allBoughtProducts(Festival festival){
+		Lager lager = festival.getLager();
+		return lager.getBoughtProducts();
+	}
+
+	public List<String> allBoughtProductsNames(Festival festival){
+		List<String> productNames = new ArrayList<>();
+		for (Product product : this.allBoughtProducts(festival).keySet()){
+			productNames.add(product.getName());
+		}
+		return productNames;
+	}
+
+	public List<Double> boughtProductPrices(Festival festival){
+		List<Double> productPrices = new ArrayList<>();
+		Lager lager = festival.getLager();
+		for (Product product : this.allBoughtProducts(festival).keySet()){
+			double price = lager.getPrice(product).getNumber().doubleValue();
+			productPrices.add(price);
+		}
+		return productPrices;
+	}
+
+	public List<Double> boughtProductsCosts(Festival festival){
+		List<Double> productsCosts = new ArrayList<>();
+		Lager lager = festival.getLager();
+		for (Product product : this.allBoughtProducts(festival).keySet()){
+			int amount = this.allBoughtProducts(festival).get(product);
+			double price = lager.getPrice(product).getNumber().doubleValue();
+			productsCosts.add(amount * price);
+		}
+		return productsCosts;
+	}
+
 
 }
