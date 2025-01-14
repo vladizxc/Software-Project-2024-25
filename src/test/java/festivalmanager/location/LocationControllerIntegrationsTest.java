@@ -78,14 +78,14 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testAddNewLocation_nameIsNull() throws Exception {
-		Executable executable = () -> {locationController.addNewLocation(null, "123", new ExtendedModelMap());};
+		Executable executable = () -> {locationController.addNewLocation(null, "123", 4000, new ExtendedModelMap());};
 		assertThrows(NullPointerException.class, executable, "Name must not be null");
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testAddNewLocation_addressIsNull() throws Exception {
-		Executable executable = () -> {locationController.addNewLocation("name", null, new ExtendedModelMap());};
+		Executable executable = () -> {locationController.addNewLocation("name", null, 4000, new ExtendedModelMap());};
 		assertThrows(NullPointerException.class, executable, "Address must not be null");
 	}
 
@@ -141,7 +141,7 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testChangeName_nameIsNull() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", null);
 		Assertions.assertThrows(NullPointerException.class, () -> {locationController.changeName(location, null, new ExtendedModelMap());});
 	}
 
@@ -172,7 +172,7 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testChangeAddress_addressIsNull() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", null);
 		Assertions.assertThrows(NullPointerException.class, () -> {locationController.changeAddress(location, null, null);});
 	}
 
@@ -188,7 +188,7 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testChangeAddress_view() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", null);
 		String returnedView = locationController.changeAddress(location, "newAddress", null);
 		Assertions.assertEquals("redirect:/locations/edit/" + location.getId(), returnedView);
 	}
@@ -213,7 +213,7 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testDelete_view() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", null);
 		String returnedView = locationController.delete(location, null);
 		Assertions.assertEquals("redirect:/locations", returnedView);
 	}

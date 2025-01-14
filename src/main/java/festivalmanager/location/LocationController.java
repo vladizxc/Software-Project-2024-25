@@ -58,7 +58,7 @@ public class LocationController {
 	 * @return "redirect:/locations"
 	 */
 	@PostMapping("/locations/add/new")
-	String addNewLocation(@RequestParam("name") String newName, @ModelAttribute("address") String address, Model model) {
+	String addNewLocation(@RequestParam("name") String newName, @ModelAttribute("address") String address, @RequestParam("capacity") int capacity, Model model) {
 
 		if(newName.trim().isEmpty() || address.trim().isEmpty()){
 			model.addAttribute("error", "Es dürfen keine Felder leer sein!");
