@@ -5,6 +5,7 @@ import festivalmanager.festival.FestivalManagement;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.MimeTypeUtils;
@@ -39,6 +40,7 @@ public class TicketController {
 	 * @param festivalSubmitForm
 	 * @return /ticket
 	 */
+	@PreAuthorize("hasRole('VERKAUFSMITARBEITER')")
 	@GetMapping("/ticket")
 	public String ticket(Model model, TicketForm ticketForm, FestivalSubmitForm	festivalSubmitForm) {
 		model.addAttribute("festivalList", festivalManagement.findAllSellable());
@@ -52,6 +54,7 @@ public class TicketController {
 	 * @param ticketId
 	 * @throws IOException
 	 */
+	@PreAuthorize("hasRole('VERKAUFSMITARBEITER')")
 	@GetMapping("/ticket-download/{id}")
 	public void ticketDownload(HttpServletResponse httpServletResponse, @PathVariable("id") UUID ticketId) throws IOException {
 		httpServletResponse.setContentType(MimeTypeUtils.APPLICATION_OCTET_STREAM.getType());
@@ -67,6 +70,7 @@ public class TicketController {
 	 * @param model
 	 * @return /ticket + new Ticket
 	 */
+	@PreAuthorize("hasRole('VERKAUFSMITARBEITER')")
 	@PostMapping("/ticket")
 	public String addTicket(@Valid TicketForm ticketForm, Errors result, Model model) {
 		if (result.hasErrors()) {
@@ -119,6 +123,7 @@ public class TicketController {
 	 * @param model
 	 * @return /tickets
 	 */
+	@PreAuthorize("hasRole('MANAGER')")
 	@GetMapping("/tickets")
 	public String tickets(Model model) {
 
@@ -131,10 +136,10 @@ public class TicketController {
 	 * @param verificationForm
 	 * @return /ticket-verification
 	 */
+	@PreAuthorize("hasRole('SICHERHEITSPERSONAL')")
 	@GetMapping("/ticket-verification")
 	public String ticketVerification(Model model, VerificationForm verificationForm) {
 		return "ticket-verification";
-
 	}
 
 	/**
@@ -157,6 +162,7 @@ public class TicketController {
 	 * @param model
 	 * @return /
 	 */
+	@PreAuthorize("hasRole('SICHERHEITSPERSONAL')")
 	@PostMapping("/ticket-verification")
 	public String validateTicket(@Valid VerificationForm verificationForm, Errors result, Model model){
 		if (result.hasErrors()) {
@@ -191,6 +197,7 @@ public class TicketController {
 	 * @param result
 	 * @return /ticket
 	 */
+	@PreAuthorize("hasRole('VERKAUFSMITARBEITER')")
 	@PostMapping("/select_festival")
 	public String selectFestival(Model model, @Valid FestivalSubmitForm festivalSubmitForm, TicketForm ticketForm, Errors result) {
 		model.addAttribute("festivalList", festivalManagement.findAllSellable());
