@@ -36,7 +36,7 @@
             </tbody>
         </table>
         <form th:action="@{/resources/create}" method="get">
-            <button class="primary-button">neues Mietobjekt erstellen</button>
+            <button class="primary-button">Neues Mietobjekt erstellen</button>
         </form>
     </div>
 
@@ -65,7 +65,7 @@
                             <span id="currency-symbol">€</span>
                         </div>
                         <div class="form-section">
-                            <label for="quantity">verfügbare Menge</label>
+                            <label for="quantity">Verfügbare Menge</label>
                             <input type="number" name="quantity" id="quantity" th:value="${quantity.amount}" step="1">
                         </div>
                         <div class="red_error" th:text="${PriceLessThanZeroEdit}" th:unless="${PriceLessThanZeroEdit == null}"></div>

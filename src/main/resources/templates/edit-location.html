@@ -17,17 +17,17 @@
 <nav th:insert="~{navigation :: navigation}"></nav>
 
 <div class="header">
-    <div>Location - Bearbeiten</div>
+    <div>Location bearbeiten</div>
 </div>
 
 <div class="container">
     <div class="details">
         <h4 th:text="${selectedLocation.getName()}">Location1</h4>
         <div class="form-section">
-            <label>neuer Name:</label>
+            <label>Neuer Name:</label>
             <form class="ui-form" th:action="@{/locations/edit/{locationId}/change-name(locationId=${location.id})}" method="post">
                 <input type="text" name="name" placeholder="" style="padding: 5px; margin-right: 10px;" required>
-                <button class="primary-button">ändern</button>
+                <button class="primary-button">Ändern</button>
                 <div class="error-message" th:if="${error != null}" >
                     <p th:text="${error}"></p>
                 </div>
@@ -35,10 +35,10 @@
         </div>
         <div class="form-section">
             <label>Adresse: <span th:text="${location.getAddress()}">3</span></label>
-            <label>neue Addresse:</label>
+            <label>Neue Addresse:</label>
             <form class="ui-form" th:action="@{/locations/edit/{locationId}/change-address(locationId=${location.id})}" method="post">
                 <input type="text" name="address" placeholder="" required>
-                <button class="primary-button">ändern</button>
+                <button class="primary-button">Ändern</button>
             </form>
         </div>
         <div class="form-section">
@@ -46,12 +46,12 @@
             <label>Neue Kapazität:</label>
             <form class="ui-form" th:action="@{/locations/edit/{locationId}/change-capacity(locationId=${location.id})}" method="post">
                 <input type="number" name="capacity" placeholder="" required>
-                <button class="primary-button">ändern</button>
+                <button class="primary-button">Ändern</button>
             </form>
         </div>
         <br>
         <form class="ui-form" th:action="@{/locations/edit/{locationId}/delete(locationId=${location.id})}" method="post">
-            <button class="delete-button">löschen</button>
+            <button class="delete-button">Löschen</button>
         </form>
         <br>
         <form class="ui-form" th:action="@{/locations/edit/{locationId}/back(locationId=${location.id})}" method="post">
