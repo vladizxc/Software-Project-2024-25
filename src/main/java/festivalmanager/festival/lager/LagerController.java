@@ -38,6 +38,26 @@ public class LagerController {
 		this.inventoryService = inventoryService;
 		this.catalogService = catalogService;
 	}
+
+	/**
+	 * prevents duplicated code and handles errors
+	 * @param model
+	 * @param id
+	 * @param selectedProduct
+	 * @param e
+	 * @return
+	 */
+	private String handleError(Model model, Integer id, Product selectedProduct, Exception e) {
+		model.addAttribute("stock", lagerManagement.findLagerById(id));
+		model.addAttribute("selectedproduct", selectedProduct);
+		if (e instanceof IllegalArgumentException) {
+			model.addAttribute("error", e.getMessage());
+		} else {
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+		}
+		return "edit-lager";
+	}
+
 	/**
 	 *
 	 * @param model model
@@ -92,16 +112,9 @@ public class LagerController {
 		try{
 			lagerManagement.updateProductPrice(id, selectedProduct, (Money.of(price, EURO)));
 			return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
-		} catch (IllegalArgumentException e) {
-			model.addAttribute("stock", lagerManagement.findLagerById(id));
-			model.addAttribute("selectedproduct", selectedProduct);
-			model.addAttribute("error", e.getMessage());
-		} catch (Exception e) {
-			model.addAttribute("stock", lagerManagement.findLagerById(id));
-			model.addAttribute("selectedproduct", selectedProduct);
-			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+		}catch (Exception e) {
+			return handleError(model, id, selectedProduct, e);
 		}
-		return "edit-lager";
 	}
 
 	/**
@@ -117,16 +130,10 @@ public class LagerController {
 			lagerManagement.updateMinQuantity(id, selectedProduct, Quantity.of(number));
 			lagerManagement.lowStock(id);
 			return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
-		} catch (IllegalArgumentException e) {
-			model.addAttribute("stock", lagerManagement.findLagerById(id));
-			model.addAttribute("selectedproduct", selectedProduct);
-			model.addAttribute("error", e.getMessage());
 		} catch (Exception e) {
-			model.addAttribute("stock", lagerManagement.findLagerById(id));
-			model.addAttribute("selectedproduct", selectedProduct);
-			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+			return handleError(model, id, selectedProduct, e);
 		}
-		return "edit-lager";
+
 	}
 
 	/**
@@ -144,16 +151,9 @@ public class LagerController {
 			lager.updateBoughtProducts(selectedProduct, number);
 			lagerManagement.getLagerRepository().save(lager);
 			return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
-		}  catch (IllegalArgumentException e) {
-			model.addAttribute("stock", lagerManagement.findLagerById(id));
-			model.addAttribute("selectedproduct", selectedProduct);
-			model.addAttribute("error", e.getMessage());
 		} catch (Exception e) {
-			model.addAttribute("stock", lagerManagement.findLagerById(id));
-			model.addAttribute("selectedproduct", selectedProduct);
-			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+			return handleError(model, id, selectedProduct, e);
 		}
-		return "edit-lager";
 	}
 
 	/**
