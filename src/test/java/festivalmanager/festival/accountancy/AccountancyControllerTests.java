@@ -1,4 +1,4 @@
-package festivalmanager.accountancy;
+package festivalmanager.festival.accountancy;
 
 import festivalmanager.festival.accountancy.AccountancyController;
 import org.javamoney.moneta.Money;

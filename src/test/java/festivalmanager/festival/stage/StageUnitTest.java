@@ -1,4 +1,4 @@
-package festivalmanager.stage;
+package festivalmanager.festival.stage;
 
 
 import festivalmanager.festival.accounts.AccountManagement;

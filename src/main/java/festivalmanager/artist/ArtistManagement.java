@@ -30,6 +30,7 @@ public class ArtistManagement {
 	public Artist createArtist(String name, Money price){
 		Artist artist = new Artist(name, price);
 		return artistCatalog.save(artist);
+
 	}
 
 	/**
