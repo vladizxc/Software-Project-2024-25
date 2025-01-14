@@ -13,6 +13,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -315,11 +316,11 @@ public class AccountController {
 
 		try {
 			festivalUserAccount.setSalaryPerDay(newSalary);
-		}catch(java.lang.IllegalArgumentException e){
+		}catch(java.lang.IllegalArgumentException e) {
 			model.addAttribute("error", e.getMessage());
 			addModelAttributesEdit(model, form, festivalUserAccount);
 			return "accounts/edit_user";
-		}catch(Exception e){
+		} catch(Exception e){
 			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
 			addModelAttributesEdit(model, form, festivalUserAccount);
 			return "accounts/edit_user";
@@ -328,6 +329,7 @@ public class AccountController {
 		accountManagement.save(festivalUserAccount);
 		return null;
 	}
+
 
 	/**
 	 * function to prevent repeating code for the softfails

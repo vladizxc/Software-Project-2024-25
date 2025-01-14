@@ -1,4 +1,4 @@
-package festivalmanager.resources;
+package festivalmanager.festival.resources;
 
 import festivalmanager.festival.resources.Resource;
 import festivalmanager.festival.resources.ResourceController;

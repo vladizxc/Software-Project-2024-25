@@ -84,7 +84,12 @@ public class 	ArtistController {
 			return "artist/create_artist";
 		}
 
-		artistManagement.createArtist(form.getName(), price);
+		try {artistManagement.createArtist(form.getName(), price);}
+		catch (NullPointerException | IllegalArgumentException e){
+			model.addAttribute("error", e.getMessage());
+			return "artist/create_artist";
+		}
+
 
 		return "redirect:/artists";
 	}
@@ -183,9 +188,9 @@ public class 	ArtistController {
 	 * @param ex
 	 * @return returns a message of this Exception
 	 */
-	@ExceptionHandler(IllegalArgumentException.class)
-	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
-		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-	}
+//	@ExceptionHandler(IllegalArgumentException.class)
+//	public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
+//		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+//	}
 
 }

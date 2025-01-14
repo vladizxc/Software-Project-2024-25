@@ -1,4 +1,4 @@
-package festivalmanager.ticket;
+package festivalmanager.festival.ticket;
 
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;

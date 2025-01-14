@@ -14,9 +14,9 @@
 
 <nav th:insert="~{navigation :: navigation}"></nav>
 <div class="header">
-    <div>neuen Künstler Hinzufügen</div>
+    <div>Neuen Künstler Hinzufügen</div>
 </div>
-
+w
 <div class="container">
 
     <div class="details">
@@ -33,7 +33,7 @@
                 <input type="number" id="price" th:field="*{price}" required/>
                 <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red; font-size: 1.3rem; margin-top: 10px; text-transform: uppercase; font-weight: bold;"><p>Preis kann nicht 0 oder negativ sein!</p></div>
             </div>
-
+            <div class="red_error" th:text="${error}" th:unless="${error == null}"></div>
             <button class="primary-button">Hinzufügen</button>
         </form>
 
