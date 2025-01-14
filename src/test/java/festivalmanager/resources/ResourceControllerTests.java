@@ -1,5 +1,8 @@
 package festivalmanager.resources;
 
+import festivalmanager.festival.resources.Resource;
+import festivalmanager.festival.resources.ResourceController;
+import festivalmanager.festival.resources.ResourceManagement;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -7,7 +10,6 @@ import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
@@ -15,7 +17,6 @@ import org.springframework.ui.Model;
 
 import javax.money.Monetary;
 import java.util.List;
-import java.util.stream.Stream;
 
 @SpringBootTest
 @Transactional

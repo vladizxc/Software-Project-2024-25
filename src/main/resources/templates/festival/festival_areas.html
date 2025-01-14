@@ -166,6 +166,7 @@
                     </form>
                 </td>
             </tr>
+            <div class="red_error" th:text="${quantity_error}" th:unless="${quantity_error == null}"></div>
             </tbody>
         </table>
         <div class="details">
@@ -182,6 +183,7 @@
                     <button class="primary-button" type="submit">Zuweisen</button>
                 </div>
             </form>
+            <div class="red_error" th:text="${resource_error}" th:unless="${resource_error == null}"></div>
         </div>
     </div>
     <div class="box" th:unless="${area == null}">

@@ -1,4 +1,4 @@
-package festivalmanager.resources;
+package festivalmanager.festival.resources;
 
 import org.javamoney.moneta.Money;
 import org.salespointframework.inventory.UniqueInventory;
@@ -7,8 +7,6 @@ import org.salespointframework.quantity.Quantity;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.money.MonetaryAmount;
 
 @Service
 @Transactional
@@ -82,6 +80,9 @@ public class ResourceManagement {
 	 */
 	public Quantity getQuantity(Resource.ProductIdentifier id){
 		return inventory.findByProductIdentifier(id).orElse(null).getQuantity();
+	}
+	public Quantity getQuantity(Resource resource){
+		return inventory.findByProductIdentifier(resource.getId()).orElse(null).getQuantity();
 	}
 
 	/**

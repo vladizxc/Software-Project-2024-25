@@ -2,7 +2,7 @@ package festivalmanager.festival.area;
 
 import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.Festival;
-import festivalmanager.resources.Resource;
+import festivalmanager.festival.resources.Resource;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
