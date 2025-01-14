@@ -243,69 +243,91 @@ public class AccountController {
 		FestivalUserAccount festivalUserAccount = accountManagement.findById(userId).orElse(null);
 
 		if (!form.getUsername().isEmpty()) {
-
-			if(!accountManagement.findByUsername(form.getUsername()).equals(null)){
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				model.addAttribute("error", "Benutzername ist bereits vergeben!");
-				return "accounts/edit_user";
+			String editResult = editUserName(form, model, festivalUserAccount);
+			if (editResult != null) {
+				return editResult;
 			}
-
-			try {
-				festivalUserAccount.getUserAccount().setUsername(form.getUsername());
-			}catch(java.lang.IllegalArgumentException e){
-				model.addAttribute("error", e.getMessage());
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				return "accounts/edit_user";
-			}catch(Exception e){
-				model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				return "accounts/edit_user";
-			}
-
-			accountManagement.save(festivalUserAccount);
 		}
 
 		if(!form.getPassword().isEmpty()){
-
-			try {
-				userAccountManagement.changePassword(festivalUserAccount.getUserAccount(), Password.UnencryptedPassword.of(form.getPassword()));
-			}catch(java.lang.IllegalArgumentException e){
-				model.addAttribute("error", e.getMessage());
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				return "accounts/edit_user";
-			}catch(Exception e){
-				model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				return "accounts/edit_user";
+			String editResult = editPassword(form, model, festivalUserAccount);
+			if (editResult != null) {
+				return editResult;
 			}
 		}
 
-		if(form.getSalaryPerDay() != null){
-			Money newSalary = Money.of(form.getSalaryPerDay(), "EUR");
-
-			//check if input is zero or negative
-			if(form.getSalaryPerDay().doubleValue() <= 0){
-				model.addAttribute("error", "Das Gehalt darf nicht 0 oder negativ sein!");
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				return "accounts/edit_user";
+		if(form.getSalaryPerDay() != null) {
+			String editResult = editSalary(form, model, festivalUserAccount);
+			if (editResult != null) {
+				return editResult;
 			}
-
-			try {
-				festivalUserAccount.setSalaryPerDay(newSalary);
-			}catch(java.lang.IllegalArgumentException e){
-				model.addAttribute("error", e.getMessage());
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				return "accounts/edit_user";
-			}catch(Exception e){
-				model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
-				addModelAttributesEdit(model, form, festivalUserAccount);
-				return "accounts/edit_user";
-			}
-
-			accountManagement.save(festivalUserAccount);
 		}
 
 		return "redirect:/accounts";
+	}
+
+	private String editUserName(EditForm form, Model model, FestivalUserAccount festivalUserAccount) {
+		if(accountManagement.findByUsername(form.getUsername()) != null){
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			model.addAttribute("error", "Benutzername ist bereits vergeben!");
+			return "accounts/edit_user";
+		}
+
+		try {
+			festivalUserAccount.getUserAccount().setUsername(form.getUsername());
+		}catch(java.lang.IllegalArgumentException e){
+			model.addAttribute("error", e.getMessage());
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			return "accounts/edit_user";
+		}catch(Exception e){
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			return "accounts/edit_user";
+		}
+
+		accountManagement.save(festivalUserAccount);
+		return null;
+	}
+
+	private String editPassword(EditForm form, Model model, FestivalUserAccount festivalUserAccount) {
+		try {
+			userAccountManagement.changePassword(festivalUserAccount.getUserAccount(), Password.UnencryptedPassword.of(form.getPassword()));
+		}catch(java.lang.IllegalArgumentException e){
+			model.addAttribute("error", e.getMessage());
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			return "accounts/edit_user";
+		}catch(Exception e){
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			return "accounts/edit_user";
+		}
+		return null;
+	}
+
+	private String editSalary(EditForm form, Model model, FestivalUserAccount festivalUserAccount) {
+		Money newSalary = Money.of(form.getSalaryPerDay(), "EUR");
+
+		//check if input is zero or negative
+		if(form.getSalaryPerDay().doubleValue() <= 0){
+			model.addAttribute("error", "Das Gehalt darf nicht 0 oder negativ sein!");
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			return "accounts/edit_user";
+		}
+
+		try {
+			festivalUserAccount.setSalaryPerDay(newSalary);
+		}catch(java.lang.IllegalArgumentException e){
+			model.addAttribute("error", e.getMessage());
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			return "accounts/edit_user";
+		}catch(Exception e){
+			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
+			addModelAttributesEdit(model, form, festivalUserAccount);
+			return "accounts/edit_user";
+		}
+
+		accountManagement.save(festivalUserAccount);
+		return null;
 	}
 
 	/**

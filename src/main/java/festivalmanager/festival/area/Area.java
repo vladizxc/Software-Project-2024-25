@@ -69,12 +69,15 @@ public class Area {
 	 * @param festival Festival
 	 */
 	public Area(String name, AreaType type, Integer capacity, Festival festival) {
-		if (festival.getSellable() && capacity!=0)
+		if (festival.getSellable() && capacity!=0) {
 			throw new IllegalArgumentException("hinzufügen von Bereichen mit Kapazität zu Festivals die Verkauft werden nicht möglich");
-		if (capacity <0)
+		}
+		if (capacity <0) {
 			throw new IllegalArgumentException("Kapazität kann nicht negativ sein");
-		if(name.isEmpty())
+		}
+		if (name.isEmpty()) {
 			throw new IllegalArgumentException("Keine Name angegeben");
+		}
 		this.name = name;
 		this.type = type;
 		this.capacity = capacity;
@@ -92,7 +95,9 @@ public class Area {
 	 * @param user FestivalUserAccount
 	 */
 	public void assignUser(FestivalUserAccount user) {
-		if (!assignedUsers.contains(user)) assignedUsers.add(user);
+		if (!assignedUsers.contains(user)) {
+			assignedUsers.add(user);
+		}
 	}
     
 	/**
@@ -102,14 +107,16 @@ public class Area {
 	public void unassignUser(Long identifier ) {
 		if (festival.getSellable()
 			&& assignedUsers
-				.stream()
-				.filter(user->user.getId().equals(identifier))
-				.findFirst()
-				.map(FestivalUserAccount::getUserAccount)
-				.filter(user -> user.hasRole(Role.of("SICHERHEITSPERSONAL")))
-				.isPresent()
-			&& this.capacity + 100 > 100*this.countSecurity()
-		)throw new IllegalArgumentException("sicherheitspersonal von verkaufbaren festivals darf nicht zu gering werden");
+			.stream()
+			.filter(user -> user.getId().equals(identifier))
+			.findFirst()
+			.map(FestivalUserAccount::getUserAccount)
+			.filter(user -> user.hasRole(Role.of("SICHERHEITSPERSONAL")))
+			.isPresent()
+			&& this.capacity + 100 > 100 * this.countSecurity()
+		) {
+			throw new IllegalArgumentException("sicherheitspersonal von verkaufbaren festivals darf nicht zu gering werden");
+		}
 		var remove = assignedUsers.stream().filter(user->user.getId().equals(identifier)).toList();
 		assignedUsers.removeAll(remove);
 	}
@@ -158,8 +165,9 @@ public class Area {
 		return name;
 	}
 	public void setName(String name) {
-		if (name.isEmpty())
+		if (name.isEmpty()) {
 			throw new IllegalArgumentException("Keine Name angegeben");
+		}
 		this.name = name;
 	}
 	public AreaType getType() {
@@ -172,10 +180,12 @@ public class Area {
 		return capacity;
 	}
 	public void setCapacity(Integer capacity) {
-		if (festival.getSellable() && capacity > 100*this.countSecurity())
+		if (festival.getSellable() && capacity > 100*this.countSecurity()) {
 			throw new IllegalArgumentException("Kapazität kann bei verkaufbaren festivals nicht über sicherheitsdeckung erhöht werden");
-		if (capacity <0)
+		}
+		if (capacity <0) {
 			throw new IllegalArgumentException("Kapazität kann nicht negativ sein");
+		}
 		this.capacity = capacity;
 	}
 	public List<AssignedResourceAmount> getResources() {

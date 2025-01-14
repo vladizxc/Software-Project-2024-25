@@ -125,7 +125,9 @@ public class Festival {
 				.stream()
 				.map(area -> area.countSecurity()*100 >= area.getCapacity())
 				.reduce(true, Boolean::logicalAnd)
-		) throw new IllegalArgumentException("nicht genug Sicherheitspersonal");
+		) {
+			throw new IllegalArgumentException("nicht genug Sicherheitspersonal");
+		}
 		if (dayTicketPrice <= 0.0 && campTicketPrice <= 0.0) {throw new IllegalArgumentException("Ticketpreis noch nicht festgelegt");}
 		Sellable = sellable;
 	}
