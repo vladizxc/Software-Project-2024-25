@@ -267,7 +267,7 @@ public class AccountController {
 	}
 
 	private String editUserName(EditForm form, Model model, FestivalUserAccount festivalUserAccount) {
-		if(!accountManagement.findByUsername(form.getUsername()).equals(null)){
+		if(accountManagement.findByUsername(form.getUsername()) != null){
 			addModelAttributesEdit(model, form, festivalUserAccount);
 			model.addAttribute("error", "Benutzername ist bereits vergeben!");
 			return "accounts/edit_user";
