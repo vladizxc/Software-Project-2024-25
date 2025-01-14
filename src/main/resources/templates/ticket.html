@@ -39,6 +39,7 @@
                 </select>
                 <input th:field = '*{festivalId}' type="hidden" required="required" th:value = '${festival.id}'/>
                 <button class="primary-button" type="submit">Erstellen</button>
+                <div style="color: red;  font-size: 1.3rem;  margin-top: 10px; text-transform: uppercase; font-weight: bold;" th:text="*{CapacityTooLow}" th:unless="${CapacityTooLow == null}"></div>
             </div>
         </form>
     </div>

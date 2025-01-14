@@ -10,12 +10,13 @@ public class Location {
 	private Integer id;
 	private String name;
 	private String address;
+	private Integer capacity;
 
 	/**
 	 * constructor for the Objekts of the class Location
 	 */
 	protected Location() {}
-	public Location(Integer id, String name, String address) {
+	public Location(Integer id, String name, String address, Integer capacity) {
 		Assert.notNull(name, "Name must not be null");
 		Assert.notNull(address, "Address must not be null");
 		if (id <= 0) {
@@ -24,6 +25,7 @@ public class Location {
 		this.id = id;
 		this.name = name;
 		this.address = address;
+		this.capacity = capacity;
 	}
 
 	/**
@@ -66,7 +68,7 @@ public class Location {
 	 */
 	public void setId(Integer id) {
 		if (id <= 0) {
-			throw new IllegalArgumentException("Id must be greater than 0");
+			throw new IllegalArgumentException("ID must be greater than 0");
 		}
 		this.id = id;
 	}
@@ -77,5 +79,12 @@ public class Location {
 	 */
 	public Integer getId() {
 		return id;
+	}
+	public Integer getCapacity() {return capacity;}
+	public void setCapacity(Integer newCapacity) {
+		if (capacity <= 0) {
+			throw new IllegalArgumentException("Capacity must be greater than 0");
+		}
+		this.capacity = newCapacity;
 	}
 }

@@ -55,7 +55,7 @@ public class LocationControllerIntegrationsTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testLocations_withLocations() throws Exception {
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		Location location = new Location(secureRandomId, "Location", "123");
+		Location location = new Location(secureRandomId, "Location", "123", 6000);
 		locationRepository.save(location);
 
 		Model model = new ExtendedModelMap();
@@ -78,27 +78,27 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_nameIsNull() throws Exception {
-		Executable executable = () -> {locationController.addNewLocation(null, "123", new ExtendedModelMap());};
+		Executable executable = () -> {locationController.addNewLocation(null, "123", 4000, new ExtendedModelMap());};
 		assertThrows(IllegalArgumentException.class, executable, "Name must not be null");
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_addressIsNull() throws Exception {
-		Executable executable = () -> {locationController.addNewLocation("name", null, new ExtendedModelMap());};
+		Executable executable = () -> {locationController.addNewLocation("name", null, 4000, new ExtendedModelMap());};
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_argumentsValid() throws Exception {
-		locationController.addNewLocation("name", "123", new ExtendedModelMap());
+		locationController.addNewLocation("name", "123", 5000, new ExtendedModelMap());
 		Assertions.assertNotNull(locationRepository);
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testAddNewLocation_view() throws Exception {
-		String returnedView = locationController.addNewLocation("name", "123", new ExtendedModelMap());
+		String returnedView = locationController.addNewLocation("name", "123", 5000, new ExtendedModelMap());
 		Assertions.assertEquals("redirect:/locations", returnedView);
 	}
 
@@ -121,7 +121,7 @@ public class LocationControllerIntegrationsTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testEdit() throws Exception {
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		Location location = new Location(secureRandomId, "Location", "123");
+		Location location = new Location(secureRandomId, "Location", "123", 7000);
 		locationRepository.save(location);
 		Model model = new ExtendedModelMap();
 
@@ -140,14 +140,14 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeName_nameIsNull() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", 7000);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeName(location, null, new ExtendedModelMap());});
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeName_validArguments() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", 7000);
 		locationRepository.save(location);
 
 		locationController.changeName(location, "newName", new ExtendedModelMap());
@@ -157,7 +157,7 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeName_view() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", 7000);
 		String returnedView = locationController.changeName(location, "newName", new ExtendedModelMap());
 		Assertions.assertEquals("redirect:/locations/edit/" + location.getId(), returnedView);
 	}
@@ -171,14 +171,14 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeAddress_addressIsNull() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", 7000);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeAddress(location, null);});
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeAddress_validArguments() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", 7000);
 		locationRepository.save(location);
 		locationController.changeAddress(location, "newAddress");
 		Assertions.assertEquals("newAddress", location.getAddress());
@@ -187,7 +187,7 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeAddress_view() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", 8000);
 		String returnedView = locationController.changeAddress(location, "newAddress");
 		Assertions.assertEquals("redirect:/locations/edit/" + location.getId(), returnedView);
 	}
@@ -202,7 +202,7 @@ public class LocationControllerIntegrationsTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testDelete_validLocation() throws Exception {
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
-		Location location = new Location(secureRandomId, "Location", "123");
+		Location location = new Location(secureRandomId, "Location", "123", 9000);
 		locationRepository.save(location);
 		Assertions.assertEquals(6, locationRepository.count());
 		locationController.delete(location);
@@ -212,7 +212,7 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testDelete_view() throws Exception {
-		Location location = new Location(1, "Location", "123");
+		Location location = new Location(1, "Location", "123", 9000);
 		String returnedView = locationController.delete(location);
 		Assertions.assertEquals("redirect:/locations", returnedView);
 	}

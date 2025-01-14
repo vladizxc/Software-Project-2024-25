@@ -60,7 +60,7 @@ public class LocationController {
 	 * @return "redirect:/locations"
 	 */
 	@PostMapping("/locations/add/new")
-	String addNewLocation(@RequestParam("name") String newName, @ModelAttribute("address") String address, Model model) {
+	String addNewLocation(@RequestParam("name") String newName, @ModelAttribute("address") String address, @RequestParam("capacity") int capacity, Model model) {
 		Assert.notNull(newName, "Name must not be null");
 		Assert.notNull(address, "Address must not be null");
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
@@ -78,7 +78,7 @@ public class LocationController {
 			model.addAttribute("error", "Der Name ist schon vergeben!");
 			return "add-location";
 		}
-		Location location = new Location(secureRandomId, newName, address);
+		Location location = new Location(secureRandomId, newName, address, capacity);
 		locationRepository.save(location);
 		return "redirect:/locations";
 	}
@@ -146,6 +146,15 @@ public class LocationController {
 		Assert.notNull(selectedLocation, "Location must not be null");
 		Assert.notNull(address, "Address must not be null");
 		selectedLocation.setAddress(address);
+		locationRepository.save(selectedLocation);
+		return "redirect:/locations/edit/" + selectedLocation.getId();
+	}
+
+	@PostMapping("locations/edit/{location}/change-capacity")
+	String changeCapacity(@PathVariable("location") Location selectedLocation, @RequestParam("capacity") Integer capacity) {
+		Assert.notNull(selectedLocation, "Location must not be null");
+		Assert.notNull(capacity, "Capacity must not be null");
+		selectedLocation.setCapacity(capacity);
 		locationRepository.save(selectedLocation);
 		return "redirect:/locations/edit/" + selectedLocation.getId();
 	}

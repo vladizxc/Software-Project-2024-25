@@ -41,6 +41,14 @@
                 <button class="primary-button">ändern</button>
             </form>
         </div>
+        <div class="form-section">
+            <label>Kapazität: <span th:text="${location.getCapacity()}">3</span></label>
+            <label>Neue Kapazität:</label>
+            <form class="ui-form" th:action="@{/locations/edit/{locationId}/change-capacity(locationId=${location.id})}" method="post">
+                <input type="number" name="capacity" placeholder="" required>
+                <button class="primary-button">ändern</button>
+            </form>
+        </div>
         <br>
         <form class="ui-form" th:action="@{/locations/edit/{locationId}/delete(locationId=${location.id})}" method="post">
             <button class="delete-button">löschen</button>
