@@ -1,6 +1,6 @@
-package festivalmanager.resources;
+package festivalmanager.festival.resources;
 
-import jakarta.validation.constraints.NotEmpty;
+import festivalmanager.festival.FestivalManagement;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.quantity.Quantity;
@@ -14,20 +14,22 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.money.Monetary;
-import javax.money.MonetaryAmount;
+import java.math.BigDecimal;
 
 @Controller
 @PreAuthorize("hasRole('PLANUNGSTEAMMITGLIED')|| hasRole('MANAGER')")
 public class ResourceController {
 	private final ResourceManagement resourceManagement;
+	private final FestivalManagement festivalManagement;
 
 	/**
 	 * autowired constructor
 	 * @param resourceManagement
 	 */
 	@Autowired
-	public ResourceController(ResourceManagement resourceManagement) {
+	public ResourceController(ResourceManagement resourceManagement, FestivalManagement festivalManagement) {
 		this.resourceManagement = resourceManagement;
+		this.festivalManagement = festivalManagement;
 	}
 
 	/**
@@ -162,6 +164,24 @@ public class ResourceController {
 		}
 		if (quantity < 0) {
 			model.addAttribute("QuantityError", "Die verfügbare Menge muss größer als 0 sein");
+			addModelAttributes(model, resourceId);
+			return "resources/resources_edit";
+		}
+		if (
+			festivalManagement.findAll().map(
+				fest -> fest.getAreas().stream()
+					.map(
+						area1 -> area1.getResources().stream()
+							.filter(aRA -> aRA.getResource().getId().equals(resourceId))
+							.map(aRA -> aRA.getAmount())
+							.reduce(0, Integer::sum)
+					)
+					.reduce(0, Integer::sum)
+			)
+			.stream().reduce(0, Integer::sum)
+			>quantity
+		){
+			model.addAttribute("QuantityError", "Menge darf nicht kleiner als zugewiesen sein");
 			addModelAttributes(model, resourceId);
 			return "resources/resources_edit";
 		}

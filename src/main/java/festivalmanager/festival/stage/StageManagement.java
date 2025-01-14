@@ -103,11 +103,10 @@ public class StageManagement {
 			List<Lineup> allLineups = lineupManagement.findAll().toList();
 			List<LineupEntry> allEntriesForStage = new ArrayList<>();
 			for (Lineup lineup : allLineups) {
-				for (LineupEntry entry : lineup.getLineupEntries()) {
-					if (entry.getStage().equals(stage)) {
-						allEntriesForStage.add(entry);
-					}
-				}
+				lineup.getLineupEntries()
+					.stream()
+					.filter(lineupEntry -> lineupEntry.getStage().equals(stage))
+					.forEach(allEntriesForStage::add);
 			}
 
 			for (LineupEntry entry : allEntriesForStage) {
