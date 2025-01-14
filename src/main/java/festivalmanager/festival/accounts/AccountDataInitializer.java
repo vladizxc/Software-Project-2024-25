@@ -33,8 +33,6 @@ class AccountDataInitializer implements DataInitializer {
 		accountManagement.createFestivalUserAccount("sicherheit", "123", AccountManagement.UserRole.SICHERHEITSPERSONAL, Money.of(500, "EUR"));
 		accountManagement.createFestivalUserAccount("verkauf", "123", AccountManagement.UserRole.VERKAUFSMITARBEITER, Money.of(500, "EUR"));
 		accountManagement.createFestivalUserAccount("catering", "123", AccountManagement.UserRole.CATERINGPERSONAL, Money.of(500, "EUR"));
-
 		System.out.println(accountManagement.findAllFestivalUsers());
 	}
-
 }

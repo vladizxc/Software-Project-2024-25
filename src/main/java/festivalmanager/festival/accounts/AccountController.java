@@ -213,7 +213,6 @@ public class AccountController {
 	@PostMapping("/account/search")
 	@PreAuthorize("hasRole('MANAGER')")
 	String searchUsers(@RequestParam("search") String search, Model model){
-		System.out.println(search);
 		Streamable<FestivalUserAccount> users = accountManagement.findAllFestivalUsers();
 		List<FestivalUserAccount> searchedUsers	= new ArrayList<>();
 		for (FestivalUserAccount festivalUserAccount : users) {
@@ -224,8 +223,6 @@ public class AccountController {
 		}
 		model.addAttribute("searchedUsers", searchedUsers);
 		model.addAttribute("accounts", accountManagement.findAllFestivalUsers());
-		System.out.println(searchedUsers.stream());
-		System.out.println(accountManagement.findAllFestivalUsers() + "hallo");
  		return "accounts/accounts";
 	}
 
