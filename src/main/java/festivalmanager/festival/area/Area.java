@@ -180,10 +180,12 @@ public class Area {
 		return capacity;
 	}
 	public void setCapacity(Integer capacity) {
-		if (festival.getSellable() && capacity > 100*this.countSecurity())
+		if (festival.getSellable() && capacity > 100*this.countSecurity()) {
 			throw new IllegalArgumentException("Kapazität kann bei verkaufbaren festivals nicht über sicherheitsdeckung erhöht werden");
-		if (capacity <0)
+		}
+		if (capacity <0) {
 			throw new IllegalArgumentException("Kapazität kann nicht negativ sein");
+		}
 		this.capacity = capacity;
 	}
 	public List<AssignedResourceAmount> getResources() {
