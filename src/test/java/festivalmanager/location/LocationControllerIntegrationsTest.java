@@ -165,14 +165,14 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeAddress_locationIsNull() throws Exception {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeAddress(null, "123");});
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeAddress(null, "123", null);});
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeAddress_addressIsNull() throws Exception {
 		Location location = new Location(1, "Location", "123");
-		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeAddress(location, null);});
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.changeAddress(location, null, null);});
 	}
 
 	@Test
@@ -180,7 +180,7 @@ public class LocationControllerIntegrationsTest {
 	void testChangeAddress_validArguments() throws Exception {
 		Location location = new Location(1, "Location", "123");
 		locationRepository.save(location);
-		locationController.changeAddress(location, "newAddress");
+		locationController.changeAddress(location, "newAddress", null	);
 		Assertions.assertEquals("newAddress", location.getAddress());
 	}
 
@@ -188,14 +188,14 @@ public class LocationControllerIntegrationsTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testChangeAddress_view() throws Exception {
 		Location location = new Location(1, "Location", "123");
-		String returnedView = locationController.changeAddress(location, "newAddress");
+		String returnedView = locationController.changeAddress(location, "newAddress", null);
 		Assertions.assertEquals("redirect:/locations/edit/" + location.getId(), returnedView);
 	}
 
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testDelete_locationIsNull() throws Exception {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.delete(null);});
+		Assertions.assertThrows(IllegalArgumentException.class, () -> {locationController.delete(null, null);});
 	}
 
 	@Test
@@ -205,7 +205,7 @@ public class LocationControllerIntegrationsTest {
 		Location location = new Location(secureRandomId, "Location", "123");
 		locationRepository.save(location);
 		Assertions.assertEquals(6, locationRepository.count());
-		locationController.delete(location);
+		locationController.delete(location, null);
 		Assertions.assertEquals(5, locationRepository.count());
 	}
 
@@ -213,7 +213,7 @@ public class LocationControllerIntegrationsTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	void testDelete_view() throws Exception {
 		Location location = new Location(1, "Location", "123");
-		String returnedView = locationController.delete(location);
+		String returnedView = locationController.delete(location, null);
 		Assertions.assertEquals("redirect:/locations", returnedView);
 	}
 
