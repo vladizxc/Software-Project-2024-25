@@ -69,12 +69,15 @@ public class Area {
 	 * @param festival Festival
 	 */
 	public Area(String name, AreaType type, Integer capacity, Festival festival) {
-		if (festival.getSellable() && capacity!=0)
+		if (festival.getSellable() && capacity!=0) {
 			throw new IllegalArgumentException("hinzufügen von Bereichen mit Kapazität zu Festivals die Verkauft werden nicht möglich");
-		if (capacity <0)
+		}
+		if (capacity <0) {
 			throw new IllegalArgumentException("Kapazität kann nicht negativ sein");
-		if(name.isEmpty())
+		}
+		if (name.isEmpty()) {
 			throw new IllegalArgumentException("Keine Name angegeben");
+		}
 		this.name = name;
 		this.type = type;
 		this.capacity = capacity;
