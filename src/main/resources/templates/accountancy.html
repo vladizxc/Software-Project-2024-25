@@ -19,7 +19,27 @@
     <div>Umsatz</div>
 </div>
 
-<div class="choice-container">
+<div class="choice-container" sec:authorize="hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')">
+    <h2>Umsatz individueller Festivals</h2>
+    <table class="choice-table">
+        <thead>
+        <tr>
+            <th>Ansehen</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="fest: ${festivals}">
+            <td>
+                <form th:action="@{/accountancy/festival/{festivalId}(festivalId=${fest.getId()})}">
+                    <button class="primary-button"><span th:text="${fest.name != '' ? fest.name : 'empty name'}">empty name</span></button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="choice-container" sec:authorize="hasRole('FESTIVALLEITER')">
     <h2>Umsatz individueller Festivals</h2>
     <table class="choice-table">
         <thead>
@@ -39,7 +59,7 @@
     </table>
 </div>
 <br>
-<div class="choice-container">
+<div class="choice-container" sec:authorize="hasRole('MANAGER')">
     <h2>Umsatz aller Festivals</h2>
     <form th:action="@{/accountancy/general}">
         <button class="primary-button">Gesamtumsatz aller Festivals</button>
