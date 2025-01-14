@@ -19,68 +19,231 @@
 <div class="header">
     <div>Gesamtumsatz</div>
 </div>
-<div class="accounts-container">
-    <div class="accountancy">
-        <h2>Ticket-Verkauf</h2>
-        <h3>Tagestickets:</h3>
-        <a style="color: green" th:text="${totalProfitDayTickets}"></a><br>
-        <h3>Campingtickets:</h3>
-        <a style="color: green" th:text="${totalProfitCampTickets}"></a><br>
-        <h3>Gesamt-Ticket-Umsatz:</h3>
-        <a style="color: green" th:text="${totalProfitTickets}"></a>
-    </div>
+<div class="container">
+    <div class="accounts-container">
 
-    <div class="accountancy">
-        <h2>Gesamt-Mitarbeiterkosten</h2>
-        <a th:text="${totalSalaryOfEmployees}" style="color: red"></a>
-    </div>
+            <div class="accountancy">
+                <div class="container-grid-2">
+                    <div class="box">
+                        <h3>Gesamtausgaben:</h3>
+                        <a th:text="${totalSpendings}" style="color: red"></a>
+                        <div>
+                            <canvas id="spendingsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <h3>Gesamteinnahmen:</h3>
+                        <a th:text="${totalEarnings}" style="color: green"></a>
+                        <div>
+                            <canvas id="earningsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="umsatz-container">
+                    <h3>Umsatz:</h3>
+                    <a th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')"></a>
+                </div>
 
-    <div class="accountancy">
-        <h2>Gesamtausgaben Mietobjekte</h2>
-        <a th:text="${totalPriceOfResources}" style="color: red"></a>
-    </div>
+            </div>
 
-    <div class="accountancy">
-        <h2>Gesamtausgaben Künstler</h2>
-        <a th:text="${totalPriceOfArtists}" style="color: red"></a>
-    </div>
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Gesamteinnahmen</th>
+                    <th>Gesamtausgaben</th>
+                    <th>Gesamtgewinn/-verlust</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td th:text="${totalEarnings}" style="color: green">0.00</td>
+                    <td th:text="${totalSpendings}" style="color: red">0.00</td>
+                    <td th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')">0.00</td>
+                </tr>
+                </tbody>
+            </table>
 
-    <div class="accountancy">
-        <h2>Catering</h2>
-        <h3>Gesamt-Cateringausgaben</h3>
-        <a th:text="${totalExpenseCatering}" style="color: red"></a>
-        <h3>Gesamt-Cateringeinnahmen</h3>
-        <a th:text="${totalRevenueCatering}" style="color: red"></a>
-        <br>
-        <h3>Gesamt-Cateringprofit</h3>
-        <a th:text="${totalProfitCatering}" style="color: red"></a>
-    </div>
+        <div class="container-grid-2">
+            <div class="box">
+                <div class="account-box">
+                    <div class="accountancy">
+                        <h2>Ticket-Verkauf</h2>
+                        <h3>Tagestickets:</h3>
+                        <a style="color: green" th:text="${totalProfitDayTickets}"></a><br>
+                        <h3>Campingtickets:</h3>
+                        <a style="color: green" th:text="${totalProfitCampTickets}"></a><br>
+                        <h3>Gesamt-Ticket-Umsatz:</h3>
+                        <a style="color: green" th:text="${totalProfitTickets}"></a>
+                        <div>
+                            <canvas id="ticketsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="account-box">
+                    <div class="accountancy">
+                        <h2>Gesamt-Mitarbeiterkosten</h2>
+                        <a th:text="${totalSalaryOfEmployees}" style="color: red"></a>
+                    </div>
 
-    <div class="accountancy">
-        <h2>Gesamtausgaben Künstler</h2>
-        <a th:text="${totalPriceOfArtists}" style="color: red"></a>
-    </div>
+                    <div class="accountancy">
+                        <h2>Gesamtausgaben Mietobjekte</h2>
+                        <a th:text="${totalPriceOfResources}" style="color: red"></a>
+                    </div>
 
-    <div class="accountancy">
-        <h2>Gesamtausgaben Künstler</h2>
-        <a th:text="${totalPriceOfArtists}" style="color: red"></a>
+                    <div class="accountancy">
+                        <h2>Gesamtausgaben Künstler</h2>
+                        <a th:text="${totalPriceOfArtists}" style="color: red"></a>
+                    </div>
+                    <div class="accountancy">
+                        <h2>Gesamtausgaben Lager</h2>
+                        <a th:text="${totalExpenseCatering}" style="color: red"></a>
+                    </div>
+                    <div class="accountancy">
+                        <h2>Gesamt-Cateringeinnahmen</h2>
+                        <a th:text="${totalRevenueCatering}" style="color: green"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <table class="choice-table">
-        <thead>
-        <tr>
-            <th>Gesamteinnahmen</th>
-            <th>Gesamtausgaben</th>
-            <th>Gesamtgewinn/-verlust</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td th:text="${totalEarnings}" style="color: green">0.00</td>
-            <td th:text="${totalSpendings}" style="color: red">0.00</td>
-            <td th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')">0.00</td>
-        </tr>
-        </tbody>
-    </table>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+    //TOTAL SPENDING'S
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const spendingNames = ['Künstler', 'Mitobjekte', 'Gehälter', 'Lagerausgaben'];
+        const totalSpendings = /*[[${totalSpendingsAsList}]]*/ [];
+
+        const ctxSpendings = document.getElementById('spendingsChart').getContext('2d');
+        new Chart(ctxSpendings, {
+            type: 'pie',
+            data: {
+                labels: spendingNames,
+                datasets: [{
+                    data: totalSpendings,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //TOTAL EARNINGS
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const earningNames = ['Tickets', 'Catering'];
+        const totalEarnings = /*[[${totalEarningsAsList}]]*/ [];
+
+        const ctxEarnings = document.getElementById('earningsChart').getContext('2d');
+        new Chart(ctxEarnings, {
+            type: 'pie',
+            data: {
+                labels: earningNames,
+                datasets: [{
+                    data: totalEarnings,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //TICKETS
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const ticketNames = ['Tagestickets', 'Campingtickets'];
+        const ticketsData = /*[[${tickets}]]*/ [];
+
+        const ctxTickets = document.getElementById('ticketsChart').getContext('2d');
+        new Chart(ctxTickets, {
+            type: 'pie',
+            data: {
+                labels: ticketNames,
+                datasets: [{
+                    data: ticketsData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben' }
+                }
+            }
+        });
+    })
+</script>
+
+
 </body>
 </html>

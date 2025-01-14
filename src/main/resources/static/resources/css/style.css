@@ -399,17 +399,25 @@ textarea {
     padding: 20px;
 }
 
-.info-box-centred{
-    background-color: #f8f9fa;
+.info-box-centred {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     padding: 20px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    margin-bottom: 30px;
-    display: flex;
-    justify-content: center;
+    margin: 20px auto;
+    max-width: 600px;
+}
 
+.info-box-centred h2 {
+    margin: 5px 0;
+    font-size: 1.5rem;
+    color: #333;
     text-align: center;
-    height: 100px;
 }
 
 .lineups-container {
@@ -560,4 +568,9 @@ textarea {
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
+}
+
+.umsatz-container {
+    text-align: center;
+    margin-top: 20px;
 }

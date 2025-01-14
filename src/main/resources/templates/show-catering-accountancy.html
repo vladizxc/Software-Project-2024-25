@@ -14,32 +14,298 @@
 <div class="header">
     <div>Umsatz</div>
 </div>
-<div class="choice-container">
-    <h2 class="text-primary mb-4">Info zum Festival</h2>
-    <div class="festival-info me-4 p-3 border rounded" style="background-color: #f8f9fa;">
-        <h3 class="text-secondary" th:text="'Festivalname: ' + ${festival.getName()}"></h3>
-        <h3 class="text-secondary" th:text="'Festivaldauer in Tagen: ' + ${festivalDuration}"></h3>
+<div class="info-box-centred">
+    <div>
+        <h2 th:text="'Festivalname: ' + ${festival.getName()}"></h2>
+    </div>
+    <div>
+        <h2 th:text="'Festivaldauer in Tagen: ' + ${festivalDuration}"></h2>
     </div>
 
-    <h4 class="text-dark mb-3">Finanzielle Übersicht</h4>
-    <table class="choice-table">
-        <thead>
-        <tr>
-            <th>Einnahmen</th>
-            <th>Ausgaben</th>
-            <th>Profit</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td th:text="${totalRevenueCatering}">0.00</td>
-            <td th:text="${totalExpenseCatering}">0.00</td>
-            <td th:text="${totalProfitCatering}">0.00</td>
-        </tr>
-        </tbody>
-    </table>
+
+    <br>
 </div>
+<div class="container">
+    <div class="accounts-container">
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Einnahmen</th>
+                    <th>Ausgaben</th>
+                    <th>Profit</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td th:text="${totalRevenueCatering}">0.00</td>
+                    <td th:text="${totalExpenseCatering}">0.00</td>
+                    <td th:text="${totalProfitCatering}">0.00</td>
+                </tr>
+                </tbody>
+            </table>
+        <div class="container-grid-2">
+            <div class="box">
+                <div class="account-box">
+                    <h2>Catering</h2>
+                    <table class="choice-table">
+                        <thead>
+                        <tr>
+                            <th>Produkt</th>
+                            <th>Preis</th>
+                            <th>Anzahl</th>
+                            <th>Gesamtpreis</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="product : ${allSoldProducts}">
+                            <td th:text="${product.getKey().getName()}">0.00</td>
+                            <td th:text="${product.getKey().getPrice()}">0.00</td>
+                            <td th:text="${product.getValue()}">0.00</td>
+                            <td th:text="${product.getValue() * product.getKey().getPrice().getNumber().doubleValue}">0.00</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <br>
+                    <div>
+                        <canvas id="cateringPriceChart"></canvas>
+                    </div>
+                    <br>
+                    <h4>Gesamteinnahmen Catering: </h4>
+                    <a th:text="${totalRevenueCatering}" style="color: green"></a>
+                    <div>
+                        <canvas id="cateringChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class="account-box">
+                    <h2>Lager</h2>
+                    <table class="choice-table">
+                        <thead>
+                        <tr>
+                            <th>Produkt</th>
+                            <th>Preis</th>
+                            <th>Anzahl</th>
+                            <th>Gesamtpreis</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="product : ${allBoughtProducts}">
+                            <td th:text="${product.getKey().getName()}">0.00</td>
+                            <td th:text="${lager.getPrice(product.getKey())}">0.00</td>
+                            <td th:text="${product.getValue()}">0.00</td>
+                            <td th:text="${product.getValue() * lager.getPrice(product.getKey()).getNumber().doubleValue()}">0.00</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <br>
+                    <div>
+                        <canvas id="lagerPriceChart"></canvas>
+                    </div>
+                    <br>
+                    <h4>Gesamtausgaben Lager: </h4>
+                    <a th:text="${totalExpenseCatering}" style="color: red"></a>
+                    <div>
+                        <canvas id="lagerChart"></canvas>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+    //CATERING
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const productsNames = /*[[${soldProducts}]]*/ [];
+        const productPrices = /*[[${productPrices}]]*/ [];
+        const productData = /*[[${productsCost}]]*/ [];
+
+        let ctxCateringPrices = document.getElementById('cateringPriceChart').getContext('2d');
+        let employeeCombinedChart = new Chart(ctxCateringPrices, {
+            type: 'bar',
+            data: {
+                labels: productsNames,
+                datasets: [
+                    {
+                        label: 'Preis/Produkt',
+                        data: productPrices,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)',
+                        ],
+                        borderColor: ['rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: 'Preise für Produkte'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+
+        const ctxCatering = document.getElementById('cateringChart').getContext('2d');
+        new Chart(ctxCatering, {
+            type: 'doughnut',
+            data: {
+                labels: productsNames,
+                datasets: [{
+                    data: productData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamteinnahmen für Catering' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //LAGER
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const productsNames = /*[[${boughtProductsNames}]]*/ [];
+        const productPrices = /*[[${boughtProductsPrices}]]*/ [];
+        const productData = /*[[${boughtProductsCosts}]]*/ [];
+
+        let ctxLagerPrices = document.getElementById('lagerPriceChart').getContext('2d');
+        let employeeCombinedChart = new Chart(ctxLagerPrices, {
+            type: 'bar',
+            data: {
+                labels: productsNames,
+                datasets: [
+                    {
+                        label: 'Preis/Produkt',
+                        data: productPrices,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)',
+                        ],
+                        borderColor: ['rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: 'Preise für Produkte'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+
+        const ctxLager = document.getElementById('lagerChart').getContext('2d');
+        new Chart(ctxLager, {
+            type: 'doughnut',
+            data: {
+                labels: productsNames,
+                datasets: [{
+                    data: productData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben für Lager' }
+                }
+            }
+        });
+    })
+</script>
 
 </body>
 </html>

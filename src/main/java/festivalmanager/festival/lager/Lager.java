@@ -41,6 +41,10 @@ public class Lager {
 	private final Map<Product, Quantity> minStockLevels = new HashMap<>();
 	@ElementCollection
 	private final Map<Product, Money> prices = new HashMap<>();
+	@ElementCollection
+	private final Map<Product, Integer> soldProducts = new HashMap<>();
+	@ElementCollection
+	private final Map<Product, Integer> boughtProducts = new HashMap<>();
 
 	@OneToOne(cascade = CascadeType.ALL)
 	private Festival festival;
@@ -141,6 +145,36 @@ public class Lager {
 
 	public Quantity getQuantity(Product product){
 		return productQuantityMap.get(product);
+	}
+
+	public void updateSoldProducts(Product product, Quantity quantity) {
+		int oldAmount = 0;
+		if (soldProducts.containsKey(product)) {
+			oldAmount = soldProducts.get(product);
+			int newAmount = oldAmount + quantity.getAmount().intValue();
+			this.soldProducts.put(product, newAmount);
+		};
+		int newAmount = oldAmount + quantity.getAmount().intValue();
+		this.soldProducts.put(product, newAmount);
+	}
+
+	public Map<Product, Integer> getSoldProducts() {
+		return soldProducts;
+	}
+
+	public void updateBoughtProducts(Product product, int number) {
+		int oldAmount = 0;
+		if (boughtProducts.containsKey(product)) {
+			oldAmount = boughtProducts.get(product);
+			int newAmount = oldAmount + number;
+			this.boughtProducts.put(product, newAmount);
+		};
+		int newAmount = oldAmount + number;
+		this.boughtProducts.put(product, newAmount);
+	}
+
+	public Map<Product, Integer> getBoughtProducts() {
+		return boughtProducts;
 	}
 
 	public void setLagerExpenses(double lagerExpenses) {

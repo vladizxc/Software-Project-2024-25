@@ -175,7 +175,7 @@ public class CateringController {
 			model.addAttribute("error", "cart is empty");
 			return "redirect:/cart/" + id;
 		}
-
+		Lager lager = lagerManagement.findLagerById(id);
 		Optional<UserAccount> optionalUserAccount = userAccountManagement.findByUsername(authentication.getName());
 
 		UserAccount userAccount = optionalUserAccount.orElseThrow(() -> new IllegalArgumentException("Kein Benutzerkonto für den Benutzernamen '" + authentication.getName() + "' gefunden."));
@@ -193,6 +193,7 @@ public class CateringController {
 				return "redirect:/cart/" + id;
 			}
 			order.addOrderLine(product, amountToBuy);
+			lager.updateSoldProducts(product, amountToBuy);
 		}
 
 		orderManagement.save(order);
@@ -203,7 +204,7 @@ public class CateringController {
 
 		cart.clear();
 		redirectAttributes.addFlashAttribute("success", "Erfolgreich abgerechnet");
-		Lager lager = lagerManagement.findLagerById(id);
+
 		lager.syncWithInventory(inventoryService);
 		lager.setCateringRevenue(cateringTotal);
 		lagerManagement.getLagerRepository().save(lager);

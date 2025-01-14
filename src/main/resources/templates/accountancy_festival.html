@@ -18,14 +18,44 @@
 <div class="header">
     <div>Umsatz</div>
 </div>
-<div class="container">
-    <div class="info-box">
+<div class="info-box-centred">
+    <div>
         <h2 th:text="'Festivalname: ' + ${festival.getName()}"></h2>
-        <br>
-        <h2 th:text="'Festivaldauer in Tagen: ' + ${festivalDuration}"></h2>
-        <br>
     </div>
+    <div>
+        <h2 th:text="'Festivaldauer in Tagen: ' + ${festivalDuration}"></h2>
+    </div>
+
+
+    <br>
+</div>
+<div class="container">
     <div class="accounts-container">
+    <div class="choice-container">
+        <h2>Gesamtumsatz</h2>
+        <div class="accountancy">
+            <div class="container-grid-2">
+                <div class="box">
+                    <h3>Gesamtausgaben:</h3>
+                    <a th:text="${totalSpendings}" style="color: red"></a>
+                    <div>
+                        <canvas id="spendingsChart"></canvas>
+                    </div>
+                </div>
+                <div class="box">
+                    <h3>Gesamteinnahmen:</h3>
+                    <a th:text="${totalEarnings}" style="color: green"></a>
+                    <div>
+                        <canvas id="earningsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <h3>Umsatz:</h3>
+            <a th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')"></a>
+        </div>
+    </div>
+    <div class="container-grid">
+
         <div class="account-box">
             <h2>Mitarbeiter</h2>
             <table class="choice-table">
@@ -43,9 +73,18 @@
                     <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
                 </tr>
                 </tbody>
-                <a>Gesamtausgaben Mitarbeiter: </a>
-                <a th:text="${totalSalary}" style="color: red"></a>
             </table>
+            <br>
+            <div>
+                <canvas id ="employeeCombinedChart"></canvas>
+            </div>
+            <br>
+            <h4>Gesamtausgaben Mitarbeiter: </h4>
+            <a th:text="${totalSalary}" style="color: red"></a>
+
+            <div>
+                <canvas id ="employeeAllChart"></canvas>
+            </div>
         </div>
 
         <div class="account-box">
@@ -71,8 +110,12 @@
                 </tr>
                 </tbody>
             </table>
-            <a>Gesamtprofit Tickets</a>
+            <br>
+            <h4>Gesamtprofit Tickets:</h4>
             <a th:text="${ticketProfit}" style="color: green"></a>
+            <div>
+                <canvas id="ticketChart"></canvas>
+            </div>
         </div>
 
         <div class="account-box">
@@ -95,8 +138,16 @@
                 </tr>
                 </tbody>
             </table>
-            <a>Gesamtausgaben Mietobjekte: </a>
-            <a th:text="${totalPriceResources}" style="color: red"></a></th:block>
+            <br>
+            <div>
+                <canvas id="resourceCostChart"></canvas>
+            </div>
+            <br>
+            <h4>Gesamtausgaben Mietobjekte: </h4>
+            <a th:text="${totalPriceResources}" style="color: red"></a>
+            <div>
+                <canvas id="resourceChart"></canvas>
+            </div>
         </div>
 
         <div class="account-box">
@@ -119,8 +170,16 @@
                 </tr>
                 </tbody>
             </table>
-            <a>Gesamtausgaben Künstler: </a>
+            <br>
+            <div>
+                <canvas id="artistCostChart"></canvas>
+            </div>
+            <br>
+            <h4>Gesamtausgaben Künstler: </h4>
             <a th:text="${totalArtistPrice}" style="color: red"></a>
+            <div>
+                <canvas id="artistChart"></canvas>
+            </div>
         </div>
 
         <div class="account-box">
@@ -128,31 +187,667 @@
             <table class="choice-table">
                 <thead>
                 <tr>
-                    <th>Einnahmen</th>
-                    <th>Ausgaben</th>
-                    <th>Profit</th>
-                    <th></th>
+                    <th>Produkt</th>
+                    <th>Preis</th>
+                    <th>Anzahl</th>
+                    <th>Gesamtpreis</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <td th:text="${totalRevenueCatering}">0.00</td>
-                    <td th:text="${totalExpenseCatering}">0.00</td>
-                    <td th:text="${totalProfitCatering}">0.00</td>
+                <tr th:each="product : ${allSoldProducts}">
+                    <td th:text="${product.getKey().getName()}">0.00</td>
+                    <td th:text="${product.getKey().getPrice()}">0.00</td>
+                    <td th:text="${product.getValue()}">0.00</td>
+                    <td th:text="${product.getValue() * product.getKey().getPrice().getNumber().doubleValue}">0.00</td>
                 </tr>
                 </tbody>
             </table>
+            <br>
+            <div>
+                <canvas id="cateringPriceChart"></canvas>
+            </div>
+            <br>
+            <h4>Gesamteinnahmen Catering: </h4>
+            <a th:text="${totalRevenueCatering}" style="color: green"></a>
+            <div>
+                <canvas id="cateringChart"></canvas>
+            </div>
         </div>
+
+        <div class="account-box">
+            <h2>Lager</h2>
+            <table class="choice-table">
+                <thead>
+                <tr>
+                    <th>Produkt</th>
+                    <th>Preis</th>
+                    <th>Anzahl</th>
+                    <th>Gesamtpreis</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="product : ${allBoughtProducts}">
+                    <td th:text="${product.getKey().getName()}">0.00</td>
+                    <td th:text="${lager.getPrice(product.getKey())}">0.00</td>
+                    <td th:text="${product.getValue()}">0.00</td>
+                    <td th:text="${product.getValue() * lager.getPrice(product.getKey()).getNumber().doubleValue()}">0.00</td>
+                </tr>
+                </tbody>
+            </table>
+            <br>
+            <div>
+                <canvas id="lagerPriceChart"></canvas>
+            </div>
+            <br>
+            <h4>Gesamtausgaben Lager: </h4>
+            <a th:text="${totalExpenseCatering}" style="color: red"></a>
+            <div>
+                <canvas id="lagerChart"></canvas>
+            </div>
+        </div>
+
     </div>
-    <div class="accountancy">
-        <h3>Gesamtausgaben:</h3>
-        <a th:text="${totalSpendings}" style="color: red"></a>
-        <br/>
-        <h3>Gesamteinnahmen:</h3>
-        <a th:text="${totalEarnings}" style="color: green"></a>
-        <h3>Umsatz:</h3>
-        <a th:text="${total}" th:style="'color:' + (${total} < 0 ? 'red' : 'green')"></a>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script th:inline="javascript">
+    //EMPLOYEES
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const employeeLabels = /*[[${employeeNames}]]*/ [];
+        const employeeDaySalary = /*[[${employeeSalaries}]]*/ [];
+        const employeeFestivalSalary = /*[[${festivalSalaries}]]*/ [];
+
+        let ctxEmployeeCombined = document.getElementById('employeeCombinedChart').getContext('2d');
+        let employeeCombinedChart = new Chart(ctxEmployeeCombined, {
+            type: 'bar',
+            data: {
+                labels: employeeLabels,
+                datasets: [
+                    {
+                        label: 'Gehalt/Tag',
+                        data: employeeDaySalary,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)',
+                        ],
+                        borderColor: ['rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: 'Gehälter der Mitarbeiter'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        //DOUGHNUT CHART
+        const ctxEmployee = document.getElementById('employeeAllChart').getContext('2d');
+        new Chart(ctxEmployee, {
+            type: 'doughnut',
+            data: {
+                labels: employeeLabels,
+                datasets: [{
+                    data: employeeFestivalSalary,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben für Mitarbeiter' }
+                }
+            }
+        });
+    })
+</script>
+
+
+<script th:inline="javascript">
+    //TICKETS
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+    const ticketTyp = ['Camping-Ticket', 'Tages-Ticket'];
+    const ticketData = /*[[${ticketProfits}]]*/ [];
+
+    const ctxTicket = document.getElementById('ticketChart').getContext('2d');
+    new Chart(ctxTicket, {
+        type: 'doughnut',
+        data: {
+            labels: ticketTyp,
+            datasets: [{
+                data: ticketData,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.5)',
+                    'rgba(75, 192, 192, 0.5)',
+                    'rgba(54, 162, 235, 0.5)',
+                    'rgba(255, 206, 86, 0.5)',
+                    'rgba(153, 102, 255, 0.5)',
+                    'rgba(255, 159, 64, 0.5)',
+                ],
+                borderColor: ['rgba(255, 99, 132, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true },
+                title: { display: true, text: 'Ticket-Verkauf Profit' }
+            }
+        }
+    });
+    })
+</script>
+
+
+<script th:inline="javascript">
+    //RESOURCES
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const resourceNames = /*[[${resourcesNames}]]*/ [];
+        const costsPerResource = /*[[${resourceCosts}]]*/ [];
+        const resourceData = /*[[${resourcesCosts}]]*/ [];
+
+
+        let ctxResourceCost = document.getElementById('resourceCostChart').getContext('2d');
+        let employeeCombinedChart = new Chart(ctxResourceCost, {
+            type: 'bar',
+            data: {
+                labels: resourceNames,
+                datasets: [
+                    {
+                        label: 'Preis/Einheit',
+                        data: costsPerResource,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)',
+                        ],
+                        borderColor: ['rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: 'Preise der Mitobjekte'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const ctxResources = document.getElementById('resourceChart').getContext('2d');
+        new Chart(ctxResources, {
+            type: 'doughnut',
+            data: {
+                labels: resourceNames,
+                datasets: [{
+                    data: resourceData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben für Mietobjekte' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //ARTISTS
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const artistsNames = /*[[${artistsNames}]]*/ [];
+        const artistCost =  /*[[${artistCost}]]*/ [];
+        const artisteData = /*[[${artistsCost}]]*/ [];
+
+        let ctxArtistCost = document.getElementById('artistCostChart').getContext('2d');
+        let employeeCombinedChart = new Chart(ctxArtistCost, {
+            type: 'bar',
+            data: {
+                labels: artistsNames,
+                datasets: [
+                    {
+                        label: 'Preis/H',
+                        data: artistCost,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)',
+                        ],
+                        borderColor: ['rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: 'Preise für Künstler'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const ctxArtists = document.getElementById('artistChart').getContext('2d');
+        new Chart(ctxArtists, {
+            type: 'doughnut',
+            data: {
+                labels: artistsNames,
+                datasets: [{
+                    data: artisteData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben für Künstler' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //CATERING
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const productsNames = /*[[${soldProducts}]]*/ [];
+        const productPrices = /*[[${productPrices}]]*/ [];
+        const productData = /*[[${productsCost}]]*/ [];
+
+        let ctxCateringPrices = document.getElementById('cateringPriceChart').getContext('2d');
+        let employeeCombinedChart = new Chart(ctxCateringPrices, {
+            type: 'bar',
+            data: {
+                labels: productsNames,
+                datasets: [
+                    {
+                        label: 'Preis/Produkt',
+                        data: productPrices,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)',
+                        ],
+                        borderColor: ['rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: 'Preise für Produkte'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+
+        const ctxCatering = document.getElementById('cateringChart').getContext('2d');
+        new Chart(ctxCatering, {
+            type: 'doughnut',
+            data: {
+                labels: productsNames,
+                datasets: [{
+                    data: productData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamteinnahmen für Catering' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //LAGER
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const productsNames = /*[[${boughtProductsNames}]]*/ [];
+        const productPrices = /*[[${boughtProductsPrices}]]*/ [];
+        const productData = /*[[${boughtProductsCosts}]]*/ [];
+
+        let ctxLagerPrices = document.getElementById('lagerPriceChart').getContext('2d');
+        let employeeCombinedChart = new Chart(ctxLagerPrices, {
+            type: 'bar',
+            data: {
+                labels: productsNames,
+                datasets: [
+                    {
+                        label: 'Preis/Produkt',
+                        data: productPrices,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(75, 192, 192, 0.5)',
+                            'rgba(54, 162, 235, 0.5)',
+                            'rgba(255, 206, 86, 0.5)',
+                            'rgba(153, 102, 255, 0.5)',
+                            'rgba(255, 159, 64, 0.5)',
+                        ],
+                        borderColor: ['rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: 'Preise für Produkte'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+
+        const ctxLager = document.getElementById('lagerChart').getContext('2d');
+        new Chart(ctxLager, {
+            type: 'doughnut',
+            data: {
+                labels: productsNames,
+                datasets: [{
+                    data: productData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben für Lager' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //TOTAL SPENDING'S
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const spendingNames = ['Mitobjekte', 'Gehälter', 'Lagerausgaben', 'Künstler'];
+        const totalSpendings = /*[[${totalSpendingsAsList}]]*/ [];
+
+        const ctxSpendings = document.getElementById('spendingsChart').getContext('2d');
+        new Chart(ctxSpendings, {
+            type: 'pie',
+            data: {
+                labels: spendingNames,
+                datasets: [{
+                    data: totalSpendings,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben' }
+                }
+            }
+        });
+    })
+</script>
+
+<script th:inline="javascript">
+    //TOTAL EARNINGS
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const earningNames = ['Tickets', 'Catering'];
+        const totalEarnings = /*[[${totalEarningsAsList}]]*/ [];
+
+        const ctxEarnings = document.getElementById('earningsChart').getContext('2d');
+        new Chart(ctxEarnings, {
+            type: 'pie',
+            data: {
+                labels: earningNames,
+                datasets: [{
+                    data: totalEarnings,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                    ],
+                    borderColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Gesamtausgaben' }
+                }
+            }
+        });
+    })
+</script>
 </body>
 </html>

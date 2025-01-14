@@ -140,6 +140,9 @@ public class LagerController {
 		Assert.notNull(selectedProduct, "Product must not be null");
 		try{
 			lagerManagement.updateProductQuantity(id, selectedProduct, Quantity.of(number));
+			Lager lager = lagerManagement.findLagerById(id);
+			lager.updateBoughtProducts(selectedProduct, number);
+			lagerManagement.getLagerRepository().save(lager);
 			return "redirect:/stock/" + id + "/edit/" + selectedProduct.getId();
 		}  catch (IllegalArgumentException e) {
 			model.addAttribute("stock", lagerManagement.findLagerById(id));
