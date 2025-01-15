@@ -2,6 +2,7 @@ package festivalmanager.festival;
 
 import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
+import festivalmanager.festival.area.WageEntry;
 import festivalmanager.festival.lager.Lager;
 
 import java.util.stream.Collectors;
@@ -11,6 +12,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import org.javamoney.moneta.Money;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -28,6 +30,7 @@ public class Festival {
 	private LocalDate startDate;
 	private LocalDate endDate;
 	private String name;
+	private Money leiterWage;
 	private String mapPath;
 	private Integer locationId;
 	private Double dayTicketPrice;
@@ -58,7 +61,7 @@ public class Festival {
 	 * @param endDate
 	 * @param name
 	 */
-    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId, Double dayTicketPrice, Double campTicketPrice) {
+    public Festival(int id, LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId, Double dayTicketPrice, Double campTicketPrice, Money leiterWage) {
 		this.id = id;
 		this.startDate = startDate;
 		this.endDate = endDate;
@@ -70,6 +73,7 @@ public class Festival {
 		this.dayTicketPrice = dayTicketPrice;
 		this.campTicketPrice = campTicketPrice;
 		this.lager = new Lager(this.id, this);
+		this.leiterWage = leiterWage;
 	}
 
 	/**
@@ -101,6 +105,21 @@ public class Festival {
 		this.areaDesignation.remove(area);
 	}
 
+	public Money getMoneyById(Long userId){
+		return Money.of(
+			this.areaDesignation.stream()
+				.map(area -> area.getWagemap().stream()
+					.filter(WageEntry -> WageEntry.getUserId().equals(userId))
+					.map(WageEntry::getWage)
+					.map(Money::getNumber)
+					.map(Number::doubleValue)
+					.reduce(0.0, Double::sum)
+				)
+				.reduce(0.0, Double::sum)
+			,"EUR"
+		);
+	}
+
 	public List<Area> getAreas(){
 		return this.areaDesignation;
 	}
@@ -110,6 +129,13 @@ public class Festival {
 		return this.lager;
 	}
 
+	public Money getLeiterWage() {
+		return leiterWage;
+	}
+
+	public void setLeiterWage(Money leiterWage) {
+		this.leiterWage = leiterWage;
+	}
 
 	public Integer getLocationId() {
 		return locationId;

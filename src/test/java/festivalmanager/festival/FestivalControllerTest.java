@@ -55,7 +55,7 @@ public class FestivalControllerTest {
 		Errors result = Mockito.mock(Errors.class);
 		Model model = new ExtendedModelMap();
 		List<Integer> before = festivalManagement.findAll().stream().map(Festival::getId).toList();
-		String returnedView = festivalController.createFestival(new FestivalCreateForm("a","2020-02-02","2020-02-05", 1L, 5),result,model);
+		String returnedView = festivalController.createFestival(new FestivalCreateForm("a","2020-02-02","2020-02-05", 1L, 5, 12),result,model);
 		List<Festival> after = festivalManagement.findAll().stream().filter(f->!before.contains(f.getId())).toList();
 		festivalController.getFestivalEditor(model,1);
 		Assertions.assertEquals(1, after.size());
@@ -87,7 +87,7 @@ public class FestivalControllerTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSMITGLIED"})
 	public void testUpdateFestival(){
 		Model model = new ExtendedModelMap();
-		String returnedView = festivalController.updateFestival(1, "2020-01-02", "2020-01-08", "name", 1,null, model);
+		String returnedView = festivalController.updateFestival(1, "2020-01-02", "2020-01-08", "name", 1,null, 14 ,model);
 		Assertions.assertEquals("redirect:/festival/edit/1", returnedView);
 		festivalController.getFestivalPlanById(1, model);
 		Assertions.assertEquals("2020-01-02", ((Festival)model.getAttribute("festival")).getStringOfStartDate());

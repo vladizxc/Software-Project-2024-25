@@ -1,6 +1,7 @@
 package festivalmanager.festival;
 
 import festivalmanager.festival.lager.Lager;
+import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -39,7 +40,7 @@ public class FestivalManagement {
 	 * @param name
 	 * @return new Festival
 	 */
-	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId, Double dayTicketPrice, Double campTicketPrice) throws IllegalArgumentException {
+	public Festival newFestival(LocalDate startDate, LocalDate endDate, String name, Integer locationId, Long leiterId, Double dayTicketPrice, Double campTicketPrice, Number leiterWage) throws IllegalArgumentException {
 		nextId++;
 		if (startDate.isAfter(endDate)) {
 			throw new IllegalArgumentException("start darf nicht nach ende sein");
@@ -55,7 +56,10 @@ public class FestivalManagement {
 		) {
 			throw new IllegalArgumentException("Location zu angegebenem datum schon besetzt");
 		}
-		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId, dayTicketPrice, campTicketPrice));
+		if (leiterWage.doubleValue() <= 0.0){
+			throw new IllegalArgumentException("Festivalleiter muss bezahlt werden");
+		}
+		return festivalRepository.save(new Festival(nextId, startDate, endDate, name, locationId, leiterId, dayTicketPrice, campTicketPrice, Money.of(leiterWage, "EUR")));
 
 	}
 
@@ -86,6 +90,9 @@ public class FestivalManagement {
 			.reduce(false, (a, b) -> a || b)
 		) {
 			throw new IllegalArgumentException("Location zu angegebenem datum schon besetzt");
+		}
+		if (festival.getLeiterWage().getNumber().doubleValue() <= 0.0){
+			throw new IllegalArgumentException("Festivalleiter muss bezahlt werden");
 		}
 		return festivalRepository.save(festival);
 	}

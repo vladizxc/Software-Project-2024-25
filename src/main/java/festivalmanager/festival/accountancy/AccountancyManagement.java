@@ -60,9 +60,6 @@ public class AccountancyManagement {
 	public List<FestivalUserAccount> getEmployeesOfFestival(Festival festival) {
 		List<FestivalUserAccount> employees = new ArrayList<>();
 
-		//add festivalleiter
-		employees.add(accountManagement.findById(festival.getLeiterId()).orElse(null));
-
 		//get all areas from the festival
 		List<Area> areas = this.getAllAreasOfFestival(festival);
 
@@ -77,6 +74,10 @@ public class AccountancyManagement {
 		}
 
 		return employees;
+	}
+
+	public AccountManagement getAccountManagement() {
+		return accountManagement;
 	}
 
 	/**
@@ -100,11 +101,15 @@ public class AccountancyManagement {
 	 * @return double totalSalary
 	 */
 	public double getTotalSalariesOfFestival(Festival festival) {
-		return festival.getAreas().stream()
-			.map(area -> area.getWagemap().stream()
-				.map(wageEntry -> wageEntry.getWage().getNumber().doubleValue())
-				.reduce(0.0, Double::sum)
-			).reduce(0.0, Double::sum)
+		return
+			(
+				festival.getAreas().stream()
+					.map(area -> area.getWagemap().stream()
+						.map(wageEntry -> wageEntry.getWage().getNumber().doubleValue())
+						.reduce(0.0, Double::sum)
+					).reduce(0.0, Double::sum)
+				+ festival.getLeiterWage().getNumber().doubleValue()
+			)
 			* this.getFestivalDurationInDays(festival);
 	}
 	/**
@@ -268,14 +273,16 @@ public class AccountancyManagement {
 			String name = employee.getUserAccount().getUsername();
 			employeeNames.add(name);
 		}
+		employeeNames.add(accountManagement.findById(festival.getLeiterId()).orElse(null).getUserAccount().getUsername());
 		return employeeNames;
 	}
 
 	public List<Double> employeesSalaries(Festival festival) {
 		List<Double> salaries = new ArrayList<>();
 		for (FestivalUserAccount employye : this.getEmployeesOfFestival(festival)) {
-			salaries.add(employye.getSalaryPerDayNumber().doubleValue());
+			salaries.add(festival.getMoneyById(employye.getId()).getNumber().doubleValue());
 		}
+		salaries.add(festival.getLeiterWage().getNumber().doubleValue());
 		return salaries;
 	}
 
@@ -283,8 +290,9 @@ public class AccountancyManagement {
 		List<Double> festivalSalaries = new ArrayList<>();
 		Long festivalDuration = this.getFestivalDurationInDays(festival);
 		for (FestivalUserAccount employee : this.getEmployeesOfFestival(festival)) {
-			festivalSalaries.add(employee.getSalaryPerDayNumber().doubleValue() * festivalDuration);
+			festivalSalaries.add(festival.getMoneyById(employee.getId()).getNumber().doubleValue() * festivalDuration);
 		}
+		festivalSalaries.add(festival.getLeiterWage().getNumber().doubleValue() * festivalDuration);
 		return festivalSalaries;
 	}
 

@@ -26,7 +26,7 @@ public class TestLineUp {
 	@Test
 	public void testLineUp() {
 		LocalDate date = LocalDate.of(2024, 12, 25);
-		festival = new Festival(0, LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1", 1, null, 10.0, 10.0);
+		festival = new Festival(0, LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1", 1, null, 10.0, 10.0, Money.of(5,"EUR"));
 		lineup = new Lineup(date, "lineup1");
 		lineup.setFestival(festival);
 		Assertions.assertEquals(lineup.getId(), lineup.getId());

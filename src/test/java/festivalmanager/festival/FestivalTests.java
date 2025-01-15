@@ -1,5 +1,6 @@
 package festivalmanager.festival;
 
+import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +20,7 @@ public class FestivalTests {
 	private Festival festival;
 	@Test
 	public void testFestival() {
-		festival = new Festival(0, LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1", 1, null, 10.0, 10.0);
+		festival = new Festival(0, LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"), "Festival1", 1, null, 10.0, 10.0, Money.of(5,"EUR"));
 		Assertions.assertEquals(0, festival.getId());
 		Assertions.assertEquals(LocalDate.parse("2020-02-02"), festival.getStartDate());
 		Assertions.assertEquals(LocalDate.parse("2020-02-05"), festival.getEndDate());
@@ -47,7 +48,7 @@ public class FestivalTests {
 	public void dateRangeTest() {
 		LocalDate startDate = LocalDate.parse("2024-01-01");
 		LocalDate endDate = LocalDate.parse("2024-01-31");
-		festival = new Festival(0, startDate, endDate, "name", 1, null, 10.0, 10.0);
+		festival = new Festival(0, startDate, endDate, "name", 1, null, 10.0, 10.0, Money.of(5,"EUR"));
 		ArrayList<LocalDate> returnedDates = festival.getDates();
 		Assertions.assertEquals(31, returnedDates.size());
 		Assertions.assertTrue(returnedDates.contains(startDate));

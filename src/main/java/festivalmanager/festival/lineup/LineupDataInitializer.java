@@ -52,7 +52,8 @@ public class LineupDataInitializer implements DataInitializer {
 			secureRandomId,
 			Long.valueOf(2),
 			10.0,
-			10.0);
+			10.0,
+			4);
 
 
 		secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
@@ -64,7 +65,8 @@ public class LineupDataInitializer implements DataInitializer {
 			secureRandomId,
 			Long.valueOf(2),
 			10.0,
-			10.0);
+			10.0,
+			4);
 
 		Lineup lineup1 = lineupManagement.createLineup(testfestival, date1, "Lineup1");
 		Lineup lineup2 = lineupManagement.createLineup(testfestival, date1, "Lineup2");

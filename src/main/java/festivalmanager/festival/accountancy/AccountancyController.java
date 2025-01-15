@@ -182,6 +182,9 @@ public class AccountancyController {
 		List<FestivalUserAccount> employees = accountancyManagement.getEmployeesOfFestival(festival);
 		model.addAttribute("employees", employees);
 
+		FestivalUserAccount leiter = accountancyManagement.getAccountManagement().findById(festival.getLeiterId()).orElse(null);
+		model.addAttribute("leiter", leiter);
+
 		List<String> employeeNames = accountancyManagement.getEmployeeNamesOfFestival(festival);
 		model.addAttribute("employeeNames", employeeNames);
 

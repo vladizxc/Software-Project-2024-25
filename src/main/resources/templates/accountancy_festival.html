@@ -67,10 +67,15 @@
                 </tr>
                 </thead>
                 <tbody>
+                <tr>
+                    <td th:text="${leiter.getUserAccount().getUsername()}">0.0</td>
+                    <td th:text="${festival.leiterWage.getNumber().doubleValue()}">0.00</td>
+                    <td th:text="${festival.leiterWage.getNumber().doubleValue() * festivalDuration}">0.00</td>
+                </tr>
                 <tr th:each="employee : ${employees}">
                     <td th:text="${employee.getUserAccount().getUsername()}">0.00</td>
-                    <td th:text="${employee.getSalaryPerDayNumber()}">0.00</td>
-                    <td th:text="${employee.getSalaryPerDayNumber() * festivalDuration}">0.00</td>
+                    <td th:text="${festival.getMoneyById(employee.getId()).getNumber().doubleValue()}">0.00</td>
+                    <td th:text="${festival.getMoneyById(employee.getId()).getNumber().doubleValue() * festivalDuration}">0.00</td>
                 </tr>
                 </tbody>
             </table>
