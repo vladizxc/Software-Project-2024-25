@@ -1,0 +1,93 @@
+
+== Protokoll Gruppe 05
+
+Treffen am 13.01.2025
+
+Ort:      JAN/027/H +
+Beginn:   09:30 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer:__ Gustav Saft
+
+*Nächstes Treffen:* +
+letztes geplantes Kunden/Tutor-treffen
+
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Christoph Baitis (Tutor/Kunde)
+- Julian Dietrich Kriegelstein (Scrum master)
+- Gustav Marten Saft (Protokol-Verantwortlicher) 
+- Cedric Alexander Wilhelm Ankele
+- Gregor Bernd Kriegelstein
+- Manuel Richter
+- Jasper Günther
+- Vladislav Ulrich
+
+== Bemerkungen
+- letztes offizielles Treffen
+- Termin Verteidigung: 04.02.2025 4.DS (Ort: vermutlich APB)
+
+== Retrospektive des letzten Sprints
+- Der Großteil der Fehler aus dem Crosstesting Report sind bearbeitet 
+- Es verbleiben kleine Feinheiten und unangenehme/unklare Anwendungsschritte
+
+
+== Aktueller Stand
+
+--
+* *Terminplan*
+** spätestens bis Mittwoch allen funktionellen Code und features beenden
+** 23.01.2025 Alles muss auf "main" gemerged sein 
+*** timerecording nicht zu vergessen 
+*** Modelle auch einzeln in den Modells Ordner
+*** Evaluationsheets ausfüllen
+** 31.01.2025 letzte Gelegenheit Folien an Christoph zu review zu schicken
+** 04.02.2025 08:00 spätestens finale Version der Folien abschicken 
+*** ebenfalls dummy Daten nicht vergessen
+
+* *übrige Arbeit*
+** Location brauchen eine Kapazittät die von ihren Bereichen abhängig ist
+** Gehälter sollen Festivalspezifisch getracked werden 
+** *Kleinigkeiten/ Fixes:*
+*** Lagercontroller try-catch Block zu Funktion umschreiben 
+*** Test/Template Ordnerstruktur an das Package angleichen 
+*** Javadoc für alle public/protected Methoden hinzufügen 
+*** Mietobjekte können aktuell mehrmals belegt werden
+*** Ticketpreise müss vor öffnen eines Festivals schon feststehen
+*** "Read-only" Chats sollen gekenzeichnet werden
+*** Catering Umsatz soll die verkaufte Stückzahl einzelner Produkte anzeigen
+*** auskommentierte Codeblöcke löschen 
+*** Eurobeträge Runden teilweise wissenschaftlich statt standardmäßig
+*** Sprachfehler "Festival Duration in Days"
+*** Debug "printline" Statements sind zu entfernen
+*** "@disabled" Tests ändern 
+
+* *generelle Tips und Hinweise*
+** SonarCube "high" Issues geben Punktabzug (sind einfache Fixes)
+** SonarCube zeigt die Test Coverage einzelnen Packages/Files
+*** für besonders niedrig getestete Packages mehr Tests schreiben
+** Thymeleaf später in die Devdoku
+** Sequenzdiagramme:
+*** immer ablaufspezisch 
+*** ideal 1/2 Seite und niemals mehr als eine ganze Seite
+*** Salespoint/Spring für "Warum?" -> Kundenwunsch 
+--
+
+
+== Planung des nächsten Sprints +
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue  |Titel                      |Beschreibung                       |Verantwortlicher   |Status
+|x|Anwendungsfunktionalität beenden|2 letzten Features implementieren |zu verteilten|offen
+|x|Kleinigkeiten bearbeiten|Alle kleineren Probleme/ Ungenauigkeiten bis Mittwoch zu reparieren|zu verteilten|offen 
+|x|DevDoku |DevDoku auf aktuellen Stand bringen (Diagramme, Packagestruktur, ...)|alle |offen 
+|x|JavaDoc | Fehelende JavaDoc schreiben|alle |offen 
+|x|SonarCube garantieren| 60% Coverage, keine "high"-Issues ermögliche, besonders für unregelmäßig wenig getestete Packages |alle |offen
+|x|Meeting für Aufgabenteilung|Termin für gemeinsames Meeting finden |alle| offen
+|===
+
