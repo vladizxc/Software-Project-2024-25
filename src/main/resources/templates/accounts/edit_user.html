@@ -31,11 +31,6 @@
                 <input type="text" id="password" th:field="*{password}"/>
             </div>
 
-            <div class="form-section">
-                <label for="salaryPerDay">Gehalt/Tag:</label>
-                <input type="text" id="salaryPerDay" th:field="*{salaryPerDay}" th:placeholder="${currentSalary}"/><br/>
-            </div>
-
             <button class="primary-button" type="submit">Daten ändern</button>
             <div th:if="${error != null}" class="error-message">
                 <p style="color:red" th:text="${error}"></p>

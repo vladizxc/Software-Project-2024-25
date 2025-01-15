@@ -54,7 +54,7 @@
                           th:if="${unpickedArea.closed == true}">
                         <input type="hidden" name="id" th:value="${festival.id}">
                         <input type="hidden" name="areaId" th:value="${unpickedArea.id}">
-                        <button class="open-button" type="submit">open</button>
+                        <button class="open-button" type="submit">Öffnen</button>
                     </form>
                 </td>
             </tr>
@@ -139,7 +139,8 @@
                         </option>
                     </select>
                     <label for="salary">Tagesgehalt</label>
-                    <input type="number" id="salary" name="salary" step="0.01">
+                    <input type="number" id="salary" name="salary" step="0.01" required>
+                    <div class="red_error" th:text="${salary_error}" th:unless="${salary_error == null}"></div>
                     <button class="primary-button" type="submit">Zuweisen</button>
                 </div>
             </form>

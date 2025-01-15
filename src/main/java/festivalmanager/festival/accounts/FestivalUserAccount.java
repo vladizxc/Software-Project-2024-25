@@ -42,6 +42,4 @@ public class FestivalUserAccount{
 	public void setSalaryPerDay(Money newSalary){
 		this.salaryPerDay = newSalary;
 	}
-
-	public void setUserAccount(UserAccount userAccount){ this.userAccount = userAccount; }
 }
