@@ -7,13 +7,15 @@ public class FestivalCreateForm {
 	private final @NotEmpty String name, startDate, endDate;
 	private final @NotNull Long festivalLeiter;
 	private final @NotNull Integer location;
+	private final @NotNull Number leiterWage;
 
-	public FestivalCreateForm(String name, String startDate, String endDate, Long festivalLeiter, Integer location) {
+	public FestivalCreateForm(String name, String startDate, String endDate, Long festivalLeiter, Integer location, Number leiterWage) {
 		this.name = name;
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.festivalLeiter = festivalLeiter;
 		this.location = location;
+		this.leiterWage = leiterWage;
 	}
 	public String getName() {
 		return name;
@@ -29,5 +31,8 @@ public class FestivalCreateForm {
 	}
 	public Integer getLocation() {
 		return location;
+	}
+	public Number getLeiterWage() {
+		return leiterWage;
 	}
 }

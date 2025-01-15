@@ -6,6 +6,7 @@ import festivalmanager.location.Location;
 import festivalmanager.location.LocationRepository;
 import festivalmanager.festival.resources.ResourceManagement;
 import jakarta.validation.Valid;
+import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
@@ -167,10 +168,14 @@ public class FestivalController {
 			model.addAttribute("error","bitte Namen eingeben");
 			return getFestivalCreator(model, festivalCreateForm);
 		}
+		if (festivalCreateForm.getLeiterWage().doubleValue() <= 0.0){
+			model.addAttribute("error","Festivalleiter muss bezahlt werden");
+			return getFestivalCreator(model, festivalCreateForm);
+		}
 		LocalDate localDateOfStartDate = LocalDate.parse(festivalCreateForm.getStartDate(), formatter);
 		LocalDate localDateOfEndDate = LocalDate.parse(festivalCreateForm.getEndDate(), formatter);
 		try {
-			Festival festival = festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, festivalCreateForm.getName(), festivalCreateForm.getLocation(), festivalCreateForm.getFestivalLeiter(), 0.0, 0.0);
+			Festival festival = festivalManagement.newFestival(localDateOfStartDate, localDateOfEndDate, festivalCreateForm.getName(), festivalCreateForm.getLocation(), festivalCreateForm.getFestivalLeiter(), 0.0, 0.0, festivalCreateForm.getLeiterWage());
 			return "redirect:edit/" + festival.getId();
 		} catch (IllegalArgumentException e){
 			model.addAttribute("error", e.getMessage());
@@ -230,7 +235,8 @@ public class FestivalController {
 							 @RequestParam("end") String endDate,
 							 @RequestParam("name") String name,
 							 @RequestParam("locationId") Integer location,
-							 @RequestParam("leiterId") Long festivalLeiter
+							 @RequestParam("leiterId") Long festivalLeiter,
+							 @RequestParam("leiterWage") Number leiterWage
 								,Model model) {
 		Festival festival = festivalManagement.findById(id);
 		try{
@@ -244,6 +250,10 @@ public class FestivalController {
 			model.addAttribute("error","bitte Namen eingeben");
 			return getFestivalEditor(model, id);
 		}
+		if (leiterWage.doubleValue() <= 0.0){
+			model.addAttribute("error","Festivalleiter muss bezahlt werden");
+			return getFestivalEditor(model, id);
+		}
 		if (festival != null) {
 			LocalDate localDateOfStartDate = LocalDate.parse(startDate, formatter);
 			LocalDate localDateOfEndDate = LocalDate.parse(endDate, formatter);
@@ -252,6 +262,7 @@ public class FestivalController {
 			festival.setName(name);
 			festival.setLocation(location);
 			festival.setLeiter(festivalLeiter);
+			festival.setLeiterWage(Money.of(leiterWage, "EUR"));
 			try {
 			festivalManagement.updateFestival(festival);
 			} catch (IllegalArgumentException e) {
@@ -552,11 +563,12 @@ public class FestivalController {
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String assignUser(@RequestParam("id") int id, Model model,
 							 @RequestParam("areaId") UUID areaId,
-							 @RequestParam("user")Long user) {
+							 @RequestParam("user")Long user,
+							 @RequestParam("salary")Double salaryPerDay) {
 		Festival festival = festivalManagement.findById(id);
 		@Valid
 		Area area = festival.findAreaById(areaId);
-		area.assignUser(accountManagement.findById(user).orElse(null));
+		area.assignUser(accountManagement.findById(user).orElse(null), salaryPerDay);
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}

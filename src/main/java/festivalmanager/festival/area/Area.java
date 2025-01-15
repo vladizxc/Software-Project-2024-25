@@ -3,18 +3,13 @@ package festivalmanager.festival.area;
 import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.resources.Resource;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.Role;
 
 import java.util.ArrayList;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -51,10 +46,12 @@ public class Area {
 	)
 	List<FestivalUserAccount> assignedUsers = new ArrayList<>();
 	String legend;
-	@ManyToOne
+	@ManyToOne(cascade = CascadeType.PERSIST)
 	@JoinColumn(name = "festival_id", nullable = false)
 	private Festival festival;
 	private Boolean closed;
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+	private List<WageEntry> wagemap;
 	@Id
 	UUID id;
 
@@ -85,6 +82,7 @@ public class Area {
 		this.id = UUID.randomUUID();
 		this.festival = festival;
 		this.closed = false;
+		this.wagemap = new ArrayList<>();
 	}
 	public String getLegend() {
 		return legend;
@@ -94,9 +92,12 @@ public class Area {
 	 * ads a user entity to the assignedUsers
 	 * @param user FestivalUserAccount
 	 */
-	public void assignUser(FestivalUserAccount user) {
-		if (!assignedUsers.contains(user)) {
+	public void assignUser(FestivalUserAccount user, Number salaryPerDay) {
+		if (!assignedUsers.contains(user) && user != null) {
 			assignedUsers.add(user);
+			WageEntry wageEntry = new WageEntry(user.getId(), Money.of(salaryPerDay, "EUR"),this);
+			System.out.println(wageEntry.getUserId());
+			wagemap.add(wageEntry);
 		}
 	}
     
@@ -117,8 +118,18 @@ public class Area {
 		) {
 			throw new IllegalArgumentException("sicherheitspersonal von verkaufbaren festivals darf nicht zu gering werden");
 		}
-		var remove = assignedUsers.stream().filter(user->user.getId().equals(identifier)).toList();
+		var remove = assignedUsers.stream()
+			.filter(user->user.getId().equals(identifier))
+			.toList();
 		assignedUsers.removeAll(remove);
+		var removeWage = wagemap.stream()
+			.filter(wageEntry -> wageEntry.getUserId().equals(identifier))
+			.toList();
+		wagemap.removeAll(removeWage);
+	}
+
+	public List<WageEntry> getWagemap() {
+		return wagemap;
 	}
 
 	/**
@@ -134,6 +145,14 @@ public class Area {
 
 	public List<FestivalUserAccount> getAssignedUsers(){
 		return assignedUsers;
+	}
+
+	public Money getMoneyById(Long userId){
+		return wagemap.stream()
+			.filter(wageEntry -> wageEntry.getUserId() != null && wageEntry.getUserId().equals(userId))
+			.map(WageEntry::getWage)
+			.findFirst()
+			.orElse(null);
 	}
 
 

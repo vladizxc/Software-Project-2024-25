@@ -52,7 +52,7 @@ public class StageUnitTest {
 	@Test
 	void testSetFestival_festivalIsValid() {
 		Long leiterId = accountManagement.findAllFestivalUsers().stream().filter(account -> account.getUserAccount().getRoles().toList().contains(Role.of("FESTIVALLEITER"))).findFirst().orElse(null).getId();
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1",1, leiterId, 10.0, 10.0);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1",1, leiterId, 10.0, 10.0, 5);
 		stage.setFestival(festival);
 		Assertions.assertNotNull(stage.getFestival());
 		Assertions.assertEquals(festival, stage.getFestival());
@@ -61,7 +61,7 @@ public class StageUnitTest {
 	@Test
 	void testGetFestival_festivalIsInvalid() {
 		Long leiterId = accountManagement.findAllFestivalUsers().stream().filter(account -> account.getUserAccount().getRoles().toList().contains(Role.of("FESTIVALLEITER"))).findFirst().orElse(null).getId();
-		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1",1, leiterId, 10.0, 10.0);
+		Festival festival = festivalManagement.newFestival(LocalDate.parse("2020-02-02"), LocalDate.parse("2020-02-05"),"Festival1",1, leiterId, 10.0, 10.0, 5);
 		stage.setFestival(festival);
 		Assertions.assertNotNull(stage.getFestival());
 		Assertions.assertEquals(festival, stage.getFestival());

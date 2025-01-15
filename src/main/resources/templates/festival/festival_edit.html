@@ -68,6 +68,8 @@
                     <select name="leiterId" id="Leiter" th:field="${festival.leiterId}" class="custom-dropdown">
                         <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().username}">name</option>
                     </select>
+                    <label for="wage">Gehalt des Leiters in €</label>
+                    <input id="wage" name="leiterWage" type="number" step="0.01" th:value="${festival.leiterWage.getNumber().doubleValue()}">
                     <button class="primary-button" type="submit">Aktualisieren</button>
                 </div>
             </form>

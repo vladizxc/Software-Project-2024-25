@@ -105,6 +105,7 @@
             <tr>
                 <th>Personal</th>
                 <th>Rolle</th>
+                <th>Gehalt in €</th>
                 <th>Löschen</th>
             </tr>
             </thead>
@@ -112,6 +113,7 @@
             <tr th:each="assignedAccount:${area.assignedUsers}">
                 <td th:text="${assignedAccount.getUserAccount().getUsername() != '' ? assignedAccount.getUserAccount().getUsername() : 'empty name'}">Personal</td>
                 <td th:text="${assignedAccount.getUserAccount().getRoles().stream().findFirst().orElse(null).toString()}">Role</td>
+                <td th:text="${area.getMoneyById(assignedAccount.getId()).getNumber()}">Salary</td>
                 <td>
                     <form action="/festival/areas/unassign" method="post" enctype="multipart/form-data">
                         <input type="hidden" name="id" th:value="${festival.id}">
@@ -136,6 +138,8 @@
                                 th:value="${user.getId()}">User1
                         </option>
                     </select>
+                    <label for="salary">Tagesgehalt</label>
+                    <input type="number" id="salary" name="salary" step="0.01">
                     <button class="primary-button" type="submit">Zuweisen</button>
                 </div>
             </form>
