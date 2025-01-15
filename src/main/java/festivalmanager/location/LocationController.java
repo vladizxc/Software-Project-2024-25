@@ -105,7 +105,7 @@ public class LocationController {
 
 		if(selectedLocation == null){
 			model.addAttribute("error", "Fehler beim auswählen der Location!");
-			return "add-location";
+			return "location";
 		}
 		model.addAttribute("selectedLocation", selectedLocation);
 		return "edit-location";

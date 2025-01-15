@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Transactional
@@ -114,8 +114,11 @@ public class LocationControllerIntegrationsTest {
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testEdit_locationIsNull() throws Exception {
 		Model model = new ExtendedModelMap();
-		Executable executable = () -> {locationController.edit(null, model);};
-		assertThrows(NullPointerException.class, executable, "Location must not be null");
+
+		String returnedView = locationController.edit(null, model);
+		assertTrue(model.containsAttribute("error"));
+		assertEquals("Fehler beim auswählen der Location!", model.getAttribute("error"));
+		assertEquals("location", returnedView);
 	}
 
 	@Test
@@ -135,7 +138,13 @@ public class LocationControllerIntegrationsTest {
 	@Test
 	@WithMockUser(roles = {"MANAGER", "PLANUNGSTEAMMITGLIED"})
 	void testChangeName_locationIsNull() throws Exception {
-		Assertions.assertThrows(NullPointerException.class, () -> {locationController.changeName(null, "123", new ExtendedModelMap());});
+		Model model = new ExtendedModelMap();
+		String returnedView = locationController.changeName(null, "lock", model);
+		assertTrue(model.containsAttribute("error"));
+		assertTrue(model.containsAttribute("selectedLocation"));
+		assertEquals("Fehler beim auswählen der Location!", model.getAttribute("error"));
+		assertEquals("edit-location", returnedView);
+
 	}
 
 	@Test
