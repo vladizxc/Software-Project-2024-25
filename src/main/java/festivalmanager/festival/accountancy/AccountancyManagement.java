@@ -259,6 +259,10 @@ public class AccountancyManagement {
 		return new Double[]{dayTicketProfit, campTicketProfit};
 	}
 
+	/**
+	 * a method to search all festivals to which the leiter was assigned
+	 * @return List with festivals
+	 */
 	public List<Festival> getFestivalsByLeiterId() {
 		Long leiterId = accountManagement.getAuthenticatedUserId();
 
@@ -272,6 +276,11 @@ public class AccountancyManagement {
 		return allFestival;
 	}
 
+	/**
+	 * a method to get all names of employees of the festival
+	 * @param festival
+	 * @return List with names
+	 */
 	public List<String> getEmployeeNamesOfFestival(Festival festival) {
 		List<FestivalUserAccount> employees = getEmployeesOfFestival(festival);
 		List<String> employeeNames = new ArrayList<>();
@@ -282,6 +291,11 @@ public class AccountancyManagement {
 		return employeeNames;
 	}
 
+	/**
+	 * a method to get all salaries per day of the employees of the festival
+	 * @param festival
+	 * @return List with day-salaries
+	 */
 	public List<Double> employeesSalaries(Festival festival) {
 		List<Double> salaries = new ArrayList<>();
 		for (FestivalUserAccount employye : this.getEmployeesOfFestival(festival)) {
@@ -290,6 +304,11 @@ public class AccountancyManagement {
 		return salaries;
 	}
 
+	/**
+	 * a method to get all salaries of the employees per festival
+	 * @param festival
+	 * @return List with festival-salaries
+	 */
 	public List<Double> employeesFestivalSalaries(Festival festival) {
 		List<Double> festivalSalaries = new ArrayList<>();
 		Long festivalDuration = this.getFestivalDurationInDays(festival);
@@ -299,6 +318,11 @@ public class AccountancyManagement {
 		return festivalSalaries;
 	}
 
+	/**
+	 * a method to get names of the resources of the festival
+	 * @param festival
+	 * @return List with names
+	 */
 	public List<String> resourcesNames(Festival festival) {
 		List<String> resourceNames = new ArrayList<>();
 		for (AssignedResourceAmount resource : this.getResourcesOfFestival(festival)) {
@@ -307,6 +331,11 @@ public class AccountancyManagement {
 		return resourceNames;
 	}
 
+	/**
+	 * a method to get price/resource of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> resourcesCosts(Festival festival) {
 		List<Double> resourcesCosts = new ArrayList<>();
 		for (AssignedResourceAmount resource : this.getResourcesOfFestival(festival)) {
@@ -315,6 +344,11 @@ public class AccountancyManagement {
 		return resourcesCosts;
 	}
 
+	/**
+	 * a method to get prices/resources of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> resourcesFestivalCosts(Festival festival) {
 		List<Double> resourcesCostsOfFestival = new ArrayList<>();
 		for (AssignedResourceAmount resource : this.getResourcesOfFestival(festival)) {
@@ -324,6 +358,11 @@ public class AccountancyManagement {
 		return resourcesCostsOfFestival;
 	}
 
+	/**
+	 * a method to get names of artists of the festival
+	 * @param festival
+	 * @return list with names
+	 */
 	public List<String> artistsNames(Festival festival) {
 		List<String> artistNames = new ArrayList<>();
 		for (Artist artist : getAllArtistsOfFestival(festival).keySet()) {
@@ -332,6 +371,11 @@ public class AccountancyManagement {
 		return artistNames;
 	}
 
+	/**
+	 * a method to get price/artist of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> artistsCosts(Festival festival) {
 		List<Double> artistsCosts = new ArrayList<>();
 		for (Artist artist : getAllArtistsOfFestival(festival).keySet()) {
@@ -341,6 +385,11 @@ public class AccountancyManagement {
 		return artistsCosts;
 	}
 
+	/**
+	 * a method to get prices/artists of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> artistsFestivalCosts(Festival festival) {
 		List<Double> artistsCostsOfFestival = new ArrayList<>();
 		for (Artist artist : getAllArtistsOfFestival(festival).keySet()) {
@@ -353,11 +402,21 @@ public class AccountancyManagement {
 		return artistsCostsOfFestival;
 	}
 
+	/**
+	 * a method to get all products with the amount that were sold
+	 * @param festival
+	 * @return a map with products-quantity
+	 */
 	public Map<Product, Integer> allSoldProducts(Festival festival) {
 		Lager lager = festival.getLager();
 		return lager.getSoldProducts();
 	}
 
+	/**
+	 * a method to get all names of the sold products
+	 * @param festival
+	 * @return list with names
+	 */
 	public List<String> allProductsNames(Festival festival) {
 		List<String> productNames = new ArrayList<>();
 		for (Product product : this.allSoldProducts(festival).keySet()) {
@@ -366,6 +425,11 @@ public class AccountancyManagement {
 		return productNames;
 	}
 
+	/**
+	 * a method to get price/sold product of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> productPrices(Festival festival) {
 		List<Double> productCosts = new ArrayList<>();
 		for (Product product : this.allSoldProducts(festival).keySet()) {
@@ -375,6 +439,11 @@ public class AccountancyManagement {
 		return productCosts;
 	}
 
+	/**
+	 * a method to get prices/sold products of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> productsCosts(Festival festival) {
 		List<Double> productsCosts = new ArrayList<>();
 		for (Product product : this.allSoldProducts(festival).keySet()) {
@@ -385,11 +454,21 @@ public class AccountancyManagement {
 		return productsCosts;
 	}
 
+	/**
+	 * a method to get all products with amount that were bought
+	 * @param festival
+	 * @return map with product-quantity
+	 */
 	public Map<Product, Integer> allBoughtProducts(Festival festival) {
 		Lager lager = festival.getLager();
 		return lager.getBoughtProducts();
 	}
 
+	/**
+	 * a method to get all names of the bought products of the festival
+	 * @param festival
+	 * @return list with names
+	 */
 	public List<String> allBoughtProductsNames(Festival festival) {
 		List<String> productNames = new ArrayList<>();
 		for (Product product : this.allBoughtProducts(festival).keySet()) {
@@ -398,6 +477,11 @@ public class AccountancyManagement {
 		return productNames;
 	}
 
+	/**
+	 * a method to get price/bought product of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> boughtProductPrices(Festival festival) {
 		List<Double> productPrices = new ArrayList<>();
 		Lager lager = festival.getLager();
@@ -408,6 +492,11 @@ public class AccountancyManagement {
 		return productPrices;
 	}
 
+	/**
+	 * a method to get prices/bought products of the festival
+	 * @param festival
+	 * @return list with prices
+	 */
 	public List<Double> boughtProductsCosts(Festival festival) {
 		List<Double> productsCosts = new ArrayList<>();
 		Lager lager = festival.getLager();

@@ -325,6 +325,10 @@ public class LagerManagement {
 		return watchers;
 	}
 
+	/**
+	 * method to get all Lager to wich the leiter was assigned
+	 * @return list with lager
+	 */
 	public List<Lager> getLagerByLeiterId(){
 		Long leiterId = accountManagement.getAuthenticatedUserId();
 
@@ -337,14 +341,32 @@ public class LagerManagement {
 		}
 		return allLager;
 	}
+
+	/**
+	 * getter for lager expenses of the lager
+	 * @param id
+	 * @return lager expenses
+	 */
 	public double getCateringExpenses(int id){
 		Lager lager = findLagerById(id);
 		return lager.getLagerExpenses();
 	}
+
+	/**
+	 * getter for catering revenue of the lager
+	 * @param id
+	 * @return catering revenue
+	 */
 	public double getCateringRevenue(int id){
 		Lager lager = findLagerById(id);
 		return lager.getCateringRevenue();
 	}
+
+	/**
+	 * getter for catering profit
+	 * @param id
+	 * @return catering profit
+	 */
 	public double getCateringProfit(int id){
 		Lager lager = findLagerById(id);
 		double lagerExpenses = lager.getLagerExpenses();
@@ -352,6 +374,10 @@ public class LagerManagement {
 		return cateringRevenue - lagerExpenses;
 	}
 
+	/**
+	 * method to synchronize lager with the inventory
+	 * @param id
+	 */
 	public void syncWithInventory(Integer id) {
 		Lager lager = findLagerById(id);
 		lager.getProductQuantityMap().clear();
@@ -361,6 +387,10 @@ public class LagerManagement {
 		});
 	}
 
+	/**
+	 * getter for lager repository
+	 * @return lager repository
+	 */
 	public LagerRepository getLagerRepository() {
 		return lagerRepository;
 	}
