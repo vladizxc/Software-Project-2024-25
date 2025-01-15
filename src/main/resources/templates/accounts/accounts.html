@@ -170,12 +170,14 @@
         <table class="choice-table">
             <tr>
                 <th>Benutzername</th>
+                <th>Rolle</th>
                 <th>Gehalt/Tag</th>
                 <th> </th>
                 <th> </th>
             </tr>
             <tr th:each="account : ${searchedUsers}">
                 <td th:text="${account.getUserAccount().getUsername()}">name</td>
+                <td th:text="${account.getUserAccount().getRoles().stream().findFirst().get()}">roles</td>
                 <td th:text="${account.getSalaryPerDay()}">salary</td>
                 <td>
                     <form th:action="@{/account/{id}/edit(id=${account.getId()})}"><button class="primary-button">Bearbeiten</button></form>
