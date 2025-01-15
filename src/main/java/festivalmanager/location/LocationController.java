@@ -103,7 +103,7 @@ public class LocationController {
 	@GetMapping("/locations/edit/{location}")
 	String edit(@PathVariable("location") Location selectedLocation, Model model) {
 
-		if(selectedLocation.equals(null)){
+		if(selectedLocation == null){
 			model.addAttribute("error", "Fehler beim auswählen der Location!");
 			return "add-location";
 		}
@@ -126,7 +126,7 @@ public class LocationController {
 			return "edit-location";
 		}
 
-		if(selectedLocation.equals(null)){
+		if(selectedLocation == null){
 			model.addAttribute("error", "Fehler beim auswählen der Location!");
 			model.addAttribute("selectedLocation", selectedLocation);
 			return "edit-location";
@@ -167,7 +167,7 @@ public class LocationController {
 			return "edit-location";
 		}
 
-		if(selectedLocation.equals(null)){
+		if(selectedLocation == null){
 			model.addAttribute("error", "Fehler beim auswählen der Location!");
 			model.addAttribute("selectedLocation", selectedLocation);
 			return "edit-location";
@@ -194,7 +194,7 @@ public class LocationController {
 	 */
 	@PostMapping("locations/edit/{location}/delete")
 	String delete(@PathVariable("location") Location selectedLocation, Model model) {
-		if(selectedLocation.equals(null)){
+		if(selectedLocation == null){
 			model.addAttribute("error", "Fehler beim auswählen der Location!");
 			return "edit-location";
 		}
