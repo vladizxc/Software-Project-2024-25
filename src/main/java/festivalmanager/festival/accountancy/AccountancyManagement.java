@@ -58,7 +58,6 @@ public class AccountancyManagement {
 	 * @return List<FestivalUserAccount> employees
 	 */
 	public List<FestivalUserAccount> getEmployeesOfFestival(Festival festival) {
-
 		List<FestivalUserAccount> employees = new ArrayList<>();
 
 		//add festivalleiter
@@ -101,23 +100,13 @@ public class AccountancyManagement {
 	 * @return double totalSalary
 	 */
 	public double getTotalSalariesOfFestival(Festival festival) {
-
-		//Salary of all employees
-		double totalSalary = 0;
-
-		List<FestivalUserAccount> employees = this.getEmployeesOfFestival(festival);
-
-		for (FestivalUserAccount employee : employees) {
-			totalSalary += employee.getSalaryPerDayNumber().doubleValue();
-		}
-
-		Long festivalDurationInDays = this.getFestivalDurationInDays(festival);
-
-		totalSalary *= festivalDurationInDays;
-
-		return totalSalary;
+		return festival.getAreas().stream()
+			.map(area -> area.getWagemap().stream()
+				.map(wageEntry -> wageEntry.getWage().getNumber().doubleValue())
+				.reduce(0.0, Double::sum)
+			).reduce(0.0, Double::sum)
+			* this.getFestivalDurationInDays(festival);
 	}
-
 	/**
 	 * Returns a List of all Assigned Resources of a Festival
 	 *
