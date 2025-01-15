@@ -552,11 +552,12 @@ public class FestivalController {
 	@PreAuthorize("hasAnyRole('MANAGER', 'PLANUNGSTEAMMITGLIED')")
 	public String assignUser(@RequestParam("id") int id, Model model,
 							 @RequestParam("areaId") UUID areaId,
-							 @RequestParam("user")Long user) {
+							 @RequestParam("user")Long user,
+							 @RequestParam("salary")Double salaryPerDay) {
 		Festival festival = festivalManagement.findById(id);
 		@Valid
 		Area area = festival.findAreaById(areaId);
-		area.assignUser(accountManagement.findById(user).orElse(null));
+		area.assignUser(accountManagement.findById(user).orElse(null), salaryPerDay);
 		festivalManagement.updateFestival(festival);
 		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}

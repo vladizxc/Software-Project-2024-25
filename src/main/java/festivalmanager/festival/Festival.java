@@ -3,10 +3,14 @@ package festivalmanager.festival;
 import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.area.Area;
 import festivalmanager.festival.lager.Lager;
-import jakarta.persistence.*;
 
 import java.util.stream.Collectors;
 import festivalmanager.festival.lineup.Lineup;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 
 import java.io.IOException;
 import java.nio.file.Files;
