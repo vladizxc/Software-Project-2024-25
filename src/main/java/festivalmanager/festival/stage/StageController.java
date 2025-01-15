@@ -1,9 +1,6 @@
 package festivalmanager.festival.stage;
 
-import festivalmanager.artist.ArtistManagement;
-import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.lineup.LineupEntry;
-import festivalmanager.festival.lineup.LineupManagement;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

@@ -3,7 +3,12 @@ package festivalmanager.festival.stage;
 import com.mysema.commons.lang.Assert;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.lineup.LineupEntry;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 import java.util.ArrayList;
 import java.util.List;

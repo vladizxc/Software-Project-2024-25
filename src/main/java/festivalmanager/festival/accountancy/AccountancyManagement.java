@@ -9,21 +9,17 @@ import festivalmanager.festival.area.Area;
 import festivalmanager.festival.area.AssignedResourceAmount;
 import festivalmanager.festival.lager.Lager;
 import festivalmanager.festival.lager.LagerManagement;
-import festivalmanager.festival.lager.LagerManagement;
 import festivalmanager.festival.lineup.Lineup;
 import festivalmanager.festival.lineup.LineupEntry;
-import festivalmanager.festival.lineup.LineupManagement;
 import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.time.Interval;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.money.MonetaryAmount;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;

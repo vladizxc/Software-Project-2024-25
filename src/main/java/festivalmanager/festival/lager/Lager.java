@@ -1,30 +1,22 @@
 package festivalmanager.festival.lager;
 
-import festivalmanager.catering.CatalogService;
-import festivalmanager.catering.CateringCatalog;
-import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
 import festivalmanager.festival.Festival;
-import jakarta.persistence.*;
-import org.intellij.lang.annotations.JdkConstants;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import org.javamoney.moneta.Money;
 import org.jetbrains.annotations.NotNull;
-import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
-import static org.salespointframework.core.Currencies.EURO;
 
 /**
  * class that provides the whole logic of the Lager.
