@@ -27,7 +27,7 @@
         <tr th:each="festival : ${festival}">
             <td th:text="${festival.getName()}">id</td>
             <td>
-                <form th:action="@{catering_accountancy/{festivalId}(festivalId=${festival.getId()})}"><button class="view-button">Anzeigen</button></form>
+                <form th:action="@{/accountancy/festival/{festivalId}(festivalId=${festival.getId()})}"><button class="view-button">Anzeigen</button></form>
             </td>
         </tr>
     </table>

@@ -122,31 +122,62 @@ public class Lager {
 
 	}
 
+	/**
+	 * a method to get buy-price of the product
+	 * @param product
+	 * @return a number in money
+	 */
 	public Money getPrice(Product product){
 		Assert.notNull(product, "Product cannot be null");
 		return prices.get(product);
 	}
 
+	/**
+	 * a method to get products with their current quantities
+	 * @return map product-quantity
+	 */
 	public Map<Product, Quantity> getProductQuantityMap() {
 		return productQuantityMap;
 	}
 
+	/**
+	 * a method to get products with their buy prices
+	 * @return map product-money
+	 */
 	public Map<Product, Money> getPrices() {
 		return prices;
 	}
 
+	/**
+	 * a method to get products with their minimal quantities
+	 * @return map product-quantity
+	 */
 	public Map<Product, Quantity> getMinStockLevels() {
 		return minStockLevels;
 	}
 
+	/**
+	 * getter for lager id
+	 * @return int id
+	 */
 	public Integer getId() {
 		return this.id;
 	}
 
+	/**
+	 * method to get quantity of product
+	 * @param product
+	 * @return quantity
+	 */
 	public Quantity getQuantity(Product product){
 		return productQuantityMap.get(product);
 	}
 
+	/**
+	 * method to update the sold-product-map: counts how many products were sold
+	 * @param product
+	 * @param quantity
+	 */
 	public void updateSoldProducts(Product product, Quantity quantity) {
 		int oldAmount = 0;
 		if (soldProducts.containsKey(product)) {
@@ -158,10 +189,19 @@ public class Lager {
 		this.soldProducts.put(product, newAmount);
 	}
 
+	/**
+	 * method to get all sold products with amount
+	 * @return map product-amount
+	 */
 	public Map<Product, Integer> getSoldProducts() {
 		return soldProducts;
 	}
 
+	/**
+	 * method to update bought-products-map: counts how many products were bought for lager
+	 * @param product
+	 * @param number
+	 */
 	public void updateBoughtProducts(Product product, int number) {
 		int oldAmount = 0;
 		if (boughtProducts.containsKey(product)) {
@@ -173,20 +213,42 @@ public class Lager {
 		this.boughtProducts.put(product, newAmount);
 	}
 
+	/**
+	 * method to get all bought products with amount
+	 * @return map product-amount
+	 */
 	public Map<Product, Integer> getBoughtProducts() {
 		return boughtProducts;
 	}
 
+	/**
+	 * setter for lager expenses
+	 * @param lagerExpenses
+	 */
 	public void setLagerExpenses(double lagerExpenses) {
 		this.lagerExpenses += lagerExpenses;
 	}
 
+	/**
+	 * getter for lager expenses
+	 * @return lager expenses
+	 */
 	public double getLagerExpenses() {
 		return lagerExpenses;
 	}
+
+	/**
+	 * setter for catering revenue
+	 * @param cateringRevenue
+	 */
 	public void setCateringRevenue(double cateringRevenue) {
 		this.cateringRevenue += cateringRevenue;
 	}
+
+	/**
+	 * getter for catering revenue
+	 * @return catering revenue
+	 */
 	public double getCateringRevenue() {
 		return cateringRevenue;
 	}

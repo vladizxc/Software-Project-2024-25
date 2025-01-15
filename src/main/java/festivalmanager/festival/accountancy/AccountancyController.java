@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 
 @Controller
-@PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSTEAMMITGLIED')")
+//@PreAuthorize("hasRole('MANAGER') || hasRole('FESTIVALLEITER') || hasRole('PLANUNGSTEAMMITGLIED')")
 public class AccountancyController {
 	private final Accountancy accountancy;
 	private final FestivalManagement festivalManagement;
@@ -46,6 +47,11 @@ public class AccountancyController {
 								 TicketManagement ticketManagement,
 								 AccountancyManagement accountancyManagement,
 								 LagerManagement lagerManagement) {
+		Assert.notNull(accountancy, "accountancy must not be null");
+		Assert.notNull(festivalManagement, "festivalManagement must not be null");
+		Assert.notNull(ticketManagement, "ticketManagement must not be null");
+		Assert.notNull(accountancyManagement, "accountancyManagement must not be null");
+		Assert.notNull(lagerManagement, "lagerManagement must not be null");
 		this.accountancy = accountancy;
 		this.festivalManagement = festivalManagement;
 		this.ticketManagement = ticketManagement;
@@ -59,29 +65,25 @@ public class AccountancyController {
 	 * @return "accountancy"
 	 */
 	@GetMapping("/accountancy")
-
+	@PreAuthorize("hasRole('MANAGER') || hasRole('PLANUNGSTEAMMITGLIED')")
 	public String accountancy(Model model) {
 		Streamable<Festival> festivals = festivalManagement.findAll();
-		double revenue = 0;
-		double expenses = 0;
-
-		for (AccountancyEntry entry : accountancy.findAll()){
-			if (entry.isRevenue()){
-				revenue += entry.getValue().getNumber().doubleValueExact();
-			} else if (entry.isExpense()){
-				expenses += entry.getValue().getNumber().doubleValueExact();
-			}
-		}
-
-		double profit = revenue - expenses;
-
-		model.addAttribute("revenue", revenue);
-		model.addAttribute("expenses", expenses);
-		model.addAttribute("profit", profit);
 		model.addAttribute("festivals", festivals);
-
 		return "accountancy";
 	}
+
+	/**
+	 * getmapping for the catering-accountancy
+	 * @param model
+	 * @return "catering-accountancy"
+	 */
+	@GetMapping("/catering_accountancy")
+	@PreAuthorize("hasRole('FESTIVALLEITER')")
+	public String cateringAccountancy(Model model) {
+		model.addAttribute("festival", accountancyManagement.getFestivalsByLeiterId());
+		return "catering-accountancy";
+	}
+
 
 	/**
 	 * Shows the accountancy of all festivals together
@@ -143,6 +145,7 @@ public class AccountancyController {
 		double totalEarnings = totalProfitTickets + totalProfitCatering;
 		Double[] totalEarningsAsList = {totalExpenseCatering, totalRevenueCatering};
 		model.addAttribute("totalEarnings", totalEarnings);
+		model.addAttribute("totalEarningsAsList", totalEarningsAsList);
 
 		double total = totalEarnings - totalSpendings;
 		model.addAttribute("total", total);

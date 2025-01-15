@@ -4,14 +4,12 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.security.SecureRandom;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -61,8 +59,12 @@ public class LocationController {
 	 */
 	@PostMapping("/locations/add/new")
 	String addNewLocation(@RequestParam("name") String newName, @ModelAttribute("address") String address, @RequestParam("capacity") int capacity, Model model) {
-		Assert.notNull(newName, "Name must not be null");
-		Assert.notNull(address, "Address must not be null");
+
+		if(newName.trim().isEmpty() || address.trim().isEmpty()){
+			model.addAttribute("error", "Es dürfen keine Felder leer sein!");
+			return "add-location";
+		}
+
 		int secureRandomId = LocationRepository.secureRandom.nextInt(1_000_000);
 		Set<String> names = new HashSet<>();
 		for (Location location : locationRepository.findAll()) {
@@ -100,7 +102,11 @@ public class LocationController {
 	 */
 	@GetMapping("/locations/edit/{location}")
 	String edit(@PathVariable("location") Location selectedLocation, Model model) {
-		Assert.notNull(selectedLocation, "Location must not be null");
+
+		if(selectedLocation == null){
+			model.addAttribute("error", "Fehler beim auswählen der Location!");
+			return "location";
+		}
 		model.addAttribute("selectedLocation", selectedLocation);
 		return "edit-location";
 	}
@@ -113,8 +119,19 @@ public class LocationController {
 	 */
 	@PostMapping("/locations/edit/{location}/change-name")
 	String changeName(@PathVariable("location") Location selectedLocation, @RequestParam("name") String newName, Model model) {
-		Assert.notNull(selectedLocation, "Location must not be null");
-		Assert.notNull(newName, "Name must not be null");
+
+		if(newName.trim().isEmpty()){
+			model.addAttribute("error", "Das Namensfeld darf nicht leer sein!");
+			model.addAttribute("selectedLocation", selectedLocation);
+			return "edit-location";
+		}
+
+		if(selectedLocation == null){
+			model.addAttribute("error", "Fehler beim auswählen der Location!");
+			model.addAttribute("selectedLocation", selectedLocation);
+			return "edit-location";
+		}
+
 		Set<String> names = new HashSet<>();
 		for (Location location : locationRepository.findAll()) {
 			names.add(location.getName());
@@ -142,9 +159,20 @@ public class LocationController {
 	 * @return "redirect:/locations/edit/" + selectedLocation.getId()
 	 */
 	@PostMapping("locations/edit/{location}/change-address")
-	String changeAddress(@PathVariable("location") Location selectedLocation, @RequestParam("address") String address) {
-		Assert.notNull(selectedLocation, "Location must not be null");
-		Assert.notNull(address, "Address must not be null");
+	String changeAddress(@PathVariable("location") Location selectedLocation, @RequestParam("address") String address, Model model) {
+
+		if(address.trim().isEmpty()){
+			model.addAttribute("error", "Das Adressfeld darf nicht leer sein!");
+			model.addAttribute("selectedLocation", selectedLocation);
+			return "edit-location";
+		}
+
+		if(selectedLocation == null){
+			model.addAttribute("error", "Fehler beim auswählen der Location!");
+			model.addAttribute("selectedLocation", selectedLocation);
+			return "edit-location";
+		}
+
 		selectedLocation.setAddress(address);
 		locationRepository.save(selectedLocation);
 		return "redirect:/locations/edit/" + selectedLocation.getId();
@@ -165,8 +193,11 @@ public class LocationController {
 	 * @return "redirect:/locations"
 	 */
 	@PostMapping("locations/edit/{location}/delete")
-	String delete(@PathVariable("location") Location selectedLocation) {
-		Assert.notNull(selectedLocation, "Location must not be null");
+	String delete(@PathVariable("location") Location selectedLocation, Model model) {
+		if(selectedLocation == null){
+			model.addAttribute("error", "Fehler beim auswählen der Location!");
+			return "edit-location";
+		}
 		locationRepository.delete(selectedLocation);
 		return "redirect:/locations";
 	}
