@@ -10,7 +10,6 @@ import festivalmanager.festival.ticket.Ticket;
 import festivalmanager.festival.ticket.TicketManagement;
 import festivalmanager.festival.lager.LagerManagement;
 import org.salespointframework.accountancy.Accountancy;
-import org.salespointframework.accountancy.AccountancyEntry;
 import org.salespointframework.catalog.Product;
 import org.springframework.data.util.Streamable;
 import org.springframework.http.HttpStatus;
@@ -23,9 +22,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import javax.money.MonetaryAmount;
-import java.net.DatagramPacket;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 

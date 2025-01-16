@@ -13,7 +13,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -55,19 +54,17 @@ public class AccountController {
 
 	/**
 	 * getmapping for the login Page
-	 * @param model
 	 * @return "redirect:/login"
 	 */
 	@GetMapping("/login")
-	public String getLoginPage(Model model){return "redirect:/login";}
+	public String getLoginPage(){return "redirect:/login";}
 
 	/**
 	 * redirects the user to his dashboard, depending on permissions and roles
-	 * @param model
 	 * @return "redirect:/manager-dashboard" if the user is a manager, "default_dashboard" if the user is not a manager
 	 */
 	@GetMapping("/default-dashboard")
-	public String homePage(Model model) {
+	public String homePage() {
 		return "default_dashboard";
 	}
 
@@ -164,16 +161,8 @@ public class AccountController {
 	@PreAuthorize("hasRole('MANAGER')")
 	String handleRegistration(@Valid RegistrationForm form, Model model){
 
-		Money salaryPerDay = Money.of(form.getSalaryPerDay(), "EUR");
-
-		if(form.getSalaryPerDay().doubleValue() <= 0){
-			model.addAttribute("error", "Das Gehalt darf nicht 0 oder negativ sein!");
-			addModelAttributesRegister(model, form);
-			return "accounts/register";
-		}
-
 		try {
-			accountManagement.createFestivalUserAccount(form.getUsername(), form.getPassword(), form.getRole(), salaryPerDay);
+			accountManagement.createFestivalUserAccount(form.getUsername(), form.getPassword(), form.getRole(), Money.of(1, "EUR"));
 		}catch(java.lang.IllegalArgumentException e){
 			//name ist schon vergeben
 			model.addAttribute("error", "Benutzername ist bereits vergeben!");
@@ -207,7 +196,6 @@ public class AccountController {
 
 		model.addAttribute("editForm", form);
 		model.addAttribute("userName", festivalUserAccount.getUserAccount().getUsername());
-		model.addAttribute("currentSalary", festivalUserAccount.getSalaryPerDayNumber().toString());
 		model.addAttribute("userId", festivalUserAccount.getId());
 
 		return "accounts/edit_user";
@@ -256,16 +244,16 @@ public class AccountController {
 			}
 		}
 
-		if(form.getSalaryPerDay() != null) {
-			String editResult = editSalary(form, model, festivalUserAccount);
-			if (editResult != null) {
-				return editResult;
-			}
-		}
-
 		return "redirect:/accounts";
 	}
 
+	/**
+	 * Helper method to change the Username of an account
+	 * @param form
+	 * @param model
+	 * @param festivalUserAccount
+	 * @return
+	 */
 	private String editUserName(EditForm form, Model model, FestivalUserAccount festivalUserAccount) {
 		if(accountManagement.findByUsername(form.getUsername()) != null){
 			addModelAttributesEdit(model, form, festivalUserAccount);
@@ -289,6 +277,13 @@ public class AccountController {
 		return null;
 	}
 
+	/**
+	 * Helper method to change the password of an account
+	 * @param form
+	 * @param model
+	 * @param festivalUserAccount
+	 * @return
+	 */
 	private String editPassword(EditForm form, Model model, FestivalUserAccount festivalUserAccount) {
 		try {
 			userAccountManagement.changePassword(festivalUserAccount.getUserAccount(), Password.UnencryptedPassword.of(form.getPassword()));
@@ -304,32 +299,6 @@ public class AccountController {
 		return null;
 	}
 
-	private String editSalary(EditForm form, Model model, FestivalUserAccount festivalUserAccount) {
-		Money newSalary = Money.of(form.getSalaryPerDay(), "EUR");
-
-		//check if input is zero or negative
-		if(form.getSalaryPerDay().doubleValue() <= 0){
-			model.addAttribute("error", "Das Gehalt darf nicht 0 oder negativ sein!");
-			addModelAttributesEdit(model, form, festivalUserAccount);
-			return "accounts/edit_user";
-		}
-
-		try {
-			festivalUserAccount.setSalaryPerDay(newSalary);
-		}catch(java.lang.IllegalArgumentException e) {
-			model.addAttribute("error", e.getMessage());
-			addModelAttributesEdit(model, form, festivalUserAccount);
-			return "accounts/edit_user";
-		} catch(Exception e){
-			model.addAttribute("error", "Ein unerwarteter Fehler ist aufgetreten: " + e.getMessage());
-			addModelAttributesEdit(model, form, festivalUserAccount);
-			return "accounts/edit_user";
-		}
-
-		accountManagement.save(festivalUserAccount);
-		return null;
-	}
-
 
 	/**
 	 * function to prevent repeating code for the softfails
@@ -340,7 +309,6 @@ public class AccountController {
 	private void addModelAttributesEdit(Model model, EditForm form, FestivalUserAccount festivalUserAccount){
 		model.addAttribute("editForm", form);
 		model.addAttribute("userName", festivalUserAccount.getUserAccount().getUsername());
-		model.addAttribute("currentSalary", festivalUserAccount.getSalaryPerDayNumber().toString());
 		model.addAttribute("userId", festivalUserAccount.getId());
 	}
 

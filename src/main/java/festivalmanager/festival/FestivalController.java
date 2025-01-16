@@ -164,8 +164,8 @@ public class FestivalController {
 			model.addAttribute("error","bitte valides Datum eingeben");
 			return getFestivalCreator(model, festivalCreateForm);
 		}
-		if (festivalCreateForm.getName().isEmpty()) {
-			model.addAttribute("error","bitte Namen eingeben");
+		if (festivalCreateForm.getName().trim().isEmpty()) {
+			model.addAttribute("error","Bitte Namen eingeben");
 			return getFestivalCreator(model, festivalCreateForm);
 		}
 		if (festivalCreateForm.getLeiterWage().doubleValue() <= 0.0){
@@ -243,11 +243,11 @@ public class FestivalController {
 			LocalDate test1 = LocalDate.parse(startDate, formatter);
 			LocalDate test2 = LocalDate.parse(endDate, formatter);
 		}catch (Exception e){
-			model.addAttribute("error","bitte valides Datum eingeben");
+			model.addAttribute("error","Bitte valides Datum eingeben");
 			return getFestivalEditor(model, id);
 		}
-		if (name.isEmpty()) {
-			model.addAttribute("error","bitte Namen eingeben");
+		if (name.trim().isEmpty()) {
+			model.addAttribute("error","Bitte Namen eingeben");
 			return getFestivalEditor(model, id);
 		}
 		if (leiterWage.doubleValue() <= 0.0){
@@ -463,7 +463,18 @@ public class FestivalController {
 							 @RequestParam("type") String type,
 							 @RequestParam("id") int id) {
 		Festival festival = festivalManagement.findById(id);
+
 		model.addAttribute("festival", festival);
+		if(capacity == null){
+			model.addAttribute("error", "Kapazität darf nicht leer sein!");
+			return getAreaCreator(model,id);
+		}
+
+		if(name.trim().isEmpty()){
+			model.addAttribute("error", "Name darf nicht leer sein!");
+			return getAreaCreator(model,id);
+		}
+
 		try {
 			Area area = new Area(name, Area.AreaType.valueOf(type), capacity, festival);
 			festival.addArea(area);
@@ -521,6 +532,11 @@ public class FestivalController {
 			model.addAttribute("error", e.getMessage());
 			return editArea(model,id,areaId);
 		}
+
+		if(name.trim().isEmpty()){
+			model.addAttribute("error","Name darf nicht leer sein!");
+			return editArea(model,id,areaId);
+		}
 		return "redirect:/festival/edit/areas/" + id + "/" + areaId;
 	}
 
@@ -565,6 +581,10 @@ public class FestivalController {
 							 @RequestParam("areaId") UUID areaId,
 							 @RequestParam("user")Long user,
 							 @RequestParam("salary")Double salaryPerDay) {
+		if(salaryPerDay <= 0){
+			model.addAttribute("salary_error", "Gehalt darf nicht 0 oder negativ sein!");
+			return editArea(model, id, areaId);
+		}
 		Festival festival = festivalManagement.findById(id);
 		@Valid
 		Area area = festival.findAreaById(areaId);

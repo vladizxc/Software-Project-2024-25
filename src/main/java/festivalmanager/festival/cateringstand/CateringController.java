@@ -4,12 +4,9 @@ package festivalmanager.festival.cateringstand;
 import festivalmanager.catering.CatalogService;
 import festivalmanager.catering.Food;
 import festivalmanager.catering.InventoryService;
-import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
 import festivalmanager.festival.lager.Lager;
 import festivalmanager.festival.lager.LagerManagement;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
@@ -24,8 +21,12 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
-import org.springframework.validation.Errors;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import javax.money.MonetaryAmount;
@@ -53,7 +54,12 @@ public class CateringController {
 	 * @param userAccountManagement
 	 * @param lagerManagement
 	 */
-	public CateringController(FestivalManagement festivalManagement, CatalogService catalogService, InventoryService inventoryService, OrderManagement<Order> orderManagement, UserAccountManagement userAccountManagement, LagerManagement lagerManagement) {
+	public CateringController(FestivalManagement festivalManagement,
+							  CatalogService catalogService,
+							  InventoryService inventoryService,
+							  OrderManagement<Order> orderManagement,
+							  UserAccountManagement userAccountManagement,
+							  LagerManagement lagerManagement) {
 		Assert.notNull(catalogService, "CateringCatalog must not be null!");
 		Assert.notNull(inventoryService, "UniqueInventory must not be null!");
 		Assert.notNull(orderManagement, "OrderManagement must not be null!");
@@ -87,7 +93,8 @@ public class CateringController {
 	}
 
 	@GetMapping("/cart/{cartId}")
-	String catering(Model model, @ModelAttribute Cart cart, @PathVariable("cartId") Integer id) {
+	String catering(Model model, @ModelAttribute Cart cart,
+					@PathVariable("cartId") Integer id) {
 		model.addAttribute("catalog", catalogService.getAllProducts());
 		Map<Product, Quantity> productsQuantities = inventoryService.getAllProductsWithQuantities();
 		model.addAttribute("productsQuantities", productsQuantities);
@@ -102,7 +109,10 @@ public class CateringController {
 	 * @return "redirect:/cart"
 	 */
 	@PostMapping("/cart/{cartId}/add")
-	String addFood(@RequestParam("pid")Product.ProductIdentifier productId, @RequestParam("number") int number, @ModelAttribute Cart cart, @PathVariable("cartId") Integer id) {
+	String addFood(@RequestParam("pid")Product.ProductIdentifier productId,
+				   @RequestParam("number") int number,
+				   @ModelAttribute Cart cart,
+				   @PathVariable("cartId") Integer id) {
 		Assert.notNull(productId, "ProductId must not be null!");
 		int amount = number <= 0 ? 1 : number;
 		Food food = catalogService.getProduct(productId).orElseThrow();
@@ -117,7 +127,9 @@ public class CateringController {
 	 * @return "redirect:/cart"
 	 */
 	@PostMapping("/cart/{cartId}/remove")
-	String removeFood(@RequestParam("pid")String productId, @ModelAttribute Cart cart, @PathVariable("cartId") Integer id) {
+	String removeFood(@RequestParam("pid")String productId,
+					  @ModelAttribute Cart cart,
+					  @PathVariable("cartId") Integer id) {
 		Assert.notNull(productId, "ProductId must not be null!");
 		cart.removeItem(productId);
 		return "redirect:/cart/" + id;
@@ -129,7 +141,8 @@ public class CateringController {
 	 * @return "redirect:/cart"
 	 */
 	@PostMapping("/cart/{cartId}/remove-all")
-	String removeAllFood(@ModelAttribute Cart cart, @PathVariable("cartId") Integer id) {
+	String removeAllFood(@ModelAttribute Cart cart,
+						 @PathVariable("cartId") Integer id) {
 		cart.clear();
 		return "redirect:/cart/" + id;
 	}
@@ -142,7 +155,9 @@ public class CateringController {
 	 * @return "redirect:/cart"
 	 */
 	@PostMapping("/cart/{cartId}/update")
-	String updateCart(@RequestParam("pid")String productId, long number,@ModelAttribute Cart cart, @PathVariable("cartId") Integer id){
+	String updateCart(@RequestParam("pid")String productId,
+					  long number,@ModelAttribute Cart cart,
+					  @PathVariable("cartId") Integer id){
 		Assert.notNull(productId, "ProductId must not be null!");
 		long amount = number < 0 ? 1 : number;
 
@@ -170,7 +185,11 @@ public class CateringController {
 	 */
 	@PostMapping("/cart/{cartId}/buy")
 	@PreAuthorize("hasRole('CATERINGPERSONAL')")
-	String buyFood(@ModelAttribute Cart cart, Model model, Authentication authentication, RedirectAttributes redirectAttributes, @PathVariable("cartId") Integer id) {
+	String buyFood(@ModelAttribute Cart cart,
+				   Model model,
+				   Authentication authentication,
+				   RedirectAttributes redirectAttributes,
+				   @PathVariable("cartId") Integer id) {
 		if (cart.isEmpty()) {
 			model.addAttribute("error", "cart is empty");
 			return "redirect:/cart/" + id;
@@ -178,7 +197,8 @@ public class CateringController {
 		Lager lager = lagerManagement.findLagerById(id);
 		Optional<UserAccount> optionalUserAccount = userAccountManagement.findByUsername(authentication.getName());
 
-		UserAccount userAccount = optionalUserAccount.orElseThrow(() -> new IllegalArgumentException("Kein Benutzerkonto für den Benutzernamen '" + authentication.getName() + "' gefunden."));
+		UserAccount userAccount = optionalUserAccount.orElseThrow(()
+			-> new IllegalArgumentException("Kein Benutzerkonto für den Benutzernamen '" + authentication.getName() + "' gefunden."));
 
 		Order order = new Order(userAccount, Cash.CASH);
 

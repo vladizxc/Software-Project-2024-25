@@ -23,15 +23,15 @@
             <div class="form-section">
                 <input type="hidden" name="id" th:value="${festival.id}">
                 <label for="capacity">Kapazität</label>
-                <input type="number" name="capacity" id="capacity" step="1">
+                <input type="number" name="capacity" id="capacity" step="1" required>
             </div>
             <div class="form-section">
                 <label for="name">Name</label>
-                <input id="name" type="text" name="name">
+                <input id="name" type="text" name="name" required>
             </div>
            <div class="form-section">
                <label for="type">Wähle den Bereichtyp:</label>
-               <select id="type" name="type" class="custom-dropdown">
+               <select id="type" name="type" class="custom-dropdown" required>
                    <option value="CAMPING">Camping-Bereich</option>
                    <option value="STAGE">Bühnen-Bereich</option>
                    <option value="CATERING">Catering-Bereich</option>

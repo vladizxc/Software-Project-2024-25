@@ -23,27 +23,27 @@
             <h1>Neues Festival</h1>
             <div class="form-section">
                 <label for="date">Zeitraum</label>
-                <input type="date" name="startDate" id="date">
+                <input type="date" name="startDate" id="date" required>
                 -
-                <input type="date" name ="endDate">
+                <input type="date" name ="endDate" required>
             </div>
             <div class="form-section">
                 <label for="name">Name</label>
-                <input id="name" type="text" name="name">
+                <input id="name" type="text" name="name" required>
             </div>
             <div class="form-section">
                 <label for="location">Location auswählen:</label>
-                <select id="location" name="location" class="custom-dropdown">
+                <select id="location" name="location" class="custom-dropdown" required>
                     <option th:each="location: ${locations}" th:value="${location.id}" th:text="${location.name}">name</option>
                 </select>
             </div>
             <div class="form-section">
                 <label for="Leiter">Festivalleiter</label>
-                <select name="festivalLeiter" id="Leiter" class="custom-dropdown">
+                <select name="festivalLeiter" id="Leiter" class="custom-dropdown" required>
                     <option th:each="leit: ${leiter}" th:value="${leit.getId()}" th:text="${leit.getUserAccount().getUsername()}">name</option>
                 </select>
                 <label for="wage">Gehalt des Leiters in €</label>
-                <input id="wage" name="leiterWage" type="number" step="0.01">
+                <input id="wage" name="leiterWage" type="number" step="0.01" required>
                 <button class="primary-button" type="submit"> Erstellen </button>
             </div>
 

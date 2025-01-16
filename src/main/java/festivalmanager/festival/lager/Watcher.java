@@ -5,10 +5,10 @@ import festivalmanager.festival.messenger.Messenger;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
+import static festivalmanager.festival.accounts.AccountManagement.UserRole.FESTIVALLEITER;
 /**
  * part of the Observer Pattern (Concrete Subscriber)
  */
-import static festivalmanager.festival.accounts.AccountManagement.UserRole.FESTIVALLEITER;
 @Component
 public class Watcher implements LagerWatcher {
 

@@ -1,6 +1,10 @@
 package festivalmanager.festival.accounts;
 
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.UserAccount;
 
@@ -34,14 +38,4 @@ public class FestivalUserAccount{
 	public Long getId() { return this.id; }
 
 	public UserAccount getUserAccount(){ return this.userAccount; }
-
-	public Number getSalaryPerDayNumber() { return this.salaryPerDay.getNumber(); }
-
-	public Money getSalaryPerDay() { return this.salaryPerDay; }
-
-	public void setSalaryPerDay(Money newSalary){
-		this.salaryPerDay = newSalary;
-	}
-
-	public void setUserAccount(UserAccount userAccount){ this.userAccount = userAccount; }
 }

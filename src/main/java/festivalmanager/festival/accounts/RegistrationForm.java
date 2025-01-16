@@ -12,8 +12,7 @@ public class RegistrationForm extends UserForm{
 	 */
 	public RegistrationForm(@NotEmpty String username,
 							@NotEmpty String password,
-							@NotEmpty UserRole role,
-							@NotEmpty Number salaryPerDay) {
-		super(username, password, role, salaryPerDay);
+							@NotEmpty UserRole role) {
+		super(username, password, role);
 	}
 }
