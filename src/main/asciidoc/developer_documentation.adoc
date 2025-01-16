@@ -474,3 +474,6 @@ image::./images/Sequence_Diagrams/sd Nachricht an Benutzergruppe senden (FL-_BG)
 
 [[class_diagram]]
 image::./images/Sequence_Diagrams/sd Nachricht senden (Benutzer-_FL).png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Nachrichten senden von Benutzer an Festivalleiter", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd_accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für die Umsatzanzeige", align=center]
