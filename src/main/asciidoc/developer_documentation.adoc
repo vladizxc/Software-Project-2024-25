@@ -101,14 +101,13 @@ Dies soll sowohl für jedes einzelne festival, als auch für die Gesamtbilanz m�
 
 
 === Produktnutzung
-Dieses System dient der Verwaltung der einzelnen Bereiche, Bühnen und Personal, sowie Tickets Erwerb und Entwertung, eines zu verwaltenden Festivals. +
-Zusätzlich können nicht registrierte Nutzer, z.B. Gäste des Festivals, die Software nutzen um eine Übersicht von Gelände und Lineups zu erhalten. +
-Die Software soll auf eimen Server ausgeführt werden und somit über das Internet 24/7 für Personal und Gäste erreichbar sein.
+Dieses System dient der Verwaltung der verschiedenen Bereiche, Bühnen und des Personals sowie dem Kauf und der Entwertung von Tickets eines zu verwaltenden Festivals.
+Zusätzlich können nicht registrierte Benutzer, z.B. Gäste des Festivals, die Software nutzen, um sich einen Überblick über das Gelände und das Lineup zu verschaffen.
+Die Software soll auf einem Server laufen und somit für Mitarbeiter und Gäste 24/7 über das Internet erreichbar sein.
 
-Die primären Nutzer des Systems sind Personal, Manager und Leiter des Festivals die im Rahmen ihres Jobs mit der Software vertraut gemacht werden sollten. Sekundäre Nutzer wie die Gäste des Festivals sollen ohne großen Anspruch an ihre technischen Fähigkeiten das System verwenden können.
+Die primären Nutzer des Systems sind die Mitarbeiter (Sicherheit, Catering, etc.), Manager und Leiter des Festivals, die im Rahmen ihrer Arbeit mit der Software vertraut gemacht werden sollen. Sekundäre Nutzer, wie z.B. die Gäste des Festivals, sollen das System ohne große Anforderungen an ihre technischen Fähigkeiten nutzen können.
 
-Es ist keine technische Instandhaltung für die Software vorgesehen. Alle nötigen Daten werden in Datenbanken gespeichert welche mit der Software allein abgerufen werden können.
-
+Für die Software ist keine technische Wartung vorgesehen. Alle notwendigen Daten werden in Datenbanken gespeichert, die mit der Software allein abgerufen werden können.
 
 == Kontextabgrenzung
 Dieses Kontextdiagramm soll den Gesamtüberblick über das System verschaffen, in dem es die Grenzen des Systems definiert sowie beteiligte Akteure identifiziert.
@@ -121,38 +120,39 @@ image::./images/Kontextdiagramm.png[context diagram, 100%, 100%, pdfwidth=100%, 
 [cols="1h,4"]
 |===
 |Qualitätsziel |Lösungsansatz
-|Warbarkeit a|
+|Wartbarkeit a|
 
 * *Modularität:* +
-Die Anwendung ist aus mehreren, bestmöglich getrennten, Elementen gebaut. Dadurch hat das ausfallen eines einzelnen Elements einen geringeren Einfluss auf die gesamte anwendung
+Die Anwendung ist aus mehreren Elementen gebaut, welche teilweise voneinander abhängig sind. Dadurch hat das Ausfallen eines einzelnen Elementes einen geringeren Einfluss auf die gesamte Anwendung
 * *Wiederverwendbarkeit:* +
-Die Anwendung ist in sinnvollen Blöcken unterteilt um Anwendungsintern die Möglichkeit zu bieten, dass verschiedene Elemente die gleichen Blöcke nutzen können.
+Die Anwendung ist sinnvoll in Blöcke unterteilt um Anwendungsintern die Möglichkeit zu bieten, dass verschiedene Elemente die gleichen Methoden nutzen können
 
 |Nutzbarkeit a|
 * *Intuitivität:* +
-Die einzelnen Funktionen der Anwendung sind intuitiv benannt und Nutzereingaben sind entsprechend beschriftet.
+Die einzelnen Funktionen der Anwendung sind intuitiv benannt und Nutzereingaben sind entsprechend beschriftet oder mit Platzhaltern verseht
 * *Fehlerschutz:* +
-Die Anwendung wurde weitgehend so konfiguriert das Nutzerfehler abgefangen und bearbeitet werden.
+Die Anwendung wurde weitgehend so konfiguriert das Nutzerfehler abgefangen und verarbeitet werden. Häufig werden fehlerhafte Nutzereingaben grafisch berichtigt
+* *Ästhetik:* +
+Die Anwendung wurde grafisch bewusst gestaltet und liefert eine angemessene grafische Benutzeroberfläche für den Anwender
 |Sicherheit a|
 * *Vertraulichkeit:* +
-Es wird sicher gestellt, dass im System nur Nutzer mit den entsprechenden Berechtigungen, Zugang auf bestimmte Funktionen haben.
+Es wird sicher gestellt, dass im System nur Nutzer mit den entsprechenden Berechtigungen Zugang auf Funktionen haben
 * *Integrität:* +
-Unerwünschete Änderungen von Daten werden durch entsprechend vergebene Berechtigungen verhindert.
+Unerwünschete Änderungen von Daten werden durch entsprechend vergebene Berechtigungen verhindert
 |funktionelle Eignung a|
-* Basisfunktionalität ist implementiert
+* Anwendung funktioniert den Anforderungen des Kundens entsprechend
 |Zuverlässigkeit a|
 * *Errorhandling:* +
-Wichtige Prozesse haben Errorhandling um auf Fehler und falsche Eingaben des Nutzers zu reagieren
+Jegliche Eingaben und Prozesse des Benutzers werden vom System überprüft und weisen diesen auf Fehler hin. Falls Fehler vorkommen, kann die Anwendung vollständig wieder hergestellt werden
 |Leistungs & Effizienz a|
-* Anwendung wird auf einzelnem Rechner gehostet, dadurch nie hohe Belastung
-* Java als Sprache ist Ressourcen arm
+* Java als Sprache ist Ressourcenarm
+* Geringe Verwendung von JavaScript, dadurch kommt Clientseitig geringe Belastung zustande
 |Kompatibilität a|
 * *Webanwendung:* +
-Anwendung läuft im Browser
-
+Anwendung läuft in Chrome und Firefox, welche mit Android, Linux, Windows, etc. kompatibel sind.
 |Übertragbarkeit a|
 * *Webanwendung:* +
-Anwendung läuft im Browser
+Anwendung läuft in Chrome und Firefox, welche auch übertragbar sind auf andere Systeme wie Android, Linux, Windows, etc.
 
 |===
 
@@ -162,27 +162,32 @@ Die Top-Level-Architektur zeigt die wichtigsten Komponenten des Systems und dere
 image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
 
 === Entwurfsentscheidungen
-* Verwendete Muster +
-Für die Benachrichtigung bei Unterschreiten einer Mindestanzahl an Lagerbestand muss dem Festivalleiter eine Benachrichtigung gesendet werden. Dafür eignet sich ein Observer.
+
 
 ==== Verwendete Muster +
-* Spring MVC +
-* Proxy Pattern +
+* Spring MVC: Verwendet in allen Controllern +
+* Proxy Pattern: Verwendet für Repository als Management-Services +
+* Observer: Für die Benachrichtigung bei Unterschreiten einer Mindestanzahl im Lagerbestand muss dem Festivalleiter eine Benachrichtigung gesendet werden. Dafür wurde ein Observer-Pattern verwendet +
+* Factory: Um Nachrichten im Messenger-Frontend zu rendern +
 
 ==== Persistenz
+Die Anwendung muss von einem Server gehostet werden und konstant runnen. Nach Beendigung der Anwendung werden Daten verloren gehen.
+
 ==== Benutzeroberfläche
+Die Dialoglandkarte gibt einen groben Überblick über den Verlauf des Programmes und verschafft dem Nutzer die Möglichkeit, eine gesuchte Funktion schneller zu finden.
+
 [[dialogue_map]]
-image::./images/Dialog_Map.png[dialog map, 100%, 100%, pdfwidth=100%, title= "Dialog Map des {project_name}'s", align=center]
+image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title= "Dialog Map des {project_name}", align=center]
 
 ==== Verwendung externer Frameworks
 
 [options="header", cols="1,2,3"]
 |===
 |Externes Package |Verwendet von |Warum
-|Spring Boot |allgemeine Verwendung |...
-|Spring Data JPA |Persistenz |...
+|Spring Boot |allgemeine Verwendung |Kundenwunsch
+|Spring Data JPA |Persistenz |Kundenwunsch
 |Spring Security |Authentifizierung |z.B. Authentifizierung von Manager-Login
-|Salespoint Framework|allgemeine Verwendungen|z.B. Accountmanagment Anwendungen
+|Salespoint Framework|allgemeine Verwendungen|z.B. Accountmanagment Anwendungen, Kundenwunsch
 |JavaMoney | CateringCatalog | Preise für Produkte beim Catering
 |===
 
@@ -190,17 +195,19 @@ image::./images/Dialog_Map.png[dialog map, 100%, 100%, pdfwidth=100%, title= "Di
 
 === Package-Diagramm
 [options="header"]
+Das Package-Diagramm verschafft dem Benutzer einen Überblick über die Packages der Anwendung und ihre Beziehungen.
 [[component_diagram]]
-image::./images/packageDiagram.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
+image::./images/packageDiagram.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}", align=center]
 
 === Entwurfsklassendiagramme der einzelnen Packages +
+Klassendiagramme stellen einen Überblick über die einzelnen Klassen und ihre Packages dar. Dabei werden "Dependencies, uses, etc." veranschaulicht.
 
 ==== Cateringstand
 [[class_diagram]]
 image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Cateringstands", align=center]
 
-
 [cols='1h,4']
+[options="header"]
 |===
 |Klasse/Enumeration     |Beschreibung
 |CateringController     |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
@@ -208,19 +215,22 @@ image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, ti
 
 ==== CateringCatalog
 [[class_diagram]]
-image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des CateringCatalogs", align=center]
+image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package CateringCatalogs", align=center]
 
 [cols='1h,4']
+[options="header"]
 |===
 |Klasse/Enumeration     |Beschreibung
 |Food                   |Implementiert Klasse, deren Objekte Produkte im System repräsentieren
 |CateringCatalog        |Implementiert Interface Catalog, in dem Objekte der Klasse Food als Produkte vorliegen
 |CateringDatainitializer|Initialisiert Objekte der Klasse Food und speichert sie im Catalog
+|InventoryManagement     |
+|CatalogService     |
 |===
 
 ==== Lager
 [[context_diagram]]
-image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Lagers", align=center]
+image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lagers", align=center]
 
 
 
@@ -228,15 +238,19 @@ image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "En
 [cols='1h,4']
 |===
 |Klasse/Enumeration     |Beschreibung
-|LagerInitializer       |Initialisiert einLager, wo die Anzahl von Objekten der Klasse Food gespeichert ist
-|Lager                  |Eine Klasse, die Logik des Lagers beinhaltet
-|LagerController        |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|LagerInitializer       |Initialisiert ein Lager, in dem die Anzahl von Objekten der Klasse Food gespeichert wird
+|Lager                  |Klasse, welche die Logik des Lagers beinhaltet
+|LagerController        |Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|LagerWatcher     |
+|LagerManagement    |
+|LagerRepository     |
+|Watcher     |
 
 |===
 
 ==== Accountancy
 [[context_diagram]]
-image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Lagers", align=center]
+image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Accountancy", align=center]
 
 
 
@@ -244,27 +258,29 @@ image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, titl
 [cols='1h,4']
 |===
 |Klasse/Enumeration           |Beschreibung
-|AccountancyController        |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|AccountancyController        |Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|AccountancyManagement     |
 
 |===
 
-==== Resourcen
+==== Ressourcen
 [[class_diagram]]
-image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Ressourcen", align=center]
 
 [options="header"]
 [cols='1h,4']
 |===
 |Klasse/Enumeration         |Beschreibung
-|Resource                   |Klasse die eine Ressource darstellt
-|ResourceController         |Verarbeitet http-Anfragen interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
+|Resource                   |Klasse, die eine Ressource darstellt
+|ResourceController         |Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
 |ResourceCatalog            |In dieser Klasse werden alle im System angelegten Ressourcen gespeichert
-|ResourceManagement         |gibt access zum ResourceCatalog und Speichert die verfügbaren Mengen
+|ResourceManagement         |Gibt Zugriff zum ResourceCatalog und Speichert die verfügbaren Mengen
+|ResourceDataInitializer     |Initialisiert Ressourcen beim Start der Anwendung
 |===
 
 ==== Festival
 [[class_diagram]]
-image::./images/festival_package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+image::./images/festival_package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Festival", align=center]
 
 [options="header"]
 [cols='1h,4']
@@ -275,11 +291,14 @@ image::./images/festival_package.jpg[context diagram, 100%, 100%, pdfwidth=100%,
 |FestivalRepository         |In dieser Klasse werden alle im System angelegten festivals gespeichert
 |FestivalDataInitializer    |Legt beim starten der Application neue festivals an
 |FestivalManagement         |Proxy für FestivalRepository
+|FestivalCreateForm         |Erstellt eine Form zum Abfangen der Daten zum Erstellen eines Festivals
+|InterceptorHelper          |Fügt den UnreadNotificationInterceptor zur Anwendung hinzu
+
 |===
 
 ==== Accounts
 [[class_diagram]]
-image::./images/CD_Accounts.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Accountsystem", align=center]
+image::./images/CD_Accounts.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Accounts", align=center]
 
 [options="header"]
 [cols='1h,4']
@@ -292,6 +311,7 @@ image::./images/CD_Accounts.jpg[context diagram, 100%, 100%, pdfwidth=100%, titl
 |AccountManagement      |Ist für das Erstellen, Löschen und Bearbeiten einzelner Benutzer verantwortlich, sowie das Anzeigen aller gerade angelegten Nutzer
 |AccountDataInitializer |Legt beim Starten der Application Initial neue Benutzer an.
 |AccountRepository      |In dieser Klasse werden alle im System angelegten Benutzer gespeichert
+|FestivalUserAccount    |Erstellt FestivalUserAccount, welcher ein Festivalspezifisches Gehalt hat
 |===
 
 
@@ -316,26 +336,26 @@ image::./images/CD_Artist.jpg[context diagram, 100%, 100%, pdfwidth=100%, title=
 
 ==== Lineup
 [[class_diagram]]
-image::./images/CD_Lineup.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
+image::./images/CD_Lineup.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
 
 [options="header"]
 [cols='1h,4']
 |===
 |Klasse/Enumeration         |Beschreibung
-|Lineup                   | Implementiert Lineup Klasse und relevante Funktionen
+|Lineup                   | Implementiert Lineup Klasse und die relevanten Funktionen
 |LineupEntry              | Implementiert LineupEntry Klasse (ein Eintrag in einem Lineup) und relevante Funktionen
 |LineupDataInitializer    | Legt beim Starten der Application Initial neue Lineups an.
 |LineupRepository         | In dieser Klasse werden alle im System angelegten Lineups gespeichert
 |LineupManagement         | Ist für das Erstellen, Ausgeben, Löschen und Bearbeiten einzelner Lineups verantwortlich
-|LineupController         | Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
-|LineupForm               | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von Lineups)
-|LineupEntryForm          | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum erstellen von LineupEntries)
-|EditForm                 | Eine Klasse welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum bearbeiten von Lineups)
+|LineupController         | Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
+|LineupForm               | Eine Klasse, welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum Erstellen von Lineups)
+|LineupEntryForm          | Eine Klasse, welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum Erstellen von LineupEntries)
+|EditForm                 | Eine Klasse, welche den Nutzen hat, die Daten aus input Feldern richtig an andere Klassen zu übergeben (zum Bearbeiten von Lineups)
 |===
 
 ==== Ticket
 [[class_diagram]]
-image::./images/Ticket.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Ticketsystem", align=center]
+image::./images/Ticket.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Ticket", align=center]
 
 [options="header"]
 [cols='1h,4']
@@ -348,31 +368,32 @@ image::./images/Ticket.png[context diagram, 100%, 100%, pdfwidth=100%, title= "E
 |Ticket                 |Implementiert Ticket Klasse und relevante Funktionen
 |TicketType             |Enum, der zwischen Camping und Tageskarte unterscheidet
 |VerficationForm        |Implementiert Klasse zum Überprüfen der Gültigkeit von Ticketdaten
+|TicketRenderer         |Rendert Tickets als PDF
 |===
 
 ==== Location
 [[class_diagram]]
-image::./images/Location.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Ticketsystem", align=center]
+image::./images/Location.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Location", align=center]
 
 [options="header"]
 [cols='1h,4']
 |===
 |Klasse/Enumeration         |Beschreibung
 |LocationController         |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
-|Location                   |Klasse die eine Location darstellt
+|Location                   |Klasse, die eine Location darstellt
 |LocationRepository         |In dieser Klasse werden alle im System angelegten Locations gespeichert
 |===
 
-==== Stage
+==== Bühne
 [[class_diagram]]
-image::./images/Stage.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Ticketsystem", align=center]
+image::./images/Stage.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Bühne", align=center]
 
 [options="header"]
 [cols='1h,4']
 |===
 |Klasse/Enumeration         |Beschreibung
 |StageController            |Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
-|Stage                      |Klasse die eine Bühne darstellt
+|Stage                      |Klasse, die eine Bühne darstellt
 |StageRepository            |In dieser Klasse werden alle im System angelegten Bühnen gespeichert
 |StageManagement            |Ist für das Erstellen, Speichern, Löschen und Bearbeiten einzelner Bühnen verantwortlich
 |StageDatainitializer       |Legt beim Starten der Application Initial neue Bühnen an.
@@ -380,24 +401,26 @@ image::./images/Stage.png[context diagram, 100%, 100%, pdfwidth=100%, title= "En
 
 ==== Messenger
 [[class_diagram]]
-image::./images/messenger.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
+image::./images/messenger.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Messenger", align=center]
 
 [options="header"]
 [cols='1h,4']
 |===
-|Klasse/Enumeration             |Beschreibung
+|Klasse/Enumeration             | Beschreibung
 |Messenger                      | Service um Nachrichten zu senden und zu empfangen
-|UnreadNotificationInterceptor  | fügt dem model ein Attribut hinzu um ungelesene nachrichten darzustellen
+|UnreadNotificationInterceptor  | Fügt dem model ein Attribut hinzu um ungelesene nachrichten darzustellen
 |UiSender                       | Klasse die einen Chat eines Nutzers repräsentiert
 |MessageRepository              | In dieser Klasse werden alle im System vorhandenen Nachrichten gespeichert
 |Message                        | Eine einzelne Nachricht im System
 |MessengerController            | Verarbeitet http-Anfragen, interpretiert die eingehenden Daten und gibt entsprechende Antworten zurück
-|Message.SenderType             | unterscheidet die Art von Nachricht
+|Message.MessageType            | Unterscheidet die Art der Nachricht
+|UIMessage                      | Repräsentiert Nachricht im Messenger-Frontend
+|UIMessageFactory               | Speichert Nutzer, um UIMessages zu erstellen
 |===
 
 ==== Area
 [[class_diagram]]
-image::./images/Area_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lineup", align=center]
+image::./images/Area_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Area", align=center]
 
 [options="header"]
 [cols='1h,4']
@@ -405,6 +428,7 @@ image::./images/Area_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, tit
 |Klasse/Enumeration             |Beschreibung
 |Area                           | Klasse die einen Bereich des Festivals darstellt
 |AssignedResourceAmount         | Klasse zum Speichern der Menge in der Eine recource einem Festival zugeordnet ist
+|WageEntry                      | Speichert Gehalt für einen Angestellten in einer Area
 |===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
@@ -436,4 +460,17 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 == Laufzeitsicht
 * Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
 
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd_leiter_observer.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Observer-Pattern bei Leiterbenachrichtigung", align=center]
 
+[[class_diagram]]
+image::./images/sd_festival_create.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Erstellen eines Festivals", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd Nachricht senden (FL-_Benutzer).png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Nachrichten senden von Festivalleiter zu Benutzer", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd Nachricht an Benutzergruppe senden (FL-_BG).png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Nachrichten senden an Benutzergruppen", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd Nachricht senden (Benutzer-_FL).png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Nachrichten senden von Benutzer an Festivalleiter", align=center]
