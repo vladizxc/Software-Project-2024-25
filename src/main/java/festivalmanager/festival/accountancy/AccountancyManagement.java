@@ -92,7 +92,6 @@ public class AccountancyManagement {
 
 	/**
 	 * Returns the total paycheck value for every employee of that festival
-	 *
 	 * @param festival
 	 * @return double totalSalary
 	 */
