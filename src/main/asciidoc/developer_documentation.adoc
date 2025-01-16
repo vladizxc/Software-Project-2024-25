@@ -189,9 +189,9 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 |Spring Security |Authentifizierung |z.B. Authentifizierung von Manager-Login
 |Salespoint Framework|allgemeine Verwendungen|z.B. Accountmanagment Anwendungen, Kundenwunsch
 |Salespoint Useraccounts|Messenger, Accounts, Accountmanager, ...|Für jegliche Anwendung die Benutzer benötigt. Allgemein um Nutzerprofile zu erstellen und zu verwalten.
-|Salespoint Catalog|Catering, Umsatzübersicht, Künstlersystem,...|Für jegliche Anwendungen die eine Auswahl von Produkten/ Kaufbaren Objekten erstellet, speichert und konfiguriert.
-|Salespoint Inventory| Catering, Lager| Um ein konfigurierbares Lager für das Catering System zu erstellen.
-|JavaMoney | CateringCatalog | Preise für Produkte beim Catering
+|Salespoint Catalog|Catering, Umsatzübersicht, Künstlersystem, ...|Für jegliche Anwendungen die eine Auswahl von Produkten/ Kaufbaren Objekten erstellet, speichert und konfiguriert.
+|Salespoint Inventory|Catering, Lager |Um ein konfigurierbares Lager für das Catering System zu erstellen.
+|JavaMoney |CateringCatalog |Preise für Produkte beim Catering
 |===
 
 == Bausteinsicht
