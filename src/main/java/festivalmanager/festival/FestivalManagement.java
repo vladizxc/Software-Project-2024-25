@@ -1,8 +1,6 @@
 package festivalmanager.festival;
 
-import festivalmanager.festival.lager.Lager;
 import org.javamoney.moneta.Money;
-import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 
