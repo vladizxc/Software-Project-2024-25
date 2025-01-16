@@ -250,7 +250,7 @@ image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, titl
 
 ==== Resourcen
 [[class_diagram]]
-image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm eines Festivalplans", align=center]
+image::./images/resource_package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm für das resources package", align=center]
 
 [options="header"]
 [cols='1h,4']

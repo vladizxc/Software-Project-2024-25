@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.money.Monetary;
-import java.math.BigDecimal;
 
 @Controller
 @PreAuthorize("hasRole('PLANUNGSTEAMMITGLIED')|| hasRole('MANAGER')")
