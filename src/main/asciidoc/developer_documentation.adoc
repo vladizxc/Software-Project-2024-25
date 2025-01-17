@@ -227,8 +227,8 @@ image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, 
 |Food                   |Implementiert Klasse, deren Objekte Produkte im System repräsentieren
 |CateringCatalog        |Implementiert Interface Catalog, in dem Objekte der Klasse Food als Produkte vorliegen
 |CateringDatainitializer|Initialisiert Objekte der Klasse Food und speichert sie im Catalog
-|InventoryManagement     |
-|CatalogService     |
+|InventoryManagement     |Gibt Zugriff zum UniqueInventory und speichert die verfügbaren Mengen an Produkten
+|CatalogService     | Gibt Zugriff zum CateringCatalog und dient zur Erstellung von neuen Produkten
 |===
 
 ==== Lager
@@ -244,10 +244,10 @@ image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "En
 |LagerInitializer       |Initialisiert ein Lager, in dem die Anzahl von Objekten der Klasse Food gespeichert wird
 |Lager                  |Klasse, welche die Logik des Lagers beinhaltet
 |LagerController        |Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
-|LagerWatcher     |
-|LagerManagement    |
-|LagerRepository     |
-|Watcher     |
+|LagerWatcher     | Interface, das eine Methode zum Überwachen des Lagers definiert (Observer-Pattern)
+|LagerManagement    | Dient der Bearbeitung und Verwaltung einzelner Lager
+|LagerRepository     |Speichert erstellten Lager im System
+|Watcher     |Klasse, das LagerWatcher-Interface implementiert (Observer-Pattern)
 
 |===
 
@@ -262,8 +262,7 @@ image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, titl
 |===
 |Klasse/Enumeration           |Beschreibung
 |AccountancyController        |Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
-|AccountancyManagement     |
-
+|AccountancyManagement     | Holt Informationen einzelner Klassen, um eine finanzielle Übersicht zu bilden
 |===
 
 ==== Ressourcen
