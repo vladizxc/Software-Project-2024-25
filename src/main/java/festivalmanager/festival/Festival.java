@@ -23,6 +23,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * class representing a festival
+ */
 @Entity
 public class Festival {
 	@Id
@@ -275,6 +278,11 @@ public class Festival {
 		dates.add(endDate);
 		return dates;
   }
+
+	/**
+	 * adds a lineup to the festival
+	 * @param lineup to be added
+	 */
 	public void addLineup(Lineup lineup){
 		lineups.add(lineup);
 	}

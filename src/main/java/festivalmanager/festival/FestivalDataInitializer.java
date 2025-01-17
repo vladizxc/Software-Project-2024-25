@@ -13,6 +13,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
+/**
+ * adds festivals to the database when Application is run
+ */
 @Component
 @Order(10)
 class FestivalDataInitializer implements DataInitializer {
@@ -20,6 +23,12 @@ class FestivalDataInitializer implements DataInitializer {
 	private final FestivalManagement festivalManagement;
 	private final AccountManagement accountManagement;
 
+	/**
+	 * constructor
+	 * @param festivalManagement
+	 * @param locationRepository
+	 * @param accountManagement
+	 */
 	public FestivalDataInitializer(FestivalManagement festivalManagement, LocationRepository locationRepository, AccountManagement accountManagement) {
 		this.festivalManagement = festivalManagement;
 		this.locationRepository = locationRepository;

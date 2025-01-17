@@ -7,6 +7,9 @@ import jakarta.persistence.ManyToOne;
 
 import java.util.UUID;
 
+/**
+ * represents a resource assigned to an area
+ */
 @Entity
 public class AssignedResourceAmount {
 	@ManyToOne
@@ -24,6 +27,10 @@ public class AssignedResourceAmount {
 		this.amount = 1;
 		this.uuid = UUID.randomUUID();
 	}
+
+	/**
+	 * empty constructor for reflection
+	 */
 	public AssignedResourceAmount(){
 		this.uuid = UUID.randomUUID();
 	}

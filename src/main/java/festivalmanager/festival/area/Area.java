@@ -3,7 +3,15 @@ package festivalmanager.festival.area;
 import festivalmanager.festival.accounts.FestivalUserAccount;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.resources.Resource;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 import org.javamoney.moneta.Money;
 import org.salespointframework.useraccount.Role;
@@ -13,8 +21,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * represents a desginated area of a festival
+ */
 @Entity
 public class Area {
+	/**
+	 * represents the type of the area
+	 */
 	public enum AreaType {
 		CATERING("CATERING"),
 		STAGE("STAGE"),
@@ -55,6 +69,9 @@ public class Area {
 	@Id
 	UUID id;
 
+	/**
+	 * empty constructor for reflection
+	 */
 	public Area() {
 	}
 
@@ -147,6 +164,11 @@ public class Area {
 		return assignedUsers;
 	}
 
+	/**
+	 * gets the Wage of an Employee asigned to a festival
+	 * @param userId of the festivaluseraccount
+	 * @return wage of the user
+	 */
 	public Money getMoneyById(Long userId){
 		return wagemap.stream()
 			.filter(wageEntry -> wageEntry.getUserId() != null && wageEntry.getUserId().equals(userId))

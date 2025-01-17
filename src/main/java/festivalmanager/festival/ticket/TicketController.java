@@ -19,6 +19,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.UUID;
 
+/**
+ * controller for the ticket functionality of the festival manager
+ */
 @Controller
 
 public class TicketController {
@@ -95,9 +98,6 @@ public class TicketController {
 			return "ticket";
 		}
 		if (ticketManagement.findByFestivalId(festivalID).stream().count() >= festivalManagement.getCapacityOfId(festivalID)){
-//			throw new IllegalArgumentException("Kapazität zu niedrig");
-//			model.addAttribute("", "Keine Tickets mehr verfügbar");
-//			return ticket(model, ticketForm, new FestivalSubmitForm(festivalID.toString()));
 			FestivalSubmitForm festivalSubmitForm2 = new FestivalSubmitForm(ticketForm.getFestivalId());
 			Errors result2 = new DirectFieldBindingResult(festivalSubmitForm, "festivalSubmitForm");
 			result.rejectValue("festivalId", "CapacityExceeded");
@@ -226,5 +226,10 @@ public class TicketController {
 		model.addAttribute("festival", festival);
 		return "ticket";
 	}
+
+	/**
+	 * Class to represent festival selection form from "ticket" view
+	 * @param festivalId id of the festival being selected
+	 */
 	public record FestivalSubmitForm(@NotEmpty String festivalId) {}
 }

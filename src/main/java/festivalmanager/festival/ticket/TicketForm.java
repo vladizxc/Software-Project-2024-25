@@ -2,6 +2,9 @@ package festivalmanager.festival.ticket;
 
 import jakarta.validation.constraints.NotEmpty;
 
+/**
+ * Class to represent ticket creation form from "ticket" view
+ */
 public class TicketForm {
 	private final @NotEmpty String name, date, festivalId;
 

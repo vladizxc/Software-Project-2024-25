@@ -8,6 +8,7 @@
 |===
 |Version | Bearbeitungsdatum   | Autor 
 |1.0.0 |04.12.2024 |Gustav Marten Saft
+|2.0.0 |17.01.2025 |Gustav Marten Saft
 |===
 
 
@@ -159,7 +160,7 @@ Anwendung läuft in Chrome und Firefox, welche auch übertragbar sind auf andere
 === Softwarearchitektur
 Die Top-Level-Architektur zeigt die wichtigsten Komponenten des Systems und deren Beziehungen zueinander. Sie soll die grundlegende Funktionsweise und Zusammensetzung erklären.
 [[component_diagram]]
-image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
+image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponentendiagramm des {project_name}'s", align=center]
 
 === Entwurfsentscheidungen
 
@@ -177,7 +178,7 @@ Die Anwendung muss von einem Server gehostet werden und konstant runnen. Nach Be
 Die Dialoglandkarte gibt einen groben Überblick über den Verlauf des Programmes und verschafft dem Nutzer die Möglichkeit, eine gesuchte Funktion schneller zu finden.
 
 [[dialogue_map]]
-image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title= "Dialog Map des {project_name}", align=center]
+image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title= "Dialoglandkarte des {project_name}", align=center]
 
 ==== Verwendung externer Frameworks
 
@@ -189,9 +190,42 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 |Spring Security |Authentifizierung |z.B. Authentifizierung von Manager-Login
 |Salespoint Framework|allgemeine Verwendungen|z.B. Accountmanagment Anwendungen, Kundenwunsch
 |Salespoint Useraccounts|Messenger, Accounts, Accountmanager, ...|Für jegliche Anwendung die Benutzer benötigt. Allgemein um Nutzerprofile zu erstellen und zu verwalten.
-|Salespoint Catalog|Catering, Umsatzübersicht, Künstlersystem,...|Für jegliche Anwendungen die eine Auswahl von Produkten/ Kaufbaren Objekten erstellet, speichert und konfiguriert.
-|Salespoint Inventory| Catering, Lager| Um ein konfigurierbares Lager für das Catering System zu erstellen.
-|JavaMoney | CateringCatalog | Preise für Produkte beim Catering
+|Salespoint Catalog|Catering, Umsatzübersicht, Künstlersystem, ...|Für jegliche Anwendungen die eine Auswahl von Produkten/ Kaufbaren Objekten erstellt, speichert und konfiguriert.
+|Salespoint Inventory|Catering, Lager, Resources |Um ein konfigurierbares Lager für das Catering System zu erstellen.
+|JavaMoney |Catering, Artist, Accounts ... |Wird genutzt um Preise festzulegen.
+|Salespoint Interval |Artist, Accountancy, Lineup |z.B. wird verwendet, um Buchungszeiträume für einen Künstler zu speichern und zu überprüfen, ob eine neue Buchung mit bestehenden Buchungen überschneidet.
+|Java-Time |Artist, Lineup, Messenger, Ticket |Es wird genutzt, um Start- und Endzeitpunkte für Buchungen zu definieren.
+|Jakarta Persistence| Artist, Catering, Accounts ... |Wird verwendet,  um Java-Objekte in einer relationalen Datenbank zu speichern.
+|Jakarta Validation | Artist, Accounts, Lineup, Messenger, Ticket ... |Stellt sicher, dass ein übergebenes Formular automatisch validiert wird.
+|Salespoint Datainitializer |Alle Packages, in denen eine Dataintializer-Klasse implementiert ist |Es wird genutzt, um beim Anwendungsstart automatisch Daten in die Datenbank einzufügen.
+|Salespoint Quantity |Catering, Lager, Resources |Wird genutzt, um Bestände zu verwalten und zu aktualisieren.
+|Salespoint Accountancy| Accountancy |Stellt eine Buchhaltungskomponente bereit.
+|Salespoint Useraccount| Accounts, Catering, Messenger |Umgang mit Benutzern im System/Verwaltung Benutzerkonten.
+|Salespoint Order | Catering |Wird genutzt, um Bestellungen darzustellen und Warenkörbe sowie einzelne Produkte in einem Warenkorb zu modellieren.
+|Salespoint Payment | Catering | Ein Zahlungsmodul (z.B. Cash)
+|Jakarta Servlet |Messenger, Ticket |Wird verwendet, um HTTP-Anfragen und -Antworten in einer Java-Webanwendung zu verwalten.
+|Thymeleaf |Allgemein |Wird verwendet, um dynamische Werte für das Template bereitzustellen.
+|xhtmlrenderer | Ticket |Wird verwendet, um HTML-Tickets als PDF-Datei zu rendern.
+|Java IO | Ticket |Wird verwendet, um die generierte PDF-Tickets zu speichern
+|===
+
+==== Abweichung vom Pflichtenheft
+
+[options="header", cols="1,3"]
+|===
+|Pflichtenheft Unterpunkt   |Unterschied
+|Use Cases                  |Manager hat viele zusätzliche Berechtigungen. Knopf-Bezeichnungen unterscheiden sich zum fertigen UI
+|UC023                      |Festivalleiter-Bezahlung muss ebenfalls angegeben werden
+|UC024                      |Mietobjekte werden zu Bereichen statt Festivals zugeordnet
+|F0303                      |Das Festival kann visualisiert werden, nicht die Locations
+|F0304                      |Es ist nicht die Location-Karte, sondern Festival-Karte
+|F0306                      |Mietobjekte werden den Bereichen des Festivals, nicht der Location zugeordnet
+|F0307                      |Das Layout des Festivals kann bearbeitet werden, nicht das Layout der Locations
+|F0308                      |Bereiche sind an Festivals, nicht Locations gebunden
+|AT0013                     |Es gibt keinen Reiter Verkaufszahlen, sie werden im Reiter Umsatz angezeigt
+|AT0020                     |Accounts können nicht deaktiviert, aber gelöscht werden
+|AT0023 - 0025              |Künstler, Locations und Mietobjekte werden seperat gehandhabt
+|AT0026                     |Nur Sicherheitspersonal kann Tickets überprüfen
 |===
 
 == Bausteinsicht
@@ -200,14 +234,14 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 [options="header"]
 Das Package-Diagramm verschafft dem Benutzer einen Überblick über die Packages der Anwendung und ihre Beziehungen.
 [[component_diagram]]
-image::./images/packageDiagram.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}", align=center]
+image::./images/packageDiagram.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Packagediagramm des {project_name}'s ", align=center]
 
 === Entwurfsklassendiagramme der einzelnen Packages +
 Klassendiagramme stellen einen Überblick über die einzelnen Klassen und ihre Packages dar. Dabei werden "Dependencies, uses, etc." veranschaulicht.
 
 ==== Cateringstand
 [[class_diagram]]
-image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Cateringstands", align=center]
+image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Package Cateringstand", align=center]
 
 [cols='1h,4']
 [options="header"]
@@ -218,7 +252,7 @@ image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, ti
 
 ==== CateringCatalog
 [[class_diagram]]
-image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package CateringCatalogs", align=center]
+image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package CateringCatalog", align=center]
 
 [cols='1h,4']
 [options="header"]
@@ -227,13 +261,13 @@ image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, 
 |Food                   |Implementiert Klasse, deren Objekte Produkte im System repräsentieren
 |CateringCatalog        |Implementiert Interface Catalog, in dem Objekte der Klasse Food als Produkte vorliegen
 |CateringDatainitializer|Initialisiert Objekte der Klasse Food und speichert sie im Catalog
-|InventoryManagement     |
-|CatalogService     |
+|InventoryManagement     |Gibt Zugriff zum UniqueInventory und speichert die verfügbaren Mengen an Produkten
+|CatalogService     | Gibt Zugriff zum CateringCatalog und dient zur Erstellung von neuen Produkten
 |===
 
 ==== Lager
 [[context_diagram]]
-image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lagers", align=center]
+image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lager", align=center]
 
 
 
@@ -244,10 +278,10 @@ image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "En
 |LagerInitializer       |Initialisiert ein Lager, in dem die Anzahl von Objekten der Klasse Food gespeichert wird
 |Lager                  |Klasse, welche die Logik des Lagers beinhaltet
 |LagerController        |Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
-|LagerWatcher     |
-|LagerManagement    |
-|LagerRepository     |
-|Watcher     |
+|LagerWatcher     | Interface, das eine Methode zum Überwachen des Lagers definiert (Observer-Pattern)
+|LagerManagement    | Dient der Bearbeitung und Verwaltung einzelner Lager
+|LagerRepository     |Speichert erstellten Lager im System
+|Watcher     |Klasse, das LagerWatcher-Interface implementiert (Observer-Pattern)
 
 |===
 
@@ -262,13 +296,13 @@ image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, titl
 |===
 |Klasse/Enumeration           |Beschreibung
 |AccountancyController        |Verarbeitet http-Anfragen, Interpretiert die eingehenden Daten und gibt die entsprechende Antwort zurück
-|AccountancyManagement     |
-
+|AccountancyManagement     | Holt Informationen einzelner Klassen, um eine finanzielle Übersicht zu bilden
 |===
 
 ==== Ressourcen
 [[class_diagram]]
 image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Ressourcen", align=center]
+
 
 [options="header"]
 [cols='1h,4']
@@ -439,25 +473,40 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 
 [options="header"]
 |===
-|Klasse/Enumeration (Analysemodell) |Klasse/Enumeration (Entwurfsmodell)
+|Klasse/Enumeration (Analysemodell)|Klasse/Enumeration (Entwurfsmodell)
+|Verwaltungssoftware a| * festivalmanager
+|Registrierter Nutzer a| * festivalmanager.festival.accounts.FestivalUserAccount
 |Manager a|
 * salespointframework.Role
-* salespointframework.UserAccount
-|Ticket a|
-* festivalmanager.Ticket.ticket
-|Camping/Tages-Ticket a|
-* festivalmanager.ticket.Ticket.TicketType
-|Festival a|
-* festivalmanager.festivalPlan.Festival
-|Festivalplan a|
-* festivalmanager.festivalPlan.Festival.legend
-* festivalmanager.festivalPlan.Festival.mapPath
-|Registrierter Nutzer a|
-* salespointframework.UserAccount
-|Lager a|
-* festivalmanager.lager.Lagerinitializer
-|Verkaufstand a|
-* festivalmanager.catering.CatalogDatainitializer
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Sicherheitspersonal a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Planungspersonal a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Festivalleiter a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Verkaufsmitarbeiter a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Cateringpersonal a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Festival a| * festivalmanager.festival.Festival
+|Location a| * festivalmanager.location.Location
+|Bereich a|
+* festivalManager.festival.area.Area
+|Festival Plan a| * resources/templates/festival/festival_plan.html
+|Bühne a| * festivalmanager.festival.stage.Stage
+|Künstler a| * festivalmanager.artist.Artist
+|Line-up a| * festivalmanager.festival.lineup.Lineup
+|Ticket a| * festivalmanager.festival.ticket.Ticket
+|Lager a| * festivalmanager.festival.lager.Lager
+|Verkaufstand a| * festivalmanager.festival.cateringstand.CateringController
+|Nachrichtensystem a| * festivalmanager.festival.messenger.Messenger
+|Nachricht a| * festivalmanager.festival.messenger.Message
 |===
 
 == Laufzeitsicht
@@ -480,3 +529,9 @@ image::./images/Sequence_Diagrams/sd Nachricht senden (Benutzer-_FL).png[context
 
 [[class_diagram]]
 image::./images/Sequence_Diagrams/sd_accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für die Umsatzanzeige", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd_cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Abrechnen am Cateringstand", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd_create_ticket.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Erstellen eines Tickets", align=center]
