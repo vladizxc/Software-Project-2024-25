@@ -160,7 +160,7 @@ Anwendung läuft in Chrome und Firefox, welche auch übertragbar sind auf andere
 === Softwarearchitektur
 Die Top-Level-Architektur zeigt die wichtigsten Komponenten des Systems und deren Beziehungen zueinander. Sie soll die grundlegende Funktionsweise und Zusammensetzung erklären.
 [[component_diagram]]
-image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}'s", align=center]
+image::./images/top-level-architektur.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponentendiagramm des {project_name}'s", align=center]
 
 === Entwurfsentscheidungen
 
@@ -178,7 +178,7 @@ Die Anwendung muss von einem Server gehostet werden und konstant runnen. Nach Be
 Die Dialoglandkarte gibt einen groben Überblick über den Verlauf des Programmes und verschafft dem Nutzer die Möglichkeit, eine gesuchte Funktion schneller zu finden.
 
 [[dialogue_map]]
-image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title= "Dialog Map des {project_name}", align=center]
+image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title= "Dialoglandkarte des {project_name}", align=center]
 
 ==== Verwendung externer Frameworks
 
@@ -214,18 +214,18 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 [options="header", cols="1,3"]
 |===
 |Pflichtenheft Unterpunkt   |Unterschied
-|Use Cases                  |Manager hat viele zusätzliche Berechtigungen. Knopf-Bezeichnungen unterscheiden sich zum Fertigen UI
-|UC023                      |festivalleiter Bezahlung muss ebenfalls angegeben erden
-|UC024                      |Mietobjekte werden zu bereichen statt Festivals zugeordnet
-|F0303                      |Das Festival kann visualisiert werden nicht die location
-|F0304                      |Es ist nicht die Location-Karte sondern Festival-Karte
-|F0306                      |Mietobjekte werden den Bereichen des Festivals nicht der Location zugeordnet
-|F0307                      |das Layout des Festivals kann bearbeitet werden, nicht das layout der Locations
-|F0308                      |Bereiche sind an Festivals nicht Locations gebunden
+|Use Cases                  |Manager hat viele zusätzliche Berechtigungen. Knopf-Bezeichnungen unterscheiden sich zum fertigen UI
+|UC023                      |Festivalleiter-Bezahlung muss ebenfalls angegeben werden
+|UC024                      |Mietobjekte werden zu Bereichen statt Festivals zugeordnet
+|F0303                      |Das Festival kann visualisiert werden, nicht die Locations
+|F0304                      |Es ist nicht die Location-Karte, sondern Festival-Karte
+|F0306                      |Mietobjekte werden den Bereichen des Festivals, nicht der Location zugeordnet
+|F0307                      |Das Layout des Festivals kann bearbeitet werden, nicht das Layout der Locations
+|F0308                      |Bereiche sind an Festivals, nicht Locations gebunden
 |AT0013                     |Es gibt keinen Reiter Verkaufszahlen, sie werden im Reiter Umsatz angezeigt
-|AT0020                     |Accounts können nicht deaktiviert aber gelöscht werden
-|AT0023 - 0025              |Künstler, locations und Mietobjekte werden seperat gehandhabt
-|AT0026                     |nur Sicherheitspersonal kann tickets überprüfen
+|AT0020                     |Accounts können nicht deaktiviert, aber gelöscht werden
+|AT0023 - 0025              |Künstler, Locations und Mietobjekte werden seperat gehandhabt
+|AT0026                     |Nur Sicherheitspersonal kann Tickets überprüfen
 |===
 
 == Bausteinsicht
@@ -234,14 +234,14 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 [options="header"]
 Das Package-Diagramm verschafft dem Benutzer einen Überblick über die Packages der Anwendung und ihre Beziehungen.
 [[component_diagram]]
-image::./images/packageDiagram.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Komponenetendiagramm des {project_name}", align=center]
+image::./images/packageDiagram.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Packagediagramm des {project_name}'s ", align=center]
 
 === Entwurfsklassendiagramme der einzelnen Packages +
 Klassendiagramme stellen einen Überblick über die einzelnen Klassen und ihre Packages dar. Dabei werden "Dependencies, uses, etc." veranschaulicht.
 
 ==== Cateringstand
 [[class_diagram]]
-image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Cateringstands", align=center]
+image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm des Package Cateringstand", align=center]
 
 [cols='1h,4']
 [options="header"]
@@ -252,7 +252,7 @@ image::./images/cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, ti
 
 ==== CateringCatalog
 [[class_diagram]]
-image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package CateringCatalogs", align=center]
+image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package CateringCatalog", align=center]
 
 [cols='1h,4']
 [options="header"]
@@ -267,7 +267,7 @@ image::./images/cateringCatalog.png[context diagram, 100%, 100%, pdfwidth=100%, 
 
 ==== Lager
 [[context_diagram]]
-image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lagers", align=center]
+image::./images/Lager.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Lager", align=center]
 
 
 
