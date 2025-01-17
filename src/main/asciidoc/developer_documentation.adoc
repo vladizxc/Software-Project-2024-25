@@ -8,6 +8,7 @@
 |===
 |Version | Bearbeitungsdatum   | Autor 
 |1.0.0 |04.12.2024 |Gustav Marten Saft
+|2.0.0 |17.01.2025 |Gustav Marten Saft
 |===
 
 
@@ -453,25 +454,40 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 
 [options="header"]
 |===
-|Klasse/Enumeration (Analysemodell) |Klasse/Enumeration (Entwurfsmodell)
+|Klasse/Enumeration (Analysemodell)|Klasse/Enumeration (Entwurfsmodell)
+|Verwaltungssoftware a| * festivalmanager
+|Registrierter Nutzer a| * festivalmanager.festival.accounts.FestivalUserAccount
 |Manager a|
 * salespointframework.Role
-* salespointframework.UserAccount
-|Ticket a|
-* festivalmanager.Ticket.ticket
-|Camping/Tages-Ticket a|
-* festivalmanager.ticket.Ticket.TicketType
-|Festival a|
-* festivalmanager.festivalPlan.Festival
-|Festivalplan a|
-* festivalmanager.festivalPlan.Festival.legend
-* festivalmanager.festivalPlan.Festival.mapPath
-|Registrierter Nutzer a|
-* salespointframework.UserAccount
-|Lager a|
-* festivalmanager.lager.Lagerinitializer
-|Verkaufstand a|
-* festivalmanager.catering.CatalogDatainitializer
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Sicherheitspersonal a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Planungspersonal a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Festivalleiter a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Verkaufsmitarbeiter a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Cateringpersonal a|
+* salespointframework.Role
+* festivalmanager.festival.accounts.FestivalUserAccount
+|Festival a| * festivalmanager.festival.Festival
+|Location a| * festivalmanager.location.Location
+|Bereich a|
+* festivalManager.festival.area.Area
+|Festival Plan a| resources/templates/festival/festival_plan.html
+|Bühne a| * festivalmanager.festival.stage.Stage
+|Künstler a| * festivalmanager.artist.Artist
+|Line-up| * festivalmanager.festival.lineup.Lineup
+|Ticket a| * festivalmanager.festival.ticket.Ticket
+|Lager a| * festivalmanager.festival.lager.Lager
+|Verkaufstand a| * festivalmanager.festival.cateringstand.CateringController
+|Nachrichtensystem a| * festivalmanager.festival.messenger.Messenger
+|Nachricht a| * festivalmanager.festival.messenger.Message
 |===
 
 == Laufzeitsicht
