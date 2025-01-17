@@ -202,7 +202,7 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 |Salespoint Accountancy| Accountancy |Stellt eine Buchhaltungskomponente bereit.
 |Salespoint Useraccount| Accounts, Catering, Messenger |Umgang mit Benutzern im System/Verwaltung Benutzerkonten.
 |Salespoint Order | Catering |Wird genutzt, um Bestellungen darzustellen und Warenkörbe sowie einzelne Produkte in einem Warenkorb zu modellieren.
-|Salespint Payment | Catering | Ein Zahlungsmodul (z.B. Cash)
+|Salespoint Payment | Catering | Ein Zahlungsmodul (z.B. Cash)
 |Jakarta Servlet |Messenger, Ticket |Wird verwendet, um HTTP-Anfragen und -Antworten in einer Java-Webanwendung zu verwalten.
 |Thymeleaf |Allgemein |Wird verwendet, um dynamische Werte für das Template bereitzustellen.
 |xhtmlrenderer | Ticket |Wird verwendet, um HTML-Tickets als PDF-Datei zu rendern.
