@@ -32,6 +32,16 @@ public class Message {
 
 	protected Message() {}
 
+	/**
+	 * constructor for message
+	 * @param content content of the message
+	 * @param recipient receiving user of the message
+	 * @param receivingRole receiving UserRole of the message if groupMessage otherwise null
+	 * @param messageType whether the message is a group user or system message
+	 * @param sender the user who sent the message, null for system messages
+	 * @param senderName Name to be displayed as the sender in the frontend
+	 * @param sharedId UUID to identify group message instances that belong to the same original message
+	 */
 	protected Message(String content,
 					  UserAccount.UserAccountIdentifier recipient,
 					  AccountManagement.UserRole receivingRole,
@@ -110,6 +120,9 @@ public class Message {
 		return timeStamp;
 	}
 
+	/**
+	 * determines the Type of message
+	 */
 	public enum MessageType {
 		SYSTEM,
 		USER,

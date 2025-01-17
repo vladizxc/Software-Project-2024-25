@@ -21,6 +21,11 @@ public class Messenger {
 	private final MessageRepository messageRepository;
 	private final UserAccountManagement userAccountManagement;
 
+	/**
+	 * Constructor for Messenger
+	 * @param messageRepository repository of messages the messenger uses
+	 * @param userAccountManagement salespoint user management to distribute messages
+	 */
 	Messenger(MessageRepository messageRepository, UserAccountManagement userAccountManagement) {
 		Assert.notNull(messageRepository, "messageRepository must not be null");
 		Assert.notNull(userAccountManagement, "userAccountManagement must not be null");
@@ -29,6 +34,9 @@ public class Messenger {
 		this.userAccountManagement = userAccountManagement;
 	}
 
+	/**
+	 * result of sending a message
+	 */
 	public enum SendMessageResponse {
 		SUCCESS,
 		TARGET_NOT_FOUND,

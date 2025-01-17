@@ -13,6 +13,14 @@ public class UiSender {
 	final private UserAccount account;
 	final private AccountManagement.UserRole role;
 
+	/**
+	 * Constructor of UiSender
+	 * @param name name of chat to be shown to user
+	 * @param unread whether the user has unread messages in that chat, may start false and be set later
+	 * @param userId  UserId of the User the chat is with otherwise null
+	 * @param account  UserAccount of the User the chat is with otherwise null
+	 * @param role UserRole of the groupChat otherwise null
+	 */
 	protected UiSender(String name, Boolean unread, UserAccount.UserAccountIdentifier userId, UserAccount account, AccountManagement.UserRole role) {
 		this.name = name;
 		this.unread = unread;
@@ -65,10 +73,20 @@ public class UiSender {
 		return role;
 	}
 
+	/**
+	 * Create UiSender for a UserRole, doesn't set unread status
+	 * @param role the UserRole
+	 * @return UiSender for the role
+	 */
 	protected static UiSender fromRole(AccountManagement.UserRole role) {
 		return new UiSender("Group:" + role.getRoleName(), false, null, null, role);
 	}
 
+	/**
+	 * Create UiSender for a UserAccount, doesn't set unread status
+	 * @param account the UserAccount
+	 * @return UiSender for that account
+	 */
 	protected static UiSender fromUserAccount(UserAccount account) {
 		UserAccount.UserAccountIdentifier userId = account.getId();
 		String name = account.getUsername();
