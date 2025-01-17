@@ -8,13 +8,25 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.money.Monetary;
 
+/**
+ * Adds Resources when Application is run
+ */
 @Component
 @Order(10)
 public class ResourceDataInitializer implements DataInitializer {
 	private final ResourceManagement resourceManagement;
+
+	/**
+	 * constructor
+	 * @param resourceManagement
+	 */
 	public ResourceDataInitializer(ResourceManagement resourceManagement) {
 		this.resourceManagement = resourceManagement;
 	}
+
+	/**
+	 * adds resources when application is run
+	 */
 	@Override
 	@Transactional
 	public void initialize() {

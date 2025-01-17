@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.money.Monetary;
 
+/**
+ * handles resource related requests to the server
+ */
 @Controller
 @PreAuthorize("hasRole('PLANUNGSTEAMMITGLIED')|| hasRole('MANAGER')")
 public class ResourceController {
@@ -72,7 +75,7 @@ public class ResourceController {
 		return "resources/resources_edit";
 	}
 
-	public void addModelAttributes(Model model, @PathVariable Resource.ProductIdentifier id) {
+	private void addModelAttributes(Model model, @PathVariable Resource.ProductIdentifier id) {
 		model.addAttribute("quantity", resourceManagement.getQuantity(id));
 		model.addAttribute("resources",resourceManagement.findAll());
 		model.addAttribute("resource",resourceManagement.findById(id));
