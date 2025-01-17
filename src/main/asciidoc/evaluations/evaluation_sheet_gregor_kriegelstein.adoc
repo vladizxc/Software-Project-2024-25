@@ -1,0 +1,29 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von: Gregor Kriegelstein**
+
+**Gruppe:SWT24w05**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Kommunikation ist sehr wichtig und vor allem bei Projektstruktur und Dingen wie Errorhandling hatten wir deshalb sehr
+unterschiedliche Vorgehensweisen.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Die Zusammenarbeit hätte organisierter laufen können, auch das Projekt was in github aufgesetzt war wurde eher ignoriert.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Alles als Relationale Datenbanken zu speichern ist sehr kompliziert mit all den Annotationen.
+Für Salespoint war es sehr schwer ordentlich Dokumentation zu finden, weshalb ich zum beispiel ewig nicht realisiert habe das UserAccountManagement
+eine findById methode hat, welche halt get heißt.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+
+== Feedback für den Tutor
+Christoph hat uns sehr geholfen und auch versucht uns bei Fehlern zu helfen mit denen wir nicht klarkamen.
+Das eine mal als ich eine E-mail geschrieben habe, um herauszufinden, ob eine dependency erlaubt ist, kam die Rückmeldung auch innerhalb einer Stunde.
+
+
+== Sonstiges und Anmerkungen
