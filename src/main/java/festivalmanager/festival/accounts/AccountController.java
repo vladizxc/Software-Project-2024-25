@@ -201,6 +201,12 @@ public class AccountController {
 		return "accounts/edit_user";
 	}
 
+	/**
+	 * method to search for a specific user by name
+	 * @param search
+	 * @param model
+	 * @return
+	 */
 	@PostMapping("/account/search")
 	@PreAuthorize("hasRole('MANAGER')")
 	String searchUsers(@RequestParam("search") String search, Model model){
