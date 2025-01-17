@@ -1,7 +1,6 @@
 package festivalmanager.festival.accounts;
 
 import org.jetbrains.annotations.NotNull;
-import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
 
@@ -17,8 +16,4 @@ interface FestivalUserRepository extends CrudRepository<FestivalUserAccount, Lon
 
 	@NotNull
 	Optional<FestivalUserAccount> findById(Long id);
-
-	@NotNull
-	Optional<FestivalUserAccount> findByUserAccount(UserAccount userAccount);
-
 }

@@ -1,0 +1,46 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2024/25
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Jasper Günther
+
+**Gruppe:** swt24w05
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+// Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
+Die Zusammenarbeit im Team und die Zeitaufteilung, sowie das verteilen der Aufgaben gleichmäßig. Außerdem haben sich natürlich meine Programmierkenntnisse
+erheblich verbessert und mein Verständnis für das Verwenden von Frameworks oder ähnlichem. Allgemein ist über die Dauer des Projekts meine Arbeit immer effektiver
+geworden, da ich in den Arbeitsfluss immer mehr reingekommen bin.Leider haben wir teilweise ein wenig zu viel auf die letzten Tage vor der Abgabe eines Milestones
+geschoben, wodurch an diesen immer ein wenig mehr Arbeit auf uns zu kam. Dies hätte man deutlich effektiver gestalten können.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+Die Zusammenarbeit im Team hat mir stark geholfen, da mein Team fast immer Antworten auf Fragen hatte, welche ich oder andere gestellt haben. Außerdem ist mir
+aufgefallen, das nicht jeder immer 100% gleichbeteiligt an jeder Stelle sein muss, solange am Ende die Verteilung der Arbeit des Projekts gleich war, da manche
+Leute stärken an einer Stelle haben, wo es keinen Sinn ergeben würde, wenn jemand anderes diese macht, da es einfach mehr Zeit kosten würde. Wie schon erwähnt
+hätten wir aber mit manchen Aufgaben ein wenig früher anfangen können und hätten dann nicht teilweise Freitags bis 23:00 Uhr sitzen müssen am Projekt.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+Diese können einem viel Arbeit abnehmen. In meinen Arbeiten davor habe ich nicht übermäßig viel mit Frameworks gearbeitet, doch in diesem Falle haben sie sehr viel
+Arbeit abgenommen. Das Salespoint Framework hatte viele Bausteine, die in unserem Projekt hohe Anwendung gefunden haben und dadurch auch sehr hilfreich waren. Auch habe
+ich natürlich den Grundaufbau vorallem von Salespoint verstanden, was vorher natürlich nicht so war. Vorallem der UserAccount von Salespoint war ein Segen in unserem Falle,
+auch wenn dadurch die Erstellung von Soft-Fails erschwert wird.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+Teilweise war der Zeitaufwand innerhalb der Wochen sehr unterschiedlich. Manche Wochen hatten einen Aufwand von 4h, währenddessen dann die nächste Woche wieder 20h in
+Anspruch genommen hat. Außerdem kam es mir ein wenig so vor, als wären die verschiedenen Aufgaben ein wenig unterschiedlich vom Aufwand (ich kann nur die Aufgaben bewerten, von denen ich gehört habe),
+was bedeutet, dass in meinem Erachten z.B. der Blumenshop deutlich weniger Aufwand beim Betrachten der Aufgabe erfordert als der Festivalmanager (z.B. war bei uns ein Messenger
+benötigt, mehr als 2 verschiedene Benutzer, individuelle Festivals, etc.). Doch das kann ich nicht zu 100% beurteilen, da ich nicht die genauen Rahmenbedingungen kenne. Es wirkte nur so auf mich.
+
+== Feedback für den Tutor
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+Christoph war ein sehr guter Tutor, er war nicht zu streng aber hat uns auch darauf eindeutig hingewiesen, wenn etwas nicht lief. Allgemein war er immer sehr zuverlässig,
+hat uns gute Tipps gegeben, unsere Fragen beantwortet und konnte jegliche Unklarheiten zum Projekt klären. Wenn es Kritik geben müsste, dann würde ich sagen, dass er teilweise seine
+Emails ein wenig spät beantwortet hat aber sonst war er ein super Tutor, nur zu empfehlen.
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
+Ich habe keine weiteren Anmerkungen!

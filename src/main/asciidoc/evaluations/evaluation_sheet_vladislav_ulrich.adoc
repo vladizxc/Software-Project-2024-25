@@ -1,0 +1,40 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von: Vladislav Ulrich**
+
+**Gruppe: swt24w05**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+=== Das habe ich bei dem Projekt gelernt:
+- Spring / Sales-point: Durch dieses Projekt habe ich mich mit dem Spring-Framework vertraut gemacht.
+- Programmierkenntnisse: Dieses Projekt hat mir geholfen, meine Programmierkenntnisse zu verbessern.
+Das habe ich im Laufe des Projekts gemerkt.
+- Tests: Ich habe gelernt, dass Tests für eine Software wichtig sind. Dadurch ist sie viel sicherer.
+- Teamarbeit: Ein weiterer wichtiger Punkt ist die Teamarbeit. Es war eine gute Erfahrung, in so einem großen Team zu arbeiten.
+// Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Ich habe nur gute Erfahrungen in der Zusammenarbeit im Team gemacht. Jeder war an dem Projekt beteiligt und interessiert.
+Wenn man Hilfe brauchte, haben meine Teammates mir oder anderen geholfen. Auch ich habe versucht zu helfen, wenn ich eine Möglichkeit hatte.
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Am Anfang war es sehr schwierig für mich mit den Spring- und Sales-point-Frameworks zu arbeiten,
+weil ich mich allgemein mit Frameworks noch nie so richtig befasst habe. Auch das Durchlesen der Dokumentation zum Spring bzw. Salespoint hat am Anfang nicht viel gebracht.
+Erst durch praktische Erfahrung(Programmieren) habe ich meine Kenntnisse sowohl in Spring als auch in Salespoint erweitert.
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+Obwohl es gesagt wurde, dass man für dieses Projekt im Durchschnitt 10h/Woche bräuchte, in den meisten Fällen wurden es viel mehr.
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+
+== Feedback für den Tutor
+Christoph hat seinen Job als Tutor sehr gut gemacht. Er ist sehr nett und hat immer unsere Fragen gut beantwortet.
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+
+== Sonstiges und Anmerkungen
+Keine.
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
