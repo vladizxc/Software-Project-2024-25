@@ -1,0 +1,34 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:Julian Dietrich Kriegelstein**
+
+**Gruppe:SWT24w05**
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Ich habe gelernt: Das Kommunikation sehr wichtig, bei der zusammenarbeit im team, ist. Das die Monad-Kenntnisse aus der Programmierung Vorlesung
+das Schreiben von Funktionen erheblich beschleunigen können. Viele Dinge über persistence mit jakarta. Das eine Strucktur bei der einzelne Packages
+auf den Nutzungen der enthaltenen Funktionen basieren nicht unbedingt zweckdienlich ist.
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+In der Zussamenarbeit gabe es große unterschiede zur Einzelarbeit, das schreiben von Funktionalität ist langsammer,
+da nicht genug überblick vorhanden ist, das gemeinsamme lösen von Fehlern geht sehr viel schneller, da oft schon jemand das selbe problem hatte.
+Beim schreiben von code im Gespräch mit Teammitgliedern werden weniger Fehler eingebaut.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Das spring abstraction nützlich sind. Das alle Daten mit Datenbanklogik zu speichern vieles komplizierter macht.
+Mit salespoint spezifisch habe ich mich nicht umfassend befasst, bei der Sache mit SalesPoint an der Ich gearbeitet habe(festival/resources)
+kamen Probleme hauptsächlich aus Entity relationships, da Ich diese nicht gut verstehe.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+
+
+== Feedback für den Tutor
+Christoph hat uns gut betreut, er hat Die relevanten informationen übermittelt, und hat unsere Fragen sehr gut beantworten können.
+er war sehr engargiert und hat Mängel unseres Programms angesprochen, welche es klarmachten, das er oft einen besseren überblick
+über den Stand unseres Programmes hatte als wir selbst.
+
+== Sonstiges und Anmerkungen
+
