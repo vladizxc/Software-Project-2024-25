@@ -209,6 +209,25 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 |Java IO | Ticket |Wird verwendet, um die generierte PDF-Tickets zu speichern
 |===
 
+==== Abweichung vom Pflichtenheft
+
+[options="header", cols="1,3"]
+|===
+|Pflichtenheft Unterpunkt   |Unterschied
+|Use Cases                  |Manager hat viele zusätzliche Berechtigungen. Knopf-Bezeichnungen unterscheiden sich zum Fertigen UI
+|UC023                      |festivalleiter Bezahlung muss ebenfalls angegeben erden
+|UC024                      |Mietobjekte werden zu bereichen statt Festivals zugeordnet
+|F0303                      |Das Festival kann visualisiert werden nicht die location
+|F0304                      |Es ist nicht die Location-Karte sondern Festival-Karte
+|F0306                      |Mietobjekte werden den Bereichen des Festivals nicht der Location zugeordnet
+|F0307                      |das Layout des Festivals kann bearbeitet werden, nicht das layout der Locations
+|F0308                      |Bereiche sind an Festivals nicht Locations gebunden
+|AT0013                     |Es gibt keinen Reiter Verkaufszahlen, sie werden im Reiter Umsatz angezeigt
+|AT0020                     |Accounts können nicht deaktiviert aber gelöscht werden
+|AT0023 - 0025              |Künstler, locations und Mietobjekte werden seperat gehandhabt
+|AT0026                     |nur Sicherheitspersonal kann tickets überprüfen
+|===
+
 == Bausteinsicht
 
 === Package-Diagramm
