@@ -25,6 +25,10 @@ public class MessengerController {
 	private final Messenger messenger;
 	private final UserAccountManagement userAccountManagement;
 
+	/**
+	 * @param messenger Messenger service
+	 * @param userAccountManagement salespoint user account management to check for existence of users mostly
+	 */
 	MessengerController(Messenger messenger, UserAccountManagement userAccountManagement) {
 		Assert.notNull(messenger, "Messenger must not be null");
 		Assert.notNull(userAccountManagement, "Messenger must not be null");
