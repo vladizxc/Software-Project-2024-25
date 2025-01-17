@@ -267,7 +267,8 @@ image::./images/Accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, titl
 
 ==== Ressourcen
 [[class_diagram]]
-image::./images/Resource_Package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Ressourcen", align=center]
+image::./images/resource_package.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Entwurfsklassendiagramm vom Package Ressourcen", align=center]
+
 
 [options="header"]
 [cols='1h,4']

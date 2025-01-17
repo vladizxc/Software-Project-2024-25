@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 
+
 @Entity
 public class Resource extends Product {
 	public Resource(String name, Money price) {
