@@ -32,6 +32,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
+/**
+ * handles festival related requests to the server
+ */
 @Controller
 public class FestivalController {
 
