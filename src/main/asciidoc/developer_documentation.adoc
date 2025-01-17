@@ -480,3 +480,9 @@ image::./images/Sequence_Diagrams/sd Nachricht senden (Benutzer-_FL).png[context
 
 [[class_diagram]]
 image::./images/Sequence_Diagrams/sd_accountancy.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für die Umsatzanzeige", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd_cateringstand.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Abrechnen am Cateringstand", align=center]
+
+[[class_diagram]]
+image::./images/Sequence_Diagrams/sd_create_ticket.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm für das Erstellen eines Tickets", align=center]
