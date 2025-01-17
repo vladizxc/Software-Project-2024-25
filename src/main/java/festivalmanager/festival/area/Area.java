@@ -21,8 +21,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * represents a desginated area of a festival
+ */
 @Entity
 public class Area {
+	/**
+	 * represents the type of the area
+	 */
 	public enum AreaType {
 		CATERING("CATERING"),
 		STAGE("STAGE"),
@@ -63,6 +69,9 @@ public class Area {
 	@Id
 	UUID id;
 
+	/**
+	 * empty constructor for reflection
+	 */
 	public Area() {
 	}
 
@@ -155,6 +164,11 @@ public class Area {
 		return assignedUsers;
 	}
 
+	/**
+	 * gets the Wage of an Employee asigned to a festival
+	 * @param userId of the festivaluseraccount
+	 * @return wage of the user
+	 */
 	public Money getMoneyById(Long userId){
 		return wagemap.stream()
 			.filter(wageEntry -> wageEntry.getUserId() != null && wageEntry.getUserId().equals(userId))
