@@ -8,6 +8,9 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * manages access to the resourceCatalog and inventory
+ */
 @Service
 @Transactional
 public class ResourceManagement {
