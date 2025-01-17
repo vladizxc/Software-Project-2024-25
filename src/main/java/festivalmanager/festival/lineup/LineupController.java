@@ -4,9 +4,7 @@ import festivalmanager.artist.ArtistManagement;
 import festivalmanager.artist.EditForm;
 import festivalmanager.festival.Festival;
 import festivalmanager.festival.FestivalManagement;
-import festivalmanager.festival.stage.Stage;
 import festivalmanager.festival.stage.StageManagement;
-import festivalmanager.festival.stage.StageRepository;
 import jakarta.validation.Valid;
 import org.salespointframework.time.Interval;
 import org.springframework.http.HttpStatus;
@@ -19,7 +17,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

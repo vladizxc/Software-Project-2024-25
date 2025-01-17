@@ -1,6 +1,5 @@
 package festivalmanager.artist;
 
-
 public class ArtistForm {
 
 	private final String name;
@@ -32,4 +31,3 @@ public class ArtistForm {
 		return this.price;
 	}
 }
-

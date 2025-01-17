@@ -1,7 +1,6 @@
 package festivalmanager.festival.area;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import org.javamoney.moneta.Money;
 
 @Entity
