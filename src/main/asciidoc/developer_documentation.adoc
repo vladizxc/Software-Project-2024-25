@@ -189,9 +189,23 @@ image::./images/dialoglandkarte.jpg[dialog map, 100%, 100%, pdfwidth=100%, title
 |Spring Security |Authentifizierung |z.B. Authentifizierung von Manager-Login
 |Salespoint Framework|allgemeine Verwendungen|z.B. Accountmanagment Anwendungen, Kundenwunsch
 |Salespoint Useraccounts|Messenger, Accounts, Accountmanager, ...|Für jegliche Anwendung die Benutzer benötigt. Allgemein um Nutzerprofile zu erstellen und zu verwalten.
-|Salespoint Catalog|Catering, Umsatzübersicht, Künstlersystem, ...|Für jegliche Anwendungen die eine Auswahl von Produkten/ Kaufbaren Objekten erstellet, speichert und konfiguriert.
-|Salespoint Inventory|Catering, Lager |Um ein konfigurierbares Lager für das Catering System zu erstellen.
-|JavaMoney |CateringCatalog |Preise für Produkte beim Catering
+|Salespoint Catalog|Catering, Umsatzübersicht, Künstlersystem, ...|Für jegliche Anwendungen die eine Auswahl von Produkten/ Kaufbaren Objekten erstellt, speichert und konfiguriert.
+|Salespoint Inventory|Catering, Lager, Resources |Um ein konfigurierbares Lager für das Catering System zu erstellen.
+|JavaMoney |Catering, Artist, Accounts ... |Wird genutzt um Preise festzulegen.
+|Salespoint Interval |Artist, Accountancy, Lineup |z.B. wird verwendet, um Buchungszeiträume für einen Künstler zu speichern und zu überprüfen, ob eine neue Buchung mit bestehenden Buchungen überschneidet.
+|Java-Time |Artist, Lineup, Messenger, Ticket |Es wird genutzt, um Start- und Endzeitpunkte für Buchungen zu definieren.
+|Jakarta Persistence| Artist, Catering, Accounts ... |Wird verwendet,  um Java-Objekte in einer relationalen Datenbank zu speichern.
+|Jakarta Validation | Artist, Accounts, Lineup, Messenger, Ticket ... |Stellt sicher, dass ein übergebenes Formular automatisch validiert wird.
+|Salespoint Datainitializer |Alle Packages, in denen eine Dataintializer-Klasse implementiert ist |Es wird genutzt, um beim Anwendungsstart automatisch Daten in die Datenbank einzufügen.
+|Salespoint Quantity |Catering, Lager, Resources |Wird genutzt, um Bestände zu verwalten und zu aktualisieren.
+|Salespoint Accountancy| Accountancy |Stellt eine Buchhaltungskomponente bereit.
+|Salespoint Useraccount| Accounts, Catering, Messenger |Umgang mit Benutzern im System/Verwaltung Benutzerkonten.
+|Salespoint Order | Catering |Wird genutzt, um Bestellungen darzustellen und Warenkörbe sowie einzelne Produkte in einem Warenkorb zu modellieren.
+|Salespint Payment | Catering | Ein Zahlungsmodul (z.B. Cash)
+|Jakarta Servlet |Messenger, Ticket |Wird verwendet, um HTTP-Anfragen und -Antworten in einer Java-Webanwendung zu verwalten.
+|Thymeleaf |Allgemein |Wird verwendet, um dynamische Werte für das Template bereitzustellen.
+|xhtmlrenderer | Ticket |Wird verwendet, um HTML-Tickets als PDF-Datei zu rendern.
+|Java IO | Ticket |Wird verwendet, um die generierte PDF-Tickets zu speichern
 |===
 
 == Bausteinsicht

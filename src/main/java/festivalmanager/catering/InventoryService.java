@@ -1,10 +1,11 @@
 package festivalmanager.catering;
 
 
+import org.salespointframework.inventory.UniqueInventory;
+import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.*;
 import org.salespointframework.quantity.Quantity;
 
 
