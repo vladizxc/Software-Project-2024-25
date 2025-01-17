@@ -1,0 +1,26 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Gustav Marten Saft
+
+**Gruppe:** swt24w05
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+Hauptsächlich verbessert hat sich mein Gefühl und Handhabung von größeren Gruppenarbeiten. Andererseits hab ich auch ziemlich viel neues über den Backend-Teil von Websites gelernt. Ebenfalls war auch einiges neues an Developerstandards mit dabei, z.B. führen einer DevDoku oder effektives Arbeiten mit git. 
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+Ich hab mit der Zusammenarbeit relative viel gute Erfahrungen gemacht. Der "Arbeitswille" aller war ungf. gleich bei allen, so dass wir uns relativ schnell über Pläne und Aufgabenteilung einig waren. Zusätzlich war die Gruppenarbeit auch relative dynmisch und ging weit vorbei an den anfänglich gewählten Paaren fürs Pair-Programming. Jeder hatte seinen Job und ein Feld was er besser konnte als der Rest und je nachdem was gerade zu machen war konnte dir eigentlich immer jemand helfen.
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+Salespoint insgesamt war sehr angenehm da man für viele Teile der Anwendung direkt Anhaltspunkte hatte, und man meistens durch die Implementierung dieser schon etwas erahnen konnte wie sich diese am besten in die Anwendung einbauen lassen. Ich fand persönlich jedoch das die Doku zu Salespoint etwas gering/schlecht navigierbar war aber man hat diese zum Glück eher selten gebraucht weil das Framework meist relativ intuitiv war. In Sachen andere Frameworks haben wir meist eher simple standard Funktionalitäten genutzt weshalb dessen Nutzung eher unkompliziert war.
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+Insgesamt war das Pratikum sehr angenehm und auch meist echt spaßig. Ich fand persönlich die DevDoku eher nervig bzw. anstrengend und hätte an vielen Stellen lieber komplexere interssantere Features implementieren gelernt als DevDoku zu schreiben und Diagramme zu bauen. Hierbei fand ich besonders Visual Paradigm als Software unglaublich unhandlich zu benutzten und frustrierend unübersichtlich und unintuitiv aufgebaut. Solche Informationen, wie dass eine im Online Editor gebaute .vdp Datei sich nur durch eine Workspace-Sync mit dem Desktop Client in eine "abzugebende" .vpp Datei umzuwandeln ohne das komplette Diagramm von vorne zu beginnen, hat mich länger zu finden gebraucht als tatsächlich mit dem Diagramm verbracht habe. Ansonsten jedoch hab ich wenig beschwerden an den Aufbau des Praktikums, höchstens dass die Aufgabenstellung rund um Sachen wie die DevDoku und dem Pflichtenheften an manchen Stellen relativ unklar war und man mehr oder weniger raten musste wie sie gemeint war.
+
+== Feedback für den Tutor
+Ich fand Christoph super. Ich hatte ihn auch schon als Tutor für die SWT Übung im vorherigen Semester und dort wie auch hier hab ich absolut keine Beschwerden. Er hat sich immer um die Gruppe bestmöglich gekümmert, nützliche Tips gegeben und war generell hilfreich und nützlich.
+
+== Sonstiges und Anmerkungen
+Wenn es möglich ist bitte bitte Visual Paradigm mit irgendeiner anderen Software ersetzen oder das komplette Lizenz-Problem irgendwie mit einer Schullizenz oder änhlichem umgehen, ansonsten alles echt super.
