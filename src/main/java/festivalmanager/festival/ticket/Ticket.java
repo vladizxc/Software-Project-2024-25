@@ -6,6 +6,9 @@ import jakarta.persistence.Id;
 import java.time.LocalDate;
 import java.util.UUID;
 
+/**
+ * represents a Ticket
+ */
 @Entity
 public class Ticket {
 	@Id

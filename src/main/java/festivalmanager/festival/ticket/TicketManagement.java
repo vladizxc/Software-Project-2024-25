@@ -6,18 +6,25 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.UUID;
 
+/**
+ * Service that handles all ticket-related functionality
+ */
 @Service
 public class TicketManagement {
 	private final TicketRepository ticketRepository;
 
+	/**
+	 * Constructor of TicketManagement
+	 * @param ticketRepository repository of tickets being managed
+	 */
 	TicketManagement(TicketRepository ticketRepository) {
 		this.ticketRepository = ticketRepository;
 	}
 
 	/**
 	 * creates and saves a camping ticket
-	 * @param name
-	 * @param festivalId
+	 * @param name name of the customer the ticket is for
+	 * @param festivalId id of the festival the ticket is for
 	 * @return camping ticket object that was created
 	 */
 	public Ticket createCampingTicket(String name, Integer festivalId, Double boughtPrice) {
@@ -26,9 +33,9 @@ public class TicketManagement {
 
 	/**
 	 * creates and saves a day ticket
-	 * @param name
-	 * @param festivalId
-	 * @param date
+	 * @param name name of the customer the ticket is for
+	 * @param festivalId id of the festival the ticket is for
+	 * @param date date the ticket is valid on
 	 * @return day ticket object that was created
 	 */
 	public Ticket createDayTicket(String name, Integer festivalId, LocalDate date, Double boughtPrice) {
@@ -62,7 +69,7 @@ public class TicketManagement {
 
 	/**
 	 * gets attendance number
-	 * @param festivalId
+	 * @param festivalId id of the festival to find attendance for
 	 * @return long of used tickets
 	 */
 	public long getTotalAttendance(Integer festivalId) {
@@ -71,8 +78,8 @@ public class TicketManagement {
 
 	/**
 	 * gets attendance number for a day
-	 * @param festivalId
-	 * @param date
+	 * @param festivalId id of the festival to find attendance for
+	 * @param date date to get attendance for
 	 * @return long of used tickets valid for date
 	 */
 	public long getDayAttendance(Integer festivalId, LocalDate date) {
@@ -85,7 +92,7 @@ public class TicketManagement {
 
 	/**
 	 * sets the ticket to used
-	 * @param id
+	 * @param id id of the Ticket
 	 */
 	public void use(UUID id){
 		Ticket ticket = ticketRepository.findById(id).orElse(null);
